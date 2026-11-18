@@ -1,0 +1,105 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SourceLine } from "@/components/SourceLine";
+import { NationalNote, WaitList } from "@/components/WaitList";
+import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions } from "@/lib/data";
+import { formatDays, formatNumber } from "@/lib/format";
+import { LINKS } from "@/lib/constants";
+import { rankRecords } from "@/lib/rank";
+import { groupPath, regionMeta, regionPath } from "@/lib/seo";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return DATA.groups.flatMap((g) => placeRegions().map((r) => ({ slug: g.slug, region: r.slug })));
+}
+
+type Params = { params: Promise<{ slug: string; region: string }> };
+
+async function resolve(params: Params["params"]) {
+  const p = await params;
+  const g = findGroup(p.slug);
+  const r = findRegion(p.region);
+  if (!g || !r || r.slug === "hele-landet") return null;
+  return { g, r };
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const x = await resolve(params);
+  if (!x) return {};
+  const m = regionMeta(x.g, x.r, DATA.source.period.latestLabel);
+  return { ...m, alternates: { canonical: regionPath(x.g, x.r) }, openGraph: { ...m, url: regionPath(x.g, x.r) } };
+}
+
+export default async function RegionPage({ params }: Params) {
+  const x = await resolve(params);
+  if (!x) notFound();
+  const { g, r } = x;
+  const ranked = rankRecords(latestRecords(g.slug));
+  const national = nationalRecord(g.slug);
+  const mine = ranked.find((x) => x.record.region === r.slug)!;
+  const hist = history(g.slug, r.slug, 8);
+  const natHist = history(g.slug, "hele-landet", 8);
+  const lower = g.label.charAt(0).toLowerCase() + g.label.slice(1);
+  const withData = ranked.filter((x) => x.rank !== null).length;
+
+  return (
+    <article className="max-w-[44rem] pt-6">
+      <p className="text-sm">
+        <Link href={groupPath(g)} className="inline-flex min-h-11 items-center">{g.label}: alle regioner</Link>
+      </p>
+      <h1 className="text-2xl font-bold sm:text-3xl">Ventetid på {lower} i {r.name}</h1>
+
+      <section aria-labelledby="seneste" className="mt-6 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="region-latest">
+        <h2 id="seneste" className="text-xl font-bold">{mine.record.periodLabel}</h2>
+        <p className="mt-2 text-lg" data-testid="my-region" data-record-id={mine.record.id}>
+          Patienter bosat i {r.name} ventede i gennemsnit{" "}
+          {mine.record.waitDays !== null ? <strong className="tabular" data-figure="wait">{formatDays(mine.record.waitDays)}</strong> : <strong>(ikke offentliggjort)</strong>}{" "}
+          på at begynde behandlingen
+          {mine.record.courses !== null && <> (<span data-figure="courses">{formatNumber(mine.record.courses)}</span> forløb)</>}.
+          {mine.rank !== null && <> Det er nummer {mine.rank} af {withData} regioner, regnet fra kortest.</>}
+        </p>
+        <NationalNote national={national} />
+        <SourceLine source={DATA.source} />
+      </section>
+
+      <section aria-labelledby="udvikling" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="history">
+        <h2 id="udvikling" className="text-xl font-bold">Udvikling, seneste {hist.length} kvartaler</h2>
+        <table className="tabular mt-4 w-full text-left text-base">
+          <caption className="sr-only">Gennemsnitlig ventetid i dage for {r.name} og hele landet, pr. kvartal</caption>
+          <thead>
+            <tr className="border-b border-line text-sm text-muted">
+              <th scope="col" className="py-2 pr-2 font-normal">Kvartal</th>
+              <th scope="col" className="py-2 pr-2 font-normal">{r.name.replace("Region ", "")}</th>
+              <th scope="col" className="py-2 font-normal">Hele landet</th>
+            </tr>
+          </thead>
+          <tbody>
+            {hist.map((h, i) => (
+              <tr key={h.id} className="border-b border-line/60" data-testid="history-row" data-record-id={h.id}>
+                <th scope="row" className="py-2 pr-2 font-normal">{h.periodLabel.replace("kvartal", "kvt.")}</th>
+                <td className="py-2 pr-2 font-bold">{h.waitDays !== null ? <span data-figure="wait">{formatDays(h.waitDays)}</span> : <span className="font-normal text-muted">Ikke offentliggjort</span>}</td>
+                <td className="py-2">{natHist[i].waitDays !== null ? <span data-figure="wait">{formatDays(natHist[i].waitDays)}</span> : <span className="text-muted">Ikke offentliggjort</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-sm text-muted">
+          Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved sammenligning over tid, fordi registreringen stadig ensrettes.
+        </p>
+        <SourceLine source={DATA.source} />
+      </section>
+
+      <section aria-labelledby="alle" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="result">
+        <h2 id="alle" className="text-xl font-bold">Alle regioner, kortest først</h2>
+        <WaitList ranked={ranked} national={national} highlight={r.slug} regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
+        <SourceLine source={DATA.source} />
+      </section>
+
+      <p className="mt-6 text-sm text-muted">
+        Regionen er patientens bopælsregion, ikke sygehusets. Vil du se den forventede ventetid på et bestemt sygehus,
+        så brug <a href={LINKS.mitSygehusvalg} target="_blank" rel="noopener noreferrer">Mit Sygehusvalg</a>.
+      </p>
+    </article>
+  );
+}

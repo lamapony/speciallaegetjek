@@ -1,0 +1,18 @@
+import type { Group, Region } from "./types";
+
+export const groupPath = (g: Pick<Group, "slug">) => `/speciale/${g.slug}`;
+export const regionPath = (g: Pick<Group, "slug">, r: Pick<Region, "slug">) => `/speciale/${g.slug}/${r.slug}`;
+
+export function groupMeta(g: Group, periodLabel: string) {
+  return {
+    title: `Ventetid ${g.seoTerm}: alle regioner`,
+    description: `Gennemsnitlig ventetid til ${g.seoTerm} på offentlige sygehuse i ${periodLabel}, for hver region og hele landet. Officielle tal fra Sundhedsdatastyrelsen med dato og kilde.`,
+  };
+}
+
+export function regionMeta(g: Group, r: Region, periodLabel: string) {
+  return {
+    title: `Ventetid ${g.seoTerm} ${r.name}`,
+    description: `Hvor længe ventede patienter bosat i ${r.name} på ${g.seoTerm} i ${periodLabel}? Gennemsnit i dage, udvikling over tid og sammenligning med resten af landet. Kilde: Sundhedsdatastyrelsen.`,
+  };
+}
