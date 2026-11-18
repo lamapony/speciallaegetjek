@@ -11,6 +11,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertFullCoverage } from "./coverage.mjs";
 import { readWorkbook } from "./xlsx.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -199,6 +200,17 @@ async function main() {
 
   const quarters = [...new Set(records.map((r) => r.quarter))].map(parseQuarter).sort((a, b) => a.start.localeCompare(b.start));
   const latest = quarters.at(-1);
+  // Refuse to write a snapshot in which a row disappeared (a blank cell is kept as a record with null).
+  assertFullCoverage(
+    {
+      records,
+      groups: groups.map((g) => g.slug),
+      regions: [NATIONAL, ...REGIONS].map((r) => r.slug),
+      first: quarters[0].code,
+      latest: latest.code,
+    },
+    "fetch-waits",
+  );
   const withValue = records.filter((r) => r.waitDays !== null).length;
   const perSheet = Object.fromEntries(Object.keys(SHEETS).map((s) => [s, records.filter((r) => r.officialSheet === s).length]));
 
