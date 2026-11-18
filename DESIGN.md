@@ -31,6 +31,15 @@ The ranked list is drawn as a queue: each region is a horizontal bar whose lengt
 in one spruce tint, the chosen region in solid spruce, and a thin ink tick for the national figure. No red/amber/green.
 The wordmark echoes it: three bars of different length.
 
+## Logo
+
+The approved logo is Recraft direction A, "three-bar queue" (approved 18.11.2026): one solid spruce bar over two
+lighter bars (`#5a9082`), falling in length. Approved files are kept unchanged in `docs/brand/` and `public/`
+(`icon.svg`, `icon-32.png`, `icon-64.png`, `apple-touch-icon.png`). The header and the OG card draw the same paths
+from `src/components/Mark.tsx`, next to live "Speciallægetjek" text in Atkinson Hyperlegible, never the outlined
+wordmark. Header mark 36 × 18 px inside the 44 px home link. The light bars are 3.3:1 on paper (graphic minimum 3:1);
+the solid bar is 7.2:1. No medical cross. The OG card dropped its decorative bars: the mark now carries that motif.
+
 ## Colour (light only; dark mode deferred)
 
 | Token | Hex | Use |

@@ -1,14 +1,11 @@
 import Link from "next/link";
+import { Mark } from "@/components/Mark";
 
 export function Wordmark() {
   return (
     <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-lg font-bold text-ink no-underline">
-      {/* Three bars of different length: a queue, echoing the ranked list. */}
-      <svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true" focusable="false">
-        <rect x="0" y="1" width="9" height="4" rx="1" fill="#1e5b4f" />
-        <rect x="0" y="7" width="15" height="4" rx="1" fill="#1e5b4f" opacity="0.55" />
-        <rect x="0" y="13" width="22" height="4" rx="1" fill="#1e5b4f" opacity="0.3" />
-      </svg>
+      {/* The approved mark: three bars of falling length, a queue that echoes the ranked list. */}
+      <Mark height={18} />
       Speciallægetjek
     </Link>
   );
