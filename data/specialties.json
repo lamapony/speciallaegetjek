@@ -1,0 +1,85 @@
+{
+  "$comment": "Mapping from the official treatment-group labels in Sundhedsdatastyrelsen's 'Ventetid til behandling på sygehus' (Sundhedsdatabanken) to the patient-facing groups shown in the UI. One official label per group: nothing is merged or re-weighted. `official.sheet` is the Excel sheet, `official.column` the dimension column header, `official.label` the exact cell value (null = the whole sheet). Labels in the source that are not mapped here are listed in data/manifest.json under unmappedLabels and fail npm run data:check.",
+  "groups": [
+    {
+      "slug": "somatik",
+      "label": "Alle behandlinger på sygehus (somatik)",
+      "short": "Alle behandlinger",
+      "seoTerm": "behandling på sygehus",
+      "note": "Alle somatiske behandlingsforløb på offentlige sygehuse, ikke psykiatri.",
+      "official": { "sheet": "Data - somatik", "column": null, "label": null, "title": "Ventetid til behandling, somatik" }
+    },
+    {
+      "slug": "psykiatri-voksne",
+      "label": "Psykiatri, voksne",
+      "short": "Psykiatri, voksne",
+      "seoTerm": "psykiatri voksne",
+      "note": "Behandling i psykiatrien for voksne (19 år og ældre).",
+      "official": { "sheet": "Data - psykiatri", "column": "Aldersgruppe", "label": "Voksne", "title": "Ventetid til behandling, psykiatri, voksne" }
+    },
+    {
+      "slug": "boerne-og-ungdomspsykiatri",
+      "label": "Børne- og ungdomspsykiatri",
+      "short": "Børn og unge, psykiatri",
+      "seoTerm": "børne- og ungdomspsykiatri",
+      "note": "Behandling i psykiatrien for børn og unge (0-18 år).",
+      "official": { "sheet": "Data - psykiatri", "column": "Aldersgruppe", "label": "Børn og unge", "title": "Ventetid til behandling, psykiatri, børn og unge" }
+    },
+    {
+      "slug": "alle-operationer",
+      "label": "Alle operationer",
+      "short": "Alle operationer",
+      "seoTerm": "operation",
+      "note": "Alle kirurgiske behandlingsforløb, alle operationskapitler.",
+      "official": { "sheet": "Data - kirurgi (kap)", "column": "Operationskapitel", "label": "Alle kapitler", "title": "Kirurgi, alle kapitler" }
+    },
+    {
+      "slug": "knogler-muskler-led",
+      "label": "Operationer på knogler, muskler og led",
+      "short": "Knogler, muskler og led",
+      "seoTerm": "ortopædkirurgisk operation",
+      "note": "Operationskapitel KN: Operationer på bevægeapparatet (SKS-klassifikationen).",
+      "official": { "sheet": "Data - kirurgi (kap)", "column": "Operationskapitel", "label": "KN", "title": "Kirurgi, operationskapitel KN (Operationer på bevægeapparatet)" }
+    },
+    {
+      "slug": "kunstig-hofte",
+      "label": "Kunstig hofte",
+      "short": "Kunstig hofte",
+      "seoTerm": "kunstig hofte",
+      "note": "Operationsgruppen Kunstig hofte.",
+      "official": { "sheet": "Data - kirurgi (grp)", "column": "Operationsgruppe", "label": "Kunstig hofte", "title": "Kirurgi, operationsgruppe Kunstig hofte" }
+    },
+    {
+      "slug": "kunstigt-knae",
+      "label": "Kunstigt knæ",
+      "short": "Kunstigt knæ",
+      "seoTerm": "kunstigt knæ",
+      "note": "Operationsgruppen Kunstig knæ.",
+      "official": { "sheet": "Data - kirurgi (grp)", "column": "Operationsgruppe", "label": "Kunstig knæ", "title": "Kirurgi, operationsgruppe Kunstig knæ" }
+    },
+    {
+      "slug": "brok",
+      "label": "Brokoperation",
+      "short": "Brok",
+      "seoTerm": "brokoperation",
+      "note": "Operationsgruppen Brok.",
+      "official": { "sheet": "Data - kirurgi (grp)", "column": "Operationsgruppe", "label": "Brok", "title": "Kirurgi, operationsgruppe Brok" }
+    },
+    {
+      "slug": "galdesten",
+      "label": "Galdestensoperation",
+      "short": "Galdesten",
+      "seoTerm": "galdestensoperation",
+      "note": "Operationsgruppen Galdesten.",
+      "official": { "sheet": "Data - kirurgi (grp)", "column": "Operationsgruppe", "label": "Galdesten", "title": "Kirurgi, operationsgruppe Galdesten" }
+    },
+    {
+      "slug": "menisk",
+      "label": "Meniskoperation",
+      "short": "Menisk",
+      "seoTerm": "meniskoperation",
+      "note": "Operationsgruppen Menisk.",
+      "official": { "sheet": "Data - kirurgi (grp)", "column": "Operationsgruppe", "label": "Menisk", "title": "Kirurgi, operationsgruppe Menisk" }
+    }
+  ]
+}
