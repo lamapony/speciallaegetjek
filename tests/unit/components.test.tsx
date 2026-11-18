@@ -33,3 +33,34 @@ describe("WaitList", () => {
     expect(html.match(/href="https:\/\/sundhedsdatabank\.dk\/x"/g)).toHaveLength(3);
   });
 });
+
+describe("SpecialistsLater referral list", () => {
+  it("lists every § 7, stk. 2 exception and never states a blanket referral rule", async () => {
+    const { SpecialistsLater } = await import("@/components/InfoBlocks");
+    const html = renderToStaticMarkup(<SpecialistsLater />);
+    const list = /data-testid="referral">([\s\S]*?)<\/ul>/.exec(html)![1];
+    const items = [...list.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/\s+/g, " ").trim());
+    expect(items).toEqual([
+      "Øjenlæge: kræver ikke henvisning fra egen læge.",
+      "Ørelæge: kræver ikke henvisning fra egen læge.",
+      "Gynækolog ved svangerskabsafbrydelse inden udgangen af 12. uge: kræver ikke henvisning fra egen læge.",
+      "Andre praktiserende speciallæger: kræver som udgangspunkt henvisning fra egen læge. Bekendtgørelsen har flere undtagelser, så spørg din læge, hvis du er i tvivl.",
+    ]);
+    expect(html).not.toMatch(/: kræver henvisning\./);
+    expect(html).toContain("§ 7</span></a>");
+  });
+});
+
+describe("WaitList bar width", () => {
+  it("a published zero gets no bar, a small positive value stays visible, missing gets none", async () => {
+    const { barWidth } = await import("@/components/WaitList");
+    expect(barWidth(0, 50)).toBe(0);
+    expect(barWidth(null, 50)).toBe(0);
+    expect(barWidth(0.1, 50)).toBe(1.5);
+    expect(barWidth(25, 50)).toBe(50);
+    const ranked = rankRecords([rec("a", "Region A", 0), rec("b", "Region B", 12)]);
+    const html = renderToStaticMarkup(<WaitList ranked={ranked} national={rec("hele-landet", "Hele landet", 10)} label="x" />);
+    expect(html).toContain("width:0%");
+    expect(html).toContain(">0 dage<");
+  });
+});

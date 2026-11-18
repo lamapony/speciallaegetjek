@@ -137,8 +137,11 @@ practising specialist "når behandlingen sker efter henvisning fra en alment pra
 speciallæge vedrørende øjenlægehjælp (oftalmologi), ørelægehjælp (otologi) samt hos speciallæge i gynækologi og
 obstetrik vedrørende svangerskabsafbrydelse inden udløbet af svangerskabets 12. uge."
 
-Use in the UI: only in the practising-specialist block ("Øjenlæge og ørelæge: kræver ikke henvisning fra egen læge.
-Øvrige praktiserende speciallæger: kræver henvisning."), for people in sygesikringsgruppe 1, linked to the order. The
+Use in the UI: only in the practising-specialist block, for people in sygesikringsgruppe 1, linked to the order. Each
+stk. 2 exception gets its own line (øjenlæge, ørelæge, gynækolog ved svangerskabsafbrydelse inden udgangen af 12. uge:
+"kræver ikke henvisning fra egen læge"). Because stk. 1 is "subject to stk. 2-4" and stk. 3-4 are not paraphrased, the
+rest reads "Andre praktiserende speciallæger: kræver som udgangspunkt henvisning fra egen læge. Bekendtgørelsen har flere
+undtagelser, så spørg din læge, hvis du er i tvivl." Never a blanket "kræver henvisning". The
 hospital treatment groups get **no** referral label, because no source checked in this pass states the rule in a form
 that can be shown per treatment group without paraphrasing.
 
