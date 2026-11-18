@@ -1,13 +1,18 @@
 import { ImageResponse } from "next/og";
+import { Mark } from "@/components/Mark";
 
 export const dynamic = "force-static";
 
-// Served as /og.png (a static file in out/). Bars echo the ranked list; no figures, so it never goes out of date.
+// Served as /og.png (a static file in out/). The approved mark leads, the bars echo the ranked list; no figures, so it
+// never goes out of date.
 export function GET() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80, background: "#f2f5f4", color: "#16211e" }}>
-        <div style={{ fontSize: 40, fontWeight: 700, color: "#1e5b4f" }}>Speciallægetjek</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <Mark height={40} />
+          <div style={{ fontSize: 40, fontWeight: 700, color: "#16211e" }}>Speciallægetjek</div>
+        </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           {[38, 58, 74, 100].map((w, i) => (
             <div key={w} style={{ height: 30, width: `${w * 7}px`, borderRadius: 4, background: i === 1 ? "#1e5b4f" : "#cfe2dc" }} />
