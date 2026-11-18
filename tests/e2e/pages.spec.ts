@@ -6,13 +6,22 @@ import { byId, daDays, groups, REGIONS, waits } from "./helpers";
 const out = path.resolve(__dirname, "../../out");
 
 test("static files exist for every page type", () => {
-  for (const f of ["index.html", "metode.html", "404.html", "sitemap.xml", "robots.txt", "og.png"]) expect(existsSync(path.join(out, f)), f).toBe(true);
+  for (const f of ["index.html", "metode.html", "404.html", "sitemap.xml", "robots.txt", "og.png", "icon.svg", "icon-32.png", "icon-64.png", "apple-touch-icon.png"]) expect(existsSync(path.join(out, f)), f).toBe(true);
   for (const g of groups) {
     expect(existsSync(path.join(out, "speciale", `${g.slug}.html`)), g.slug).toBe(true);
     for (const r of REGIONS) expect(existsSync(path.join(out, "speciale", g.slug, `${r}.html`)), `${g.slug}/${r}`).toBe(true);
   }
   const sitemap = readFileSync(path.join(out, "sitemap.xml"), "utf8");
   expect(sitemap.match(/<url>/g)?.length).toBe(2 + groups.length + groups.length * REGIONS.length);
+});
+
+test("favicons and the apple touch icon are linked from every page head", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute("href", "/icon.svg");
+  await expect(page.locator('link[rel="icon"][sizes="32x32"]')).toHaveAttribute("href", "/icon-32.png");
+  await expect(page.locator('link[rel="icon"][sizes="64x64"]')).toHaveAttribute("href", "/icon-64.png");
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("href", "/apple-touch-icon.png");
+  await expect(page.getByRole("banner").getByTestId("brand-mark")).toBeVisible();
 });
 
 test("specialty page: spread and ranked regions with links to region pages", async ({ page }) => {

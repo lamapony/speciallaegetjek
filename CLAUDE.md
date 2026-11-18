@@ -13,7 +13,7 @@
 - No alarm colours for long waits: all bars share one spruce tint; only the user's own region is solid.
 - Accent spruce `#1e5b4f` on cool mineral paper `#f2f5f4` (deliberately not Lønspænd's blue, not cream + terracotta).
 - One typeface, Atkinson Hyperlegible: legibility over fashion for a health audience.
-- Wordmark: "Speciallægetjek" in bold plus a three-bar mark (a queue), echoing the ranked bars.
+- Wordmark: "Speciallægetjek" in bold plus the approved Recraft mark (direction A, three-bar queue, 18.11.2026) from `src/components/Mark.tsx`; never redraw it or use the outlined wordmark in the live header.
 - Native `<select>` over custom dropdowns: phone pickers, accessibility, 48 px targets.
 - Lead with the answer: a treatment and "hele landet" are preselected so the page is never empty.
 - Say what the number is in one sentence next to it ("patienter bosat i ..."), and link to the publisher rather than paraphrasing rules.
