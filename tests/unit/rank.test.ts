@@ -38,8 +38,16 @@ describe("ranking", () => {
     const one = filterRecords(all, { group: "kunstig-hofte", region: "syddanmark" });
     expect(one.map((r) => r.region)).toEqual(["syddanmark"]);
   });
-  it("spread with real data: Q2 2026 kunstig hofte", () => {
-    const s = spread(latestRecords("kunstig-hofte"));
+  it("spread on a pinned fixture: Q2 2026 kunstig hofte as published 11 Sep 2026", () => {
+    // Copied from data/waits.json (edition "Ventetid til behandling 2 kvartal 2026"), so a new quarter does not move it.
+    const q2 = [
+      rec("hovedstaden", "Region Hovedstaden", 44),
+      rec("midtjylland", "Region Midtjylland", 37),
+      rec("nordjylland", "Region Nordjylland", 20),
+      rec("sjaelland", "Region Sjælland", 39),
+      rec("syddanmark", "Region Syddanmark", 53),
+    ];
+    const s = spread(q2);
     expect(s.n).toBe(5);
     expect(s.shortest?.region).toBe("nordjylland");
     expect(s.shortest?.waitDays).toBe(20);
@@ -48,6 +56,16 @@ describe("ranking", () => {
     expect(s.median).toBe(39);
     expect(spread([rec("a", "A", 1), rec("b", "B", 2)]).median).toBe(1.5);
     expect(spread([rec("a", "A", null)])).toEqual({ n: 0, shortest: null, longest: null, median: null });
+  });
+  it("spread on the latest real quarter is consistent with the records, whatever the quarter", () => {
+    const latest = latestRecords("kunstig-hofte");
+    const values = latest.map((r) => r.waitDays).filter((v): v is number => v !== null);
+    const s = spread(latest);
+    expect(s.n).toBe(values.length);
+    if (values.length) {
+      expect(s.shortest?.waitDays).toBe(Math.min(...values));
+      expect(s.longest?.waitDays).toBe(Math.max(...values));
+    }
   });
   it("records carry place, date and official link", () => {
     const r = makeRecord(DATA, "somatik", "hovedstaden", DATA.quarters.length - 1);

@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { byId, daDateShort, daDays, waits } from "./helpers";
+import { STALE_AFTER_DAYS } from "../../src/lib/constants";
+import { byId, daDateShort, daDays, manifest, waits } from "./helpers";
+
+// Freshness clocks come from the committed edition, so a new quarter does not break the gate.
+const latestEnd: string = manifest.sources[0].period.latestEnd;
+const daysAfterLatest = (n: number) => new Date(Date.parse(`${latestEnd}T12:00:00Z`) + n * 86_400_000);
 
 test("main flow at 375 px: pick treatment and region, get a ranked list with dates and links", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
@@ -63,14 +68,22 @@ test("every rendered figure sits inside a block with a source line", async ({ pa
   }
 });
 
-test("stale flag stays off for current data", async ({ page }) => {
+test("stale flag stays off up to the threshold", async ({ page }) => {
+  await page.clock.setFixedTime(daysAfterLatest(STALE_AFTER_DAYS.value - 1));
   await page.goto("/");
   await expect(page.getByTestId("wait-row").first()).toBeVisible();
   await expect(page.getByTestId("stale-flag")).toHaveCount(0);
 });
 
-test("stale flag appears when today is more than 200 days after the quarter", async ({ page }) => {
-  await page.clock.setFixedTime(new Date("2027-03-01T12:00:00Z"));
+test("stale flag appears when today is more than the threshold after the latest quarter", async ({ page }) => {
+  await page.clock.setFixedTime(daysAfterLatest(STALE_AFTER_DAYS.value + 1));
   await page.goto("/");
   await expect(page.getByTestId("stale-flag")).toHaveCount(5);
+});
+
+test("method page states only what docs/STATUS.md can substantiate about data requests", async ({ page }) => {
+  await page.goto("/metode");
+  const missing = page.locator("section", { has: page.getByRole("heading", { name: "Hvad værktøjet ikke viser endnu" }) });
+  await expect(missing).toContainText("åben datafil eller en skriftlig tilladelse");
+  await expect(missing).not.toContainText("Vi har bedt om");
 });
