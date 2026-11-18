@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Tokens: see DESIGN.md. Six type sizes only. */
+@theme {
+  --color-paper: #f2f5f4;
+  --color-surface: #ffffff;
+  --color-ink: #16211e;
+  --color-muted: #4e5c58;
+  --color-line: #cfd8d5;
+  --color-spruce: #1e5b4f;
+  --color-spruce-tint: #cfe2dc;
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 1.15;
+  --radius-panel: 6px;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+a {
+  color: var(--color-spruce);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--color-spruce);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar-fill {
+    transition: width 180ms ease-out;
+  }
+}
