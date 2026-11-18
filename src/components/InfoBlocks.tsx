@@ -6,7 +6,7 @@ export function MeaningBox({ source }: { source: Source }) {
   return (
     <section aria-labelledby="betydning" className="mt-12">
       <h2 id="betydning" className="text-xl font-bold">Hvad betyder tallet?</h2>
-      <div className="mt-3 max-w-[44rem] space-y-3">
+      <div className="mt-3 max-w-[58ch] space-y-3">
         <p>
           Tallet er den gennemsnitlige ventetid i dage for de patienter, der begyndte en behandling på et offentligt
           sygehus i kvartalet. Det er afsluttet ventetid, ikke en forventning til, hvor længe du skal vente.
@@ -30,7 +30,7 @@ export function RightsBox() {
   return (
     <section aria-labelledby="rettigheder" className="mt-12">
       <h2 id="rettigheder" className="text-xl font-bold">Hvis du selv vil vælge sygehus</h2>
-      <ul className="mt-3 max-w-[44rem] space-y-1">
+      <ul className="mt-3 max-w-[58ch] space-y-1">
         <li>
           <a href={LINKS.fritSygehusvalg} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
             Frit og udvidet frit sygehusvalg på borger.dk
@@ -42,7 +42,7 @@ export function RightsBox() {
           </a>
         </li>
       </ul>
-      <p className="mt-2 max-w-[44rem] text-sm text-muted">
+      <p className="mt-2 max-w-[58ch] text-sm text-muted">
         Spørg din læge eller regionens patientvejledning, hvis du er i tvivl om dine muligheder.
       </p>
     </section>
@@ -52,7 +52,7 @@ export function RightsBox() {
 /** Practising specialists: no allowed open source yet, so no figures. Explained, with links to the official lookups. */
 export function SpecialistsLater() {
   return (
-    <section aria-labelledby="speciallaeger" className="mt-12 max-w-[44rem] rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="specialists-later">
+    <section aria-labelledby="speciallaeger" className="mt-12 max-w-[58ch] rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="specialists-later">
       <h2 id="speciallaeger" className="text-xl font-bold">Praktiserende speciallæger: kommer senere</h2>
       <p className="mt-3">
         Øjenlæger, ørelæger, hudlæger, psykiatere og andre praktiserende speciallæger oplyser deres ventetid på

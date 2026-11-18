@@ -19,7 +19,7 @@ const td = "py-2 align-top";
 export default function Method() {
   const src = manifest.sources[0];
   return (
-    <article className="max-w-[44rem] pt-6">
+    <article className="max-w-[58ch] pt-6">
       <h1 className="text-2xl font-bold sm:text-3xl">Metode og kilder</h1>
       <p className="mt-3 text-lg text-muted">
         Alle tal på siden kommer fra én officiel kilde. Intet er skønnet, afrundet eller udfyldt. Mangler et tal, står

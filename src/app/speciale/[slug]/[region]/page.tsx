@@ -46,7 +46,7 @@ export default async function RegionPage({ params }: Params) {
 
   return (
     <>
-      <div className="max-w-[44rem] pb-8 pt-6">
+      <div className="max-w-[58ch] pb-8 pt-6">
         <p className="text-sm">
           <Link href={groupPath(g)} className="inline-flex min-h-11 items-center">{g.label}: alle regioner</Link>
         </p>
@@ -100,7 +100,7 @@ export default async function RegionPage({ params }: Params) {
 
       <section aria-labelledby="alle" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="result">
         <h2 id="alle" className="text-xl font-bold">Alle regioner, kortest først</h2>
-        <TickLegend national={national} indent />
+        <TickLegend national={national} />
         <WaitList ranked={ranked} national={national} highlight={r.slug} regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
         <SourceLine source={DATA.source} />
       </section>

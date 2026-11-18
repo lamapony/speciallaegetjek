@@ -35,7 +35,7 @@ export default async function GroupPage({ params }: Params) {
 
   return (
     <>
-      <div className="max-w-[44rem] pb-8 pt-6">
+      <div className="max-w-[58ch] pb-8 pt-6">
         <p className="text-sm"><Link href="/" className="inline-flex min-h-11 items-center">Alle behandlinger</Link></p>
         <h1 className="text-2xl font-bold sm:text-3xl">Ventetid på {lower}</h1>
         <p className="mt-3 text-lg text-muted">Gennemsnitlig ventetid til behandling på offentlige sygehuse, {period}, efter bopælsregion.</p>
@@ -45,20 +45,20 @@ export default async function GroupPage({ params }: Params) {
           <section aria-labelledby="regioner" className="rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="result">
             <h2 id="regioner" className="text-xl font-bold">Forskellen mellem regionerne</h2>
             {s.shortest && s.longest ? (
-              <p className="mt-3 text-lg" data-testid="spread">
+              <p className="mt-3 max-w-[58ch] text-lg" data-testid="spread">
                 Fra <strong className="tabular" data-figure="wait">{formatDays(s.shortest.waitDays)}</strong> i {s.shortest.regionName} til{" "}
                 <strong className="tabular" data-figure="wait">{formatDays(s.longest.waitDays)}</strong> i {s.longest.regionName}. Den midterste af
-                de {s.n} regioner ligger på <span className="tabular" data-figure="median">{formatDays(s.median)}</span> (median, egen beregning).
+                de {s.n} regioner ligger på <strong className="tabular" data-figure="median">{formatDays(s.median)}</strong> (medianen).
               </p>
             ) : (
-              <p className="mt-3 text-lg" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>
+              <p className="mt-3 max-w-[58ch] text-lg" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>
             )}
-            <TickLegend national={national} indent />
+            <TickLegend national={national} />
             <WaitList ranked={ranked} national={national} regionHref={(r) => regionPath(g, { slug: r.region })} label={`Ventetid på ${lower}, efter bopælsregion, kortest først`} />
             <SourceLine source={DATA.source} derived />
           </section>
-          <p className="mt-6 max-w-[44rem] text-base text-muted">
-            {g.note} Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en
+          <p className="mt-6 max-w-[58ch] text-base text-muted">
+            Tallene gælder Sundhedsdatastyrelsens gruppe &quot;{g.official.label ?? g.official.title}&quot;. Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en
             forventning. <Link href="/metode">Sådan er tallene opgjort</Link>.
           </p>
         </div>

@@ -87,7 +87,7 @@ export function HomeTool() {
           </p>
         </div>
         <h3 className="mt-6 text-base font-bold">Efter bopælsregion, kortest først</h3>
-        <TickLegend national={national} indent />
+        <TickLegend national={national} />
         <WaitList
           ranked={ranked}
           national={national}

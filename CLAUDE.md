@@ -19,3 +19,8 @@
 - Say what the number is in one sentence next to it ("patienter bosat i ..."), and link to the publisher rather than paraphrasing rules.
 - No numbered markers, no eyebrows, no middle-dot meta strings, no arrows appended to links, no shadows.
 - Desktop: controls in a sticky left rail; reading column max 44rem.
+- The answer comes first as one big figure (text-3xl) with a one-line explanation under it; the ranked list follows.
+- Row metadata (date, source link) is small and muted; the chosen region is marked by a spruce rule on the left, not a filled box.
+- Treatment pages get a static rail (regions, other treatments) instead of an empty right half at 1440 px.
+- Running text max 58ch; headings use text-wrap: balance.
+- The user's region is not remembered across pages: that would need storage, and the tool stores nothing.

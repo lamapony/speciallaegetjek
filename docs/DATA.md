@@ -73,7 +73,7 @@ them. Practising specialists are an explained "kommer senere" block with links t
 **Decision: allowed.** It is an official, documented download ("kan downloades og bearbejdes videre"), the host allows
 all paths in robots.txt, and the publisher's terms allow reuse with attribution. Obligations we follow: every figure
 block names Sundhedsdatastyrelsen as source; the one derived figure (the median of the five regional means on
-specialty pages) is labelled "egen beregning"; no logos are used. The fetcher makes 2 requests per run (page + file),
+specialty pages) is labelled "egen beregning"; no logos are used. The fetcher makes 3 requests per run (robots.txt, page, file),
 sequentially, with the identifying user agent in `config/sources.json`.
 
 **What the data can and cannot say.** A row is "patients living in Region X who started hospital treatment in the

@@ -13,9 +13,9 @@ type Props = {
 };
 
 /** Legend for the thin ink tick drawn across every bar. */
-export function TickLegend({ national, indent = false }: { national: WaitRecord; indent?: boolean }) {
+export function TickLegend({ national }: { national: WaitRecord }) {
   return (
-    <p className={`mt-4 flex items-center gap-2 text-sm text-muted ${indent ? "pl-4" : ""}`} data-testid="national-row" data-record-id={national.id}>
+    <p className="mt-4 flex items-center gap-2 text-sm text-muted" data-testid="national-row" data-record-id={national.id}>
       <span className="inline-block h-4 w-0.5 bg-ink" aria-hidden="true" />
       <span>
         Hele landet:{" "}
@@ -52,10 +52,10 @@ export function WaitList({ ranked, national, highlight, regionHref, label }: Pro
             data-testid="wait-row"
             data-record-id={r.id}
             data-rank={rank ?? ""}
-            className={`border-l-4 pl-3 ${mine ? "border-spruce" : "border-transparent"}`}
+            className={mine ? "-ml-4 border-l-4 border-spruce pl-3" : ""}
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-              <p className="text-base">
+            <div className="flex items-baseline justify-between gap-x-3">
+              <p className="min-w-0 text-base">
                 <span className="font-bold">
                   {regionHref ? (
                     <Link href={regionHref(r)} className="text-ink no-underline hover:underline">{r.regionName}</Link>
@@ -63,9 +63,9 @@ export function WaitList({ ranked, national, highlight, regionHref, label }: Pro
                     r.regionName
                   )}
                 </span>
-                {mine && <span className="ml-2 text-sm text-muted">din region</span>}
+                {mine && <span className="block text-sm text-muted">din region</span>}
               </p>
-              <p className="tabular text-lg font-bold">
+              <p className="tabular shrink-0 text-lg font-bold">
                 {r.waitDays !== null ? (
                   <span data-figure="wait" data-testid="wait-figure">{formatDays(r.waitDays)}</span>
                 ) : (

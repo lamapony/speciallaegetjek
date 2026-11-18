@@ -31,11 +31,11 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-surface">
       <div className="mx-auto max-w-[66rem] px-4 py-8 text-sm text-muted sm:px-6">
-        <p className="max-w-[44rem]">
+        <p className="max-w-[58ch]">
           Uafhængigt værktøj. Ikke en del af sundhedsvæsenet. Ventetider er oplyst af behandlingsstederne og kan være
           ændret. Kontakt altid behandlingsstedet eller din læge.
         </p>
-        <p className="mt-3 max-w-[44rem]">
+        <p className="mt-3 max-w-[58ch]">
           Ingen cookies, ingen sporing, ingen annoncer. Dine valg bliver i din browser.{" "}
           <Link href="/metode">Metode og kilder</Link>
         </p>

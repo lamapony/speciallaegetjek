@@ -41,13 +41,16 @@ The wordmark echoes it: three bars of different length.
 | `--muted` | `#4e5c58` | secondary text (6.6:1 on paper) |
 | `--line` | `#cfd8d5` | hairlines, input borders (borders on inputs use `--muted` for 3:1) |
 | `--spruce` | `#1e5b4f` | accent: links, chosen bar, focus ring (7.7:1 on white) |
-| `--spruce-tint` | `#cfe2dc` | other bars, chosen-row background |
+| `--spruce-tint` | `#cfe2dc` | quiet tints |
+| `--spruce-bar` | `#9cc3b7` | bars for other regions (darkened after critic round 1; 1.1:1 was too faint) |
 
 ## Type
 
 One family: **Atkinson Hyperlegible** (Braille Institute), self-hosted at build via `next/font` (no runtime request).
 Chosen for legibility of digits and similar letterforms for older or low-vision readers; it is not a default UI face.
 Tabular figures for numbers in lists.
+
+Measure: running text max `58ch` (Atkinson's wide zero makes 68ch ≈ 89 characters).
 
 Six sizes only (rem): `0.875` small/meta, `1` body, `1.125` lead and row figures, `1.375` H2, `1.75` H1 (phone),
 `2.25` H1 (desktop) and the "din region" figure. Weights: 400 and 700. Line height 1.5 body, 1.2 headings.
