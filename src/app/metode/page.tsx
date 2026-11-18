@@ -94,8 +94,8 @@ export default function Method() {
         <p>
           <strong>Praktiserende speciallæger.</strong> Klinikkerne oplyser ventetid på{" "}
           <a href={LINKS.findBehandler} target="_blank" rel="noopener noreferrer">sundhed.dk</a>. Der findes ingen åben
-          datafil, og sundhed.dk&apos;s robots.txt udelukker automatisk adgang til de data. Vi har bedt om at få en vej til
-          tallene, før de kan vises her.
+          datafil, og sundhed.dk&apos;s robots.txt udelukker automatisk adgang til de data. Tallene vises først her, hvis der
+          kommer en åben datafil eller en skriftlig tilladelse.
         </p>
       </section>
 
@@ -116,8 +116,10 @@ export default function Method() {
       <section aria-labelledby="privatliv" className="mt-10 space-y-3">
         <h2 id="privatliv" className="text-xl font-bold">Privatliv</h2>
         <p>
-          Værktøjet spørger kun om behandling og region. Valgene står i adressen efter #, som ikke sendes til nogen
-          server. Ingen cookies, ingen statistik, ingen indhold fra andre domæner.
+          Værktøjet spørger kun om behandling og region. På forsiden står valgene i adressen efter #, som browseren ikke
+          sender til serveren. Åbner du siden for en bestemt behandling eller region, henter browseren den side fra
+          serveren som alle andre sider, så serveren kan se, hvilken side der blev vist. Ingen cookies, ingen statistik,
+          intet indhold fra andre domæner.
         </p>
       </section>
     </article>

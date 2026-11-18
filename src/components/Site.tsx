@@ -32,11 +32,11 @@ export function SiteFooter() {
     <footer className="border-t border-line bg-surface">
       <div className="mx-auto max-w-[66rem] px-4 py-8 text-sm text-muted sm:px-6">
         <p className="max-w-[58ch]">
-          Uafhængigt værktøj. Ikke en del af sundhedsvæsenet. Ventetider er oplyst af behandlingsstederne og kan være
-          ændret. Kontakt altid behandlingsstedet eller din læge.
+          Uafhængigt værktøj. Ikke en del af sundhedsvæsenet. Tallene er afsluttede ventetider offentliggjort af
+          Sundhedsdatastyrelsen, ikke en forventning til din ventetid. Kontakt altid behandlingsstedet eller din læge.
         </p>
         <p className="mt-3 max-w-[58ch]">
-          Ingen cookies, ingen sporing, ingen annoncer. Dine valg bliver i din browser.{" "}
+          Ingen cookies, ingen sporing, ingen annoncer. Valgene på forsiden bliver i din browser.{" "}
           <Link href="/metode">Metode og kilder</Link>
         </p>
       </div>
