@@ -1,0 +1,42 @@
+// Danish formatting. Missing values are always words, never 0.
+
+export const NOT_PUBLISHED = "Ikke offentliggjort";
+
+const MONTHS = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
+
+/** 1234 -> "1.234" (Danish thousands separator, no locale data needed). */
+export function formatNumber(n: number): string {
+  const [int, dec] = String(n).split(".");
+  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return dec ? `${grouped},${dec}` : grouped;
+}
+
+/** Waiting time in days exactly as published: 1 -> "1 dag", 29 -> "29 dage", null -> "Ikke offentliggjort". */
+export function formatDays(days: number | null): string {
+  if (days === null || !Number.isFinite(days)) return NOT_PUBLISHED;
+  return `${formatNumber(days)} ${days === 1 ? "dag" : "dage"}`;
+}
+
+/** Weeks as published by sources that use weeks (e.g. Mit Sygehusvalg): 1 -> "1 uge", 7 -> "7 uger". */
+export function formatWeeks(weeks: number | null): string {
+  if (weeks === null || !Number.isFinite(weeks)) return NOT_PUBLISHED;
+  return `${formatNumber(weeks)} ${weeks === 1 ? "uge" : "uger"}`;
+}
+
+/** "2026-09-11" -> "11. september 2026". Throws on anything that is not an ISO date. */
+export function formatDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) throw new Error(`Not an ISO date: ${iso}`);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) throw new Error(`Not an ISO date: ${iso}`);
+  return `${day}. ${MONTHS[month - 1]} ${m[1]}`;
+}
+
+/** "2026-11-18T14:03:33.931Z" -> "18. november 2026 kl. 14.03 UTC" */
+export function formatTimestamp(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) throw new Error(`Not a timestamp: ${iso}`);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${formatDate(d.toISOString())} kl. ${pad(d.getUTCHours())}.${pad(d.getUTCMinutes())} UTC`;
+}

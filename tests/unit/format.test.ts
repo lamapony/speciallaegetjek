@@ -1,0 +1,32 @@
+import { describe, expect, it } from "vitest";
+import { formatDate, formatDays, formatNumber, formatTimestamp, formatWeeks, NOT_PUBLISHED } from "@/lib/format";
+
+describe("format", () => {
+  it("days as published, singular and plural", () => {
+    expect(formatDays(1)).toBe("1 dag");
+    expect(formatDays(29)).toBe("29 dage");
+    expect(formatDays(0)).toBe("0 dage");
+    expect(formatDays(1234)).toBe("1.234 dage");
+  });
+  it("missing is words, never 0", () => {
+    expect(formatDays(null)).toBe(NOT_PUBLISHED);
+    expect(formatWeeks(null)).toBe("Ikke offentliggjort");
+    expect(formatDays(Number.NaN)).toBe(NOT_PUBLISHED);
+  });
+  it("weeks", () => {
+    expect(formatWeeks(1)).toBe("1 uge");
+    expect(formatWeeks(7)).toBe("7 uger");
+    expect(formatWeeks(2.5)).toBe("2,5 uger");
+  });
+  it("Danish dates", () => {
+    expect(formatDate("2026-09-11")).toBe("11. september 2026");
+    expect(formatDate("2026-01-01")).toBe("1. januar 2026");
+    expect(() => formatDate("11-09-2026")).toThrow();
+    expect(() => formatDate("2026-13-01")).toThrow();
+    expect(formatTimestamp("2026-11-18T14:03:33.931Z")).toBe("18. november 2026 kl. 14.03 UTC");
+  });
+  it("numbers", () => {
+    expect(formatNumber(154417)).toBe("154.417");
+    expect(formatNumber(999)).toBe("999");
+  });
+});
