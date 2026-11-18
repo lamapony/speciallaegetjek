@@ -5,11 +5,10 @@ import { DATA } from "@/lib/data";
 export default function Home() {
   return (
     <>
-      <div className="max-w-[44rem] pb-8 pt-6 lg:ml-[calc(18rem+3rem)]">
+      <div className="max-w-[44rem] pb-8 pt-6">
         <h1 className="text-2xl font-bold sm:text-3xl">Hvor længe venter man på behandling på sygehus?</h1>
         <p className="mt-3 text-lg text-muted">
-          Vælg en behandling og din region. Du ser, hvor mange dage patienterne i gennemsnit ventede i{" "}
-          {DATA.source.period.latestLabel}, efter Sundhedsdatastyrelsens opgørelse.
+          Vælg behandling og region. Tal fra Sundhedsdatastyrelsen, {DATA.source.period.latestLabel}.
         </p>
       </div>
       <HomeTool />

@@ -22,9 +22,12 @@ test("specialty page: spread and ranked regions with links to region pages", asy
   const latest = REGIONS.map((r) => byId.get(`kunstig-hofte|${r}|${waits.latestQuarter}`)!).filter((r) => r.waitDays !== null);
   const sorted = latest.sort((a, b) => a.waitDays! - b.waitDays!);
   const spread = page.getByTestId("spread");
-  await expect(spread).toContainText(`Kortest${daDays(sorted[0].waitDays!)}${sorted[0].regionName}`);
-  await expect(spread).toContainText(`Længst${daDays(sorted.at(-1)!.waitDays!)}${sorted.at(-1)!.regionName}`);
-  await expect(spread.getByTestId("source")).toContainText("Egne beregninger baseret på tal fra Sundhedsdatastyrelsen");
+  const median = sorted[(sorted.length - 1) / 2].waitDays!; // 5 regions with data
+  await expect(spread).toHaveText(
+    `Fra ${daDays(sorted[0].waitDays!)} i ${sorted[0].regionName} til ${daDays(sorted.at(-1)!.waitDays!)} i ${sorted.at(-1)!.regionName}. ` +
+      `Den midterste af de ${sorted.length} regioner ligger på ${daDays(median)} (median, egen beregning).`,
+  );
+  await expect(page.getByTestId("result").getByTestId("source")).toContainText("Egne beregninger baseret på tal fra Sundhedsdatastyrelsen");
   await expect(page.getByTestId("wait-row")).toHaveCount(5);
   await page.getByTestId("wait-row").first().getByRole("link", { name: sorted[0].regionName }).click();
   await expect(page).toHaveURL(new RegExp(`/speciale/kunstig-hofte/${sorted[0].region}$`));

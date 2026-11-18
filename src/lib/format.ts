@@ -33,6 +33,14 @@ export function formatDate(iso: string): string {
   return `${day}. ${MONTHS[month - 1]} ${m[1]}`;
 }
 
+const SHORT = ["jan.", "feb.", "mar.", "apr.", "maj", "jun.", "jul.", "aug.", "sep.", "okt.", "nov.", "dec."];
+
+/** "2026-09-11" -> "11. sep. 2026" (for dense rows). */
+export function formatDateShort(iso: string): string {
+  const [day, month, year] = formatDate(iso).split(" ");
+  return `${day} ${SHORT[MONTHS.indexOf(month)]} ${year}`;
+}
+
 /** "2026-11-18T14:03:33.931Z" -> "18. november 2026 kl. 14.03 UTC" */
 export function formatTimestamp(iso: string): string {
   const d = new Date(iso);

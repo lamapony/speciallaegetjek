@@ -6,7 +6,7 @@ import { formatDays } from "@/lib/format";
 import { rankRecords } from "@/lib/rank";
 import { parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { SourceLine } from "./SourceLine";
-import { NationalNote, WaitList } from "./WaitList";
+import { TickLegend, WaitList } from "./WaitList";
 
 const DEFAULT: ToolState = { group: "somatik", region: "hele-landet" };
 const GROUPS = DATA.groups.map((g) => g.slug);
@@ -51,6 +51,9 @@ export function HomeTool() {
   const period = DATA.source.period.latestLabel;
   const lower = group.label.charAt(0).toLowerCase() + group.label.slice(1);
 
+  const showNote = !group.note.startsWith("Operationsgruppen");
+  const answer = mine ?? national;
+
   return (
     <div className="lg:grid lg:grid-cols-[18rem_minmax(0,44rem)] lg:gap-12">
       <div className="lg:sticky lg:top-6 lg:self-start">
@@ -66,48 +69,45 @@ export function HomeTool() {
             ))}
           </Select>
         </form>
-        <p className="mt-3 text-sm text-muted">{group.note}</p>
+        {showNote && <p className="mt-3 text-sm text-muted">{group.note}</p>}
       </div>
 
       <section aria-labelledby="svar" aria-live="polite" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6 lg:mt-0" data-testid="result">
         <h2 id="svar" className="text-xl font-bold">
           {group.label}, {period.replace("kvartal", "kvt.")}
         </h2>
-        {mine ? (
-          <p className="mt-2 text-lg" data-testid="my-region">
-            Patienter bosat i {mine.regionName} ventede i gennemsnit{" "}
-            {mine.waitDays !== null ? (
-              <strong className="tabular" data-figure="wait">{formatDays(mine.waitDays)}</strong>
-            ) : (
-              <strong>(ikke offentliggjort)</strong>
-            )}{" "}
-            på at begynde behandlingen.
+        <div className="mt-3" data-testid="my-region" data-record-id={answer.id}>
+          <p className="tabular text-3xl font-bold">
+            {answer.waitDays !== null ? <span data-figure="wait">{formatDays(answer.waitDays)}</span> : "Ikke offentliggjort"}
           </p>
-        ) : (
-          <p className="mt-2 text-lg">
-            Gennemsnitlig ventetid efter bopælsregion, kortest først. Vælg din region for at se den fremhævet.
+          <p className="mt-1 text-base">
+            {mine
+              ? `gennemsnitlig ventetid for patienter bosat i ${mine.regionName}.`
+              : "gennemsnitlig ventetid i hele landet. Vælg din region for at se den fremhævet."}
           </p>
-        )}
+        </div>
+        <h3 className="mt-6 text-base font-bold">Efter bopælsregion, kortest først</h3>
+        <TickLegend national={national} indent />
         <WaitList
           ranked={ranked}
           national={national}
           highlight={state.region}
           label={`Ventetid på ${lower}, efter bopælsregion, kortest først`}
         />
-        <NationalNote national={national} />
-        <p className="mt-4 text-sm">
-          <Link prefetch={false} href={`/speciale/${group.slug}`} className="inline-flex min-h-11 items-center">
-            Mere om ventetid på {lower}
-          </Link>
+        <ul className="mt-5 flex flex-col text-base">
+          <li>
+            <Link prefetch={false} href={`/speciale/${group.slug}`} className="inline-flex min-h-11 items-center">
+              Alle regioner for {lower}
+            </Link>
+          </li>
           {state.region !== "hele-landet" && (
-            <>
-              {" "}
+            <li>
               <Link prefetch={false} href={`/speciale/${group.slug}/${state.region}`} className="inline-flex min-h-11 items-center">
-                Udvikling i {mine?.regionName}
+                Udvikling over tid i {mine?.regionName}
               </Link>
-            </>
+            </li>
           )}
-        </p>
+        </ul>
         <SourceLine source={DATA.source} />
       </section>
     </div>

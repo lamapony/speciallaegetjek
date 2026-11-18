@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { byId, daDate, daDays, waits } from "./helpers";
+import { byId, daDateShort, daDays, waits } from "./helpers";
 
 test("main flow at 375 px: pick treatment and region, get a ranked list with dates and links", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
@@ -14,14 +14,15 @@ test("main flow at 375 px: pick treatment and region, get a ranked list with dat
   await expect(page.getByTestId("result").getByRole("heading", { level: 2 })).toContainText("Kunstig hofte");
 
   const mine = byId.get(`kunstig-hofte|syddanmark|${waits.latestQuarter}`)!;
-  await expect(page.getByTestId("my-region")).toContainText(`Patienter bosat i Region Syddanmark ventede i gennemsnit ${daDays(mine.waitDays!)}`);
+  await expect(page.getByTestId("my-region")).toHaveAttribute("data-record-id", mine.id);
+  await expect(page.getByTestId("my-region")).toContainText(`${daDays(mine.waitDays!)}gennemsnitlig ventetid for patienter bosat i Region Syddanmark`);
 
   // Sorted ascending by published days; every row has a figure or the missing text, the date and an official link.
   const days: number[] = [];
   for (const row of await rows.all()) {
     const rec = byId.get((await row.getAttribute("data-record-id"))!)!;
     expect(rec.group).toBe("kunstig-hofte");
-    await expect(row.getByTestId("row-date")).toHaveText(`Oplyst ${daDate(rec.published)}`);
+    await expect(row.getByTestId("row-date")).toHaveText(`Oplyst ${daDateShort(rec.published)}`);
     await expect(row.getByTestId("row-link")).toHaveAttribute("href", rec.url);
     if (rec.waitDays !== null) {
       await expect(row.getByTestId("wait-figure")).toHaveText(daDays(rec.waitDays));

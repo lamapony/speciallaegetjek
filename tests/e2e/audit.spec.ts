@@ -2,7 +2,7 @@
 // weeks/days, the "Oplyst" date and the official link must equal the record. Latest-quarter records are checked in the
 // ranked list on the home page; older quarters in the history table on the region page.
 import { expect, test } from "@playwright/test";
-import { daDate, daDays, REGIONS, waits, type Rec } from "./helpers";
+import { daDate, daDateShort, daDays, REGIONS, waits, type Rec } from "./helpers";
 
 let seed = 20261118;
 const rnd = () => ((seed = (seed * 1664525 + 1013904223) % 2 ** 32) / 2 ** 32);
@@ -21,7 +21,7 @@ test("30 random records: rendered figure, date and link equal the committed reco
     await page.reload();
     const row = page.locator(`[data-testid="wait-row"][data-record-id="${rec.id}"]`);
     await expect(row, rec.id).toBeVisible();
-    await expect(row.getByTestId("row-date")).toHaveText(`Oplyst ${daDate(rec.published)}`);
+    await expect(row.getByTestId("row-date")).toHaveText(`Oplyst ${daDateShort(rec.published)}`);
     await expect(row.getByTestId("row-link")).toHaveAttribute("href", rec.url);
     if (rec.waitDays === null) await expect(row.getByTestId("wait-missing")).toHaveText("Ikke offentliggjort");
     else await expect(row.getByTestId("wait-figure")).toHaveText(daDays(rec.waitDays));

@@ -29,7 +29,7 @@ describe("WaitList", () => {
     expect(html).toContain("Ikke offentliggjort");
     expect(html).toContain(">0 dage<");
     expect(html.match(/data-figure="wait"/g)).toHaveLength(2);
-    expect(html.match(/Oplyst 11\. september 2026/g)).toHaveLength(3);
+    expect(html.match(/Oplyst 11\. sep\. 2026/g)).toHaveLength(3);
     expect(html.match(/href="https:\/\/sundhedsdatabank\.dk\/x"/g)).toHaveLength(3);
   });
 });

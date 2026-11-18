@@ -20,4 +20,9 @@ export const daDate = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   return `${d}. ${MONTHS[m - 1]} ${y}`;
 };
+const SHORT = ["jan.", "feb.", "mar.", "apr.", "maj", "jun.", "jul.", "aug.", "sep.", "okt.", "nov.", "dec."];
+export const daDateShort = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d}. ${SHORT[m - 1]} ${y}`;
+};
 export const daDays = (n: number) => `${n} ${n === 1 ? "dag" : "dage"}`;

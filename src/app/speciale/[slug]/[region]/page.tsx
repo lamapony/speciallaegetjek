@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SourceLine } from "@/components/SourceLine";
-import { NationalNote, WaitList } from "@/components/WaitList";
+import { Rail } from "@/components/Rail";
+import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions } from "@/lib/data";
 import { formatDays, formatNumber } from "@/lib/format";
 import { LINKS } from "@/lib/constants";
@@ -44,22 +45,29 @@ export default async function RegionPage({ params }: Params) {
   const withData = ranked.filter((x) => x.rank !== null).length;
 
   return (
-    <article className="max-w-[44rem] pt-6">
-      <p className="text-sm">
-        <Link href={groupPath(g)} className="inline-flex min-h-11 items-center">{g.label}: alle regioner</Link>
-      </p>
-      <h1 className="text-2xl font-bold sm:text-3xl">Ventetid på {lower} i {r.name}</h1>
-
-      <section aria-labelledby="seneste" className="mt-6 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="region-latest">
-        <h2 id="seneste" className="text-xl font-bold">{mine.record.periodLabel}</h2>
-        <p className="mt-2 text-lg" data-testid="my-region" data-record-id={mine.record.id}>
-          Patienter bosat i {r.name} ventede i gennemsnit{" "}
-          {mine.record.waitDays !== null ? <strong className="tabular" data-figure="wait">{formatDays(mine.record.waitDays)}</strong> : <strong>(ikke offentliggjort)</strong>}{" "}
-          på at begynde behandlingen
-          {mine.record.courses !== null && <> (<span data-figure="courses">{formatNumber(mine.record.courses)}</span> forløb)</>}.
-          {mine.rank !== null && <> Det er nummer {mine.rank} af {withData} regioner, regnet fra kortest.</>}
+    <>
+      <div className="max-w-[44rem] pb-8 pt-6">
+        <p className="text-sm">
+          <Link href={groupPath(g)} className="inline-flex min-h-11 items-center">{g.label}: alle regioner</Link>
         </p>
-        <NationalNote national={national} />
+        <h1 className="text-2xl font-bold sm:text-3xl">Ventetid på {lower} i {r.name}</h1>
+      </div>
+      <div className="lg:grid lg:grid-cols-[18rem_minmax(0,44rem)] lg:gap-12">
+      <div className="lg:order-2">
+
+      <section aria-labelledby="seneste" className="rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="region-latest">
+        <h2 id="seneste" className="text-xl font-bold">{mine.record.periodLabel}</h2>
+        <div className="mt-3" data-testid="my-region" data-record-id={mine.record.id}>
+          <p className="tabular text-3xl font-bold">
+            {mine.record.waitDays !== null ? <span data-figure="wait">{formatDays(mine.record.waitDays)}</span> : "Ikke offentliggjort"}
+          </p>
+          <p className="mt-1 text-base">
+            gennemsnitlig ventetid for patienter bosat i {r.name}
+            {mine.record.courses !== null && <>, <span data-figure="courses">{formatNumber(mine.record.courses)}</span> forløb</>}.
+            {mine.rank !== null && <> Nummer {mine.rank} af {withData} regioner, regnet fra kortest.</>}
+          </p>
+        </div>
+        <TickLegend national={national} />
         <SourceLine source={DATA.source} />
       </section>
 
@@ -92,6 +100,7 @@ export default async function RegionPage({ params }: Params) {
 
       <section aria-labelledby="alle" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="result">
         <h2 id="alle" className="text-xl font-bold">Alle regioner, kortest først</h2>
+        <TickLegend national={national} indent />
         <WaitList ranked={ranked} national={national} highlight={r.slug} regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
         <SourceLine source={DATA.source} />
       </section>
@@ -100,6 +109,9 @@ export default async function RegionPage({ params }: Params) {
         Regionen er patientens bopælsregion, ikke sygehusets. Vil du se den forventede ventetid på et bestemt sygehus,
         så brug <a href={LINKS.mitSygehusvalg} target="_blank" rel="noopener noreferrer">Mit Sygehusvalg</a>.
       </p>
-    </article>
+      </div>
+      <Rail group={g} current={r.slug} />
+      </div>
+    </>
   );
 }
