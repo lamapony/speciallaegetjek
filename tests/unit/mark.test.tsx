@@ -17,6 +17,13 @@ describe("brand mark", () => {
     expect(paths(readFileSync(path.join(root, "public/icon.svg"), "utf8"))).toEqual(MARK_PATHS);
   });
 
+  it("favicon.ico wraps the approved 32 px PNG byte for byte", () => {
+    const ico = readFileSync(path.join(root, "public/favicon.ico"));
+    const png = readFileSync(path.join(root, "public/icon-32.png"));
+    expect(ico.subarray(0, 6)).toEqual(Buffer.from([0, 0, 1, 0, 1, 0]));
+    expect(ico.subarray(22)).toEqual(png);
+  });
+
   it("is decorative and only uses project tokens (spruce and its lighter tint), no medical cross", () => {
     const html = renderToStaticMarkup(<Mark height={18} />);
     expect(html).toContain('aria-hidden="true"');

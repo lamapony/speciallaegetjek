@@ -3,7 +3,7 @@ import { Mark } from "@/components/Mark";
 
 export function Wordmark() {
   return (
-    <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 text-lg font-bold text-ink no-underline">
+    <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-lg font-bold text-ink no-underline">
       {/* The approved mark: three bars of falling length, a queue that echoes the ranked list. */}
       <Mark height={18} />
       Speciallægetjek

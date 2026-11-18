@@ -6,7 +6,7 @@ import { byId, daDays, groups, REGIONS, waits } from "./helpers";
 const out = path.resolve(__dirname, "../../out");
 
 test("static files exist for every page type", () => {
-  for (const f of ["index.html", "metode.html", "404.html", "sitemap.xml", "robots.txt", "og.png", "icon.svg", "icon-32.png", "icon-64.png", "apple-touch-icon.png"]) expect(existsSync(path.join(out, f)), f).toBe(true);
+  for (const f of ["index.html", "metode.html", "404.html", "sitemap.xml", "robots.txt", "og.png", "icon.svg", "icon-32.png", "icon-64.png", "apple-touch-icon.png", "favicon.ico"]) expect(existsSync(path.join(out, f)), f).toBe(true);
   for (const g of groups) {
     expect(existsSync(path.join(out, "speciale", `${g.slug}.html`)), g.slug).toBe(true);
     for (const r of REGIONS) expect(existsSync(path.join(out, "speciale", g.slug, `${r}.html`)), `${g.slug}/${r}`).toBe(true);

@@ -9,8 +9,8 @@ export function GET() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80, background: "#f2f5f4", color: "#16211e" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <Mark height={52} />
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <Mark height={40} />
           <div style={{ fontSize: 44, fontWeight: 700, color: "#16211e" }}>Speciallægetjek</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
