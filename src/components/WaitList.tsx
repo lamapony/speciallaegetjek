@@ -34,6 +34,12 @@ export function TickLegend({ national }: { national: WaitRecord }) {
   );
 }
 
+/** Bar width in %: a published 0 gets no bar (the "0 dage" label says it), small positive values stay visible. */
+export function barWidth(waitDays: number | null, max: number): number {
+  if (waitDays === null || waitDays <= 0) return 0;
+  return Math.max(1.5, (waitDays / max) * 100);
+}
+
 /**
  * The ranked "queue": one bar per region, length = published mean in days. One calm colour for all bars; the chosen
  * region is solid and marked with a rule. The thin ink tick is the national figure. Missing figures come last, no bar.
@@ -45,7 +51,7 @@ export function WaitList({ ranked, national, highlight, regionHref, label }: Pro
     <ol className="mt-3 space-y-4" aria-label={label}>
       {ranked.map(({ record: r, rank }) => {
         const mine = r.region === highlight;
-        const width = r.waitDays !== null ? Math.max(1.5, (r.waitDays / max) * 100) : 0;
+        const width = barWidth(r.waitDays, max);
         return (
           <li
             key={r.id}
