@@ -96,13 +96,13 @@ export function HomeTool() {
         />
         <NationalNote national={national} />
         <p className="mt-4 text-sm">
-          <Link href={`/speciale/${group.slug}`} className="inline-flex min-h-11 items-center">
+          <Link prefetch={false} href={`/speciale/${group.slug}`} className="inline-flex min-h-11 items-center">
             Mere om ventetid på {lower}
           </Link>
           {state.region !== "hele-landet" && (
             <>
               {" "}
-              <Link href={`/speciale/${group.slug}/${state.region}`} className="inline-flex min-h-11 items-center">
+              <Link prefetch={false} href={`/speciale/${group.slug}/${state.region}`} className="inline-flex min-h-11 items-center">
                 Udvikling i {mine?.regionName}
               </Link>
             </>

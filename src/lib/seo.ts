@@ -1,5 +1,7 @@
 import type { Group, Region } from "./types";
 
+export const OG_IMAGES = [{ url: "/og.png", width: 1200, height: 630, alt: "Speciallægetjek: ventetid til behandling, efter region" }];
+
 export const groupPath = (g: Pick<Group, "slug">) => `/speciale/${g.slug}`;
 export const regionPath = (g: Pick<Group, "slug">, r: Pick<Region, "slug">) => `/speciale/${g.slug}/${r.slug}`;
 

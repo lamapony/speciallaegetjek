@@ -7,7 +7,7 @@ import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, pl
 import { formatDays, formatNumber } from "@/lib/format";
 import { LINKS } from "@/lib/constants";
 import { rankRecords } from "@/lib/rank";
-import { groupPath, regionMeta, regionPath } from "@/lib/seo";
+import { OG_IMAGES, groupPath, regionMeta, regionPath } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const x = await resolve(params);
   if (!x) return {};
   const m = regionMeta(x.g, x.r, DATA.source.period.latestLabel);
-  return { ...m, alternates: { canonical: regionPath(x.g, x.r) }, openGraph: { ...m, url: regionPath(x.g, x.r) } };
+  return { ...m, alternates: { canonical: regionPath(x.g, x.r) }, openGraph: { ...m, url: regionPath(x.g, x.r), images: OG_IMAGES } };
 }
 
 export default async function RegionPage({ params }: Params) {

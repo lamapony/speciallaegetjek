@@ -6,7 +6,7 @@ import { NationalNote, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
 import { formatDays } from "@/lib/format";
 import { rankRecords, spread } from "@/lib/rank";
-import { groupMeta, groupPath, regionPath } from "@/lib/seo";
+import { OG_IMAGES, groupMeta, groupPath, regionPath } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const g = findGroup((await params).slug);
   if (!g) return {};
   const m = groupMeta(g, DATA.source.period.latestLabel);
-  return { ...m, alternates: { canonical: groupPath(g) }, openGraph: { ...m, url: groupPath(g) } };
+  return { ...m, alternates: { canonical: groupPath(g) }, openGraph: { ...m, url: groupPath(g), images: OG_IMAGES } };
 }
 
 export default async function GroupPage({ params }: Params) {
