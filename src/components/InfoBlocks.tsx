@@ -49,11 +49,11 @@ export function RightsBox() {
   );
 }
 
-/** Practising specialists: no allowed open source yet, so no figures. Explained, with links to the official lookups. */
+/** Practising specialists: no allowed open source, so no figures and no promise of a date. Explained, with links to the official lookups. */
 export function SpecialistsLater() {
   return (
     <section aria-labelledby="speciallaeger" className="mt-12 max-w-[58ch] rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="specialists-later">
-      <h2 id="speciallaeger" className="text-xl font-bold">Praktiserende speciallæger: kommer senere</h2>
+      <h2 id="speciallaeger" className="text-xl font-bold">Ventetid hos praktiserende speciallæger</h2>
       <p className="mt-3">
         Øjenlæger, ørelæger, hudlæger, psykiatere og andre praktiserende speciallæger oplyser deres ventetid på
         sundhed.dk. Der findes endnu ingen åben, officiel datafil med de tal, som vi må hente. Derfor viser vi dem ikke
