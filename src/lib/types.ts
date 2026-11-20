@@ -1,0 +1,55 @@
+// Shapes of public/data/waits.json (built by scripts/build-client-data.mjs from the committed data/ JSON).
+
+export type Quarter = { code: string; label: string; start: string; end: string };
+export type Region = { slug: string; name: string };
+export type Group = {
+  slug: string;
+  label: string;
+  short: string;
+  seoTerm: string;
+  note: string;
+  official: { sheet: string; column: string | null; label: string | null; title: string };
+};
+export type Source = {
+  id: string;
+  sample: boolean;
+  publisher: string;
+  site: string;
+  dataset: string;
+  edition: string | null;
+  pageUrl: string;
+  fileUrl?: string;
+  published: string;
+  fetchedAt: string;
+  period: { first: string; latest: string; latestLabel: string; latestEnd: string };
+  rows: { total: number; withValue: number; missing: number; perSheet: Record<string, number> };
+  licence: string;
+  termsUrls: string[];
+};
+export type ClientData = {
+  sample: boolean;
+  source: Source;
+  regions: Region[];
+  groups: Group[];
+  quarters: Quarter[];
+  /** values[group][region][quarterIndex] = [waitDays, courses]; null = not published. */
+  values: Record<string, Record<string, [number | null, number | null][]>>;
+};
+
+/** One published figure: patients living in `region` who started treatment in `quarter`. */
+export type WaitRecord = {
+  id: string;
+  group: string;
+  region: string;
+  regionName: string;
+  placeName: string;
+  placeType: "bopaelsregion" | "hele-landet";
+  quarter: string;
+  periodLabel: string;
+  periodEnd: string;
+  waitDays: number | null;
+  courses: number | null;
+  unit: "dage";
+  published: string;
+  url: string;
+};

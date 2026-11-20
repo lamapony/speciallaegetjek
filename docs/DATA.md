@@ -1,0 +1,179 @@
+# Data sources and decision
+
+Research date: **18 November 2026**. Every fact below marked "live" was fetched by this track on that date with an
+identifying user agent (`speciallaegetjek-research/0.1`), no login, no forms, no API keys, no disallowed paths.
+The prep note `grok-prep/out/sl-data.md` was used as a lead list only; where this track checked a claim, the result
+is recorded here and differences are listed in `docs/STATUS.md`.
+
+All source URLs used by the code are in one file: [`config/sources.json`](../config/sources.json).
+
+## Summary
+
+| # | Candidate | What a row is | Machine-readable? | Terms allow reuse? | Decision |
+|---|---|---|---|---|---|
+| A | **Sundhedsdatabanken: Ventetid til behandling på sygehus** (Excel) | Bopælsregion × quarter × treatment group: number of courses and **mean realised wait in days** | Yes: official Excel file linked from the publication page | Yes (see quotes) | **Used** (the only fetched source) |
+| B | Mit Sygehusvalg (eSundhed): expected waits per hospital/clinic | Hospital or clinic × examination/treatment: **expected weeks**, update date | No documented export or API; interactive Ajax tool only | Terms allow citing content, do not address automated collection | **Not used** (no documented export; internal endpoints are off limits) |
+| C | sundhed.dk Find behandler: practising specialists' declared waits | Practice × first non-acute visit: weeks | No: Angular shell, data behind `/api/` | `robots.txt` disallows `/api/`; no terms page found that allows automated reuse | **Not used** |
+| D | Min Læge app, Find speciallæge | Same data as C, in an app | No | No public terms for reuse | **Not used** |
+| E | Danske Patienter, "Tal og data om ventetider 2026" (PDF) | Regional means of Find behandler, week 11 2026 | PDF only, one-off snapshot | Not an official publisher of waits; læger.dk/third-party | **Not used** |
+| F | Sundhedsdatabanken: Praktiserende speciallæger (Excel) | Region/kommune × hovedspeciale: capacities and ydernumre | Yes | Yes | **Not used** in the MVP: no wait column (supply, not waits) |
+
+The tool therefore shows **realised mean waits for hospital treatment, by the patient's home region**, for 10
+treatment groups. It does **not** show waits for a specific hospital or practice, because no allowed source publishes
+them. Practising specialists are an explained "kommer senere" block with links to the official lookups.
+
+## A. Sundhedsdatabanken, "Ventetid til behandling på sygehus" (used)
+
+- Publication page (live, HTTP 200): <https://sundhedsdatabank.dk/behandling-og-pleje/ventetid-menu/ventetid-til-behandling>.
+  Page text: "Publikationen indeholder opgørelser for ventetid til behandling på sygehus fra 2020 og frem." Edition
+  linked on 18 Nov 2026: "Ventetid til behandling 2 kvartal 2026".
+- Excel file (live, HTTP 200, 377,693 bytes, `Last-Modified: Fri, 11 Sep 2026 07:57:18 GMT`):
+  `https://cdn1.gopublic.dk/sundhedsdatastyrelsen/Media/639247081818151705/ventetid-til-behandling-paa-sygehus-udgivet-september-2026.xlsx`.
+  The fetcher does **not** hard-code this URL: it reads the publication page and follows the `.xlsx` link it finds, so a
+  new quarter is picked up automatically. The file host must start with `https://cdn1.gopublic.dk/sundhedsdatastyrelsen/`.
+- PDF of the same edition (live, HTTP 200), dated "11. september 2026", read for definitions only (not fetched by the pipeline):
+  - Title: "Ventetid til behandling (inkl. forløb med 0 dages ventetid), efter region og somatik/psykiatri (børn og unge hhv. voksne)".
+  - "Kilde: Landspatientregisteret pr. 10. august 2026 og CPR, Sundhedsdatastyrelsen."
+  - "**Region er patientens bopælsregion ved start af behandling.** Børne og unge er 0-18-årige, mens voksne er 19+ årige."
+  - "Anm.: Opgørelsen er baseret på et indberetningsområde for regionerne, som fortsat er under validering og ensretning.
+    [...] der er konstateret en varierende registreringspraksis på tværs af regioner, hvad angår forløb med 0 dages
+    ventetid til behandling [...] sammenligning af ventetider over tid såvel som regionale sammenligninger skal derfor
+    foretages med ekstra varsomhed."
+  - The PDF's Q2 2026 figures match the Excel rows the fetcher reads (e.g. somatik, Hele landet: 154.417 forløb, 29 dage;
+    psykiatri børn og unge, Hele landet: 3.823 forløb, 42 dage).
+- Sheets read: `Data - somatik` (`Aar, Kvartal, Region, ANTAL, Gns_ventetid`), `Data - psykiatri`
+  (`Aar, Kvartal, Region, Aldersgruppe, antal_ny, Gns_ventetid_ny`), `Data - kirurgi (kap) `
+  (`Aar, Kvartal, REGION, Operationskapitel, Antal, Gns_ventetid`), `Data - kirurgi (grp)`
+  (`Aar, Kvartal, REGION, Operationsgruppe, Antal, Gns_ventetid`). Quarters `1K20` to `2K26`. Regions: Hele landet and the
+  five regions. Interval sheets (0-30/31-60/61-90/90+ dage) are not used in the MVP.
+- Missing cells: in `Data - psykiatri`, 108 rows (mostly "Børn og unge" in 2020-2021) have no count and no mean. They are
+  stored as `null` and shown as "Ikke offentliggjort". No zero is ever substituted.
+- Update frequency: quarterly. Release calendar (live, <https://sundhedsdatabank.dk/udgivelseskalender>):
+  "Ventetid til behandling på sygehus 3. kvartal 2026", 11-12-2026.
+
+### robots.txt and terms (quoted)
+
+- <https://sundhedsdatabank.dk/robots.txt> (live, HTTP 200):
+  ```
+  User-agent: *
+  Allow: /
+  Sitemap: https://sundhedsdatabank.dk/sitemap.xml
+  ```
+- `https://cdn1.gopublic.dk/robots.txt` (file host): HTTP 404, no robots file, so no restriction.
+- <https://sundhedsdatabank.dk/om-databanken> (live): "Opgørelser i Sundhedsdatabanken findes i forskellige formater. [...]
+  **Excel – statistikker, som kan downloades og bearbejdes videre.**" and "Sundhedsdatabanken erstatter eSundhed som
+  Sundhedsdatastyrelsens databank."
+- <https://www.esundhed.dk/Anvendelsesvilkaar> (live), Sundhedsdatastyrelsen's terms for its databank sites and
+  publications: "Du må gerne anvende og citere indhold fra hjemmesiden (esundhed.dk, mitsygehusvalg.dk, medstat.dk og
+  ordiprax.dk) og publikationer m.m., hvis du udtrykkeligt angiver Sundhedsdatastyrelsen som kilde. Hvis du
+  viderebearbejder vores tal, skal dette tydeligt fremgå. Det kan du fx gøre ved at skrive: "Kilde: Egne beregninger
+  baseret på tal fra Sundhedsdatastyrelsen"." Also: no use of the eSundhed / Sundhedsdatastyrelsen logo, and never so
+  that Sundhedsdatastyrelsen appears as author or sender.
+
+**Decision: allowed.** It is an official, documented download ("kan downloades og bearbejdes videre"), the host allows
+all paths in robots.txt, and the publisher's terms allow reuse with attribution. Obligations we follow: every figure
+block names Sundhedsdatastyrelsen as source; the one derived figure (the median of the five regional means on
+specialty pages) is labelled "egen beregning"; no logos are used. The fetcher makes 3 requests per run (robots.txt, page, file),
+sequentially, with the identifying user agent in `config/sources.json`.
+
+**What the data can and cannot say.** A row is "patients living in Region X who started hospital treatment in the
+quarter waited N days on average". It is not the wait at a hospital in Region X, not an expected wait for a new patient,
+and not a wait for a practising specialist. The UI says this in plain Danish next to every list, and quotes the
+publisher's caution about regional comparisons.
+
+## B. Mit Sygehusvalg (not used)
+
+- `https://mitsygehusvalg.dk/` → HTTP 301 → <https://www.esundhed.dk/Emner/Patienter-og-sygehuse/MitSygehusvalg> (live, 200).
+- The page is a step guide (step 3: "Jeg vil se ventetid til undersøgelse (udredning)" / "... til behandling") whose
+  results load through an Ajax form; the professional variant
+  (<https://www.esundhed.dk/Emner/Patienter-og-sygehuse/MitSygehusvalgProfessionel>, live 200) renders a DataTables
+  table client-side. No link to a CSV, Excel, JSON or documented API was found in either page.
+- Method page <https://www.esundhed.dk/Emner/Patienter-og-sygehuse/MitSygehusvalg/MSV4> (live) defines the figures:
+  "Ventetid til undersøgelse (udredning) angiver, hvor mange uger det forventes at tage, fra sygehuset har modtaget din
+  henvisning og indtil du ses første gang. Enhed: Antal uger [...] Opdateringsfrekvens: Flere gange dagligt [...] Det er
+  kun ventetider, som er indberettet inden for de seneste tre måneder, der fremgår."
+- The older "Forventede ventetider" page (live) says "Forventede ventetider er blevet rykket til Sundhedsdatabank.dk", but
+  the Sundhedsdatabanken sitemap (live, 18 Nov 2026) has no expected-wait publication.
+- `https://www.esundhed.dk/robots.txt`: HTTP 404. The terms (quoted above) allow use and citation of content, but do not
+  address automated collection, and the only way to the per-hospital data is an undocumented internal endpoint.
+
+**Decision: not used.** Under the rule "undocumented internal JSON endpoints behind a web app are not used", this is the
+case exactly. It is the dataset that would make the tool what the memo describes (expected weeks per hospital/clinic,
+incl. some specialists such as øjenlæger). A request for a documented export is drafted in `ORCHESTRA_BLOCKED.md`.
+The UI links to Mit Sygehusvalg as the official place to compare hospitals.
+
+## C. sundhed.dk Find behandler (not used)
+
+- <https://www.sundhed.dk/robots.txt> (live, HTTP 200, 87 bytes):
+  ```
+  User-agent: *
+  Allow: /
+  Disallow: /api/
+  Sitemap: https://www.sundhed.dk/sitemap.xml
+  ```
+- <https://www.sundhed.dk/findbehandler/> (live, HTTP 200, 3,235 bytes): an Angular shell (`ng-app="sdk.portal"`) with no
+  practice names and no waits. The data the app shows comes from `/api/`, which robots.txt disallows. A terms URL guessed
+  from the site structure returned 404; no page was found that allows automated reuse of Find behandler data.
+- Context (FAPS on læger.dk, via the prep note, not re-verified live): practices must update "Ventetid til en ikke-akut
+  første konsultation" every 2 months; since 9 March 2026 psychiatry shows a computed "gennemsnitlig, erfaret ventetid".
+  læger.dk reserves text and data mining rights, so it is a source for the rule, not data.
+
+**Decision: not used, not fetched.** Practising specialists appear as a "kommer senere" block with a link to Find
+behandler and the Min Læge app. A request for a documented export or permission is drafted in `ORCHESTRA_BLOCKED.md`.
+
+## D-F (not used)
+
+- Min Læge app: no public data interface or reuse terms. Link only.
+- Danske Patienter PDF: one-off regional means compiled from Find behandler; not an official open dataset. Not used.
+- Sundhedsdatabanken "Praktiserende speciallæger" (Excel, live 200 per prep note): capacities and ydernumre for 15
+  hovedspecialer, no wait column. Could later show supply per region; out of scope for this MVP.
+
+## Referral labels (question 3)
+
+Source: [BEK nr 605 af 04/06/2024](https://www.retsinformation.dk/eli/lta/2024/605), marked "(Gældende)" on the print
+fetched live on 18 Nov 2026 (`https://www.retsinformation.dk/api/pdf/244040`). § 7, stk. 1: free treatment by a
+practising specialist "når behandlingen sker efter henvisning fra en alment praktiserende læge", subject to stk. 2-4.
+§ 7, stk. 2: "uden henvisning fra alment praktiserende læge, ret til vederlagsfri behandling hos praktiserende
+speciallæge vedrørende øjenlægehjælp (oftalmologi), ørelægehjælp (otologi) samt hos speciallæge i gynækologi og
+obstetrik vedrørende svangerskabsafbrydelse inden udløbet af svangerskabets 12. uge."
+
+Use in the UI: only in the practising-specialist block, for people in sygesikringsgruppe 1, linked to the order. Each
+stk. 2 exception gets its own line (øjenlæge, ørelæge, gynækolog ved svangerskabsafbrydelse inden udgangen af 12. uge:
+"kræver ikke henvisning fra egen læge"). Because stk. 1 is "subject to stk. 2-4" and stk. 3-4 are not paraphrased, the
+rest reads "Andre praktiserende speciallæger: kræver som udgangspunkt henvisning fra egen læge. Bekendtgørelsen har flere
+undtagelser, så spørg din læge, hvis du er i tvivl." Never a blanket "kræver henvisning". The
+hospital treatment groups get **no** referral label, because no source checked in this pass states the rule in a form
+that can be shown per treatment group without paraphrasing.
+
+## Taxonomy: patient-facing treatment groups
+
+The source has 10 treatment groups. Each maps 1:1 to a patient-facing entry in [`data/specialties.json`](../data/specialties.json),
+which keeps the official sheet and label next to the patient label. No two official labels are merged, so nothing is
+re-weighted or averaged. Unmapped official labels are written to `data/manifest.json` (`unmappedLabels`) and fail
+`npm run data:check`.
+
+| Patient label | Official sheet | Official label |
+|---|---|---|
+| Alle behandlinger (somatik) | Data - somatik | (whole sheet) "Ventetid til behandling, somatik" |
+| Psykiatri, voksne | Data - psykiatri | Aldersgruppe "Voksne" (19+ år) |
+| Børne- og ungdomspsykiatri | Data - psykiatri | Aldersgruppe "Børn og unge" (0-18 år) |
+| Alle operationer | Data - kirurgi (kap) | Operationskapitel "Alle kapitler" |
+| Operationer på knogler, muskler og led | Data - kirurgi (kap) | Operationskapitel "KN" (SKS kapitel N "Operationer på bevægeapparatet", [Klassifikation af operationer](https://cdn.sundhedsdatastyrelsen.dk/sundhedsdatastyrelsen/media/15851/Bogudgave%20Klassifikaiton%20operation.pdf), verified live) |
+| Kunstig hofte | Data - kirurgi (grp) | Operationsgruppe "Kunstig hofte" |
+| Kunstigt knæ | Data - kirurgi (grp) | Operationsgruppe "Kunstig knæ" |
+| Brokoperation | Data - kirurgi (grp) | Operationsgruppe "Brok" |
+| Galdestensoperation | Data - kirurgi (grp) | Operationsgruppe "Galdesten" |
+| Meniskoperation | Data - kirurgi (grp) | Operationsgruppe "Menisk" |
+
+Why treatment groups and not "speciallæger": the only allowed source is organised by treatment group. Naming them after
+specialist types (e.g. "ortopædkirurg") would claim a mapping the publisher does not make. The route stays
+`/speciale/[slug]` as the brief asks; the UI says "behandling".
+
+## Units, dates and stale flag
+
+- Waits are shown **in days, exactly as published** (`Gns_ventetid`, whole days). They are not converted to weeks.
+- "Oplyst" date = the publication date of the edition, taken from the Excel file's HTTP `Last-Modified` header
+  (11 Sep 2026 for 2. kvartal 2026; the PDF carries the same date).
+- Stale flag: a figure is flagged "Ældre tal" when its quarter ended more than 200 days before today. Normal lag is about
+  73 days to publication plus 91 days until the next edition (≈ 165 days); 200 days adds a month's grace. The constant
+  lives in `src/lib/constants.ts` with this reasoning.

@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-11-18T14:03:47.420Z",
+  "sample": false,
+  "sources": [
+    {
+      "id": "sdb-ventetid-behandling",
+      "sample": false,
+      "publisher": "Sundhedsdatastyrelsen",
+      "site": "Sundhedsdatabanken",
+      "dataset": "Ventetid til behandling på sygehus",
+      "edition": "Ventetid til behandling 2 kvartal 2026",
+      "pageUrl": "https://sundhedsdatabank.dk/behandling-og-pleje/ventetid-menu/ventetid-til-behandling",
+      "fileUrl": "https://cdn1.gopublic.dk/sundhedsdatastyrelsen/Media/639247081818151705/ventetid-til-behandling-paa-sygehus-udgivet-september-2026.xlsx",
+      "licence": "Sundhedsdatastyrelsens anvendelsesvilkår: indhold og publikationer må anvendes og citeres med Sundhedsdatastyrelsen som kilde; viderebearbejdede tal skal markeres. Sundhedsdatabanken: Excel-statistikker kan downloades og bearbejdes videre.",
+      "termsUrls": [
+        "https://www.esundhed.dk/Anvendelsesvilkaar",
+        "https://sundhedsdatabank.dk/om-databanken"
+      ],
+      "robots": "User-agent: *\nAllow: /\n\nSitemap: https://sundhedsdatabank.dk/sitemap.xml",
+      "fetchedAt": "2026-11-18T14:03:33.931Z",
+      "published": "2026-09-11",
+      "lastModified": "Fri, 11 Sep 2026 07:57:18 GMT",
+      "bytes": 377693,
+      "sha256": "0e83d44211f61258f9730c7017b9edf923d188f2510b9a2cfd58af18c3126ccc",
+      "period": {
+        "first": "1K20",
+        "latest": "2K26",
+        "latestLabel": "2. kvartal 2026",
+        "latestEnd": "2026-06-30"
+      },
+      "unit": "dage (gennemsnit, hele dage som offentliggjort)",
+      "rows": {
+        "total": 1560,
+        "withValue": 1452,
+        "missing": 108,
+        "perSheet": {
+          "Data - somatik": 156,
+          "Data - psykiatri": 312,
+          "Data - kirurgi (kap)": 312,
+          "Data - kirurgi (grp)": 780
+        }
+      },
+      "file": "waits.json"
+    }
+  ],
+  "unmappedLabels": []
+}

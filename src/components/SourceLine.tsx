@@ -1,0 +1,18 @@
+import type { Source } from "@/lib/types";
+import { formatDate } from "@/lib/format";
+
+/** Visible source line for every block that shows figures. */
+export function SourceLine({ source, derived = false }: { source: Source; derived?: boolean }) {
+  return (
+    <p className="mt-4 border-t border-line pt-3 text-sm text-muted" data-testid="source">
+      <span className="block max-w-[58ch]">
+      {derived ? "Kilde: Egne beregninger baseret på tal fra " : "Kilde: "}
+      {source.publisher},{" "}
+      <a href={source.pageUrl} target="_blank" rel="noopener noreferrer">
+        {source.site}: {source.dataset}
+      </a>
+      , {source.period.latestLabel}. Udgivet {formatDate(source.published)}.
+      </span>
+    </p>
+  );
+}
