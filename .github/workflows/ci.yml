@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Lets the data-refresh job start CI on its own branch (a PR opened with GITHUB_TOKEN does not trigger pull_request).
+  workflow_dispatch:
 
 permissions:
   contents: read

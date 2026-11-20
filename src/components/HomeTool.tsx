@@ -6,6 +6,7 @@ import { formatDays } from "@/lib/format";
 import { rankRecords } from "@/lib/rank";
 import { parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { SourceLine } from "./SourceLine";
+import { StaleFlag } from "./StaleFlag";
 import { TickLegend, WaitList } from "./WaitList";
 
 const DEFAULT: ToolState = { group: "somatik", region: "hele-landet" };
@@ -51,7 +52,6 @@ export function HomeTool() {
   const period = DATA.source.period.latestLabel;
   const lower = group.label.charAt(0).toLowerCase() + group.label.slice(1);
 
-  const showNote = !group.note.startsWith("Operationsgruppen");
   const answer = mine ?? national;
 
   return (
@@ -69,14 +69,14 @@ export function HomeTool() {
             ))}
           </Select>
         </form>
-        {showNote && <p className="mt-3 text-sm text-muted">{group.note}</p>}
+        {group.showNote && <p className="mt-3 text-sm text-muted">{group.note}</p>}
       </div>
 
-      <section aria-labelledby="svar" aria-live="polite" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6 lg:mt-0" data-testid="result">
+      <section aria-labelledby="svar" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6 lg:mt-0" data-testid="result">
         <h2 id="svar" className="text-xl font-bold">
           {group.label}, {period.replace("kvartal", "kvt.")}
         </h2>
-        <div className="mt-3" data-testid="my-region" data-record-id={answer.id}>
+        <div className="mt-3" data-testid="my-region" data-record-id={answer.id} aria-live="polite" aria-atomic="true">
           <p className="tabular text-3xl font-bold">
             {answer.waitDays !== null ? <span data-figure="wait">{formatDays(answer.waitDays)}</span> : "Ikke offentliggjort"}
           </p>
@@ -85,6 +85,7 @@ export function HomeTool() {
               ? `gennemsnitlig ventetid for patienter bosat i ${mine.regionName}.`
               : "gennemsnitlig ventetid i hele landet. Vælg din region for at se den fremhævet."}
           </p>
+          <StaleFlag periodEnd={answer.periodEnd} className="mt-2 inline-block" />
         </div>
         <h3 className="mt-6 text-base font-bold">Efter bopælsregion, kortest først</h3>
         <TickLegend national={national} />

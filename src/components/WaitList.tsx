@@ -64,7 +64,7 @@ export function WaitList({ ranked, national, highlight, regionHref, label }: Pro
               <p className="min-w-0 text-base">
                 <span className="font-bold">
                   {regionHref ? (
-                    <Link href={regionHref(r)} className="text-ink no-underline hover:underline">{r.regionName}</Link>
+                    <Link href={regionHref(r)}>{r.regionName}</Link>
                   ) : (
                     r.regionName
                   )}

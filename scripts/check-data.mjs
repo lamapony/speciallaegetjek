@@ -24,6 +24,7 @@ for (const src of manifest.sources) {
   assert.ok(approvedPages.includes(src.pageUrl) || src.sample, `${src.id}: page URL is an approved source in config/sources.json`);
   assert.ok(Date.parse(src.fetchedAt), `${src.id}: fetchedAt parses`);
   assert.match(src.published, /^\d{4}-\d{2}-\d{2}$/, `${src.id}: published date`);
+  assert.ok(typeof src.edition === "string" && src.edition.trim() !== "", `${src.id}: edition label (shown as "Udgave" on /metode)`);
   assert.equal(typeof src.sample, "boolean", `${src.id}: sample flag`);
   if (src.sample) assert.equal(manifest.sample, true, "a sample source sets manifest.sample");
 
@@ -65,5 +66,8 @@ for (const src of manifest.sources) {
       `${recs.length} records, ${recs.length - missing} with a value, ${missing} ikke offentliggjort, sample=${src.sample}`,
   );
 }
-for (const g of groups) assert.ok(g.official && g.official.sheet && g.official.title, `${g.slug}: official mapping`);
+for (const g of groups) {
+  assert.ok(g.official && g.official.sheet && g.official.title, `${g.slug}: official mapping`);
+  assert.equal(typeof g.showNote, "boolean", `${g.slug}: showNote is a boolean`);
+}
 console.log(`ok specialties.json: ${groups.length} groups, each traceable to one official label; 0 unmapped labels.`);

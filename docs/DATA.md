@@ -99,7 +99,7 @@ publisher's caution about regional comparisons.
 
 **Decision: not used.** Under the rule "undocumented internal JSON endpoints behind a web app are not used", this is the
 case exactly. It is the dataset that would make the tool what the memo describes (expected weeks per hospital/clinic,
-incl. some specialists such as øjenlæger). A request for a documented export is drafted in `ORCHESTRA_BLOCKED.md`.
+incl. some specialists such as øjenlæger). A request for a documented export is drafted (not sent) in [`docs/DATA-REQUESTS.md`](DATA-REQUESTS.md).
 The UI links to Mit Sygehusvalg as the official place to compare hospitals.
 
 ## C. sundhed.dk Find behandler (not used)
@@ -119,7 +119,7 @@ The UI links to Mit Sygehusvalg as the official place to compare hospitals.
   læger.dk reserves text and data mining rights, so it is a source for the rule, not data.
 
 **Decision: not used, not fetched.** Practising specialists appear as a "kommer senere" block with a link to Find
-behandler and the Min Læge app. A request for a documented export or permission is drafted in `ORCHESTRA_BLOCKED.md`.
+behandler and the Min Læge app. A request for a documented export or permission is drafted (not sent) in [`docs/DATA-REQUESTS.md`](DATA-REQUESTS.md).
 
 ## D-F (not used)
 
