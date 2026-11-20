@@ -14,7 +14,8 @@ home region, for 10 treatment groups, latest quarter plus history. See `docs/DAT
 - No numbers that the publisher did not publish: no estimates, no "expected wait for you", no zero for a missing cell.
 - No scraping: waits per hospital and per practising specialist stay out until an allowed source exists.
 - No ads, affiliate links, forms, accounts, cookies, analytics or third-party requests. The tool takes a treatment and a
-  region, nothing else, and both stay in the browser (URL hash only).
+  region, nothing else. On the home tool both stay in the browser (URL hash only); following a link to a treatment or
+  region page is an ordinary request for a public static page, and the method page says so.
 - No alarm colours or rankings that shame a region; long waits are shown in the same calm colour as short ones.
 
 **Studio family.** Same family as Lønspænd (calm, official data, phone first), own accent (spruce) and own wordmark.

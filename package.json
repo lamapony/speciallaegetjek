@@ -13,7 +13,9 @@
     "data": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/fetch-waits.mjs",
     "data:check": "node scripts/check-data.mjs",
     "data:build": "node scripts/build-client-data.mjs",
+    "predev": "npm run data:build",
     "prebuild": "npm run data:build",
+    "pretypecheck": "npm run data:build --silent >/dev/null",
     "pretest": "npm run data:build --silent >/dev/null"
   },
   "dependencies": {

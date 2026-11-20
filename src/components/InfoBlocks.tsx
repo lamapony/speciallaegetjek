@@ -76,11 +76,14 @@ export function SpecialistsLater() {
         {REFERRAL.value.withoutReferral.map((s) => (
           <li key={s}>{s}: kræver ikke henvisning fra egen læge.</li>
         ))}
-        <li>{REFERRAL.value.withReferral}: kræver henvisning.</li>
+        <li>
+          {REFERRAL.value.withReferral}: kræver som udgangspunkt henvisning fra egen læge. Bekendtgørelsen har flere
+          undtagelser, så spørg din læge, hvis du er i tvivl.
+        </li>
       </ul>
       <p className="mt-2 text-sm text-muted">
         Gælder sygesikringsgruppe 1. Kilde:{" "}
-        <a href={REFERRAL.sourceUrl} target="_blank" rel="noopener noreferrer">Bekendtgørelse nr. 605 af 4. juni 2024, <span className="whitespace-nowrap">§ 7, stk. 1-2</span></a>.
+        <a href={REFERRAL.sourceUrl} target="_blank" rel="noopener noreferrer">Bekendtgørelse nr. 605 af 4. juni 2024, <span className="whitespace-nowrap">§ 7</span></a>.
       </p>
     </section>
   );

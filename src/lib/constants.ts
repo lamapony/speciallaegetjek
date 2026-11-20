@@ -27,17 +27,20 @@ export const NEXT_RELEASE: Constant<string> = {
   verifiedOn: "2026-11-18",
 };
 
-/** BEK nr 605 af 04/06/2024 § 7, stk. 1-2 (gældende on the verified date). Sygesikringsgruppe 1 only. */
+/**
+ * BEK nr 605 af 04/06/2024 § 7 (gældende on the verified date). Sygesikringsgruppe 1 only.
+ * Stk. 1 is the rule (referral from the GP), "subject to stk. 2-4"; stk. 2 lists the exceptions shown here. Stk. 3-4 are
+ * not paraphrased, so the remaining specialties are labelled "som udgangspunkt" and the order is linked.
+ */
 export const REFERRAL: Constant<{ withoutReferral: string[]; withReferral: string }> = {
   value: {
-    withoutReferral: ["Øjenlæge", "Ørelæge"],
-    withReferral: "Øvrige praktiserende speciallæger",
+    withoutReferral: ["Øjenlæge", "Ørelæge", "Gynækolog ved svangerskabsafbrydelse inden udgangen af 12. uge"],
+    withReferral: "Andre praktiserende speciallæger",
   },
   label: "Henvisning til praktiserende speciallæge (sygesikringsgruppe 1)",
-  source: "Bekendtgørelse nr. 605 af 4. juni 2024, § 7, stk. 1-2",
+  source: "Bekendtgørelse nr. 605 af 4. juni 2024, § 7",
   sourceUrl: sources.links.referralOrder,
   verifiedOn: "2026-11-18",
-  note: "Undtagelsen gælder også gynækolog ved svangerskabsafbrydelse inden udgangen af 12. uge.",
 };
 
 export const CONSTANTS = [STALE_AFTER_DAYS, NEXT_RELEASE, REFERRAL] as const;

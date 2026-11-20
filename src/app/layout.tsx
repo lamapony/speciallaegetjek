@@ -18,6 +18,15 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/" },
   robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
+  // Approved logo (direction A, three-bar queue). Files are copied unchanged from the approved pack into public/.
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-64.png", sizes: "64x64", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     locale: "da_DK",

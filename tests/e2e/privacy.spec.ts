@@ -20,6 +20,35 @@ test("no request leaves the origin; choices never travel in a request, cookie or
   expect(await page.context().cookies()).toEqual([]);
 });
 
+test("following a detail link is an ordinary same-origin page request, as the method page says", async ({ page, context }) => {
+  await page.goto("/#behandling=menisk&region=nordjylland");
+  await expect(page.getByTestId("my-region")).toContainText("Region Nordjylland");
+  const requests: { url: string; method: string; cookie?: string; body: string | null }[] = [];
+  page.on("request", async (r) => requests.push({ url: r.url(), method: r.method(), cookie: (await r.allHeaders())["cookie"], body: r.postData() }));
+
+  await page.getByRole("link", { name: "Udvikling over tid i Region Nordjylland" }).click();
+  await expect(page).toHaveURL(/\/speciale\/menisk\/nordjylland$/);
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Region Nordjylland");
+
+  // The page path names the choice (that is the documented contract); nothing else is sent with it.
+  expect(requests.some((r) => /\/speciale\/menisk\/nordjylland/.test(r.url))).toBe(true);
+  for (const r of requests) {
+    expect(r.method, r.url).toMatch(/^(GET|HEAD)$/);
+    expect(r.url, r.url).toMatch(/^http:\/\/localhost:\d+\//);
+    expect(r.cookie, r.url).toBeUndefined();
+    expect(r.body, r.url).toBeNull();
+  }
+  expect(await context.cookies()).toEqual([]);
+  expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+
+  await page.goto("/metode");
+  const privacy = page.locator("section", { has: page.getByRole("heading", { name: "Privatliv" }) });
+  await expect(privacy).toContainText("På forsiden står valgene i adressen efter #");
+  await expect(privacy).toContainText("serveren kan se, hvilken side der blev vist");
+  await expect(page.locator("footer")).toContainText("Valgene på forsiden bliver i din browser.");
+});
+
 test("CSP is self-only and there are no forms that submit anywhere", async ({ page }) => {
   const res = await page.goto("/");
   const csp = res?.headers()["content-security-policy"] ?? "";

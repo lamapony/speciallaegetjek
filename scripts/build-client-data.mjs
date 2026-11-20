@@ -4,6 +4,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { assertFullCoverage } from "./coverage.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const OUT = path.join(ROOT, "public", "data", "waits.json");
@@ -11,6 +12,17 @@ export const OUT = path.join(ROOT, "public", "data", "waits.json");
 /** Pure: committed data -> compact client JSON. values[group][region] = [[waitDays, courses] per quarter]. */
 export function buildClientData({ manifest, waits, specialties }) {
   const src = manifest.sources[0];
+  // Before compaction pre-fills slots with nulls: an absent record must fail here, not render as "Ikke offentliggjort".
+  assertFullCoverage(
+    {
+      records: waits.records,
+      groups: specialties.groups.map((g) => g.slug),
+      regions: waits.regions.map((r) => r.slug),
+      first: src.period.first,
+      latest: src.period.latest,
+    },
+    "build-client-data",
+  );
   const quarters = [...new Map(waits.records.map((r) => [r.quarter, { code: r.quarter, label: r.periodLabel, start: r.periodStart, end: r.periodEnd }])).values()]
     .sort((a, b) => a.start.localeCompare(b.start));
   const qIndex = new Map(quarters.map((q, i) => [q.code, i]));

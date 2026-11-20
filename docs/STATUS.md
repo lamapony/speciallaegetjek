@@ -20,6 +20,19 @@ _Last updated: 2026-11-18_
   tap targets, privacy (no non-local request, no request carries the choice, no cookies/storage), static files,
   sample banner vs manifest, stale flag with a mocked clock.
 
+## Review fixes (PR on `orch/sl-review-fixes`, against `orch/sl-mvp`)
+
+- Referral list renders every § 7, stk. 2 exception (incl. gynækolog ved svangerskabsafbrydelse) and says "som
+  udgangspunkt" for the rest; no blanket "kræver henvisning".
+- Privacy copy narrowed: choices stay in the browser on the home tool; opening a treatment or region page is an ordinary
+  request for that public page. E2E follows the link and reloads.
+- Freshness tests derive their clocks from `manifest.sources[0].period.latestEnd`; the Q2 spread test uses a pinned fixture.
+- `scripts/coverage.mjs`: fetch, `data:check` and `data:build` fail when any group × region × quarter record is absent
+  (a blank cell stays a record with `null`).
+- `predev`/`pretypecheck` run `data:build`, so `npm ci && npm run dev` works on a clean checkout.
+- A published 0 gets no bar; the method page no longer says the data requests were sent (they are drafted).
+- Unit tests 31, E2E 25.
+
 ## Live verification log (18 Nov 2026)
 
 | URL | Status | What was confirmed |
