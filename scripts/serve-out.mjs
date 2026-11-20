@@ -43,11 +43,23 @@ const matches = (pattern, p) =>
 const headersFor = (urlPath) =>
   Object.assign({}, ...RULES.filter((r) => matches(r.pattern, urlPath.split("?")[0])).map((r) => r.headers));
 
-async function resolve(urlPath) {
-  const clean = path.normalize(decodeURIComponent(urlPath.split("?")[0])).replace(/^(\.\.[/\\])+/, "");
+/** Thrown for a request path that cannot be decoded (e.g. a stray "%"): answered with 400, never a crash. */
+export class BadRequest extends Error {}
+
+/** True when `file` is ROOT itself or inside it (a sibling such as "out-old" does not count). */
+export const insideRoot = (file, root = ROOT) => file === root || file.startsWith(root + path.sep);
+
+export async function resolve(urlPath, root = ROOT) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(urlPath.split("?")[0]);
+  } catch {
+    throw new BadRequest(`Malformed path: ${urlPath}`);
+  }
+  const clean = path.normalize(decoded).replace(/^(\.\.[/\\])+/, "");
   for (const candidate of [clean, `${clean}.html`, path.join(clean, "index.html")]) {
-    const file = path.join(ROOT, candidate);
-    if (!file.startsWith(ROOT)) return null;
+    const file = path.join(root, candidate);
+    if (!insideRoot(file, root)) return null;
     try {
       if ((await stat(file)).isFile()) return file;
     } catch {}
@@ -55,8 +67,14 @@ async function resolve(urlPath) {
   return null;
 }
 
-createServer(async (req, res) => {
-  const file = await resolve(req.url ?? "/");
+async function handle(req, res) {
+  let file;
+  try {
+    file = await resolve(req.url ?? "/");
+  } catch (err) {
+    if (err instanceof BadRequest) return void res.writeHead(400, { "content-type": "text/plain" }).end("Bad request");
+    throw err;
+  }
   const target = file ?? path.join(ROOT, "404.html");
   try {
     let body = await readFile(target);
@@ -72,4 +90,13 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end("Not found");
   }
-}).listen(PORT, () => console.log(`Serving out/ on http://localhost:${PORT}`));
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  createServer((req, res) => {
+    handle(req, res).catch(() => {
+      if (!res.headersSent) res.writeHead(500);
+      res.end();
+    });
+  }).listen(PORT, () => console.log(`Serving out/ on http://localhost:${PORT}`));
+}

@@ -1,6 +1,6 @@
 # Speciallægetjek: status
 
-_Last updated: 2026-11-18_
+_Last updated: 2026-11-20_
 
 ## Done (PR #1, `orch/sl-mvp`)
 
@@ -10,17 +10,17 @@ _Last updated: 2026-11-18_
   Vitest, Playwright + axe, `public/_headers` (CSP `'self'` only), `scripts/serve-out.mjs`, CI and weekly data refresh.
 - Pipeline: `npm run data` reads the publication page, follows its `.xlsx` link (host allow-listed), parses 4 data sheets,
   writes 1,560 records (10 groups × 6 rows × 26 quarters; 108 not published) and a manifest; `data:check`; `data:build`.
-- Lib with unit tests (24): ranking with stable ties and missing-last, filter, spread, stale flag, Danish formatting,
+- Lib with unit tests (24 in the first commit): ranking with stable ties and missing-last, filter, spread, stale flag, Danish formatting,
   mapping completeness, fetcher helpers, manifest diff, banner and list rendering.
 - Design loop: 2 critic rounds (home 6 → 8, specialty page 5 → 7, scored before the final small fixes); `impeccable detect`
   clean on `/`, a specialty page, a region page and `/metode`. Screenshots in `.orchestra/shots/` (not committed).
 - Screens: `/`, `/speciale/[slug]` (10), `/speciale/[slug]/[region]` (50), `/metode`, 404. SEO: titles, descriptions,
   canonical from `SITE_URL`, sitemap (62 URLs), robots, OG image, `lang="da"`, `noindex` by default.
-- E2E (23): main flow at 375 px, specialty and region pages, 30-record audit, axe on 6 pages, reflow 320/375,
+- E2E (23 in the first commit): main flow at 375 px, specialty and region pages, 30-record audit, axe on 6 pages, reflow 320/375,
   tap targets, privacy (no non-local request, no request carries the choice, no cookies/storage), static files,
   sample banner vs manifest, stale flag with a mocked clock.
 
-## Review fixes (PR on `orch/sl-review-fixes`, against `orch/sl-mvp`)
+## Review fixes, round 1 (PR #2, merged into `orch/sl-mvp`)
 
 - Referral list renders every § 7, stk. 2 exception (incl. gynækolog ved svangerskabsafbrydelse) and says "som
   udgangspunkt" for the rest; no blanket "kræver henvisning".
@@ -31,7 +31,22 @@ _Last updated: 2026-11-18_
   (a blank cell stays a record with `null`).
 - `predev`/`pretypecheck` run `data:build`, so `npm ci && npm run dev` works on a clean checkout.
 - A published 0 gets no bar; the method page no longer says the data requests were sent (they are drafted).
-- Unit tests 31, E2E 25.
+- Unit tests 31, E2E 25 at that point.
+
+## Review fixes, round 2 (Opus review of 20.11.2026, PR on `orch/sl-mvp-review-fixes`)
+
+- Copy says "behandling på sygehus" as the publisher does; "offentlige sygehuse" is gone from the specialty subtitle,
+  the meta description, the "Hvad betyder tallet?" box and the somatik note.
+- `scripts/serve-out.mjs`: a malformed `%` path gets 400 instead of crashing the server; the root check compares
+  against `ROOT + path.sep`.
+- Home tool: only the answer figure is `aria-live`; the group note is shown from `showNote` in `data/specialties.json`.
+- Fetcher fails when the edition label is missing; `data:check` asserts it. Header comment says 3 requests.
+- The "Ældre tal" flag also shows on the big answer figure and on the history table (by its newest quarter).
+- Region pages no longer print a self-computed "Nummer X af Y" rank.
+- Region links in lists use the normal underlined link style.
+- Data refresh: the dry run pushes nothing and opens no PR; real runs dispatch CI on the new branch; the needed repo
+  setting is documented in the README. Request drafts moved to `docs/DATA-REQUESTS.md` (not sent).
+- Unit tests 55, E2E 30.
 
 ## Live verification log (18 Nov 2026)
 
@@ -66,8 +81,8 @@ _Last updated: 2026-11-18_
 
 ## Next
 
-- Waits per hospital/clinic from Mit Sygehusvalg, if Sundhedsdatastyrelsen offers a documented export (request drafted).
-- Practising specialists' waits from sundhed.dk, if a documented export or written permission exists (request drafted).
+- Waits per hospital/clinic from Mit Sygehusvalg, if Sundhedsdatastyrelsen offers a documented export (request drafted in `docs/DATA-REQUESTS.md`, not sent).
+- Practising specialists' waits from sundhed.dk, if a documented export or written permission exists (request drafted in `docs/DATA-REQUESTS.md`, not sent).
 - "Praktiserende speciallæger" supply per region (Sundhedsdatabanken Excel, allowed) as context.
 - Share of courses within 30/60/90 days (interval sheets of the same Excel).
 - English version, share-card image generator, LinkedIn/Reddit drafts (out of scope for this track).
