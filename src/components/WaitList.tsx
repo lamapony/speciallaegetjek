@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Ranked } from "@/lib/rank";
 import type { WaitRecord } from "@/lib/types";
 import { formatDays, formatNumber } from "@/lib/format";
-import { RowDate } from "./StaleFlag";
+import { RowDate, RowFlag } from "./StaleFlag";
 
 type Props = {
   ranked: Ranked[];
@@ -124,6 +124,7 @@ export function WaitList({ ranked, national, sourcePublished, highlight, regionH
               <a href={r.url} rel="noopener noreferrer" data-testid="row-link" className="relative z-10 -my-3 ml-auto inline-block py-3 text-muted">
                 <span className="sr-only">Kilde: </span>Sundhedsdatabanken
               </a>
+              <RowFlag periodEnd={r.periodEnd} />
             </p>
           </li>
         );

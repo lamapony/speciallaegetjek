@@ -24,17 +24,24 @@ export function StaleFlag({ periodEnd, className = "" }: { periodEnd: string; cl
 }
 
 /**
- * The date and freshness part of a list row. "Oplyst {dato}" only when it differs from the source line's date, or
- * when the row is old, where the date stays next to the "Ældre tal" flag (owner decision 21.11.2026).
+ * A list row's own date: "Oplyst {dato}" only when it differs from the source line's date, or when the row is old,
+ * where the date stays next to the "Ældre tal" flag (owner decision 21.11.2026).
  */
 export function RowDate({ published, sourcePublished, periodEnd }: { published: string; sourcePublished: string; periodEnd: string }) {
   const stale = useStale(periodEnd);
-  const date = showRowDate(published, sourcePublished, stale);
-  if (!date && !stale) return null;
+  if (!showRowDate(published, sourcePublished, stale)) return null;
+  return <span data-testid="row-date" className="whitespace-nowrap">Oplyst {formatDateShort(published)}</span>;
+}
+
+/**
+ * The "Ældre tal" flag of a list row, on its own line after the date and the source link, in the same place in the
+ * DOM as on screen, and clear of the link's 44 px tap area. Date and link then share one line even at 320 px.
+ */
+export function RowFlag({ periodEnd }: { periodEnd: string }) {
+  if (!useStale(periodEnd)) return null;
   return (
-    <span className="flex flex-wrap items-center gap-x-2">
-      {date && <span data-testid="row-date" className="whitespace-nowrap">Oplyst {formatDateShort(published)}</span>}
-      {stale && <Flag />}
+    <span className="mt-3 basis-full">
+      <Flag className="inline-block" />
     </span>
   );
 }

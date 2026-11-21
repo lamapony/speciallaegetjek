@@ -133,7 +133,8 @@ test("row dates: fresh rows that share the source line's date print none, every 
     await expect(rows, p).toHaveCount(5);
     await expect(page.getByTestId("row-date"), p).toHaveCount(0);
     await expect(rows.getByTestId("row-link"), p).toHaveCount(5);
-    await expect(page.getByTestId("result").getByTestId("source").first(), p).toContainText(`Udgivet ${daDate(sourcePublished)}`);
+    // The list's own block carries the date once, in its source line.
+    await expect(page.locator('section:has([data-testid="wait-row"])').getByTestId("source").first(), p).toContainText(`Udgivet ${daDate(sourcePublished)}`);
   }
 });
 
