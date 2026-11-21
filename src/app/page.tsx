@@ -1,13 +1,18 @@
 import { HomeTool } from "@/components/HomeTool";
 import { MeaningBox, RightsBox, ScopeLine, SpecialistsLater } from "@/components/InfoBlocks";
+import type { Metadata } from "next";
 import { DATA } from "@/lib/data";
+
+import { HOME_OG } from "@/lib/seo";
+
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { ...HOME_OG, url: "/" } };
 
 export default function Home() {
   return (
     <>
       {/* The quarter is printed once, in the answer's context line, as on the inner pages (round 3). The scope line says
           what the figures cover before anything else, because the name invites the eye-specialist question (v2 r1, T4). */}
-      <div className="max-w-[58ch] pb-5 pt-4 sm:pb-8 sm:pt-6">
+      <div className="max-w-[58ch] pb-4 pt-4 sm:pb-8 sm:pt-6">
         <h1 className="text-2xl font-bold">Hvor længe venter man på behandling på sygehus?</h1>
         <p className="mt-2 text-lg text-muted sm:mt-3">
           <span className="hidden sm:block">Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion.</span>
@@ -24,7 +29,7 @@ export default function Home() {
           <HomeTool />
         </div>
         <aside aria-label="Næste skridt" className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <RightsBox className="mt-12 lg:sticky lg:top-6 lg:mt-0 lg:pt-7" />
+          <RightsBox className="mt-12 lg:sticky lg:top-6 lg:mt-0 lg:pt-8" />
         </aside>
         <div className="lg:col-start-1 lg:row-start-2">
           <MeaningBox source={DATA.source} />

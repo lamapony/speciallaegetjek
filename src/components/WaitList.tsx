@@ -14,7 +14,16 @@ type Props = {
   label: string;
   /** Words under the marked region: "din region" where the reader chose it (home), "valgt region" on static pages. */
   markLabel?: string;
+  /** The region whose page this is: its name is plain text with aria-current, not a link to the same page (v2 r2). */
+  current?: string;
 };
+
+/**
+ * Focus ring on the words, not on the 44 px hit box around them: the box overlaps the bar and the "din region" line,
+ * and a ring drawn there cut through both (v2 r2). The link keeps its padded box for the finger.
+ */
+const ring = "focus-visible:outline-none";
+const ringText = "group-focus-visible:rounded-[2px] group-focus-visible:outline-3 group-focus-visible:outline-offset-2 group-focus-visible:outline-spruce";
 
 /**
  * The national tick: a 2 px line, 6 px past the bar on both sides. Ink on the light bars; on the solid bar (the user's
@@ -46,7 +55,7 @@ export function TickLegend({ national, short = false, plain = false }: { nationa
       <span>
         Hele landet:{" "}
         {national.waitDays !== null ? (
-          <span data-figure="wait" className="tabular font-bold text-ink">{formatDays(national.waitDays)}</span>
+          <span data-figure="wait" className="tabular whitespace-nowrap font-bold text-ink">{formatDays(national.waitDays)}</span>
         ) : (
           "Ikke offentliggjort"
         )}
@@ -71,7 +80,7 @@ export function barWidth(waitDays: number | null, max: number): number {
  * region is solid and marked with a rule. The tick is the national figure. Region names are ordinary links (no prefetch,
  * so choosing on the home tool never sends the choice to the server). Missing figures come last, no bar.
  */
-export function WaitList({ ranked, national, sourcePublished, highlight, regionHref, label, markLabel = "din region" }: Props) {
+export function WaitList({ ranked, national, sourcePublished, highlight, regionHref, label, markLabel = "din region", current }: Props) {
   const max = Math.max(1, national.waitDays ?? 0, ...ranked.map((r) => r.record.waitDays ?? 0));
   const tick = national.waitDays !== null ? (national.waitDays / max) * 100 : null;
   return (
@@ -89,17 +98,22 @@ export function WaitList({ ranked, national, sourcePublished, highlight, regionH
             // than the gaps inside a row (critic, 21.11.2026).
             className={`has-[[data-testid=stale-flag]]:pb-3 ${mine ? "-ml-3 border-l-4 border-spruce pl-2 xs:-ml-4 xs:pl-3" : ""}`.trim()}
           >
-            <div className="flex items-baseline justify-between gap-x-3">
-              <p className="min-w-0 text-base">
+            {/* Wraps when enlarged text no longer fits name and figure on one line: the figure drops below, never on top. */}
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+              <p className="min-w-0 text-base [overflow-wrap:anywhere]">
                 {/* The link's hit area grows to 44 px with padding pulled back by a negative margin, so rows keep their rhythm. */}
-                {regionHref ? (
-                  <Link prefetch={false} href={regionHref(r)} className="relative z-10 -my-2.5 inline-block py-2.5">{r.regionName}</Link>
+                {regionHref && r.region === current ? (
+                  <span aria-current="page">{r.regionName}</span>
+                ) : regionHref ? (
+                  <Link prefetch={false} href={regionHref(r)} className={`group relative z-10 -my-2.5 inline-block py-2.5 ${ring}`}>
+                    <span className={ringText}>{r.regionName}</span>
+                  </Link>
                 ) : (
                   <span className="font-bold">{r.regionName}</span>
                 )}
                 {mine && <span className="block text-sm text-muted">{markLabel}</span>}
               </p>
-              <p className="tabular shrink-0 text-lg font-bold">
+              <p className="tabular ml-auto shrink-0 text-lg font-bold">
                 {r.waitDays !== null ? (
                   <span data-figure="wait" data-testid="wait-figure">{formatDays(r.waitDays)}</span>
                 ) : (
@@ -123,8 +137,11 @@ export function WaitList({ ranked, national, sourcePublished, highlight, regionH
               <RowDate published={r.published} sourcePublished={sourcePublished} periodEnd={r.periodEnd} />
               {/* Muted ink, still underlined: spruce in the list means "region link" only (round 2). Always present, and
                   always at the row's right edge, under the figure, whether or not a date sits on the left. */}
-              <a href={r.url} rel="noopener noreferrer" data-testid="row-link" className="relative z-10 -my-3 ml-auto inline-block py-3 text-muted">
-                <span className="sr-only">Kilde: </span>Sundhedsdatabanken
+              {/* Five rows, five links to the same publisher: each name says which row it belongs to (v2 r2). */}
+              <a href={r.url} rel="noopener noreferrer" data-testid="row-link" className={`group relative z-10 -my-3 ml-auto inline-block py-3 text-muted ${ring}`}>
+                <span className={ringText}>
+                  <span className="sr-only">Kilde: </span>Sundhedsdatabanken<span className="sr-only">, tal for {r.regionName.replace("Region ", "")}</span>
+                </span>
               </a>
               <RowFlag periodEnd={r.periodEnd} />
             </p>

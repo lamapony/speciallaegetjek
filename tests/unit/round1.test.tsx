@@ -2,7 +2,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { nextReleaseAhead } from "@/components/NextRelease";
+import { nextReleaseAhead, releaseState } from "@/components/NextRelease";
 import { SourceLine } from "@/components/SourceLine";
 import { TickLegend } from "@/components/WaitList";
 import { NEXT_RELEASE } from "@/lib/constants";
@@ -25,9 +25,17 @@ describe("next release cue", () => {
   it("shows only while the planned date is ahead of the edition and of today", () => {
     expect(nextReleaseAhead("2026-09-11", null, "2026-12-11")).toBe(true);
     expect(nextReleaseAhead("2026-09-11", new Date("2026-12-10T12:00:00Z"), "2026-12-11")).toBe(true);
-    expect(nextReleaseAhead("2026-09-11", new Date("2026-12-11T00:00:00Z"), "2026-12-11")).toBe(false);
+    // The publisher posts during the planned day: the cue stays until that day ends in Danish time (v2 r2).
+    expect(nextReleaseAhead("2026-09-11", new Date("2026-12-11T00:00:00Z"), "2026-12-11")).toBe(true);
+    expect(nextReleaseAhead("2026-09-11", new Date("2026-12-11T22:30:00Z"), "2026-12-11")).toBe(true);
+    expect(nextReleaseAhead("2026-09-11", new Date("2026-12-11T23:30:00Z"), "2026-12-11")).toBe(false);
     // Data already refreshed to (or past) the planned edition: never announce it.
     expect(nextReleaseAhead("2026-12-11", null, "2026-12-11")).toBe(false);
+  });
+  it("says the planned edition is overdue once its day has passed, instead of falling silent", () => {
+    expect(releaseState("2026-09-11", new Date("2026-12-12T09:00:00Z"), "2026-12-11")).toBe("overdue");
+    expect(releaseState("2026-09-11", new Date("2026-12-01T09:00:00Z"), "2026-12-11")).toBe("ahead");
+    expect(releaseState("2026-12-11", new Date("2027-01-01T09:00:00Z"), "2026-12-11")).toBe("none");
   });
   it("is part of the source line at build time when the constant is ahead of the data", () => {
     const html = renderToStaticMarkup(<SourceLine source={DATA.source} />);

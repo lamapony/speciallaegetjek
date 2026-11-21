@@ -17,7 +17,10 @@ export function SiteHeader() {
     <header className="mx-auto flex w-full max-w-[72rem] flex-wrap items-center justify-between gap-x-4 px-3 py-3 xs:px-4 sm:px-6">
       <Wordmark />
       <nav aria-label="Hovedmenu">
-        <NavLink href="/metode">Metode og kilder</NavLink>
+        {/* Below 22.5rem the visible label is "Metode", so the header stays one line at 320 px; the name stays whole (v2 r2). */}
+        <NavLink href="/metode">
+          Metode<span className="sr-only xs:not-sr-only"> og kilder</span>
+        </NavLink>
       </nav>
     </header>
   );
@@ -25,7 +28,8 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-surface">
+    // Paper, not the white surface: white is for the result panel and inputs only (DESIGN.md tokens, v2 r2).
+    <footer className="border-t border-line">
       <div className="mx-auto max-w-[72rem] px-3 py-8 text-sm text-muted xs:px-4 sm:px-6">
         <p className="max-w-[58ch]">
           Uafhængigt værktøj. Ikke en del af sundhedsvæsenet. Tallene er afsluttede ventetider offentliggjort af
@@ -33,7 +37,7 @@ export function SiteFooter() {
         </p>
         <p className="mt-3 max-w-[58ch]">
           Ingen cookies, ingen sporing, ingen annoncer. Valgene på forsiden bliver i din browser.{" "}
-          <Link href="/metode" className="whitespace-nowrap">Metode og kilder</Link>
+          <NavLink href="/metode" className="text-sm">Metode og kilder</NavLink>
         </p>
       </div>
     </footer>

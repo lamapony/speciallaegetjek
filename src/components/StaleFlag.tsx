@@ -2,19 +2,26 @@
 import { useEffect, useState } from "react";
 import { isStale, showRowDate } from "@/lib/stale";
 import { STALE_AFTER_DAYS } from "@/lib/constants";
+import { DATA } from "@/lib/data";
 import { formatDateShort } from "@/lib/format";
 
-/** Computed in the browser against today's date, so a static page that is not rebuilt still flags old figures. */
+/**
+ * Computed in the browser against today's date, so a static page that is not rebuilt still flags old figures. The
+ * static HTML starts from the day the data was fetched (the same value on the server and in the browser, so hydration
+ * agrees): figures that were already old then carry the flag without JavaScript and without a layout shift (v2 r2).
+ */
+const FETCHED = new Date(DATA.source.fetchedAt);
 function useStale(periodEnd: string): boolean {
-  const [stale, setStale] = useState(false);
+  const [stale, setStale] = useState(() => isStale(periodEnd, FETCHED));
   useEffect(() => setStale(isStale(periodEnd, new Date())), [periodEnd]);
   return stale;
 }
 
+/** Plain text, not a boxed badge (DESIGN.md reflex 4, v2 r2): the bold words carry it, as on every other line. */
 function Flag({ className = "" }: { className?: string }) {
   return (
-    <span data-testid="stale-flag" className={`rounded-sm border border-muted px-1.5 text-sm text-ink ${className}`.trim()}>
-      Ældre tal: kvartalet sluttede for over {STALE_AFTER_DAYS.value} dage siden
+    <span data-testid="stale-flag" className={`text-sm text-ink ${className}`.trim()}>
+      <strong className="font-bold">Ældre tal:</strong> kvartalet sluttede for over {STALE_AFTER_DAYS.value} dage siden
     </span>
   );
 }

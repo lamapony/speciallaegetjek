@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { DATA } from "@/lib/data";
 import { groupPath } from "@/lib/seo";
+
+// Its own title, no canonical, never indexed (v2 r2: it carried the front page's title and canonical).
+export const metadata: Metadata = { title: "Siden findes ikke", robots: { index: false, follow: true } };
 
 /** Not a dead end: the front page, every treatment page and the method page are one tap away. */
 export default function NotFound() {

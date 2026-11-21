@@ -3,11 +3,21 @@ import manifestJson from "../../../data/manifest.json";
 import { CONSTANTS, LINKS, SITE_URL } from "@/lib/constants";
 import { DATA } from "@/lib/data";
 import { formatDate, formatNumber, formatTimestamp } from "@/lib/format";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { KeepTogether } from "@/components/KeepTogether";
+import { OG_BASE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Metode og kilder",
   description: "Hvor tallene kommer fra, hvad de betyder, hvornår de er opdateret, og hvad værktøjet ikke viser endnu.",
   alternates: { canonical: "/metode" },
+  // Its own share card: without it a shared /metode link showed the front page's title and address (v2 r2).
+  openGraph: {
+    ...OG_BASE,
+    title: "Metode og kilder",
+    description: "Hvor tallene kommer fra, hvad de betyder, hvornår de er opdateret, og hvad værktøjet ikke viser endnu.",
+    url: "/metode",
+  },
 };
 
 type Manifest = Omit<typeof manifestJson, "unmappedLabels"> & { unmappedLabels: { sheet: string; label: string | null }[] };
@@ -19,7 +29,7 @@ const SECTIONS = [
   ["definition", "Hvad tallet betyder"],
   ["behandlinger", "Behandlinger og officielle betegnelser"],
   ["mangler", "Hvad værktøjet ikke viser endnu"],
-  ["konstanter", "Faste værdier"],
+  ["konstanter", "Faste værdier, der ikke kommer fra datasættet"],
   ["privatliv", "Privatliv"],
 ] as const;
 
@@ -49,9 +59,10 @@ function datasetLd(src: Manifest["sources"][number]) {
 export default function Method() {
   const src = manifest.sources[0];
   return (
-    <article className="pt-6">
+    <article className="pt-2">
+      <Breadcrumb items={[{ label: "Forside", href: "/", phoneLabel: "Til forsiden" }, { label: "Metode og kilder" }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetLd(src)).replace(/</g, "\\u003c") }} />
-      <h1 className="text-2xl font-bold">Metode og kilder</h1>
+      <h1 className="mt-2 text-2xl font-bold">Metode og kilder</h1>
       <p className="mt-3 max-w-[58ch] text-lg text-muted">
         Alle tal på siden kommer fra én officiel kilde. Intet er skønnet, afrundet eller udfyldt. Mangler et tal, står
         der <span className="whitespace-nowrap">»Ikke offentliggjort«</span>.
@@ -61,39 +72,39 @@ export default function Method() {
         <h2 className="text-base font-bold text-muted">På denne side</h2>
         <ul className="mt-1 md:columns-2 md:gap-x-6">
           {SECTIONS.map(([id, label]) => (
-            <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center">{label}</a></li>
+            <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 min-w-11 items-center">{label}</a></li>
           ))}
         </ul>
       </nav>
 
-      <div className="mt-10 lg:mt-12 lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
-      {/* Static rail at desktop, like the treatment pages: the page is long, and the rail would otherwise be empty. It comes
-          first in the DOM, so keyboard users reach the contents before the article, as they see it (round 3). */}
-      <nav aria-label="På denne side" className="hidden lg:order-1 lg:sticky lg:top-6 lg:block lg:self-start">
+      <div className="mt-12 lg:grid lg:grid-cols-[minmax(0,44rem)_20rem] lg:justify-between lg:gap-12">
+      {/* From 64rem the contents list is the side column on the right, 20rem, as on every other page (v2 r2; it was a
+          22rem column on the left). It stays first in the DOM, so keyboard users reach the contents before the article. */}
+      <nav aria-label="På denne side" className="hidden lg:order-2 lg:sticky lg:top-6 lg:block lg:self-start">
         <h2 className="text-base font-bold text-muted">På denne side</h2>
         <ul className="mt-2">
           {SECTIONS.map(([id, label]) => (
-            <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center">{label}</a></li>
+            <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 min-w-11 items-center">{label}</a></li>
           ))}
         </ul>
       </nav>
       {/* The column is the 44rem reading track, so the source card lines up with the panels on other pages; only running
           text keeps the 50ch measure (round 3). */}
-      <div className="max-w-[44rem] lg:order-2 [&_li]:max-w-measure [&_p]:max-w-measure">
+      <div className="max-w-[44rem] lg:order-1 [&_li]:max-w-measure [&_p]:max-w-measure">
       <section aria-labelledby="kilde">
         <h2 id="kilde" className="text-xl font-bold">Kilde</h2>
-        <div className="mt-3 overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface p-4" data-testid="manifest">
+        <div className="mt-3 overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6" data-testid="manifest">
           <table className="block w-full text-left text-base sm:table">
             <caption className="sr-only">Datakilde og hentning</caption>
             <tbody className="block sm:table-row-group">
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgiver</th><td className={td}>{src.publisher} ({src.site})</td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Datasæt</th><td className={td}><a href={src.pageUrl} rel="noopener noreferrer">{src.dataset}</a></td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Udgave</th><td className={td}>{src.edition}</td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Periode</th><td className={td}>{DATA.quarters[0].label} til {src.period.latestLabel}</td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Udgivet</th><td className={td}>{formatDate(src.published)}</td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Hentet</th><td className={td} data-testid="fetched-at">{formatTimestamp(src.fetchedAt)}</td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Datasæt</th><td className={td}><a href={src.pageUrl} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">{src.dataset}</a></td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Udgave</th><td className={td}>»{src.edition}«</td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Periode</th><td className={td}><KeepTogether text={`${DATA.quarters[0].label} til ${src.period.latestLabel}`} /></td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Udgivet</th><td className={td}><span className="whitespace-nowrap">{formatDate(src.published)}</span></td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Hentet</th><td className={td} data-testid="fetched-at"><KeepTogether text={formatTimestamp(src.fetchedAt)} /></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Rækker</th><td className={td}>{formatNumber(src.rows.total)} i alt, {formatNumber(src.rows.withValue)} med tal, {formatNumber(src.rows.missing)} ikke offentliggjort</td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Fil</th><td className={td}><a href={src.fileUrl} rel="noopener noreferrer">Excel-fil hos Sundhedsdatastyrelsen</a></td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Fil</th><td className={td}><a href={src.fileUrl} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">Excel-fil hos Sundhedsdatastyrelsen</a></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Vilkår</th><td className={td}>{src.licence} <a href={src.termsUrls[0]} rel="noopener noreferrer">Anvendelsesvilkår</a>, <a href={src.termsUrls[1]} rel="noopener noreferrer">Om Sundhedsdatabanken</a>.</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Eksempeldata</th><td className={td} data-testid="sample-flag">{manifest.sample ? "Ja: tallene er eksempler, ikke rigtige tal" : "Nej: alle tal er hentet fra kilden"}</td></tr>
             </tbody>
@@ -101,7 +112,7 @@ export default function Method() {
         </div>
       </section>
 
-      <section aria-labelledby="definition" className="mt-10 space-y-3">
+      <section aria-labelledby="definition" className="mt-12 space-y-3">
         <h2 id="definition" className="text-xl font-bold">Hvad tallet betyder</h2>
         <p>
           Gennemsnitlig ventetid til behandling i hele dage, for forløb hvor behandlingen begyndte i kvartalet, inklusive
@@ -121,13 +132,13 @@ export default function Method() {
         </p>
       </section>
 
-      <section aria-labelledby="behandlinger" className="mt-10">
+      <section aria-labelledby="behandlinger" className="mt-12">
         <h2 id="behandlinger" className="text-xl font-bold">Behandlinger og officielle betegnelser</h2>
         <ul className="mt-3 space-y-4" data-testid="mapping">
           {DATA.groups.map((g) => (
             <li key={g.slug}>
               <span className="font-bold">{g.label}</span>
-              <span className="mt-0.5 block text-sm text-muted">{g.official.title} <span className="whitespace-nowrap">(ark »{g.official.sheet}«)</span></span>
+              <span className="mt-1 block text-sm text-muted">{g.official.title} (ark <KeepTogether text={`»${g.official.sheet}«`} />)</span>
             </li>
           ))}
         </ul>
@@ -136,41 +147,41 @@ export default function Method() {
           {manifest.unmappedLabels.length === 0
             ? "Alle behandlingsgrupper i Excel-filen er med på listen ovenfor."
             : `Grupper i Excel-filen, som ikke er med på listen: ${manifest.unmappedLabels.map((u) => `${u.sheet}: ${u.label}`).join(", ")}.`}{" "}
-          Operationskapitel KN er »Operationer på bevægeapparatet« i{" "}
+          Operationskapitel KN er <span className="whitespace-nowrap">»Operationer på bevægeapparatet«</span> i{" "}
           <a href={LINKS.sksOperationClassification} rel="noopener noreferrer">Sundhedsdatastyrelsens klassifikation af operationer</a>.
         </p>
       </section>
 
-      <section aria-labelledby="mangler" className="mt-10 space-y-3">
+      <section aria-labelledby="mangler" className="mt-12 space-y-3">
         <h2 id="mangler" className="text-xl font-bold">Hvad værktøjet ikke viser endnu</h2>
         <p>
           <strong>Ventetid på det enkelte sygehus.</strong> Sundhedsdatastyrelsen viser forventede ventetider i uger på{" "}
           <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer">Mit Sygehusvalg</a>, men der findes ingen
-          dokumenteret datafil eller API. Vi henter ikke tal gennem sidens interne funktioner.
+          dokumenteret datafil eller anden åben dataadgang. Vi henter ikke tal gennem sidens interne funktioner.
         </p>
         <p>
           <strong>Praktiserende speciallæger.</strong> Klinikkerne oplyser ventetid på{" "}
           <a href={LINKS.findBehandler} rel="noopener noreferrer">sundhed.dk</a>. Der findes ingen åben
-          datafil, og sundhed.dk&apos;s robots.txt udelukker automatisk adgang til de data. Tallene vises først her, hvis der
+          datafil, og sundhed.dk tillader ikke, at de data hentes automatisk. Tallene vises først her, hvis der
           kommer en åben datafil eller en skriftlig tilladelse.
         </p>
       </section>
 
-      <section aria-labelledby="konstanter" className="mt-10">
+      <section aria-labelledby="konstanter" className="mt-12">
         <h2 id="konstanter" className="text-xl font-bold">Faste værdier, der ikke kommer fra datasættet</h2>
         <ul className="mt-3 space-y-3" data-testid="constants">
           {CONSTANTS.map((c) => (
             <li key={c.label}>
-              <span className="font-bold">{c.label}</span>
+              <span className="font-bold"><KeepTogether text={c.label} /></span>
               <span className="block text-sm text-muted">
-                Kilde: <a href={c.sourceUrl} rel="noopener noreferrer">{c.source}</a>. Kontrolleret {formatDate(c.verifiedOn)}.
+                Kilde: <a href={c.sourceUrl} rel="noopener noreferrer"><KeepTogether text={c.source} /></a>. Kontrolleret <span className="whitespace-nowrap">{formatDate(c.verifiedOn)}</span>.
               </span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="privatliv" className="mt-10 space-y-3">
+      <section aria-labelledby="privatliv" className="mt-12 space-y-3">
         <h2 id="privatliv" className="text-xl font-bold">Privatliv</h2>
         <p>
           Værktøjet spørger kun om behandling og region. På forsiden står valgene i adressen efter #, som browseren ikke

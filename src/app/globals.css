@@ -36,11 +36,16 @@
     background: var(--color-paper);
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
+    /* Tabbing down never leaves the focus ring cut off at the screen edge (v2 r2). */
+    scroll-padding-block: 1.5rem;
   }
   body {
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.5;
+    /* Long Danish compounds ("Sundhedsdatastyrelsen") break only when they would otherwise overflow, as with
+       enlarged text at 320 px (v2 r2). */
+    overflow-wrap: break-word;
   }
   h1,
   h2,
@@ -65,6 +70,11 @@
     outline-offset: 2px;
     border-radius: 2px;
   }
+}
+
+/* A shared link to a choice hides the answer until the tool has read it (inline script in layout.tsx, v2 r2). */
+html[data-pending] [data-pending-hide] {
+  visibility: hidden;
 }
 
 .tabular {
