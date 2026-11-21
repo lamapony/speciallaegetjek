@@ -10,15 +10,19 @@ type Props = {
   highlight?: string;
   regionHref?: (r: WaitRecord) => string;
   label: string;
+  /** Words under the marked region: "din region" where the reader chose it (home), "valgt region" on static pages. */
+  markLabel?: string;
 };
 
 /**
- * The national tick: 2 px ink. On the solid bar (the user's region) it gets a 2 px surface edge on each side so it stays
- * visible; on the light bars a plain line, so the bar does not read as two segments.
+ * The national tick: a 2 px line, 6 px past the bar on both sides. Ink on the light bars; on the solid bar (the user's
+ * region) it turns white where it crosses the fill, so it stays one straight line with the rows above and never reads
+ * as a notch (round 2).
  */
 function Tick({ className = "", style, onSolid = false }: { className?: string; style?: React.CSSProperties; onSolid?: boolean }) {
-  const look = onSolid ? "w-1.5 border-x-2 border-surface bg-clip-padding" : "w-0.5";
-  return <span aria-hidden="true" className={`block bg-ink ${look} ${className}`} style={style} />;
+  // On the solid fill: the same 6 px ink stubs above and below as every other row, white where it crosses the fill.
+  const solid = onSolid ? { background: "linear-gradient(to bottom, var(--color-ink) 6px, var(--color-surface) 6px 18px, var(--color-ink) 18px)" } : undefined;
+  return <span aria-hidden="true" className={`block w-0.5 ${onSolid ? "" : "bg-ink"} ${className}`} style={{ ...solid, ...style }} />;
 }
 
 /**
@@ -65,7 +69,7 @@ export function barWidth(waitDays: number | null, max: number): number {
  * region is solid and marked with a rule. The tick is the national figure. Region names are ordinary links (no prefetch,
  * so choosing on the home tool never sends the choice to the server). Missing figures come last, no bar.
  */
-export function WaitList({ ranked, national, highlight, regionHref, label }: Props) {
+export function WaitList({ ranked, national, highlight, regionHref, label, markLabel = "din region" }: Props) {
   const max = Math.max(1, national.waitDays ?? 0, ...ranked.map((r) => r.record.waitDays ?? 0));
   const tick = national.waitDays !== null ? (national.waitDays / max) * 100 : null;
   return (
@@ -83,12 +87,13 @@ export function WaitList({ ranked, national, highlight, regionHref, label }: Pro
           >
             <div className="flex items-baseline justify-between gap-x-3">
               <p className="min-w-0 text-base">
+                {/* The link's hit area grows to 44 px with padding pulled back by a negative margin, so rows keep their rhythm. */}
                 {regionHref ? (
-                  <Link prefetch={false} href={regionHref(r)}>{r.regionName}</Link>
+                  <Link prefetch={false} href={regionHref(r)} className="-my-2.5 inline-block py-2.5">{r.regionName}</Link>
                 ) : (
                   <span className="font-bold">{r.regionName}</span>
                 )}
-                {mine && <span className="block text-sm text-muted">din region</span>}
+                {mine && <span className="block text-sm text-muted">{markLabel}</span>}
               </p>
               <p className="tabular shrink-0 text-lg font-bold">
                 {r.waitDays !== null ? (
@@ -102,14 +107,21 @@ export function WaitList({ ranked, national, highlight, regionHref, label }: Pro
               {r.waitDays !== null && (
                 <div className={`bar-fill h-3 rounded-[2px] ${mine ? "bg-spruce" : "bg-spruce-bar"}`} style={{ width: `${width}%` }} />
               )}
-              {tick !== null && <Tick onSolid={mine} className="absolute -top-1.5 h-6" style={{ left: `calc(${tick}% - ${mine ? 3 : 1}px)` }} />}
+              {tick !== null &&
+                (mine && tick < width ? (
+                  // Inside the solid fill: one straight line with the other rows, white where it crosses the fill.
+                  <Tick onSolid className="absolute -top-1.5 h-6" style={{ left: `calc(${tick}% - 1px)` }} />
+                ) : (
+                  <Tick className="absolute -top-1.5 h-6" style={{ left: `calc(${tick}% - 1px)` }} />
+                ))}
             </div>
             <p className="mt-1 flex flex-wrap items-center justify-between gap-x-3 text-sm text-muted">
               <span className="flex flex-wrap items-center gap-x-2">
                 <span data-testid="row-date">Oplyst {formatDateShort(r.published)}</span>
                 <StaleFlag periodEnd={r.periodEnd} />
               </span>
-              <a href={r.url} target="_blank" rel="noopener noreferrer" data-testid="row-link" className="-my-3 inline-block py-3">
+              {/* Muted ink, still underlined: spruce in the list means "region link" only (round 2). */}
+              <a href={r.url} target="_blank" rel="noopener noreferrer" data-testid="row-link" className="-my-3 inline-block py-3 text-muted">
                 <span className="sr-only">Kilde: </span>Sundhedsdatabanken
               </a>
             </p>

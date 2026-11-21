@@ -49,14 +49,18 @@ export default async function RegionPage({ params }: Params) {
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
         <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label, href: groupPath(g), phoneLabel: "Alle regioner for denne behandling" }, { label: r.name }]} />
         <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower} i {r.name}</h1>
-        <p className="mt-3 text-lg text-muted">Tal fra Sundhedsdatastyrelsen for {DATA.source.period.latestLabel}, efter bopælsregion.</p>
+        <p className="mt-3 text-lg text-muted">Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion.</p>
       </div>
       <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
       <div className="lg:order-2">
 
-      {/* One block: the latest figure, then its history, with one source line (round 1: three identical source lines were noise). */}
+      {/* One block: the latest figure, all regions, then the history, with one source line (round 1 and 2: repeated source lines were noise). */}
       <section aria-labelledby="seneste" className="rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="region-latest">
-        <h2 id="seneste" className="text-base font-normal text-muted">{r.name}, {mine.record.periodLabel}</h2>
+        <h2 id="seneste" className="text-base font-normal text-muted">
+          {/* Phones: the region is in the H1 right above, so only the quarter shows (screen readers hear both). */}
+          <span className="sr-only sm:not-sr-only">{r.name}, </span>
+          {mine.record.periodLabel}
+        </h2>
         <div className="mt-1" data-testid="my-region" data-record-id={mine.record.id}>
           <p className="tabular text-3xl font-bold">
             {mine.record.waitDays !== null ? <span data-figure="wait">{formatDays(mine.record.waitDays)}</span> : "Ikke offentliggjort"}
@@ -69,47 +73,52 @@ export default async function RegionPage({ params }: Params) {
         </div>
         <TickLegend national={national} plain />
 
-        <div className="mt-8" data-testid="history">
+        {/* Round 2: how the region compares comes before how it has changed; one block, one source line. */}
+        <div className="mt-8" data-testid="result">
+          <h3 id="alle" className="text-base font-bold">Alle regioner, kortest først</h3>
+          <TickLegend national={national} short />
+          <WaitList ranked={ranked} national={national} highlight={r.slug} markLabel="valgt region" regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
+        </div>
+
+        <div className="mt-10" data-testid="history">
           <h3 id="udvikling" className="text-base font-bold">Udvikling, seneste {hist.length} kvartaler</h3>
           {/* The newest row decides: older rows are history by design, but the whole table is old once the newest is. */}
           <StaleFlag periodEnd={hist[0].periodEnd} className="mt-2 inline-block" />
-          <table className="tabular mt-2 w-full text-left text-base">
+          {/* From 40rem the table fits its columns and the caution note wraps to the table's width (it does not widen it), so the block has one right edge. */}
+          <div className="sm:w-fit">
+          <table className="tabular mt-2 w-full text-left text-base sm:w-auto">
             <caption className="sr-only">Gennemsnitlig ventetid i dage for {r.name} og hele landet, pr. kvartal</caption>
             <thead>
               <tr className="border-b border-line text-sm text-muted">
-                <th scope="col" className="py-2 pr-3 align-bottom font-normal sm:w-36">Kvartal</th>
-                <th scope="col" className="py-2 pr-3 text-right align-bottom font-normal sm:w-44">
+                <th scope="col" className="py-2 pr-3 align-bottom font-normal sm:pr-8">Kvartal</th>
+                <th scope="col" className="py-2 pr-3 text-right align-bottom font-normal sm:pr-8">
                   <span className="hidden sm:inline">Bosat i </span>{r.name.replace("Region ", "")}
                 </th>
-                <th scope="col" className="py-2 text-right align-bottom font-normal sm:w-36">Hele landet</th>
-                {/* Filler from 40rem up, so the numbers stay next to their quarter while the row lines run the full width. */}
-                <td aria-hidden="true" className="hidden sm:table-cell" />
+                <th scope="col" className="py-2 text-right align-bottom font-normal">Hele landet</th>
               </tr>
             </thead>
             <tbody>
               {hist.map((h, i) => (
                 <tr key={h.id} className="border-b border-line/60" data-testid="history-row" data-record-id={h.id}>
-                  <th scope="row" className="whitespace-nowrap py-2 pr-3 font-normal">{h.periodLabel.replace("kvartal", "kvt.")}</th>
-                  <td className="py-2 pr-3 text-right font-bold">{h.waitDays !== null ? <span data-figure="wait">{formatDays(h.waitDays)}</span> : <span className="font-normal text-muted">Ikke offentliggjort</span>}</td>
+                  <th scope="row" className="whitespace-nowrap py-2 pr-3 font-normal sm:pr-8">
+                    {/* Written out as everywhere else from 40rem; phones get the abbreviation, expanded for screen readers. */}
+                    <abbr title={h.periodLabel} className="no-underline sm:hidden">{h.periodLabel.replace("kvartal", "kvt.")}</abbr>
+                    <span className="hidden sm:inline">{h.periodLabel}</span>
+                  </th>
+                  <td className="py-2 pr-3 text-right font-bold sm:pr-8">{h.waitDays !== null ? <span data-figure="wait">{formatDays(h.waitDays)}</span> : <span className="font-normal text-muted">Ikke offentliggjort</span>}</td>
                   <td className="py-2 text-right">{natHist[i].waitDays !== null ? <span data-figure="wait">{formatDays(natHist[i].waitDays)}</span> : <span className="text-muted">Ikke offentliggjort</span>}</td>
-                  <td aria-hidden="true" className="hidden sm:table-cell" />
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="mt-3 max-w-[58ch] text-sm text-muted">
+          <p className="mt-3 max-w-[58ch] text-sm text-muted sm:w-0 sm:min-w-full">
             Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved sammenligning over tid, fordi registreringen stadig ensrettes.
           </p>
+          </div>
           <SourceLine source={DATA.source} />
         </div>
       </section>
 
-      <section aria-labelledby="alle" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="result">
-        <h2 id="alle" className="text-xl font-bold">Alle regioner, kortest først</h2>
-        <TickLegend national={national} short />
-        <WaitList ranked={ranked} national={national} highlight={r.slug} regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
-        <SourceLine source={DATA.source} />
-      </section>
 
       <p className="mt-6 text-sm text-muted">
         Regionen er patientens bopælsregion, ikke sygehusets. Vil du se den forventede ventetid på et bestemt sygehus,

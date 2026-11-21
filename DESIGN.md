@@ -38,9 +38,31 @@ The wordmark echoes it: three bars of different length.
   {kvartal}"), then the 2.25rem figure, then one sentence. Treatment pages lead with the national figure.
 - Breadcrumb "Forside / {behandling} / {region}" above the H1 on inner pages (1rem, 44 px targets); below 40rem only the
   parent link shows.
-- National tick: 2 px ink, 6 px past the bar on both sides; on the solid (own region) bar it gets a 2 px white edge.
+- National tick: 2 px ink, 6 px past the bar on both sides (round 2: white where it crosses the solid bar, see below).
 - Row meta on one line: "Oplyst {dato}" and a "Sundhedsdatabanken" link.
 - Source lines end with the planned next release while it is still ahead (hidden in the browser once it has passed).
+
+## Round 2 additions
+
+- One name for the list on every screen: "Alle regioner, kortest først" (bold 1rem). One national sentence: "gennemsnitlig
+  ventetid for patienter i hele landet, N forløb."
+- Row source links ("Sundhedsdatabanken") are muted ink, still underlined (6.6:1), so spruce in a list means "region
+  link" only. Region links get a 44 px hit area with padding pulled back by a negative margin.
+- With a region chosen, the "Hele landet: N dage (N forløb)" line sits right under the answer sentence (home and region
+  page). The tick legend under the list heading is always "Stregen på hver linje er hele landet."
+- National tick: one straight 2 px line through every row, 6 px past the bar. Where it crosses the solid fill it turns
+  white; the ink stubs above and below stay, so it never reads as a notch or a split bar.
+- Region page is one panel: context line, figure, sentence, national line, all regions, history (table fits its columns,
+  caution note wraps to the table's width), one source line. Static pages mark the region as "valgt region"; only the
+  home tool, where the reader picked it, says "din region".
+- Treatment page: the spread sentence (shortest, longest, median) follows the list in plain weight, right before its
+  "Egne beregninger" source line, so the national figure stays the one number to read first.
+- Inner-page leads say "Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion."; the quarter lives in the context
+  line and the source line. Home on phones: lead "Vælg behandling og region." and tighter head spacing, so with a region
+  chosen the national line is above the fold at 375 × 812.
+- From 48rem to 64rem the rail's two lists sit side by side; `/metode` contents and the 404 list use CSS columns (read
+  top to bottom). `/metode` shows "På denne side" under the lead below 64rem.
+- Practising specialists block sits on the paper under a hairline (no white card: it holds no figures).
 
 ## Logo
 

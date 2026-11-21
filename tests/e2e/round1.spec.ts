@@ -7,7 +7,7 @@ test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("home still answers (national default) and offers every treatment page", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByTestId("my-region")).toContainText("gennemsnitlig ventetid i hele landet");
+    await expect(page.getByTestId("my-region")).toContainText("gennemsnitlig ventetid for patienter i hele landet");
     const links = page.getByTestId("noscript-links").getByRole("link");
     await expect(links).toHaveCount(groups.length);
     await links.first().click();

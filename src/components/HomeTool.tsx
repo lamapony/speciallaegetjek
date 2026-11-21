@@ -94,7 +94,7 @@ export function HomeTool() {
         </noscript>
       </div>
 
-      <section aria-labelledby="svar" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6 lg:mt-0" data-testid="result">
+      <section aria-labelledby="svar" className="mt-6 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:mt-8 sm:p-6 lg:mt-0" data-testid="result">
         <h2 id="svar" className="text-base font-normal text-muted">
           {/* Phones: the treatment is in the select right above, so only the quarter shows (screen readers hear both). */}
           <span className="sr-only sm:not-sr-only">{group.label}, </span>
@@ -105,13 +105,15 @@ export function HomeTool() {
             {answer.waitDays !== null ? <span data-figure="wait">{formatDays(answer.waitDays)}</span> : "Ikke offentliggjort"}
           </p>
           <p className="mt-1 text-base">
-            {mine ? `gennemsnitlig ventetid for patienter bosat i ${mine.regionName}` : "gennemsnitlig ventetid i hele landet"}
+            {mine ? `gennemsnitlig ventetid for patienter bosat i ${mine.regionName}` : "gennemsnitlig ventetid for patienter i hele landet"}
             {answer.courses !== null && <>, <span data-figure="courses">{formatNumber(answer.courses)}</span> forløb</>}.
           </p>
           <StaleFlag periodEnd={answer.periodEnd} className="mt-2 inline-block" />
         </div>
-        <h3 className="mt-6 text-base font-bold">Efter bopælsregion, kortest først</h3>
-        <TickLegend national={national} short={!mine} />
+        {/* With a region chosen, the national comparison sits with the answer, as on the region page (round 2). */}
+        {mine && <TickLegend national={national} plain />}
+        <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
+        <TickLegend national={national} short />
         <WaitList
           ranked={ranked}
           national={national}
@@ -122,7 +124,7 @@ export function HomeTool() {
         <ul className="mt-5 flex flex-col text-base">
           <li>
             <Link prefetch={false} href={`/speciale/${group.slug}`} className="inline-flex min-h-11 items-center">
-              Alle regioner for {lower}
+              Ventetid på {lower}, alle regioner
             </Link>
           </li>
           {state.region !== "hele-landet" && (

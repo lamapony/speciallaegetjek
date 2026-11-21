@@ -31,7 +31,7 @@ test("30 random records: rendered figure, date and link equal the committed reco
     await page.goto(`/speciale/${rec.group}/${rec.region}`);
     const row = page.locator(`[data-testid="history-row"][data-record-id="${rec.id}"]`);
     await expect(row, rec.id).toBeVisible();
-    await expect(row.locator("th")).toHaveText(rec.periodLabel.replace("kvartal", "kvt."));
+    await expect(row.locator("th")).toContainText(rec.periodLabel);
     const cell = row.locator("td").first();
     await expect(cell).toHaveText(rec.waitDays === null ? "Ikke offentliggjort" : daDays(rec.waitDays));
     const block = page.getByTestId("history");

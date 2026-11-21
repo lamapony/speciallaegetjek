@@ -40,7 +40,8 @@ export default async function GroupPage({ params }: Params) {
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
         <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label }]} />
         <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower}</h1>
-        <p className="mt-3 text-lg text-muted">Tal fra Sundhedsdatastyrelsen for {period}, efter bopælsregion.</p>
+        {/* The quarter belongs to the context line above the figure; the lead does not print it a third time (round 2). */}
+        <p className="mt-3 text-lg text-muted">Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion.</p>
       </div>
       <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
         <div className="lg:order-2">
@@ -51,23 +52,24 @@ export default async function GroupPage({ params }: Params) {
                 {national.waitDays !== null ? <span data-figure="wait">{formatDays(national.waitDays)}</span> : "Ikke offentliggjort"}
               </p>
               <p className="mt-1 text-base">
-                gennemsnitlig ventetid for alle patienter
+                gennemsnitlig ventetid for patienter i hele landet
                 {national.courses !== null && <>, <span data-figure="courses">{formatNumber(national.courses)}</span> forløb</>}.
               </p>
               <StaleFlag periodEnd={national.periodEnd} className="mt-2 inline-block" />
             </div>
-            <h3 className="mt-6 text-base font-bold">Forskellen mellem regionerne</h3>
-            {s.shortest && s.longest ? (
-              <p className="mt-1 max-w-[58ch] text-base" data-testid="spread">
-                Fra <strong className="tabular" data-figure="wait">{formatDays(s.shortest.waitDays)}</strong> i {s.shortest.regionName} til{" "}
-                <strong className="tabular" data-figure="wait">{formatDays(s.longest.waitDays)}</strong> i {s.longest.regionName}. Den midterste af
-                de {s.n} regioner ligger på <strong className="tabular" data-figure="median">{formatDays(s.median)}</strong> (medianen).
-              </p>
-            ) : (
-              <p className="mt-1 max-w-[58ch] text-base" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>
-            )}
+            <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
             <TickLegend national={national} short />
             <WaitList ranked={ranked} national={national} regionHref={(r) => regionPath(g, { slug: r.region })} label={`Ventetid på ${lower}, efter bopælsregion, kortest først`} />
+            {/* The spread summarises the list it follows, in plain text: the big figure above stays the one number to read (round 2). */}
+            {s.shortest && s.longest ? (
+              <p className="mt-6 max-w-[58ch] text-base" data-testid="spread">
+                Fra <span className="tabular" data-figure="wait">{formatDays(s.shortest.waitDays)}</span> i {s.shortest.regionName} til{" "}
+                <span className="tabular" data-figure="wait">{formatDays(s.longest.waitDays)}</span> i {s.longest.regionName}. Den midterste af
+                de {s.n} regioner ligger på <span className="tabular" data-figure="median">{formatDays(s.median)}</span> (medianen).
+              </p>
+            ) : (
+              <p className="mt-6 max-w-[58ch] text-base" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>
+            )}
             <SourceLine source={DATA.source} derived />
           </section>
           <p className="mt-6 max-w-[58ch] text-base text-muted">

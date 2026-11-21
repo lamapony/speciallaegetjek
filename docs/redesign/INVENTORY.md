@@ -134,3 +134,29 @@ state above is still present. What moved or changed shape (nothing was removed):
 | Source lines | Add "Næste udgivelse er planlagt til {dato}." while that date is ahead (constant in `constants.ts`) |
 | No JavaScript | Home shows a list of all treatment pages under the selects (`<noscript>`) |
 | Titles | "Ventetid på {term} i {region}" / "... i alle regioner" |
+
+### Round 2 (21.11.2026)
+
+Re-checked at the end of the round against the built pages in `out/`. Every route, control, figure, date, source-line
+target and state above is still present. Counted `data-figure` attributes per page are unchanged from round 1: home default 7,
+`/speciale/kunstig-hofte` 10, `/speciale/kunstig-hofte/syddanmark` 25. There are still 5 list rows on every list page, each with
+"Oplyst {dato}" and its Sundhedsdatabanken link, and still 8 history rows. What moved or changed shape (nothing was removed):
+
+| Item | Round 2 |
+|---|---|
+| List heading | "Alle regioner, kortest først" on home (was "Efter bopælsregion, kortest først"), treatment page (new, above the bars) and region page (was an H2 at 1.375rem, now bold 1rem) |
+| Home national figure + courses with a region chosen | Moved from the list legend to a line right under the answer sentence; the legend is always "Stregen på hver linje er hele landet." |
+| National sentence | "gennemsnitlig ventetid for patienter i hele landet" on home and the treatment page (was "i hele landet" / "for alle patienter") |
+| Row link "Sundhedsdatabanken" | Same target and text, muted ink instead of spruce |
+| Region-name links in rows | Same targets, 44 px hit area |
+| Marked row label | "din region" on home; "valgt region" on region pages |
+| Treatment page spread sentence | Same text and figures (`data-figure` kept), now after the list in plain weight, right before its "Egne beregninger" source line; the "Forskellen mellem regionerne" subheading is gone (the list heading covers it) |
+| Region page | One block: figure, national line, all regions, history, **one** source line. The list's own source line was a word-for-word duplicate of the block's, so it was merged. The `result` and `history` test ids are kept on the inner parts |
+| History table | Quarter written out from 40rem (`<abbr>` on phones); the table fits its columns, and the caution note wraps to the table's width |
+| Inner-page leads | "Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion." The quarter is still in the context line above the figure and in the source line |
+| Home lead | Phones: "Vælg behandling og region." (the quarter sentence is in the DOM and shows from 40rem; the quarter is also in the context line) |
+| Home link to the treatment page | "Ventetid på {behandling}, alle regioner" (was "Alle regioner for {behandling}"), same target |
+| Practising-specialists block | Same content, on the paper under a hairline instead of a white card |
+| Rail | Headings muted; from 48rem to 64rem the two lists sit side by side |
+| `/metode` | "På denne side" section links also under the lead below 64rem |
+| 404 | Treatment list introduced by a plain sentence, two columns from 48rem; same links |

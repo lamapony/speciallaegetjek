@@ -95,3 +95,76 @@ No page reached 8.5. The round stopped at the 4-iteration limit, and the score w
 5. "2. kvt. 2026" in the history table against "2. kvartal 2026" elsewhere. Write it out from 40rem up, and use `<abbr>` on phones.
 
 Also: check the 58ch measure against the 80-character guideline, and decide on dark mode (still deferred).
+
+## Round 2 (21.11.2026, base `orch/sl-redesign-r1`)
+
+Focus: the core flow (home in both states, treatment page, region page). Same reference (NHS My Planned Care), one
+critic subagent through the whole round. Screenshots: `.orchestra/shots/r2/{before,it1,it2,it3,after}/` (not committed).
+
+### Overall score per page
+
+| Page | before | it. 1 | it. 2 | it. 3 | it. 4 (final) |
+|---|---|---|---|---|---|
+| Home (default) | 8.1 | 8.4 | 8.4 | 8.6 | **8.6** |
+| Home (region chosen) | 8.1 | 8.4 | 8.5 | 8.7 | **8.7** |
+| Treatment page (`/speciale/somatik`) | 8.0 | 8.3 | 8.4 | 8.5 | **8.5** |
+| Region page (`/speciale/somatik/nordjylland`) | 8.0 | 8.1 | 8.4 | 8.6 | **8.6** |
+| `/metode` | 8.0 | 8.0 | 8.0 | 8.3 | **8.4** |
+| 404 | 7.8 | 7.8 | 7.8 | 7.8 | **8.1** |
+| **Mean** | **8.00** | **8.20** | **8.25** | **8.42** | **8.48** |
+
+Core flow (first four rows): mean 8.05 before, **8.60** after. Every core-flow page is at or above 8.5.
+
+Final sub-scores (hierarchy / type / spacing / colour / mobile / trust):
+
+| Page | Hierarchy | Type | Spacing | Colour | Mobile | Trust |
+|---|---|---|---|---|---|---|
+| Home | 8.5 | 8.5 | 8.5 | 8.5 | 9 | 8.5 |
+| Home (region) | 9 | 8.5 | 8.5 | 8.5 | 9 | 9 |
+| Treatment | 8.5 | 8 | 8.5 | 8.5 | 8.5 | 8.5 |
+| Region | 8.5 | 8.5 | 8.5 | 8.5 | 8.5 | 9 |
+| Metode | 8.5 | 8 | 8 | 8 | 8.5 | 9 |
+| 404 | 8 | 8 | 8 | 8 | 8.5 | 8 |
+
+### Top issues found and what happened
+
+| # | Issue (critic) | Fix | Iteration |
+|---|---|---|---|
+| 1 | Each row repeated a spruce "Sundhedsdatabanken" link that looked like the region link: 10 identical links per list | Row link in muted ink, still underlined; spruce means "region link" only. Region links get a 44 px hit area | 1 |
+| 2 | Home with a region: the national comparison was tucked into the list legend | "Hele landet: N dage (N forløb)" right under the answer sentence, as on the region page | 1 |
+| 3 | Treatment page put the mean (figure) and the median (spread) side by side, both bold | Spread sentence after the list, plain weight, before its "Egne beregninger" source line | 1 |
+| 4 | Region pages said "din region" on a static page | "valgt region" on static pages; home keeps "din region" | 1 |
+| 5 | Same list and figure named three ways | "Alle regioner, kortest først" everywhere; one national sentence (carried item 4) | 1 |
+| 6 | 15 stacked links at the bottom of inner pages (carried item 1) | From 48rem the rail's two lists sit side by side | 1, 2 |
+| 7 | Practising-specialists block looked like a second result (carried item 3) | On the paper under a hairline | 1 |
+| 8 | "kvt." against "kvartal" (carried item 5) | Written out from 40rem, `<abbr>` on phones | 1 |
+| 9 | Region page: two panels, comparison behind an 8-row table, duplicate source line | One block: figure, national line, all regions, history, one source line | 2 |
+| 10 | History table lines ran past its columns; gap between quarter and figures | Table fits its columns; quarter column content + 32 px; caution note wraps to the table width | 2, 3 |
+| 11 | Solid bar looked notched by the tick (it. 2 regression: white tick lost its ink stubs) | One straight 2 px line through every row, white only where it crosses the solid fill | 2, 3 |
+| 12 | Home at 375 × 812: only the figure above the fold | Tighter phone head, phone lead "Vælg behandling og region."; with a region the national line ends at 678 px | 3 |
+| 13 | The quarter printed three times before the figure on inner pages | Leads say "Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion." | 3 |
+| 14 | `/metode` had no section links below 64rem (carried item 2) | "På denne side" under the lead, CSS columns from 48rem (top to bottom) | 2, 4 |
+| 15 | 404: bold heading over 10 identical links | Plain sentence, two columns from 48rem | 4 |
+
+### Checks at the end of the round
+
+- Lint, typecheck: clean. Unit tests: 61 passed. E2E: 43 passed (was 38; new `round2.spec.ts` pins the region-page order,
+  "valgt region", the home national line, muted 44 px row links, spread after the list, `/metode` phone contents).
+  Build: 63 static HTML pages (unchanged).
+- Lighthouse (default build, local `serve-out`): performance 0.98–0.99, accessibility 1, best practices 1 on `/`,
+  `/speciale/kunstig-hofte`, `/speciale/kunstig-hofte/syddanmark` and `/metode`. SEO 0.66 only because of the
+  deliberate preview `noindex` (`docs/DECISIONS.md` #7), as in round 1.
+- `npx impeccable detect` against the served pages: `/`, the treatment and region pages are clean; `/metode` keeps the
+  one round 1 note (about 86 characters on 2 lines, from the 58ch measure with Atkinson's wide zero).
+- No horizontal overflow at 375, 768 or 1440 on any page.
+- Inventory: nothing dropped, figure counts per page unchanged (see `INVENTORY.md`, "Round 2").
+
+### Carried to round 3
+
+1. Row date only when it differs from the source line date (old rows keep date and "Ældre tal"; link stays on every
+   row). Changes an inventory item, so it needs Dima's decision first.
+2. Long inner-page H1 on phones for the somatik group (four lines at 375). Find one shorter title pattern for all inner
+   pages that keeps the full group label; keep the SEO wording in `<title>`.
+3. A short think-aloud test with five readers aged 40+ on their own phones: is the tick understood, is "gennemsnitlig"
+   read as "my expected wait", does anyone tap the row source links.
+4. Still open from round 1: the 58ch measure on `/metode` against the 80-character guideline; dark mode (deferred).

@@ -52,7 +52,7 @@ export function RightsBox() {
 /** Practising specialists: no allowed open source, so no figures and no promise of a date. Explained, with links to the official lookups. */
 export function SpecialistsLater() {
   return (
-    <section aria-labelledby="speciallaeger" className="mt-12 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="specialists-later">
+    <section aria-labelledby="speciallaeger" className="mt-12 border-t border-line pt-8" data-testid="specialists-later">
       <div className="max-w-[58ch]">
       <h2 id="speciallaeger" className="text-xl font-bold">Ventetid hos praktiserende speciallæger</h2>
       <p className="mt-3">
