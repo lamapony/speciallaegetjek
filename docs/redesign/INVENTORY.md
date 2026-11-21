@@ -221,3 +221,34 @@ was removed):
 | Treatment / region side column | From 64rem: the hospital-choice block first, then the lists (region pages: "Andre behandlinger i {region}" before "Regioner"); no longer sticky (it is taller than a laptop screen). Below 64rem the hospital-choice block sits in the main column after the result, the lists at the end as before |
 | Home selects | Side by side above the result from 48rem at every wider width (the sticky control rail at 64rem is gone; the selects sit right above the answer they change) |
 | Rail "Andre behandlinger" on region pages | Heading "Andre behandlinger i {region}"; the 9 links go to the same region on the other treatment (`/speciale/{x}/{region}`) instead of the treatment page (T6). The treatment page stays one tap away in the breadcrumb and the list. Treatment pages unchanged |
+
+### Redesign v2 round 2 (21.11.2026, branch `orch/sl-v2-r2`)
+
+Re-checked against the built pages in `out/` at 320, 375, 768 and 1440, and with 200 % browser text at 320 and 375.
+Every route, control, figure, date, source-line target and state above is still present. Counted per page:
+`data-figure` home default 7, `/speciale/kunstig-hofte` 10, `/speciale/kunstig-hofte/syddanmark` 25 (unchanged);
+source lines 1 / 1 / 2 (unchanged); 5 list rows on every list page, each with its Sundhedsdatabanken link; 8 history
+rows; 63 HTML pages. What moved, changed shape or was added (nothing was removed):
+
+| Item | v2 round 2 |
+|---|---|
+| "Din region" hint | Same meaning, now on the label's line: "hvor du bor, fremhæves i listen" (still `aria-describedby`); saves a line of the first phone screen |
+| Home selects | `disabled` in the static HTML until the script has started, so a choice can never disagree with the figure below it; the no-JS note now follows the answer and says the figure shown is the default, also for a shared link |
+| Shared link to a choice | The answer panel stays hidden until the tool has read the link (inline head script, gives up after 3 s), so the default figure never flashes first |
+| In-page anchors on home | `#speciallaeger` and the skip link's `#indhold` keep the reader's choices (they reset the tool before) |
+| Bad or upper-case hash | Falls back field by field as before; slugs are matched in lower case and the address bar is rewritten to what the page shows |
+| Live region | Only the figure and its sentence; the "Ældre tal" flag moved just outside it (still in the same block, same place on screen) |
+| "Ældre tal" flag | Same text and places; plain text with "Ældre tal:" in bold, no box. Static HTML judges it against the fetch date, the browser against today |
+| Next release line | Same "Næste udgivelse er planlagt til {dato}"; stays through the planned day in Danish time; **new** overdue state: "En nyere udgivelse var planlagt til {dato}. Se udgivelseskalenderen." |
+| "Ikke offentliggjort" in the answer slot | Same words, muted 1.375rem in the 2.25rem slot (no layout change), and a sentence that says no mean was published |
+| Region page: "Andre behandlinger i {region}" (new link) | Below 64rem, under the result panel: jumps to the side column's region-keeping treatment list (T6) |
+| Region page: own row in the list | Plain text with `aria-current="page"` instead of a link to the same page |
+| Region and treatment page note | Group gloss added when `showNote` (e.g. "Alle somatiske behandlingsforløb på sygehus, ikke psykiatri."); region note now body size like the treatment note |
+| History table | Spans its panel at every width; caution note keeps the 50ch measure |
+| Row source links | Same text and target; accessible name "Kilde: Sundhedsdatabanken, tal for {region}"; focus ring on the words |
+| Header "Metode og kilder" | Below 22.5rem the visible label is "Metode"; the accessible name stays "Metode og kilder" |
+| Footer | Paper background (was white); the `/metode` link is a 44 px target with `aria-current` on `/metode` |
+| `/metode` | Breadcrumb added; contents list moved to a 20rem side column on the right (was 22rem on the left), still first in the DOM; contents label "Faste værdier, der ikke kommer fra datasættet" matches its heading; edition name in »…«; "robots.txt" and "API" said in plain Danish |
+| 404 | Own title "Siden findes ikke", no canonical, `noindex, follow` |
+| Metadata | `og:site_name`, `og:locale`, `og:type` on every page; `/metode` has its own share card; no canonical inherited from the layout; region descriptions about 150 characters |
+| Bar transition | Removed (it animated `width`); bars change with the figure, instantly |

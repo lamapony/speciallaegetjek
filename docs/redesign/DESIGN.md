@@ -45,7 +45,10 @@ Hvad betyder tallet? ...
   spanning both rows). On treatment and region pages it continues with the navigation (on region pages the other
   treatments first, keeping the region) and is not sticky, because it is taller than a laptop screen.
 - **Below 64rem** the next step comes straight after the result (on region pages before the history), then the
-  explanations, then the navigation lists (two columns from 48rem).
+  explanations, then the navigation lists (two columns from 48rem). On region pages one link under the result panel,
+  "Andre behandlinger i {region}", jumps to the region-keeping treatment list at the end (T6, v2 r2).
+- **`/metode`** follows the same grid: 44rem reading column on the left, its contents list as the 20rem side column on
+  the right (sticky), first in the DOM; below 64rem the contents list sits under the lead (v2 r2).
 - **Region page:** two figure blocks, each closing with its own source line: (1) figure, national line and all
   regions; (2) the history table with its caution note. The bopælsregion qualifier sits between them.
 - **Not chosen, and why:** a full-width band with the answer left and the list right (variant B) showed all five
@@ -72,25 +75,42 @@ Type: one family, **Atkinson Hyperlegible Next**, weights 400 and 700, self-host
 figure only. Line height 1.5 body, 1.2 headings. Tabular figures for every number. Sentence case, no all-caps.
 Running text max `50ch`; heads and footer small print `58ch`; headings `text-wrap: balance`.
 
-Spacing: 4 px base (`4 8 12 16 24 32 48 64`). Sections 48 px apart. Tap targets at least 44 px, selects 48 px.
+Spacing: 4 px base (`4 8 12 16 24 32 48 64`). Sections 48 px apart, on every page including `/metode` (v2 r2). Tap targets at least 44 px, selects 48 px.
 Gutters 12 px below 22.5rem, 16 px above, 24 px from 40rem.
 
 Shape: radius 6 px on inputs and the result panel, 2 px on bars. **No shadows.** Hierarchy comes from space, size and
-one hairline.
+one hairline. The footer sits on paper with a hairline above; white `surface` is for panels and inputs only.
+
+Motion: none. The bars used to animate `width`; they now change with the figure, instantly (v2 r2, `baseline-ui`,
+`fixing-motion-performance`). Add motion only for a reader task, and then only `transform` or `opacity`.
+
+Headings, four roles only: H1 (1.75rem bold); section heading (1.375rem bold: explanations and the next-step block,
+also when it opens the side column); list heading (1rem bold ink: "Alle regioner, kortest først", "Udvikling ...");
+navigation heading (1rem bold muted: "Regioner", "Andre behandlinger", "På denne side"). The context line above a figure
+is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence, not a heading role.
 
 ## Components
 
 - **Context line:** muted 1rem above the big figure: "{behandling}, {kvartal}" / "Hele landet, {kvartal}" /
   "{Region}, {kvartal}". Phones drop the part already in the select or H1 right above (screen readers hear it all).
-- **Answer figure:** 2.25rem bold, the largest text on every page; under it one sentence at body size in ink that
-  says what the number is ("gennemsnitlig ventetid for patienter bosat i ..., N forløb"). Only this node is
-  `aria-live`.
+- **Answer figure** (`AnswerFigure.tsx`): 2.25rem bold, the largest text on every page; under it one sentence at body
+  size in ink that says what the number is ("gennemsnitlig ventetid for patienter bosat i ..., N forløb"). Only the
+  figure and its sentence are `aria-live` (polite from the first render); the "Ældre tal" flag sits just outside. When
+  no figure was published the slot keeps its height and says "Ikke offentliggjort" in muted 1.375rem, and the sentence
+  says no mean was published.
 - **National line:** "Hele landet: N dage (N forløb)" right under the answer whenever a region is the answer.
 - **Ranked list ("the queue"):** heading "Alle regioner, kortest først", legend "Stregen på hver linje er hele
   landet.", one bar per region on one shared scale, the chosen region solid spruce with a 4 px spruce rule on the left,
   a 2 px national tick through every row. Region names are spruce links; row source links are muted and underlined.
 - **Row meta:** "Oplyst {dato}" only when it differs from the source line's "Udgivet" date (owner decision,
-  21.11.2026); the "Sundhedsdatabanken" link on every row; "Ældre tal" on its own line under an old row.
+  21.11.2026), or when the row is old: an old row keeps its date next to the flag even when it equals the source line;
+  the "Sundhedsdatabanken" link on every row (accessible name "Kilde: Sundhedsdatabanken, tal for {region}");
+  "Ældre tal" on its own line under an old row. The row date stays short ("11. sep. 2026") so date and link share a
+  line at 320 px.
+- **"Ældre tal" flag:** plain text, "Ældre tal:" in bold, the rest normal, 0.875rem ink. Never boxed. One flag under
+  the big figure covers its national line and spread sentence; every list row and the history table carry their own.
+  The static HTML judges it against the data's fetch date, the browser against today.
+- **Own row on a region page:** the region's name is plain text with `aria-current="page"`, not a link to itself.
 - **Source line:** under every figure block, hairline above, muted 0.875rem: publisher, dataset link, quarter,
   "Udgivet {dato}", planned next release while ahead.
 - **Scope line:** under the H1 on every result page: "Gælder behandling på sygehus, ikke hos praktiserende
@@ -98,7 +118,8 @@ one hairline.
 - **Next step ("Hvis du selv vil vælge sygehus"):** borger.dk (frit sygehusvalg) and Mit Sygehusvalg (expected wait
   per hospital) plus the patient-guidance line, directly after the result on home, treatment and region pages.
 - **Selects:** native `<select>`, label above, hint below; a hint whose text changes reserves two lines, so nothing
-  under the finger moves.
+  under the finger moves. A short fixed hint sits on the label's line, outside the `<label>` (the control's name is
+  the label alone). Disabled until the script has started; hover darkens the border to ink.
 - **Breadcrumb** on inner pages; phones show only the parent link, worded as a way back.
 - **Side column / navigation lists:** the next-step block first (from 64rem), then "Regioner" and "Andre
   behandlinger"; on a region page "Andre behandlinger i {region}" comes first and its links keep the region.
@@ -111,7 +132,12 @@ one hairline.
 - Keep peer values on one scale, in one row shape, with the same type role.
 - Use a table for exact lookup (history), bars only for the one comparison that is faster to see (regions).
 - Keep links in the same tab; no icons or arrows on links.
-- Dates, quarters and quoted terms never split across lines.
+- Dates, quarters, figures with their unit and short quoted terms never split across lines: class `keep`, which is
+  `nowrap` only from `20em` (an em media query, so the reader's own text size lets them wrap rather than scroll the
+  page sideways). Data tables and long words may break as a last resort (`overflow-wrap: anywhere` on the history
+  table and `/metode` cells); at default size they never do.
+- Every page sets its own title; no page inherits a canonical or `og:url` it does not own (the 404 has none).
+- In-page anchors never change tool state: only a hash with `behandling` or `region` does.
 
 ## Do not
 
@@ -166,12 +192,20 @@ Recurring critic complaints, now rules:
 | Dead end | Every result page ends with a next step and navigation, never with the evidence alone | v2 round 1 |
 | Hidden scope | The scope line sits under the H1 on every result page | v2 round 1 |
 | Region dropped | Links from a region page to another treatment keep the region | v2 round 1 |
+| Anchor reset | An in-page link (`#speciallaeger`, skip link) must never reset the reader's choices | v2 round 2 |
+| Boxed flag | Metadata flags ("Ældre tal") are bold-led plain text, never a bordered box | v2 round 2 |
+| Nowrap overflow | Keep-together text uses `keep` (em-gated), never a bare `whitespace-nowrap` on content | v2 round 2 |
+| Inherited canonical | Canonical and `og:url` are set per page; the layout sets neither | v2 round 2 |
+| Self link | The current region or page is text with `aria-current`, not a link to itself | v2 round 2 |
+| Ring on the hit box | Padded hit areas draw their focus ring on the words (`group-focus-visible`), not around the box | v2 round 2 |
 
 ## How to check a change
 
 1. Walk the affected `TASKS.md` tasks on shots at 375, 768 and 1440 (`node scripts/round-shots.mjs <round> <tag>
    <port>`, first viewport in `-fold.png`).
 2. No horizontal overflow, no tap target under 44 px, nothing moves when a select changes (`tests/e2e/round1.spec.ts`).
+   Also at 200 % browser text at 320 px (`Page.setFontSizes` over CDP, `tests/e2e/v2r2.spec.ts`), not a CSS override:
+   em media queries follow only the real setting.
 3. Lighthouse on `/` at 0.9 or higher in every category (SEO is 0.66 on preview hosts because of the deliberate
    `noindex`; measure with `NEXT_PUBLIC_SITE_URL` set).
 4. Lint, typecheck, unit tests, `data:check`, build, e2e.
