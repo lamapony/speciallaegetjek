@@ -31,8 +31,8 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
   );
   const treatments = (
     <div>
-      <h2 className="text-base font-bold text-muted">
-        Andre behandlinger{region && <> <span className="whitespace-nowrap">i {region.name}</span></>}
+      <h2 id="andre-behandlinger" className="text-base font-bold text-muted">
+        Andre behandlinger{region && <> <span className="keep">i {region.name}</span></>}
       </h2>
       <ul className="mt-2">
         {DATA.groups.filter((o) => o.slug !== group.slug).map((o) => (
@@ -47,7 +47,7 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
     <aside className="mt-12 lg:mt-0">
       <RightsBox className="hidden lg:block" headingId="rettigheder-rail" />
       {/* Between 48rem and 64rem the two lists sit side by side, so the page does not end in a long single file of links. */}
-      <nav aria-label="Regioner og andre behandlinger" className="space-y-6 md:grid md:grid-cols-2 md:gap-x-6 md:space-y-0 lg:mt-10 lg:block lg:space-y-6">
+      <nav aria-label="Regioner og andre behandlinger" className="space-y-6 md:grid md:grid-cols-2 md:gap-x-6 md:space-y-0 lg:mt-8 lg:block lg:space-y-6">
         {region ? (
           <>
             {treatments}

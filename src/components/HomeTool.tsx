@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
 import type { Group } from "@/lib/types";
-import { formatDays, formatNumber } from "@/lib/format";
 import { rankRecords } from "@/lib/rank";
 import { groupPath, regionPath } from "@/lib/seo";
-import { parseHash, toHash, type ToolState } from "@/lib/url-state";
+import { isToolHash, parseHash, toHash, type ToolState } from "@/lib/url-state";
+import { AnswerFigure } from "./AnswerFigure";
 import { SourceLine } from "./SourceLine";
 import { StaleFlag } from "./StaleFlag";
 import { TickLegend, WaitList } from "./WaitList";
@@ -17,23 +17,31 @@ const REGIONS = DATA.regions.map((r) => r.slug);
 
 /**
  * Label, native select, then its hint. `reserve` keeps two lines for a hint whose text changes with the choice, so the
- * control below never moves under the finger (tests/e2e/round1.spec.ts measures it for every treatment).
+ * control below never moves under the finger (tests/e2e/round1.spec.ts measures it for every treatment). `inlineHint`
+ * puts a short, fixed hint on the label's line instead (v2 r2: the region hint cost a line of the first phone screen).
+ * `disabled` until the script has started: before that a choice would not change the answer below it.
  */
-function Select({ label, hint, reserve = false, value, onChange, children }: { label: string; hint?: string; reserve?: boolean; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
+function Select({ label, hint, inlineHint, reserve = false, disabled = false, value, onChange, children }: { label: string; hint?: string; inlineHint?: string; reserve?: boolean; disabled?: boolean; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
   const id = useId();
+  const described = hint || inlineHint ? `${id}-hint` : undefined;
   return (
     <div>
-      <label htmlFor={id} className="block text-base font-bold">{label}</label>
+      {/* The inline hint sits beside the label, not inside it, so the control's name stays just the label. */}
+      <div className="flex flex-wrap items-baseline gap-x-2">
+        <label htmlFor={id} className="block text-base font-bold">{label}</label>
+        {inlineHint && <span id={described} className="text-sm text-muted" data-testid="select-hint">{inlineHint}</span>}
+      </div>
       <select
         id={id}
-        aria-describedby={hint ? `${id}-hint` : undefined}
+        aria-describedby={described}
         value={value}
+        disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 block h-12 w-full rounded-[var(--radius-panel)] border border-muted bg-surface px-3 text-base text-ink"
+        className="mt-1 block h-12 w-full rounded-[var(--radius-panel)] border border-muted bg-surface px-3 text-base text-ink hover:border-ink disabled:opacity-100"
       >
         {children}
       </select>
-      {hint && <p id={`${id}-hint`} className={`mt-1 text-sm text-muted ${reserve ? "min-h-[2.9em]" : ""}`} data-testid="select-hint">{hint}</p>}
+      {hint && <p id={described} className={`mt-1 text-sm text-muted ${reserve ? "min-h-[2.9em]" : ""}`} data-testid="select-hint">{hint}</p>}
     </div>
   );
 }
@@ -45,15 +53,39 @@ export function groupHint(g: Group): string {
 
 export function HomeTool() {
   const [state, setState] = useState<ToolState>(DEFAULT);
+  const [ready, setReady] = useState(false);
+  // The choice as last shown, and whether the address carried one: an in-page anchor then puts it back (v2 r2 critic:
+  // after "#speciallaeger" a reload or a shared address showed the defaults).
+  const shown = useRef<ToolState | null>(null);
 
   useEffect(() => {
-    const read = () => setState(parseHash(window.location.hash, GROUPS, REGIONS, DEFAULT));
+    const read = () => {
+      const hash = window.location.hash;
+      // In-page anchors (#speciallaeger, the skip link's #indhold) are not choices: keep the reader's state (v2 r2).
+      if (!isToolHash(hash)) {
+        if (shown.current) window.history.replaceState(null, "", toHash(shown.current));
+        return;
+      }
+      const next = parseHash(hash, GROUPS, REGIONS, DEFAULT);
+      shown.current = next;
+      setState(next);
+      // A bad or shouted value falls back field by field; the address bar then shows what the page shows.
+      if (toHash(next) !== hash) window.history.replaceState(null, "", toHash(next));
+    };
     read();
+    setReady(true);
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
   }, []);
 
+  // A shared link hides the answer until it shows the linked choice, so the default figure never flashes first (the
+  // inline script in layout.tsx sets the flag; it gives up by itself if the script never starts).
+  useEffect(() => {
+    if (ready) delete document.documentElement.dataset.pending;
+  }, [ready]);
+
   const update = (next: ToolState) => {
+    shown.current = next;
     setState(next);
     window.history.replaceState(null, "", toHash(next));
   };
@@ -68,7 +100,7 @@ export function HomeTool() {
   const answer = mine ?? national;
 
   const links = (
-    <ul className="mt-5 flex flex-col gap-2 text-base">
+    <ul className="mt-4 text-base">
       <li>
         <Link prefetch={false} href={`/speciale/${group.slug}`} className="inline-flex min-h-11 items-center">
           Ventetid på {lower}, alle regioner
@@ -88,32 +120,23 @@ export function HomeTool() {
     <>
       {/* Both selects side by side from 48rem, right above the answer they change (v2 r1: no separate control rail). */}
       <form className="space-y-3 md:grid md:grid-cols-2 md:gap-x-6 md:space-y-0" onSubmit={(e) => e.preventDefault()} aria-label="Vælg behandling og region">
-        <Select label="Behandling" hint={groupHint(group)} reserve value={state.group} onChange={(g) => update({ ...state, group: g })}>
+        <Select label="Behandling" hint={groupHint(group)} reserve disabled={!ready} value={state.group} onChange={(g) => update({ ...state, group: g })}>
           {DATA.groups.map((g) => (
             <option key={g.slug} value={g.slug}>{g.label}</option>
           ))}
         </Select>
-        <Select label="Din region" hint="Hvor du bor. Den bliver fremhævet i listen." value={state.region} onChange={(r) => update({ ...state, region: r })}>
+        <Select label="Din region" inlineHint="hvor du bor, fremhæves i listen" disabled={!ready} value={state.region} onChange={(r) => update({ ...state, region: r })}>
           {DATA.regions.map((r) => (
             <option key={r.slug} value={r.slug}>{r.slug === "hele-landet" ? "Hele landet (alle regioner)" : r.name}</option>
           ))}
         </Select>
       </form>
-      <noscript>
-        <div className="mt-4 text-base" data-testid="noscript-links">
-          <p>Valgene kræver JavaScript. Du kan i stedet åbne siden for hver behandling:</p>
-          <ul className="mt-1">
-            {DATA.groups.map((g) => (
-              <li key={g.slug}><a href={groupPath(g)} className="inline-flex min-h-11 items-center">{g.label}</a></li>
-            ))}
-          </ul>
-        </div>
-      </noscript>
 
       <section
         aria-labelledby="svar"
         className="mt-4 rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:mt-6 sm:p-6"
         data-testid="result"
+        data-pending-hide=""
       >
         <div>
           <h2 id="svar" className="text-base font-normal text-muted">
@@ -121,14 +144,12 @@ export function HomeTool() {
             <span className="sr-only sm:not-sr-only">{group.label}, </span>
             {period}
           </h2>
-          <div className="mt-1" data-testid="my-region" data-record-id={answer.id} aria-live="polite" aria-atomic="true">
-            <p className="tabular text-3xl font-bold">
-              {answer.waitDays !== null ? <span data-figure="wait">{formatDays(answer.waitDays)}</span> : "Ikke offentliggjort"}
-            </p>
-            <p className="mt-1 text-base">
-              {mine ? `gennemsnitlig ventetid for patienter bosat i ${mine.regionName}` : "gennemsnitlig ventetid for patienter i hele landet"}
-              {answer.courses !== null && <>, <span data-figure="courses">{formatNumber(answer.courses)}</span> forløb</>}.
-            </p>
+          <div className="mt-1" data-testid="my-region" data-record-id={answer.id}>
+            {/* Only the figure and its sentence are live; the "Ældre tal" flag is not read again on every change (v2 r2).
+                Kept "polite" from the first render: a region switched on with the change itself is often not read. */}
+            <div aria-live="polite" aria-atomic="true">
+            <AnswerFigure record={answer} who={mine ? `patienter bosat i ${mine.regionName}` : "patienter i hele landet"} />
+            </div>
             <StaleFlag periodEnd={answer.periodEnd} className="mt-2 inline-block" />
           </div>
           {/* With a region chosen, the national comparison sits with the answer, as on the region page (round 2). */}
@@ -149,6 +170,16 @@ export function HomeTool() {
         </div>
         <SourceLine source={DATA.source} />
       </section>
+      <noscript>
+        <div className="mt-4 text-base" data-testid="noscript-links">
+          <p>Valgene kræver JavaScript, så tallet ovenfor er alle behandlinger i hele landet, også hvis du har fået et link til et andet valg. Du kan i stedet åbne siden for hver behandling:</p>
+          <ul className="mt-1">
+            {DATA.groups.map((g) => (
+              <li key={g.slug}><a href={groupPath(g)} className="inline-flex min-h-11 items-center">{g.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </noscript>
     </>
   );
 }

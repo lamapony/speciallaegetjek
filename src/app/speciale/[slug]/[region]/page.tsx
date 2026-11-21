@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
@@ -7,9 +8,9 @@ import { Rail } from "@/components/Rail";
 import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions } from "@/lib/data";
-import { formatDays, formatNumber } from "@/lib/format";
+import { formatDays } from "@/lib/format";
 import { rankRecords } from "@/lib/rank";
-import { OG_IMAGES, groupPath, regionMeta, regionPath } from "@/lib/seo";
+import { OG_BASE, groupPath, regionMeta, regionPath } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const x = await resolve(params);
   if (!x) return {};
   const m = regionMeta(x.g, x.r, DATA.source.period.latestLabel);
-  return { ...m, alternates: { canonical: regionPath(x.g, x.r) }, openGraph: { ...m, url: regionPath(x.g, x.r), images: OG_IMAGES } };
+  return { ...m, alternates: { canonical: regionPath(x.g, x.r) }, openGraph: { ...OG_BASE, ...m, url: regionPath(x.g, x.r) } };
 }
 
 export default async function RegionPage({ params }: Params) {
@@ -48,8 +49,9 @@ export default async function RegionPage({ params }: Params) {
     <>
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
         <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label, href: groupPath(g), phoneLabel: "Alle regioner for denne behandling" }, { label: r.name }]} />
-        {/* "i {region}" never splits: the long somatik title otherwise leaves "i" alone at a line end on phones (round 3). */}
-        <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower} <span className="whitespace-nowrap">i {r.name}</span></h1>
+        {/* "i" never ends a line (a no-break space ties it to "Region"), but the region name may wrap: a nowrap span here
+            made the page scroll sideways once text was enlarged (round 3, v2 r2). */}
+        <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower} i{"\u00a0"}{r.name}</h1>
         <p className="mt-3 text-lg text-muted">
           Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion. <ScopeLine href="/#speciallaeger" />
         </p>
@@ -66,13 +68,7 @@ export default async function RegionPage({ params }: Params) {
           {mine.record.periodLabel}
         </h2>
         <div className="mt-1" data-testid="my-region" data-record-id={mine.record.id}>
-          <p className="tabular text-3xl font-bold">
-            {mine.record.waitDays !== null ? <span data-figure="wait">{formatDays(mine.record.waitDays)}</span> : "Ikke offentliggjort"}
-          </p>
-          <p className="mt-1 text-base">
-            gennemsnitlig ventetid for patienter bosat i regionen
-            {mine.record.courses !== null && <>, <span data-figure="courses">{formatNumber(mine.record.courses)}</span> forløb</>}.
-          </p>
+          <AnswerFigure record={mine.record} who="patienter bosat i regionen" />
           <StaleFlag periodEnd={mine.record.periodEnd} className="mt-2 inline-block" />
         </div>
         <TickLegend national={national} plain />
@@ -81,23 +77,34 @@ export default async function RegionPage({ params }: Params) {
         <div className="mt-8" data-testid="result">
           <h3 id="alle" className="text-base font-bold">Alle regioner, kortest først</h3>
           <TickLegend national={national} short />
-          <WaitList ranked={ranked} national={national} sourcePublished={DATA.source.published} highlight={r.slug} markLabel="valgt region" regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
+          <WaitList ranked={ranked} national={national} sourcePublished={DATA.source.published} highlight={r.slug} markLabel="valgt region" current={r.slug} regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
         </div>
         <SourceLine source={DATA.source} />
       </section>
 
-      <p className="mt-6 max-w-measure text-sm text-muted">Regionen er patientens bopælsregion, ikke sygehusets.</p>
+      <p className="mt-6 max-w-measure text-base text-muted">
+        {g.showNote && <>{g.note} </>}Regionen er patientens bopælsregion, ikke sygehusets.
+      </p>
+      {/* Below 64rem the side column's treatment links come after the history, about three screens down: one link here
+          takes the reader to them, region kept (TASKS.md T6, v2 r2). It follows the qualifier, so the qualifier still
+          reads as the result's note. From 64rem the links are in view beside the result. */}
+      <p className="mt-2 lg:hidden">
+        <a href="#andre-behandlinger" className="inline-flex min-h-11 items-center" data-testid="other-treatments-jump">
+          Andre behandlinger i {r.name}
+        </a>
+      </p>
       {/* Below 64rem the next step follows the list, before the history (T2); from 64rem it opens the side column. */}
-      <RightsBox className="mt-10 lg:hidden" />
+      <RightsBox className="mt-12 lg:hidden" />
 
-      <section aria-labelledby="udvikling" className="mt-10 rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6 lg:mt-8" data-testid="region-history">
+      <section aria-labelledby="udvikling" className="mt-12 rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6" data-testid="region-history">
         <div data-testid="history">
           <h2 id="udvikling" className="text-base font-bold">Udvikling, seneste {hist.length} kvartaler</h2>
           {/* The newest row decides: older rows are history by design, but the whole table is old once the newest is. */}
           <StaleFlag periodEnd={hist[0].periodEnd} className="mt-2 inline-block" />
-          {/* From 40rem the table fits its columns and the caution note wraps to the table's width (it does not widen it), so the block has one right edge. */}
-          <div className="sm:w-fit">
-          <table className="tabular mt-2 w-full text-left text-base sm:w-auto">
+          {/* The table spans the panel, as every evidence table does (DESIGN.md); at 1440 a fitted table left half the panel
+              empty (v2 r1 carried item). The caution note keeps the running-text measure. */}
+          <div>
+          <table className="tabular mt-2 w-full text-left text-base [overflow-wrap:anywhere]">
             <caption className="sr-only">Gennemsnitlig ventetid i dage for {r.name} og hele landet, pr. kvartal</caption>
             <thead>
               <tr className="border-b border-line text-sm text-muted">
@@ -110,8 +117,8 @@ export default async function RegionPage({ params }: Params) {
             </thead>
             <tbody>
               {hist.map((h, i) => (
-                <tr key={h.id} className="border-b border-line/60" data-testid="history-row" data-record-id={h.id}>
-                  <th scope="row" className="whitespace-nowrap py-2 pr-3 font-normal sm:pr-8">
+                <tr key={h.id} className="border-b border-line" data-testid="history-row" data-record-id={h.id}>
+                  <th scope="row" className="keep py-2 pr-3 font-normal sm:pr-8">
                     {/* Written out as everywhere else from 40rem; phones get the abbreviation, expanded for screen readers. */}
                     <abbr title={h.periodLabel} className="no-underline sm:hidden">{h.periodLabel.replace("kvartal", "kvt.")}</abbr>
                     <span className="hidden sm:inline">{h.periodLabel}</span>
@@ -122,7 +129,7 @@ export default async function RegionPage({ params }: Params) {
               ))}
             </tbody>
           </table>
-          <p className="mt-3 max-w-measure text-sm text-muted sm:w-0 sm:min-w-full">
+          <p className="mt-3 max-w-measure text-sm text-muted">
             Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved sammenligning over tid, fordi registreringen stadig ensrettes.
           </p>
           </div>

@@ -107,7 +107,8 @@ test("home tool: the live region is the answer figure only, and the note follows
   await page.goto("/");
   // Next.js adds its own route announcer outside main; inside the tool only the answer is live.
   await expect(page.getByRole("main").locator("[aria-live]")).toHaveCount(1);
-  await expect(page.getByTestId("my-region")).toHaveAttribute("aria-live", "polite");
+  // The figure and its sentence only; the "Ældre tal" flag below them is not re-read on every change (v2 r2).
+  await expect(page.getByTestId("my-region").locator("[aria-live]")).toHaveAttribute("aria-live", "polite");
   await expect(page.getByText("Alle somatiske behandlingsforløb på sygehus, ikke psykiatri.")).toBeVisible();
   await page.getByLabel("Behandling", { exact: true }).selectOption("kunstig-hofte");
   await expect(page.getByText("Operationsgruppen Kunstig hofte.")).toHaveCount(0);

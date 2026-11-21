@@ -76,7 +76,8 @@ describe("home tool", () => {
   const html = renderToStaticMarkup(<HomeTool />);
   it("only the answer figure is a live region, not the whole list", () => {
     expect(html.match(/aria-live=/g)).toHaveLength(1);
-    expect(html).toMatch(/data-testid="my-region"[^>]*aria-live="polite"/);
+    // The live node sits inside the answer block, around the figure and its sentence only (v2 r2).
+    expect(html).toMatch(/data-testid="my-region"[^>]*><div aria-live="polite"/);
     expect(html).not.toMatch(/<section[^>]*aria-live/);
   });
   it("the group note is shown from a boolean in specialties.json, not from the note text", () => {

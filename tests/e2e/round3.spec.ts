@@ -73,14 +73,15 @@ test("header at 320 px: the menu link never breaks inside its name", async ({ pa
   expect((await nav.boundingBox())!.height).toBeLessThanOrEqual(44);
 });
 
-test("method page at desktop: the contents rail is the first stop after the header", async ({ page }) => {
+test("method page at desktop: the contents rail is the first stop after the breadcrumb", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/metode");
-  const first = await page.evaluate(() => {
+  // v2 r2: /metode carries a breadcrumb like every inner page; the contents list (now on the right) comes next.
+  const navs = await page.evaluate(() => {
     const links = [...document.querySelectorAll("main a")].filter((a) => (a as HTMLElement).offsetParent !== null);
-    return links[0]?.closest("nav")?.getAttribute("aria-label");
+    return [...new Set(links.map((a) => a.closest("nav")?.getAttribute("aria-label") ?? null))].slice(0, 2);
   });
-  expect(first).toBe("På denne side");
+  expect(navs).toEqual(["Brødkrumme", "På denne side"]);
   await expect(page.getByTestId("fetched-at")).not.toContainText("UTC");
 });
 

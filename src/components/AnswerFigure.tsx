@@ -1,0 +1,28 @@
+import type { WaitRecord } from "@/lib/types";
+import { formatDays, formatNumber } from "@/lib/format";
+
+/**
+ * The one big figure and the sentence that says what it is. When the publisher printed no figure, the slot keeps its
+ * height but says so in muted text, not in the loudest type on the page, and the sentence says no mean was published
+ * instead of describing a number that is not there (v2 r2).
+ */
+export function AnswerFigure({ record, who }: { record: WaitRecord; who: string }) {
+  const missing = record.waitDays === null;
+  return (
+    <>
+      <p className="tabular text-3xl font-bold">
+        {missing ? <span className="text-xl font-normal text-muted">Ikke offentliggjort</span> : <span data-figure="wait">{formatDays(record.waitDays)}</span>}
+      </p>
+      <p className="mt-1 text-base">
+        {missing ? (
+          <>Sundhedsdatastyrelsen har ikke offentliggjort en gennemsnitlig ventetid for {who} i kvartalet.</>
+        ) : (
+          <>
+            gennemsnitlig ventetid for {who}
+            {record.courses !== null && <>, <span data-figure="courses">{formatNumber(record.courses)}</span> forløb</>}.
+          </>
+        )}
+      </p>
+    </>
+  );
+}

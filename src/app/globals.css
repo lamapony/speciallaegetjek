@@ -36,11 +36,16 @@
     background: var(--color-paper);
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
+    /* Tabbing down never leaves the focus ring cut off at the screen edge (v2 r2). */
+    scroll-padding-block: 1.5rem;
   }
   body {
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.5;
+    /* Long Danish compounds ("Sundhedsdatastyrelsen") break only when they would otherwise overflow, as with
+       enlarged text at 320 px (v2 r2). */
+    overflow-wrap: break-word;
   }
   h1,
   h2,
@@ -67,14 +72,27 @@
   }
 }
 
+/* A shared link to a choice hides the answer until the tool has read it (inline script in layout.tsx, v2 r2). */
+html[data-pending] [data-pending-hide] {
+  visibility: hidden;
+}
+
+/*
+ * Dates, quarters, figures with their unit and short quoted terms stay on one line (taste rule, round 3) while the
+ * screen has room for them in ems. Enlarged text (the browser's text size setting, which em media queries follow)
+ * lets them wrap instead of pushing the page sideways (WCAG 1.4.4, v2 r2). At default text size this holds from 320 px.
+ */
+@media (min-width: 20em) {
+  .keep {
+    white-space: nowrap;
+  }
+}
+
 .tabular {
   font-variant-numeric: tabular-nums;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .bar-fill {
-    transition: width 180ms ease-out;
-  }
-}
+/* No bar transition (v2 r2, baseline-ui and fixing-motion-performance): it animated `width`, a layout property, on
+   every row at once; the figure above changes instantly, and the bars now do too. */
 
 /*
  * Forced colours (Windows contrast themes, round 3). The browser replaces every background with Canvas, so the bars

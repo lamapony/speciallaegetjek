@@ -1,10 +1,20 @@
 // Treatment and region live in the URL hash only (never sent to a server, never stored).
 export type ToolState = { group: string; region: string };
 
+/**
+ * True when the hash carries tool state. In-page anchors (`#speciallaeger`, the skip link's `#indhold`) do not, and
+ * must leave the reader's choices alone (v2 r2: they used to reset the tool to the defaults).
+ */
+export function isToolHash(hash: string): boolean {
+  const p = new URLSearchParams(hash.replace(/^#/, ""));
+  return p.has("behandling") || p.has("region");
+}
+
 export function parseHash(hash: string, groups: string[], regions: string[], fallback: ToolState): ToolState {
   const p = new URLSearchParams(hash.replace(/^#/, ""));
-  const g = p.get("behandling");
-  const r = p.get("region");
+  // Slugs are lower case; a hand-typed or shouted link still finds its treatment.
+  const g = p.get("behandling")?.toLowerCase();
+  const r = p.get("region")?.toLowerCase();
   return {
     group: g && groups.includes(g) ? g : fallback.group,
     region: r && regions.includes(r) ? r : fallback.region,

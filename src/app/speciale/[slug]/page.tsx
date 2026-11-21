@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { Rail } from "@/components/Rail";
@@ -8,9 +9,9 @@ import { SourceLine } from "@/components/SourceLine";
 import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
-import { formatDays, formatNumber } from "@/lib/format";
+import { formatDays } from "@/lib/format";
 import { rankRecords, spread } from "@/lib/rank";
-import { OG_IMAGES, groupMeta, groupPath, regionPath } from "@/lib/seo";
+import { OG_BASE, groupMeta, groupPath, regionPath } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const g = findGroup((await params).slug);
   if (!g) return {};
   const m = groupMeta(g, DATA.source.period.latestLabel);
-  return { ...m, alternates: { canonical: groupPath(g) }, openGraph: { ...m, url: groupPath(g), images: OG_IMAGES } };
+  return { ...m, alternates: { canonical: groupPath(g) }, openGraph: { ...OG_BASE, ...m, url: groupPath(g) } };
 }
 
 export default async function GroupPage({ params }: Params) {
@@ -39,7 +40,7 @@ export default async function GroupPage({ params }: Params) {
   return (
     <>
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
-        <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label }]} />
+        <Breadcrumb items={[{ label: "Forside", href: "/", phoneLabel: "Til forsiden" }, { label: g.label }]} />
         <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower}</h1>
         {/* The quarter belongs to the context line above the figure; the lead does not print it a third time (round 2). */}
         <p className="mt-3 text-lg text-muted">
@@ -56,13 +57,7 @@ export default async function GroupPage({ params }: Params) {
             <div>
               <h2 id="landet" className="text-base font-normal text-muted">Hele landet, {period}</h2>
               <div className="mt-1" data-testid="national-figure" data-record-id={national.id}>
-                <p className="tabular text-3xl font-bold">
-                  {national.waitDays !== null ? <span data-figure="wait">{formatDays(national.waitDays)}</span> : "Ikke offentliggjort"}
-                </p>
-                <p className="mt-1 text-base">
-                  gennemsnitlig ventetid for patienter i hele landet
-                  {national.courses !== null && <>, <span data-figure="courses">{formatNumber(national.courses)}</span> forløb</>}.
-                </p>
+                <AnswerFigure record={national} who="patienter i hele landet" />
                 <StaleFlag periodEnd={national.periodEnd} className="mt-2 inline-block" />
               </div>
             </div>
@@ -73,9 +68,9 @@ export default async function GroupPage({ params }: Params) {
               {/* The spread summarises the list it follows, in plain text: the big figure above stays the one number to read (round 2). */}
               {s.shortest && s.longest ? (
                 <p className="mt-6 max-w-measure text-base" data-testid="spread">
-                  Fra <span className="tabular" data-figure="wait">{formatDays(s.shortest.waitDays)}</span> i {s.shortest.regionName} til{" "}
-                  <span className="tabular" data-figure="wait">{formatDays(s.longest.waitDays)}</span> i {s.longest.regionName}. Den midterste af
-                  de {s.n} regioner ligger på <span className="tabular" data-figure="median">{formatDays(s.median)}</span> (medianen).
+                  Fra <span className="tabular keep" data-figure="wait">{formatDays(s.shortest.waitDays)}</span> i {s.shortest.regionName} til{" "}
+                  <span className="tabular keep" data-figure="wait">{formatDays(s.longest.waitDays)}</span> i {s.longest.regionName}. Den midterste af
+                  de {s.n} regioner ligger på <span className="tabular keep" data-figure="median">{formatDays(s.median)}</span> (medianen).
                 </p>
               ) : (
                 <p className="mt-6 max-w-measure text-base" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>
@@ -84,7 +79,8 @@ export default async function GroupPage({ params }: Params) {
             <SourceLine source={DATA.source} derived />
           </section>
           <p className="mt-6 max-w-measure text-base text-muted">
-            Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«. Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en
+            {/* The plain gloss for "(somatik)" and the other group names, which home shows under the select (v2 r2). */}
+            {g.showNote && <>{g.note} </>}Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«. Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en
             forventning. <Link href="/metode">Sådan er tallene opgjort</Link>.
           </p>
           {/* From 64rem the same block opens the side column (Rail), on the first screen. */}

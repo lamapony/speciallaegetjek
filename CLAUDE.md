@@ -52,3 +52,9 @@
 - Every result page says its scope under the H1: "Gælder behandling på sygehus, ikke hos praktiserende speciallæger", linking to the explanation on the front page; the name invites the eye-specialist question (v2 round 1).
 - The next step ("Hvis du selv vil vælge sygehus": borger.dk, Mit Sygehusvalg) follows the result on every result page, never only after the explanations (v2 round 1).
 - The region page has two figure blocks, each with its own source line: figure and all regions, then the history (v2 round 1; round 2's single block put the source line about 1,190 px below the figure on phones).
+- "Ældre tal" is plain text led by bold "Ældre tal:", never a bordered box; one flag under the big figure covers its national line and spread (v2 round 2).
+- Keep-together text (dates, quarters, "N dage", short quoted terms) uses the `keep` class, nowrap only from 20em, so the reader's own larger text wraps instead of scrolling the page sideways (v2 round 2).
+- In-page links on home (`#speciallaeger`, the skip link) never reset the reader's choices; the selects are disabled until the script runs (v2 round 2).
+- On region pages below 64rem one link under the result, "Andre behandlinger i {region}", jumps to the region-keeping treatment list (v2 round 2).
+- `/metode` uses the same grid as every page: reading column left, contents as the 20rem side column right, plus a breadcrumb (v2 round 2).
+- No motion: the bars change with the figure, instantly (v2 round 2).
