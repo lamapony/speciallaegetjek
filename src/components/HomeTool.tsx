@@ -70,7 +70,7 @@ export function HomeTool() {
   return (
     <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
       <div className="lg:sticky lg:top-6 lg:self-start">
-        <form className="space-y-3" onSubmit={(e) => e.preventDefault()} aria-label="Vælg behandling og region">
+        <form className="space-y-3 md:grid md:grid-cols-2 md:gap-x-6 md:space-y-0 lg:block lg:space-y-3" onSubmit={(e) => e.preventDefault()} aria-label="Vælg behandling og region">
           <Select label="Behandling" hint={groupHint(group)} reserve value={state.group} onChange={(g) => update({ ...state, group: g })}>
             {DATA.groups.map((g) => (
               <option key={g.slug} value={g.slug}>{g.label}</option>
@@ -96,7 +96,9 @@ export function HomeTool() {
 
       <section aria-labelledby="svar" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6 lg:mt-0" data-testid="result">
         <h2 id="svar" className="text-base font-normal text-muted">
-          {group.label}, {period}
+          {/* Phones: the treatment is in the select right above, so only the quarter shows (screen readers hear both). */}
+          <span className="sr-only sm:not-sr-only">{group.label}, </span>
+          {period}
         </h2>
         <div className="mt-1" data-testid="my-region" data-record-id={answer.id} aria-live="polite" aria-atomic="true">
           <p className="tabular text-3xl font-bold">

@@ -1,6 +1,6 @@
 # Speciallægetjek: status
 
-_Last updated: 2026-11-20_
+_Last updated: 2026-11-21_
 
 ## Done (PR #1, `orch/sl-mvp`)
 
@@ -47,6 +47,16 @@ _Last updated: 2026-11-20_
 - Data refresh: the dry run pushes nothing and opens no PR; real runs dispatch CI on the new branch; the needed repo
   setting is documented in the README. Request drafts moved to `docs/DATA-REQUESTS.md` (not sent).
 - Unit tests 55, E2E 30.
+
+## Redesign round 1 (PR on `orch/sl-redesign-r1`, 21.11.2026)
+
+- Includes #4 and #5. New: `docs/redesign/INVENTORY.md`, `REFERENCE.md` (NHS My Planned Care), `ROUNDS.md` (critic
+  scores per page and iteration), `scripts/round-shots.mjs`.
+- Fixes: national figure first on treatment pages, quieter answer context, tick visible on the own-region bar, one-line
+  row meta, breadcrumbs, method section rail, 404 links, no-JS fallback, next-release cue, natural page titles, Dataset
+  JSON-LD, layout-shift-free hints. Review notes on #2 closed: privacy test race, inverted coverage range.
+- Lighthouse (`/`, a treatment page, a region page, `/metode`): performance 0.94-0.99, accessibility 1, best practices 1;
+  SEO 1 with a real `NEXT_PUBLIC_SITE_URL`, 0.66 on the default build only because of the deliberate `noindex`.
 
 ## Live verification log (18 Nov 2026)
 

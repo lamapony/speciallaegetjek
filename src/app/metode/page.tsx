@@ -102,7 +102,7 @@ export default function Method() {
 
       <section aria-labelledby="behandlinger" className="mt-10">
         <h2 id="behandlinger" className="text-xl font-bold">Behandlinger og officielle betegnelser</h2>
-        <ul className="mt-3 space-y-2" data-testid="mapping">
+        <ul className="mt-3 space-y-4" data-testid="mapping">
           {DATA.groups.map((g) => (
             <li key={g.slug}>
               <span className="font-bold">{g.label}</span>

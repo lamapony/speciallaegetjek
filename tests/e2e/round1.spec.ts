@@ -30,7 +30,8 @@ test("breadcrumbs lead back up from treatment and region pages", async ({ page }
   await page.goto("/speciale/brok/sjaelland");
   const crumb = page.getByRole("navigation", { name: "Brødkrumme" });
   await expect(crumb.locator('[aria-current="page"]')).toHaveText("Region Sjælland");
-  await crumb.getByRole("link", { name: "Brokoperation" }).click();
+  // Phones show the parent alone, worded as a way back.
+  await crumb.getByRole("link", { name: "Alle regioner for denne behandling" }).click();
   await expect(page).toHaveURL(/\/speciale\/brok$/);
   await page.getByRole("navigation", { name: "Brødkrumme" }).getByRole("link", { name: "Forside" }).click();
   await expect(page).toHaveURL(/\/$/);

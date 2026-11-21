@@ -47,7 +47,7 @@ export default async function RegionPage({ params }: Params) {
   return (
     <>
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
-        <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label, href: groupPath(g) }, { label: r.name }]} />
+        <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label, href: groupPath(g), phoneLabel: "Alle regioner for denne behandling" }, { label: r.name }]} />
         <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower} i {r.name}</h1>
         <p className="mt-3 text-lg text-muted">Tal fra Sundhedsdatastyrelsen for {DATA.source.period.latestLabel}, efter bopælsregion.</p>
       </div>

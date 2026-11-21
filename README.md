@@ -21,6 +21,7 @@ Status and verification log: [`docs/STATUS.md`](docs/STATUS.md).
 | `npm start` | Serve `out/` locally on port 3000 with the `_headers` rules |
 | `npm run lint` / `typecheck` / `test` | ESLint, `tsc --noEmit`, Vitest |
 | `npm run e2e` | Playwright against `out/` (port 3100, override with `E2E_PORT`) |
+| `node scripts/round-shots.mjs r2 before 3000` | Redesign screenshots of every key page at 375/768/1440 into `.orchestra/shots/` (serve `out/` first) |
 
 ## Configuration
 
