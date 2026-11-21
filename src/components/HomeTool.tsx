@@ -6,7 +6,6 @@ import type { Group } from "@/lib/types";
 import { formatDays, formatNumber } from "@/lib/format";
 import { rankRecords } from "@/lib/rank";
 import { groupPath, regionPath } from "@/lib/seo";
-import { LAYOUT } from "@/lib/layout";
 import { parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { SourceLine } from "./SourceLine";
 import { StaleFlag } from "./StaleFlag";
@@ -67,10 +66,9 @@ export function HomeTool() {
   const lower = group.label.charAt(0).toLowerCase() + group.label.slice(1);
 
   const answer = mine ?? national;
-  const b = LAYOUT === "b";
 
   const links = (
-    <ul className={`flex flex-col gap-2 text-base ${b ? "mt-4" : "mt-5"}`}>
+    <ul className="mt-5 flex flex-col gap-2 text-base">
       <li>
         <Link prefetch={false} href={`/speciale/${group.slug}`} className="inline-flex min-h-11 items-center">
           Ventetid på {lower}, alle regioner
@@ -114,7 +112,7 @@ export function HomeTool() {
 
       <section
         aria-labelledby="svar"
-        className={`mt-4 rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:mt-6 sm:p-6 ${b ? "md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-x-10" : ""}`}
+        className="mt-4 rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:mt-6 sm:p-6"
         data-testid="result"
       >
         <div>
@@ -135,10 +133,9 @@ export function HomeTool() {
           </div>
           {/* With a region chosen, the national comparison sits with the answer, as on the region page (round 2). */}
           {mine && <TickLegend national={national} plain />}
-          {b && <div className="hidden md:block">{links}</div>}
         </div>
         <div>
-          <h3 className={`mt-6 text-base font-bold ${b ? "md:mt-0" : ""}`}>Alle regioner, kortest først</h3>
+          <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
           <TickLegend national={national} short />
           <WaitList
             ranked={ranked}
@@ -148,11 +145,9 @@ export function HomeTool() {
             regionHref={(r) => regionPath(group, { slug: r.region })}
             label={`Ventetid på ${lower}, efter bopælsregion, kortest først`}
           />
-          <div className={b ? "md:hidden" : ""}>{links}</div>
+          {links}
         </div>
-        <div className={b ? "md:col-span-2" : ""}>
-          <SourceLine source={DATA.source} />
-        </div>
+        <SourceLine source={DATA.source} />
       </section>
     </>
   );

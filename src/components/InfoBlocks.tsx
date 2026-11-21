@@ -26,10 +26,10 @@ export function MeaningBox({ source }: { source: Source }) {
 }
 
 /** Patient rights: links to the official explanations, no paraphrased rules. */
-export function RightsBox({ className = "mt-12" }: { className?: string }) {
+export function RightsBox({ className = "mt-12", headingId = "rettigheder" }: { className?: string; headingId?: string }) {
   return (
-    <section aria-labelledby="rettigheder" className={className} data-testid="rights">
-      <h2 id="rettigheder" className="text-xl font-bold">Hvis du selv vil vælge sygehus</h2>
+    <section aria-labelledby={headingId} className={className} data-testid="rights">
+      <h2 id={headingId} className="text-xl font-bold">Hvis du selv vil vælge sygehus</h2>
       <ul className="mt-3 max-w-measure space-y-1">
         <li>
           <a href={LINKS.fritSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">

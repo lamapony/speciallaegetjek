@@ -9,6 +9,8 @@
 
 ## taste
 
+- Before any UI change read `docs/redesign/DESIGN.md` (the design system), `docs/redesign/TASKS.md` (reader tasks the critic walks) and `docs/redesign/INVENTORY.md` (nothing may be dropped). Redesign v2 (21.11.2026).
+
 - Calm public-information tone, closer to borger.dk than to a consumer app. Plain Danish, sentence case, no exclamation marks.
 - No alarm colours for long waits: all bars share one spruce tint; only the user's own region is solid.
 - Accent spruce `#1e5b4f` on cool mineral paper `#f2f5f4` (deliberately not Lønspænd's blue, not cream + terracotta).

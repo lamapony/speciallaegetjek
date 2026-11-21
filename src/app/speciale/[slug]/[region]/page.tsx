@@ -8,7 +8,6 @@ import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions } from "@/lib/data";
 import { formatDays, formatNumber } from "@/lib/format";
-import { LAYOUT } from "@/lib/layout";
 import { rankRecords } from "@/lib/rank";
 import { OG_IMAGES, groupPath, regionMeta, regionPath } from "@/lib/seo";
 
@@ -44,7 +43,6 @@ export default async function RegionPage({ params }: Params) {
   const hist = history(g.slug, r.slug, 8);
   const natHist = history(g.slug, "hele-landet", 8);
   const lower = g.label.charAt(0).toLowerCase() + g.label.slice(1);
-  const b = LAYOUT === "b";
 
   return (
     <>
@@ -56,16 +54,12 @@ export default async function RegionPage({ params }: Params) {
           Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion. <ScopeLine href="/#speciallaeger" />
         </p>
       </div>
-      <div className={b ? "" : "lg:grid lg:grid-cols-[minmax(0,44rem)_20rem] lg:justify-between lg:gap-12"}>
+      <div className="lg:grid lg:grid-cols-[minmax(0,44rem)_20rem] lg:justify-between lg:gap-12">
       <div>
 
-      {/* One block: the latest figure, all regions, then the history, with one source line (round 1 and 2: repeated source lines were noise). */}
-      <section
-        aria-labelledby="seneste"
-        className={`rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6 ${b ? "md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-x-10" : ""}`}
-        data-testid="region-latest"
-      >
-        <div>
+      {/* v2 r1: two figure blocks, each with its own source line. Round 2 had one block with one source line after the
+          history, about 1,190 px below the figure at 375 (TASKS.md T5); the answer and the list now close with theirs. */}
+      <section aria-labelledby="seneste" className="rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6" data-testid="region-latest">
         <h2 id="seneste" className="text-base font-normal text-muted">
           {/* Phones: the region is in the H1 right above, so only the quarter shows (screen readers hear both). */}
           <span className="sr-only sm:not-sr-only">{r.name}, </span>
@@ -82,17 +76,23 @@ export default async function RegionPage({ params }: Params) {
           <StaleFlag periodEnd={mine.record.periodEnd} className="mt-2 inline-block" />
         </div>
         <TickLegend national={national} plain />
-        </div>
 
-        {/* Round 2: how the region compares comes before how it has changed; one block, one source line. */}
-        <div className={`mt-8 ${b ? "md:mt-0" : ""}`} data-testid="result">
+        {/* Round 2: how the region compares comes before how it has changed. */}
+        <div className="mt-8" data-testid="result">
           <h3 id="alle" className="text-base font-bold">Alle regioner, kortest først</h3>
           <TickLegend national={national} short />
           <WaitList ranked={ranked} national={national} sourcePublished={DATA.source.published} highlight={r.slug} markLabel="valgt region" regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
         </div>
+        <SourceLine source={DATA.source} />
+      </section>
 
-        <div className={`mt-10 ${b ? "md:col-span-2" : ""}`} data-testid="history">
-          <h3 id="udvikling" className="text-base font-bold">Udvikling, seneste {hist.length} kvartaler</h3>
+      <p className="mt-6 max-w-measure text-sm text-muted">Regionen er patientens bopælsregion, ikke sygehusets.</p>
+      {/* Below 64rem the next step follows the list, before the history (T2); from 64rem it opens the side column. */}
+      <RightsBox className="mt-10 lg:hidden" />
+
+      <section aria-labelledby="udvikling" className="mt-10 rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6 lg:mt-8" data-testid="region-history">
+        <div data-testid="history">
+          <h2 id="udvikling" className="text-base font-bold">Udvikling, seneste {hist.length} kvartaler</h2>
           {/* The newest row decides: older rows are history by design, but the whole table is old once the newest is. */}
           <StaleFlag periodEnd={hist[0].periodEnd} className="mt-2 inline-block" />
           {/* From 40rem the table fits its columns and the caution note wraps to the table's width (it does not widen it), so the block has one right edge. */}
@@ -129,16 +129,8 @@ export default async function RegionPage({ params }: Params) {
           <SourceLine source={DATA.source} />
         </div>
       </section>
-
-
-      {/* The Mit Sygehusvalg link moved into the next-step block right below (v2 r1); the qualifier stays here. */}
-      <p className="mt-6 max-w-measure text-sm text-muted">
-        Regionen er patientens bopælsregion, ikke sygehusets. Den forventede ventetid på et bestemt sygehus står på Mit
-        Sygehusvalg.
-      </p>
-      <RightsBox />
       </div>
-      <Rail group={g} current={r.slug} bottom={b} />
+      <Rail group={g} current={r.slug} />
       </div>
     </>
   );

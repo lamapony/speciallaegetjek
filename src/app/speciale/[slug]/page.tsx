@@ -9,7 +9,6 @@ import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
 import { formatDays, formatNumber } from "@/lib/format";
-import { LAYOUT } from "@/lib/layout";
 import { rankRecords, spread } from "@/lib/rank";
 import { OG_IMAGES, groupMeta, groupPath, regionPath } from "@/lib/seo";
 
@@ -37,7 +36,6 @@ export default async function GroupPage({ params }: Params) {
   const period = DATA.source.period.latestLabel;
   const lower = g.label.charAt(0).toLowerCase() + g.label.slice(1);
 
-  const b = LAYOUT === "b";
   return (
     <>
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
@@ -48,11 +46,11 @@ export default async function GroupPage({ params }: Params) {
           Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion. <ScopeLine href="/#speciallaeger" />
         </p>
       </div>
-      <div className={b ? "" : "lg:grid lg:grid-cols-[minmax(0,44rem)_20rem] lg:justify-between lg:gap-12"}>
+      <div className="lg:grid lg:grid-cols-[minmax(0,44rem)_20rem] lg:justify-between lg:gap-12">
         <div>
           <section
             aria-labelledby="landet"
-            className={`rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6 ${b ? "md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-x-10" : ""}`}
+            className="rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6"
             data-testid="result"
           >
             <div>
@@ -69,7 +67,7 @@ export default async function GroupPage({ params }: Params) {
               </div>
             </div>
             <div>
-              <h3 className={`mt-6 text-base font-bold ${b ? "md:mt-0" : ""}`}>Alle regioner, kortest først</h3>
+              <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
               <TickLegend national={national} short />
               <WaitList ranked={ranked} national={national} sourcePublished={DATA.source.published} regionHref={(r) => regionPath(g, { slug: r.region })} label={`Ventetid på ${lower}, efter bopælsregion, kortest først`} />
               {/* The spread summarises the list it follows, in plain text: the big figure above stays the one number to read (round 2). */}
@@ -83,17 +81,16 @@ export default async function GroupPage({ params }: Params) {
                 <p className="mt-6 max-w-measure text-base" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>
               )}
             </div>
-            <div className={b ? "md:col-span-2" : ""}>
-              <SourceLine source={DATA.source} derived />
-            </div>
+            <SourceLine source={DATA.source} derived />
           </section>
           <p className="mt-6 max-w-measure text-base text-muted">
             Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«. Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en
             forventning. <Link href="/metode">Sådan er tallene opgjort</Link>.
           </p>
-          <RightsBox />
+          {/* From 64rem the same block opens the side column (Rail), on the first screen. */}
+          <RightsBox className="mt-12 lg:hidden" />
         </div>
-        <Rail group={g} bottom={b} />
+        <Rail group={g} />
       </div>
     </>
   );

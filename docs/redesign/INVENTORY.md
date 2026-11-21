@@ -198,3 +198,18 @@ page as in round 3 (home default 7, `/speciale/kunstig-hofte` 10, `/speciale/kun
 line per figure block, 5 list rows on every list page each with its Sundhedsdatabanken link, 8 history rows, the stale
 flag on rows, big figures and the history table, 63 HTML pages. Pinned by `tests/unit/components.test.tsx`,
 `tests/unit/stale.test.ts` (`showRowDate`) and the "row dates" tests in `tests/e2e/main.spec.ts`.
+
+### Redesign v2 round 1 (21.11.2026, branch `orch/sl-v2-r1`)
+
+Re-checked against the built pages in `out/` at 375, 768 and 1440. Every route, control, figure, date, source-line
+target and state above is still present. What moved, changed shape or was added (nothing was removed):
+
+| Item | v2 round 1 |
+|---|---|
+| Scope line (new) | Under the H1 on home, treatment and region pages: "Gælder behandling på sygehus, ikke hos praktiserende speciallæger", the last words linking to `#speciallaeger` on the front page (TASKS.md T4) |
+| Home lead | From 40rem "Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion." as before; the phone-only instruction "Vælg behandling og region." gave its line to the scope line (the select labels say the same) |
+| "Hvis du selv vil vælge sygehus" (borger.dk, Mit Sygehusvalg, patient guidance) | Same links and text. On home it now follows the result directly instead of coming after "Hvad betyder tallet?"; it is **new** on treatment and region pages, right after the result and its note (T2) |
+| Region page note | Same qualifier ("Regionen er patientens bopælsregion, ikke sygehusets."); its Mit Sygehusvalg link moved into the hospital-choice block right below it |
+| "Din region" hint | "Hvor du bor. Den bliver fremhævet i listen." (one line at 375; was "Den region, du bor i. ...", two lines) |
+| Home selects | Side by side above the result from 48rem at every wider width (the sticky control rail at 64rem is gone; the selects sit right above the answer they change) |
+| Rail "Andre behandlinger" on region pages | Heading "Andre behandlinger i {region}"; the 9 links go to the same region on the other treatment (`/speciale/{x}/{region}`) instead of the treatment page (T6). The treatment page stays one tap away in the breadcrumb and the list. Treatment pages unchanged |

@@ -310,3 +310,48 @@ What the three rounds did, in one line each:
 
 Kept through all rounds: every route, control, figure, date and source line (`INVENTORY.md`), the approved logo, the
 one spruce tint for all bars, Lighthouse at 0.94 or higher in performance and 1 in accessibility and best practices.
+
+## Redesign v2, round 1: task-first structure (21.11.2026, base `orch/sl-oplyst-date`)
+
+Protocol: `~/code/orchestra-1117/design/REDESIGN_ROUND_TEMPLATE.md` (Dima approved v2 on 21.11.2026 after the
+visual-polish rounds stalled). The gate is no longer a 1-10 score: a separate critic subagent walks the seven reader
+tasks in `TASKS.md` on Playwright shots (full page and first viewport only) and on a live build, and scores each key
+page on the template's seven questions, 0-2 each (max 14). Shots: `.orchestra/shots/v2-r1/{before,variant-a,variant-b,after}/`
+(not committed). New files this round: `TASKS.md`, `DESIGN.md` (this folder), five references in `REFERENCE.md`.
+
+### Baseline (critic 1, on the `orch/sl-oplyst-date` tip)
+
+Task walks (375 × 812 unless stated):
+
+| Task | Page / width | Verdict | Blocker |
+|---|---|---|---|
+| T1 my region vs the country | home-region 375, 1440 | pass | Figure at y=542, national line at y=654 (375) |
+| T2 another region, where next | home-region 375 | slow | List ends at y=1194; borger.dk at y=1945 and Mit Sygehusvalg at y=1993, after "Hvad betyder tallet?" |
+| T2 | home-region 1440 | slow | Mit Sygehusvalg at y=1604, 670 px below the last row |
+| T2 | treatment page 375, 1440 | **fail** | No Mit Sygehusvalg or borger.dk link on the page |
+| T2 | region page 375 | slow | Only a muted footnote link to Mit Sygehusvalg (y=1784); no borger.dk |
+| T3 history from a search | region page 375, 1440 | pass | Figure y=333, history y=1034 (375); history y=1008 (1440) |
+| T4 eye specialist | home 375 | **fail** | No scope sentence in the first viewport; the practising-specialists heading at y=2170, sundhed.dk at y=2393 |
+| T4 | home 1440 | slow | Heading at y=1777 |
+| T4 | treatment / region pages | **fail** | No pointer to practising specialists at all |
+| T5 source and date | all | pass | Source line under every block, `/metode` in the header |
+| T6 two treatments, same region | region page 1440, 375 | slow | "Andre behandlinger" links dropped the region (`/speciale/brok`) |
+| T7 old figure | old state 375 | pass | Flag at each figure (repeated 6-7 times, owner rule) |
+
+Seven questions (0-2 each):
+
+| Question | Home default | Home region | Treatment | Region |
+|---|---|---|---|---|
+| First viewport | 1 | 2 | 2 | 2 |
+| Time to answer | 2 | 2 | 2 | 2 |
+| Audit path | 2 | 2 | 2 | 2 |
+| Language | 2 | 2 | 1 | 1 |
+| Composition | 1 | 1 | 1 | 1 |
+| Evidence and restraint | 1 | 1 | 1 | 1 |
+| Mobile and trust | 1 | 1 | 1 | 1 |
+| **Total (of 14)** | **10** | **11** | **10** | **10** |
+
+Top structural problems: (1) the next step is buried on home and missing on the inner pages; (2) the scope (hospital
+treatment, not practising specialists) is invisible from the top, although the product name invites the question;
+(3) treatment links on region pages drop the region; (4) setup fills 62 % of the first phone screen on the default
+home; (5) repeated chrome in the old state and row meta (owner rules, placement only).

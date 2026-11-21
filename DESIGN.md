@@ -1,5 +1,8 @@
 # Speciallægetjek: design tokens
 
+> Since redesign v2 (21.11.2026) the design system agents read before any UI change is `docs/redesign/DESIGN.md`.
+> This file keeps the token history per round; where the two differ, `docs/redesign/DESIGN.md` wins.
+
 ## Layout decision (one layout, no variants)
 
 Phone (375 px): one left-aligned column. Wordmark, a one-sentence question as H1, two native selects (treatment,
