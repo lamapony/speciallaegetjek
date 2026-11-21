@@ -78,7 +78,7 @@ export default async function RegionPage({ params }: Params) {
         <div className="mt-8" data-testid="result">
           <h3 id="alle" className="text-base font-bold">Alle regioner, kortest først</h3>
           <TickLegend national={national} short />
-          <WaitList ranked={ranked} national={national} highlight={r.slug} markLabel="valgt region" regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
+          <WaitList ranked={ranked} national={national} sourcePublished={DATA.source.published} highlight={r.slug} markLabel="valgt region" regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
         </div>
 
         <div className="mt-10" data-testid="history">

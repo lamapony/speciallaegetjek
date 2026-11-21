@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { STALE_AFTER_DAYS } from "../../src/lib/constants";
-import { byId, daDateShort, daDays, manifest, waits } from "./helpers";
+import { byId, daDate, daDateShort, daDays, manifest, sourcePublished, waits } from "./helpers";
 
 // Freshness clocks come from the committed edition, so a new quarter does not break the gate.
 const latestEnd: string = manifest.sources[0].period.latestEnd;
@@ -27,7 +27,9 @@ test("main flow at 375 px: pick treatment and region, get a ranked list with dat
   for (const row of await rows.all()) {
     const rec = byId.get((await row.getAttribute("data-record-id"))!)!;
     expect(rec.group).toBe("kunstig-hofte");
-    await expect(row.getByTestId("row-date")).toHaveText(`Oplyst ${daDateShort(rec.published)}`);
+    // A row repeats its date only when it differs from the source line's "Udgivet" date (owner decision 21.11.2026).
+    if (rec.published === sourcePublished) await expect(row.getByTestId("row-date")).toHaveCount(0);
+    else await expect(row.getByTestId("row-date")).toHaveText(`Oplyst ${daDateShort(rec.published)}`);
     await expect(row.getByTestId("row-link")).toHaveAttribute("href", rec.url);
     if (rec.waitDays !== null) {
       await expect(row.getByTestId("wait-figure")).toHaveText(daDays(rec.waitDays));
@@ -37,6 +39,7 @@ test("main flow at 375 px: pick treatment and region, get a ranked list with dat
     }
   }
   expect(days).toEqual([...days].sort((a, b) => a - b));
+  await expect(page.getByTestId("result").getByTestId("source")).toContainText(`Udgivet ${daDate(sourcePublished)}`);
   await expect(page.locator('[data-testid="wait-row"][data-record-id^="kunstig-hofte|syddanmark"]')).toContainText("din region");
 
   // Reload keeps the choice from the hash.
@@ -120,4 +123,29 @@ test("method page states only what docs/STATUS.md can substantiate about data re
   const missing = page.locator("section", { has: page.getByRole("heading", { name: "Hvad værktøjet ikke viser endnu" }) });
   await expect(missing).toContainText("åben datafil eller en skriftlig tilladelse");
   await expect(missing).not.toContainText("Vi har bedt om");
+});
+
+test("row dates: fresh rows that share the source line's date print none, every row keeps its source link", async ({ page }) => {
+  await page.clock.setFixedTime(daysAfterLatest(STALE_AFTER_DAYS.value - 1));
+  for (const p of ["/#behandling=kunstig-hofte&region=syddanmark", "/speciale/kunstig-hofte", "/speciale/kunstig-hofte/syddanmark"]) {
+    await page.goto(p);
+    const rows = page.getByTestId("wait-row");
+    await expect(rows, p).toHaveCount(5);
+    await expect(page.getByTestId("row-date"), p).toHaveCount(0);
+    await expect(rows.getByTestId("row-link"), p).toHaveCount(5);
+    await expect(page.getByTestId("result").getByTestId("source").first(), p).toContainText(`Udgivet ${daDate(sourcePublished)}`);
+  }
+});
+
+test("row dates: old rows keep their date next to the \u00abÆldre tal\u00bb flag, and their source link", async ({ page }) => {
+  await page.clock.setFixedTime(daysAfterLatest(STALE_AFTER_DAYS.value + 1));
+  for (const p of ["/#behandling=kunstig-hofte&region=syddanmark", "/speciale/kunstig-hofte", "/speciale/kunstig-hofte/syddanmark"]) {
+    await page.goto(p);
+    for (const row of await page.getByTestId("wait-row").all()) {
+      const rec = byId.get((await row.getAttribute("data-record-id"))!)!;
+      await expect(row.getByTestId("stale-flag"), p).toHaveCount(1);
+      await expect(row.getByTestId("row-date"), p).toHaveText(`Oplyst ${daDateShort(rec.published)}`);
+      await expect(row.getByTestId("row-link"), p).toHaveAttribute("href", rec.url);
+    }
+  }
 });

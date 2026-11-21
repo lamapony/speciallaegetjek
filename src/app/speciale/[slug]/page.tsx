@@ -59,7 +59,7 @@ export default async function GroupPage({ params }: Params) {
             </div>
             <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
             <TickLegend national={national} short />
-            <WaitList ranked={ranked} national={national} regionHref={(r) => regionPath(g, { slug: r.region })} label={`Ventetid på ${lower}, efter bopælsregion, kortest først`} />
+            <WaitList ranked={ranked} national={national} sourcePublished={DATA.source.published} regionHref={(r) => regionPath(g, { slug: r.region })} label={`Ventetid på ${lower}, efter bopælsregion, kortest først`} />
             {/* The spread summarises the list it follows, in plain text: the big figure above stays the one number to read (round 2). */}
             {s.shortest && s.longest ? (
               <p className="mt-6 max-w-measure text-base" data-testid="spread">
