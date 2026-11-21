@@ -85,7 +85,9 @@ export function WaitList({ ranked, national, sourcePublished, highlight, regionH
             data-testid="wait-row"
             data-record-id={r.id}
             data-rank={rank ?? ""}
-            className={mine ? "-ml-3 border-l-4 border-spruce pl-2 xs:-ml-4 xs:pl-3" : ""}
+            // An old row's "Ældre tal" line gets 12 px more below it, so the gap between rows stays clearly larger
+            // than the gaps inside a row (critic, 21.11.2026).
+            className={`has-[[data-testid=stale-flag]]:pb-3 ${mine ? "-ml-3 border-l-4 border-spruce pl-2 xs:-ml-4 xs:pl-3" : ""}`.trim()}
           >
             <div className="flex items-baseline justify-between gap-x-3">
               <p className="min-w-0 text-base">

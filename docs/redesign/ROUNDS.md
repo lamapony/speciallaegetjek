@@ -240,13 +240,48 @@ Final sub-scores (hierarchy / type / spacing / colour / mobile / trust):
 
 ### Still open after round 3
 
-1. Row date only when it differs from the source line date (carried from round 2). It changes an inventory item, so it
-   waits for Dima's decision.
+1. Row date only when it differs from the source line date (carried from round 2). Decided by Dima on 21.11.2026 and
+   done, see "After round 3: row dates" below.
 2. A short think-aloud test with five readers aged 40+ on their own phones (tick, "gennemsnitlig", row source links).
    Only people can do this.
 3. A check on a real Windows contrast theme and with NVDA or VoiceOver on a phone. The forced-colours renders here are
    Chromium's emulation.
 4. Dark mode: still deferred (one light palette keeps the spruce/paper contrast decisions simple; no reader asked).
+
+## After round 3: row dates (21.11.2026, branch `orch/sl-oplyst-date`, base `orch/sl-redesign-r3`)
+
+**Decision.** Dima decided on 21.11.2026 (Copenhagen): a list row shows "Oplyst {dato}" only when that date differs
+from the source line's date. Old rows keep their date and "Ældre tal". The Sundhedsdatabanken source link stays in
+every row. This is an approved inventory change (`INVENTORY.md`, "Owner decision: row dates").
+
+**What changed.**
+- `showRowDate(published, sourcePublished, stale)` in `src/lib/stale.ts` holds the rule; `RowDate` and `RowFlag` in
+  `src/components/StaleFlag.tsx` renders it in the browser, because "old" is computed against today's date there.
+- `WaitList` takes the block's `sourcePublished` (home, treatment page, region page all pass `DATA.source.published`).
+- Today every row comes from the one edition, so fresh rows print no date; the source line under the list says
+  "Udgivet 11. september 2026" once. Each row is one line shorter on phones.
+- Old rows: "Oplyst {dato}" on the left, the source link on the right, the "Ældre tal" flag on its own line below, so
+  date and link still share one line at 320 (before, the long flag pushed the link to a second line). The flag follows
+  the link in the DOM too, starts below the link's 44 px tap area, and an old row gets 12 px more space below it.
+- The source link sits at the row's right edge under the figure whether or not a date is shown.
+- Tests: unit (same date: no date; different date: shown on that row only; link on every row; the rule with and
+  without the stale flag) and e2e (fresh rows on home, treatment and region pages print no date and keep 5 links; with
+  the clock past the threshold every row shows its date, the flag and its link; 320 px date and link on one line for
+  old rows; the 30-record audit checks the source line date where the row has none).
+- Docs: `INVENTORY.md`, `docs/DATA.md` ("Units, dates and stale flag") and the taste list in `CLAUDE.md`.
+
+**Checks.** Lint, typecheck, `data:check`: clean. Unit tests: 66 passed (was 61). E2E: 52 passed (was 50). Build: 63
+static HTML pages (unchanged). No horizontal overflow and no row link under 44 px at 320, 375, 768 or 1440, fresh and
+old. Screenshots: `.orchestra/shots/sl-oplyst-date/{fresh,old}-{home,home-default,treatment,region}-{320,375,768,1440}`
+(320 only for the old state), not committed. Critic (strict senior product designer subagent, list only, fresh and
+old): 6/10 at first (reading order differed from the screen, the flag touched the link's tap area, and the old state repeats the date, which is the owner's rule and stays). 8/10 after the fixes (flag after the link in the DOM, clear of the 44 px tap area), judged within the owner's rule. After that the second and last round's one cheap fix went in, not re-scored: 12 px more space below an old row, so rows stay apart. Kept deliberately: one row layout at every width, so reading order matches the screen, and the full flag sentence with its border, which is a round 3 inventory item.
+
+### Human TODOs (open, not blocking)
+
+1. Think-aloud with five readers aged 40+ on their own phones (the tick, "gennemsnitlig", whether anyone taps the row
+   source links, and now: whether anyone misses the row date). Only people can do this.
+2. Check on a real Windows contrast theme and with NVDA / VoiceOver on a phone. The forced-colours renders here are
+   Chromium's emulation.
 
 ## All rounds: summary
 

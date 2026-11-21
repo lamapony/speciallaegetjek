@@ -39,7 +39,7 @@ The wordmark echoes it: three bars of different length.
 - Breadcrumb "Forside / {behandling} / {region}" above the H1 on inner pages (1rem, 44 px targets); below 40rem only the
   parent link shows.
 - National tick: 2 px ink, 6 px past the bar on both sides (round 2: white where it crosses the solid bar, see below).
-- Row meta on one line: "Oplyst {dato}" and a "Sundhedsdatabanken" link.
+- Row meta on one line: the "Sundhedsdatabanken" link, with "Oplyst {dato}" before it only when the date differs from the source line or the row is old; the "Ældre tal" flag goes on its own line below (21.11.2026).
 - Source lines end with the planned next release while it is still ahead (hidden in the browser once it has passed).
 
 ## Round 2 additions
