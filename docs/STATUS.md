@@ -58,6 +58,15 @@ _Last updated: 2026-11-21_
 - Lighthouse (`/`, a treatment page, a region page, `/metode`): performance 0.94-0.99, accessibility 1, best practices 1;
   SEO 1 with a real `NEXT_PUBLIC_SITE_URL`, 0.66 on the default build only because of the deliberate `noindex`.
 
+## Redesign round 2 (PR #7 on `orch/sl-redesign-r2`, 21.11.2026)
+
+- Core flow: critic scores home 8.1 → 8.6 (8.7 with a region), treatment page 8.0 → 8.5, region page 8.0 → 8.6;
+  `/metode` 8.0 → 8.4, 404 7.8 → 8.1. Details in `docs/redesign/ROUNDS.md`.
+- Fixes: muted row source links, national line next to the answer, one list name, spread after the list, "valgt
+  region" on static pages, region page as one block with one source line, compact history table, one straight tick,
+  tighter phone head, quarter printed once, tablet rail side by side, `/metode` phone contents, calmer 404.
+- E2E 43 (was 38), unit 61; Lighthouse 0.98-0.99 / 1 / 1; inventory unchanged (`INVENTORY.md`, "Round 2").
+
 ## Live verification log (18 Nov 2026)
 
 | URL | Status | What was confirmed |

@@ -32,5 +32,12 @@
 - The answer figure (2.25rem) is the largest text on every page; H1 is 1.75rem at all widths (round 1).
 - Panel headings above an answer figure are one muted 1rem context line, not a bold H2 that repeats the picker.
 - Inner pages carry a breadcrumb (after NHS My Planned Care, see `docs/redesign/REFERENCE.md`); phones show only the parent link.
-- The national tick is a plain ink line on light bars; only the solid own-region bar gets a white edge, so no bar looks split.
+- The national tick is one straight 2 px line through every row: ink on light bars, white only where it crosses the solid own-region fill, ink stubs kept, so no bar looks split (round 2).
 - The 404 is left aligned like every other page and links to all treatment pages.
+- Spruce in a list means "region link" only: row source links are muted ink, still underlined (round 2).
+- The list has one name on every screen, "Alle regioner, kortest først"; the national figure has one sentence, "for patienter i hele landet".
+- Static pages say "valgt region", never "din region": they do not know where the reader lives (round 2).
+- The national comparison sits with the answer figure, not in the list legend, whenever a region is the answer.
+- Summary sentences that repeat the bars (the spread) come after the list in plain weight; the big figure is the only number read first.
+- The quarter is printed once above the figure (the context line), not again in the lead.
+- Multi-column link lists (404, `/metode` contents) read top to bottom (CSS columns), never across rows; the rail lists sit side by side from 48rem (round 2).
