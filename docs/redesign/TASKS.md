@@ -1,0 +1,95 @@
+# Speciallægetjek: reader tasks
+
+Who opens the tool, what they must decide or understand, and how fast. The critic walks these tasks on the Playwright
+shots (`.orchestra/shots/<round>/<tag>/`, full page and `-fold` = first viewport only) and on a live build. A round
+passes on these walks, not on a beauty score.
+
+Written 21.11.2026 for redesign v2 round 1, from `PRODUCT.md` ("How long do people where I live wait for this treatment,
+compared with the rest of the country, and where do I look next?"), the inventory and the data that exists
+(`docs/DATA.md`: realised mean wait by home region, 10 treatment groups, latest quarter plus history; no hospital or
+practising-specialist figures).
+
+Time boxes assume a phone at 375 × 812 unless the task says otherwise. "Viewport" means the first screen without
+scrolling. Each task names its **executive path** (what must be readable without opening anything) and its **audit
+path** (what must stay one step away).
+
+## T1. Referred for a hip: my region against the country (home, phone)
+
+- **Who:** Hanne, 67, Aalborg. Her GP has referred her for a new hip. Her daughter sent her the link.
+- **Must decide:** whether the wait where she lives is roughly normal, or clearly longer than elsewhere, before she
+  talks to the hospital or her GP.
+- **Walk:** open `/`, choose "Kunstig hofte" and "Region Nordjylland", read the figure and the national figure.
+- **Time box:** 30 seconds, two choices, no more than one short scroll after the second choice.
+- **Executive path:** her region's figure, what it is (mean, patients living in the region, quarter), the national
+  figure next to it.
+- **Audit path:** the source line (publisher, dataset link, quarter, published date), "Hvad betyder tallet?".
+
+## T2. Would another region be shorter? (home or treatment page, phone or desktop)
+
+- **Who:** Peter, 54, Næstved, waiting for a knee operation. He has heard about "frit sygehusvalg".
+- **Must decide:** whether it is worth looking at hospitals outside his region, and where to look next.
+- **Walk:** from the answer, read all five regions in order, see where his region sits, then find the official place
+  for hospital-level waits and the rules for choosing a hospital (Mit Sygehusvalg, borger.dk).
+- **Time box:** 45 seconds from the answer to the right outside link, without reading the whole page.
+- **Executive path:** the ranked list on one scale with his region marked, then a visible "where to look next".
+- **Audit path:** the patient-guidance line, the caveat that regions register differently.
+
+## T3. Is it getting longer here? (region page, landed from a search engine)
+
+- **Who:** Lise, 45, searched "ventetid kunstig hofte Region Syddanmark" for her father and landed on
+  `/speciale/kunstig-hofte/syddanmark`.
+- **Must understand:** this quarter's figure, how it compares with the country, and whether it has gone up or down over
+  the last two years.
+- **Walk:** read the figure in the first viewport, then find the history table.
+- **Time box:** figure and national figure in the first viewport; history in one scroll at 1440, two at 375.
+- **Executive path:** H1 that repeats her search, the figure, the national line, the history table's newest rows.
+- **Audit path:** the caution note on comparisons over time, one source line for the block, `/metode`.
+
+## T4. Looking for an eye specialist's wait (home, phone)
+
+- **Who:** Ahmed, 72, wants to know how long he will wait for an eye specialist (øjenlæge). The name "Speciallægetjek"
+  made him think this is the place.
+- **Must understand:** that the tool shows waits for treatment at hospitals, not for practising specialists, and where
+  the practising specialists' own waits are (sundhed.dk, Min Læge), plus whether he needs a referral.
+- **Walk:** open `/`, read the first viewport, find the practising-specialists explanation and its links.
+- **Time box:** the scope is clear from the first viewport; the sundhed.dk link is reachable in 20 seconds.
+- **Executive path:** a scope sentence near the top, a link to the explanation.
+- **Audit path:** the referral rules with their legal source (BEK 605 § 7), `/metode` "Hvad værktøjet ikke viser endnu".
+
+## T5. How old is this, and can I trust it? (any page)
+
+- **Who:** a journalist or a patient-association volunteer checking a figure before quoting it.
+- **Must understand:** the quarter, the publication date, the publisher, the dataset link, whether the figure is old,
+  and what the number does not mean.
+- **Walk:** from any figure, find its source line; open `/metode` and find the source table and "Hvad tallet betyder".
+- **Time box:** 15 seconds to the source line from any figure; one tap to `/metode`.
+- **Executive path:** context line (quarter) above the figure, source line under the block.
+- **Audit path:** `/metode` source table, the mapping to official group names, constants with their sources.
+
+## T6. Compare treatments in my region (desktop, a relative or a GP's secretary)
+
+- **Who:** Mette, 38, helps her parents in Region Sjælland; one needs a gallstone operation, the other a hernia operation.
+- **Must decide:** nothing urgent, she wants both figures for her region side by side in her head.
+- **Walk:** on the region page for one treatment, switch to the other treatment for the same region (rail or home tool),
+  read both figures.
+- **Time box:** 30 seconds at 1440 for the second figure.
+- **Executive path:** the treatment links next to the result, the region kept.
+- **Audit path:** the group's official name (hint under the select, note on treatment pages, `/metode`).
+
+## T7. A missing or old figure (any page)
+
+- **Who:** anyone who picks a group and region where the publisher printed no figure, or who opens the page after the
+  next release is overdue.
+- **Must understand:** that there is no figure (not zero, not a guess) or that the figure is old, and still see the
+  rest of the comparison.
+- **Walk:** read "Ikke offentliggjort" or the "Ældre tal" flag where it sits, find the source line date.
+- **Time box:** the state is readable at the place of the figure, without opening `/metode`.
+- **Executive path:** "Ikke offentliggjort" in the figure slot, the row sorted last with no bar, the "Ældre tal" flag.
+- **Audit path:** "Hvad værktøjet ikke viser endnu" and the source table on `/metode`.
+
+## How the critic scores a task
+
+For each task and page in the round: **pass**, **slow** (answer found, but over the time box or only after reading
+setup or scrolling past unrelated blocks) or **fail** (answer not found, wrong reading likely, or a material qualifier
+missing). Plus the template's seven questions (first viewport, time to answer, audit path, language, composition,
+evidence and restraint, mobile and trust), each 0-2. Notes say what blocked the reader, with a screenshot name.

@@ -1,0 +1,177 @@
+# Speciallægetjek: design system
+
+Read this file before any UI change. It is the product's own system, built from five live references of the same
+reader job (`REFERENCE.md`), the reader tasks (`TASKS.md`), the approved brand direction (logo, spruce, Atkinson) and
+the complaints that came back across rounds 1-3 (`ROUNDS.md`). It is not a shared premium look. The root `DESIGN.md`
+keeps the token history per round; where the two differ, this file wins.
+
+Order of goals when they compete: **facts first** (every figure traceable to `data/`, its date and publisher), then
+**the reader's question, answer and next step**, then composition, then brand and detail.
+
+## The reader's job
+
+"How long do people where I live wait for this treatment, compared with the rest of the country, and where do I look
+next?" (`PRODUCT.md`). Two reading speeds on every result page:
+
+- **Executive path:** H1, context line (quarter), the one big figure, its one-sentence meaning, the national figure,
+  the ranked list, the next step.
+- **Audit path:** source line under every figure block, the history table, the caution notes, `/metode`.
+
+## Composition
+
+Chosen in v2 round 1 by the task rubric over a side-by-side band (variant B, `ROUNDS.md`). Container 72rem.
+
+```
+375 px                              1440 px
+Wordmark            Metode           Wordmark                                    Metode
+H1 (question)                        H1 + lead + scope line (58ch)
+scope line                           [Behandling v] [Din region v]  |  Hvis du selv vil
+[Behandling v]                       +-- result panel (44rem) ----+  |  vælge sygehus
+[Din region v]                       | context line                |  borger.dk
++-- result panel --+                 | 29 dage  (answer figure)    |  Mit Sygehusvalg
+| context, figure  |                 | sentence, national line     |  (sticky on home)
+| national line    |                 | Alle regioner, kortest først|
+| ranked list      |                 | ranked list, links, source  |  inner pages:
+| source line      |                 +-----------------------------+  Andre behandlinger
++------------------+                 Hvad betyder tallet? / specialists   Regioner
+Hvis du selv vil vælge sygehus
+Hvad betyder tallet? ...
+```
+
+- **One reading column, max 44rem**, holding the selects (side by side from 48rem), the result panel, then the
+  explanations. The answer figure opens the panel; the ranked list follows in the same panel.
+- **Side column 20rem from 64rem**, right of the reading column, never empty on the first screen: it opens with the
+  next step ("Hvis du selv vil vælge sygehus"). On home it is sticky down the whole reading column (one grid area
+  spanning both rows). On treatment and region pages it continues with the navigation (on region pages the other
+  treatments first, keeping the region) and is not sticky, because it is taller than a laptop screen.
+- **Below 64rem** the next step comes straight after the result (on region pages before the history), then the
+  explanations, then the navigation lists (two columns from 48rem).
+- **Region page:** two figure blocks, each closing with its own source line: (1) figure, national line and all
+  regions; (2) the history table with its caution note. The bopælsregion qualifier sits between them.
+- **Not chosen, and why:** a full-width band with the answer left and the list right (variant B) showed all five
+  rows on the first desktop screen but left an empty half beside the list on inner pages, squeezed the answer to
+  about 290 px at 768, and pushed the next step and the treatment links two screens down (T2, T6).
+
+## Tokens
+
+Light only (dark mode deferred, recorded in `ROUNDS.md`). Values live in `src/app/globals.css` `@theme`.
+
+| Token | Value | Use |
+|---|---|---|
+| `paper` | `#f2f5f4` | page background, cool mineral (not cream, not Lønspænd blue) |
+| `surface` | `#ffffff` | the result panel and inputs only |
+| `ink` | `#16211e` | text, 14.9:1 on paper |
+| `muted` | `#4e5c58` | secondary text, input borders, row source links, 6.6:1 on paper |
+| `line` | `#cfd8d5` | hairlines |
+| `spruce` | `#1e5b4f` | links, the chosen region's bar and rule, focus ring; 7.7:1 on white |
+| `spruce-bar` | `#9cc3b7` | every other bar (one tint for all regions) |
+| `spruce-tint` | `#cfe2dc` | quiet tints (rare) |
+
+Type: one family, **Atkinson Hyperlegible Next**, weights 400 and 700, self-hosted by `next/font`. Six sizes only
+(rem): `0.875` meta, `1` body and context lines, `1.125` lead and row figures, `1.375` H2, `1.75` H1, `2.25` the answer
+figure only. Line height 1.5 body, 1.2 headings. Tabular figures for every number. Sentence case, no all-caps.
+Running text max `50ch`; heads and footer small print `58ch`; headings `text-wrap: balance`.
+
+Spacing: 4 px base (`4 8 12 16 24 32 48 64`). Sections 48 px apart. Tap targets at least 44 px, selects 48 px.
+Gutters 12 px below 22.5rem, 16 px above, 24 px from 40rem.
+
+Shape: radius 6 px on inputs and the result panel, 2 px on bars. **No shadows.** Hierarchy comes from space, size and
+one hairline.
+
+## Components
+
+- **Context line:** muted 1rem above the big figure: "{behandling}, {kvartal}" / "Hele landet, {kvartal}" /
+  "{Region}, {kvartal}". Phones drop the part already in the select or H1 right above (screen readers hear it all).
+- **Answer figure:** 2.25rem bold, the largest text on every page; under it one sentence at body size in ink that
+  says what the number is ("gennemsnitlig ventetid for patienter bosat i ..., N forløb"). Only this node is
+  `aria-live`.
+- **National line:** "Hele landet: N dage (N forløb)" right under the answer whenever a region is the answer.
+- **Ranked list ("the queue"):** heading "Alle regioner, kortest først", legend "Stregen på hver linje er hele
+  landet.", one bar per region on one shared scale, the chosen region solid spruce with a 4 px spruce rule on the left,
+  a 2 px national tick through every row. Region names are spruce links; row source links are muted and underlined.
+- **Row meta:** "Oplyst {dato}" only when it differs from the source line's "Udgivet" date (owner decision,
+  21.11.2026); the "Sundhedsdatabanken" link on every row; "Ældre tal" on its own line under an old row.
+- **Source line:** under every figure block, hairline above, muted 0.875rem: publisher, dataset link, quarter,
+  "Udgivet {dato}", planned next release while ahead.
+- **Scope line:** under the H1 on every result page: "Gælder behandling på sygehus, ikke hos praktiserende
+  speciallæger", the last words linking to the specialists explanation on the front page.
+- **Next step ("Hvis du selv vil vælge sygehus"):** borger.dk (frit sygehusvalg) and Mit Sygehusvalg (expected wait
+  per hospital) plus the patient-guidance line, directly after the result on home, treatment and region pages.
+- **Selects:** native `<select>`, label above, hint below; a hint whose text changes reserves two lines, so nothing
+  under the finger moves.
+- **Breadcrumb** on inner pages; phones show only the parent link, worded as a way back.
+- **Side column / navigation lists:** the next-step block first (from 64rem), then "Regioner" and "Andre
+  behandlinger"; on a region page "Andre behandlinger i {region}" comes first and its links keep the region.
+
+## Do
+
+- Lead with an answer: "somatik" and "hele landet" are preselected, so the page is never empty.
+- Put the reader's next step right after the evidence that prompts it.
+- Say what a number is next to it, in the publisher's words ("behandling på sygehus", "bopælsregion").
+- Keep peer values on one scale, in one row shape, with the same type role.
+- Use a table for exact lookup (history), bars only for the one comparison that is faster to see (regions).
+- Keep links in the same tab; no icons or arrows on links.
+- Dates, quarters and quoted terms never split across lines.
+
+## Do not
+
+- No alarm colours (red, amber, green) for long waits; no ranking sentences that shame a region ("nummer X af Y").
+- No eyebrows, numbered markers, middle-dot meta strings, badges or pills for ordinary metadata.
+- No second visual identity: no dark mode toggle, no Inter, no gradients, no glass, no shadows.
+- No custom dropdowns, wizards or "Vis" submit buttons for two fields.
+- Do not repeat the answer in a second summary block at the same weight; the spread sentence follows the list in
+  plain weight.
+
+## Data honesty
+
+- Never show a number that is not in `data/`. Missing is "Ikke offentliggjort", never 0, sorted last, no bar.
+- A published 0 is "0 dage" with no bar.
+- Every figure block has a `data-testid="source"` line; every figure carries `data-figure`.
+- Old figures (quarter ended more than 200 days ago, computed in the browser) carry "Ældre tal" wherever they appear.
+- Own calculations (the median on treatment pages) are labelled "Egne beregninger baseret på tal fra ...".
+- No estimates, no "your expected wait", no hospital-level or practising-specialist figures until an allowed source
+  exists (`docs/DATA.md`). Say where those figures live instead (sundhed.dk, Mit Sygehusvalg).
+- Constants not in the data live in `src/lib/constants.ts` with source URL and verified date.
+
+## Reject generated-design reflexes
+
+A page fails review if it shows any of these:
+
+1. A centred hero with a tagline, then a card grid.
+2. Metric cards or KPI tiles (one box per number) instead of one composed answer and one list.
+3. Cards inside cards, or borders used to fix weak hierarchy.
+4. A badge or pill for ordinary metadata (dates, sources, "din region").
+5. Decorative or redundant charts; a legend where a direct label fits; colour without meaning.
+6. Bars that do not share one scale, or a coloured bar per region.
+7. Two identical blocks side by side (two cards with the same silhouette for different questions).
+8. A summary, conclusion or "key takeaway" block that repeats the figure.
+9. Gradients, glows, glass, ornamental shadows, stock photos.
+10. Tiny muted running text; inconsistent peer values; misaligned baselines.
+11. A narrow table floating in a wide empty column, or an empty column next to content (an empty rail).
+12. Setup (masthead, long intro, hints) filling the first phone screen while the answer waits below.
+13. The next step (where to go, what you may do) buried after the explanation or missing on pages search engines land
+    on.
+
+## Named anti-patterns from earlier rounds
+
+Recurring critic complaints, now rules:
+
+| Name | Rule | Since |
+|---|---|---|
+| Second figure | Only the answer figure is 2.25rem; H1 1.75rem at all widths | round 1 |
+| Split bar | The national tick is one straight line; white only where it crosses the solid bar | round 2 |
+| Spruce soup | Spruce in a list means "region link" only; row source links are muted | round 2 |
+| Echo heading | A panel heading above the figure is a muted context line, not a bold H2 repeating the picker | round 1 |
+| Quarter three times | The quarter is printed in the context line and the source line, not in the lead | round 2 |
+| Dead end | Every result page ends with a next step and navigation, never with the evidence alone | v2 round 1 |
+| Hidden scope | The scope line sits under the H1 on every result page | v2 round 1 |
+| Region dropped | Links from a region page to another treatment keep the region | v2 round 1 |
+
+## How to check a change
+
+1. Walk the affected `TASKS.md` tasks on shots at 375, 768 and 1440 (`node scripts/round-shots.mjs <round> <tag>
+   <port>`, first viewport in `-fold.png`).
+2. No horizontal overflow, no tap target under 44 px, nothing moves when a select changes (`tests/e2e/round1.spec.ts`).
+3. Lighthouse on `/` at 0.9 or higher in every category (SEO is 0.66 on preview hosts because of the deliberate
+   `noindex`; measure with `NEXT_PUBLIC_SITE_URL` set).
+4. Lint, typecheck, unit tests, `data:check`, build, e2e.

@@ -1,12 +1,13 @@
 // Pins the round 2 redesign changes (docs/redesign/ROUNDS.md, INVENTORY.md "Round checks").
 import { expect, test } from "@playwright/test";
 
-test("region page: one block, all regions before the history, one source line", async ({ page }) => {
+test("region page: all regions before the history; each figure block closes with one source line (v2 r1)", async ({ page }) => {
   await page.goto("/speciale/kunstig-hofte/nordjylland");
   const block = page.getByTestId("region-latest");
   await expect(block.getByTestId("source")).toHaveCount(1);
+  await expect(page.getByTestId("region-history").getByTestId("source")).toHaveCount(1);
   const listTop = (await block.getByTestId("result").boundingBox())!.y;
-  const historyTop = (await block.getByTestId("history").boundingBox())!.y;
+  const historyTop = (await page.getByTestId("history").boundingBox())!.y;
   expect(listTop).toBeLessThan(historyTop);
   // A static page does not know where the reader lives: the marked row is the chosen region, not "din region".
   const marked = page.locator('[data-testid="wait-row"][data-record-id^="kunstig-hofte|nordjylland"]');

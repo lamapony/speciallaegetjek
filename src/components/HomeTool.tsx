@@ -67,77 +67,88 @@ export function HomeTool() {
 
   const answer = mine ?? national;
 
-  return (
-    <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
-      <div className="lg:sticky lg:top-6 lg:self-start">
-        <form className="space-y-3 md:grid md:grid-cols-2 md:gap-x-6 md:space-y-0 lg:block lg:space-y-3" onSubmit={(e) => e.preventDefault()} aria-label="Vælg behandling og region">
-          <Select label="Behandling" hint={groupHint(group)} reserve value={state.group} onChange={(g) => update({ ...state, group: g })}>
-            {DATA.groups.map((g) => (
-              <option key={g.slug} value={g.slug}>{g.label}</option>
-            ))}
-          </Select>
-          <Select label="Din region" hint="Den region, du bor i. Den bliver fremhævet i listen." value={state.region} onChange={(r) => update({ ...state, region: r })}>
-            {DATA.regions.map((r) => (
-              <option key={r.slug} value={r.slug}>{r.slug === "hele-landet" ? "Hele landet (alle regioner)" : r.name}</option>
-            ))}
-          </Select>
-        </form>
-        <noscript>
-          <div className="mt-4 text-base" data-testid="noscript-links">
-            <p>Valgene kræver JavaScript. Du kan i stedet åbne siden for hver behandling:</p>
-            <ul className="mt-1">
-              {DATA.groups.map((g) => (
-                <li key={g.slug}><a href={groupPath(g)} className="inline-flex min-h-11 items-center">{g.label}</a></li>
-              ))}
-            </ul>
-          </div>
-        </noscript>
-      </div>
+  const links = (
+    <ul className="mt-5 flex flex-col gap-2 text-base">
+      <li>
+        <Link prefetch={false} href={`/speciale/${group.slug}`} className="inline-flex min-h-11 items-center">
+          Ventetid på {lower}, alle regioner
+        </Link>
+      </li>
+      {state.region !== "hele-landet" && (
+        <li>
+          <Link prefetch={false} href={`/speciale/${group.slug}/${state.region}`} className="inline-flex min-h-11 items-center">
+            Udvikling over tid i {mine?.regionName}
+          </Link>
+        </li>
+      )}
+    </ul>
+  );
 
-      <section aria-labelledby="svar" className="mt-6 rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:mt-8 sm:p-6 lg:mt-0" data-testid="result">
-        <h2 id="svar" className="text-base font-normal text-muted">
-          {/* Phones: the treatment is in the select right above, so only the quarter shows (screen readers hear both). */}
-          <span className="sr-only sm:not-sr-only">{group.label}, </span>
-          {period}
-        </h2>
-        <div className="mt-1" data-testid="my-region" data-record-id={answer.id} aria-live="polite" aria-atomic="true">
-          <p className="tabular text-3xl font-bold">
-            {answer.waitDays !== null ? <span data-figure="wait">{formatDays(answer.waitDays)}</span> : "Ikke offentliggjort"}
-          </p>
-          <p className="mt-1 text-base">
-            {mine ? `gennemsnitlig ventetid for patienter bosat i ${mine.regionName}` : "gennemsnitlig ventetid for patienter i hele landet"}
-            {answer.courses !== null && <>, <span data-figure="courses">{formatNumber(answer.courses)}</span> forløb</>}.
-          </p>
-          <StaleFlag periodEnd={answer.periodEnd} className="mt-2 inline-block" />
+  return (
+    <>
+      {/* Both selects side by side from 48rem, right above the answer they change (v2 r1: no separate control rail). */}
+      <form className="space-y-3 md:grid md:grid-cols-2 md:gap-x-6 md:space-y-0" onSubmit={(e) => e.preventDefault()} aria-label="Vælg behandling og region">
+        <Select label="Behandling" hint={groupHint(group)} reserve value={state.group} onChange={(g) => update({ ...state, group: g })}>
+          {DATA.groups.map((g) => (
+            <option key={g.slug} value={g.slug}>{g.label}</option>
+          ))}
+        </Select>
+        <Select label="Din region" hint="Hvor du bor. Den bliver fremhævet i listen." value={state.region} onChange={(r) => update({ ...state, region: r })}>
+          {DATA.regions.map((r) => (
+            <option key={r.slug} value={r.slug}>{r.slug === "hele-landet" ? "Hele landet (alle regioner)" : r.name}</option>
+          ))}
+        </Select>
+      </form>
+      <noscript>
+        <div className="mt-4 text-base" data-testid="noscript-links">
+          <p>Valgene kræver JavaScript. Du kan i stedet åbne siden for hver behandling:</p>
+          <ul className="mt-1">
+            {DATA.groups.map((g) => (
+              <li key={g.slug}><a href={groupPath(g)} className="inline-flex min-h-11 items-center">{g.label}</a></li>
+            ))}
+          </ul>
         </div>
-        {/* With a region chosen, the national comparison sits with the answer, as on the region page (round 2). */}
-        {mine && <TickLegend national={national} plain />}
-        <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
-        <TickLegend national={national} short />
-        <WaitList
-          ranked={ranked}
-          national={national}
-          sourcePublished={DATA.source.published}
-          highlight={state.region}
-          regionHref={(r) => regionPath(group, { slug: r.region })}
-          label={`Ventetid på ${lower}, efter bopælsregion, kortest først`}
-        />
-        <ul className="mt-5 flex flex-col gap-2 text-base">
-          <li>
-            <Link prefetch={false} href={`/speciale/${group.slug}`} className="inline-flex min-h-11 items-center">
-              Ventetid på {lower}, alle regioner
-            </Link>
-          </li>
-          {state.region !== "hele-landet" && (
-            <li>
-              <Link prefetch={false} href={`/speciale/${group.slug}/${state.region}`} className="inline-flex min-h-11 items-center">
-                Udvikling over tid i {mine?.regionName}
-              </Link>
-            </li>
-          )}
-        </ul>
+      </noscript>
+
+      <section
+        aria-labelledby="svar"
+        className="mt-4 rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:mt-6 sm:p-6"
+        data-testid="result"
+      >
+        <div>
+          <h2 id="svar" className="text-base font-normal text-muted">
+            {/* Phones: the treatment is in the select right above, so only the quarter shows (screen readers hear both). */}
+            <span className="sr-only sm:not-sr-only">{group.label}, </span>
+            {period}
+          </h2>
+          <div className="mt-1" data-testid="my-region" data-record-id={answer.id} aria-live="polite" aria-atomic="true">
+            <p className="tabular text-3xl font-bold">
+              {answer.waitDays !== null ? <span data-figure="wait">{formatDays(answer.waitDays)}</span> : "Ikke offentliggjort"}
+            </p>
+            <p className="mt-1 text-base">
+              {mine ? `gennemsnitlig ventetid for patienter bosat i ${mine.regionName}` : "gennemsnitlig ventetid for patienter i hele landet"}
+              {answer.courses !== null && <>, <span data-figure="courses">{formatNumber(answer.courses)}</span> forløb</>}.
+            </p>
+            <StaleFlag periodEnd={answer.periodEnd} className="mt-2 inline-block" />
+          </div>
+          {/* With a region chosen, the national comparison sits with the answer, as on the region page (round 2). */}
+          {mine && <TickLegend national={national} plain />}
+        </div>
+        <div>
+          <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
+          <TickLegend national={national} short />
+          <WaitList
+            ranked={ranked}
+            national={national}
+            sourcePublished={DATA.source.published}
+            highlight={state.region}
+            regionHref={(r) => regionPath(group, { slug: r.region })}
+            label={`Ventetid på ${lower}, efter bopælsregion, kortest først`}
+          />
+          {links}
+        </div>
         <SourceLine source={DATA.source} />
       </section>
-    </div>
+    </>
   );
 }

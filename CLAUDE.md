@@ -9,6 +9,8 @@
 
 ## taste
 
+- Before any UI change read `docs/redesign/DESIGN.md` (the design system), `docs/redesign/TASKS.md` (reader tasks the critic walks) and `docs/redesign/INVENTORY.md` (nothing may be dropped). Redesign v2 (21.11.2026).
+
 - Calm public-information tone, closer to borger.dk than to a consumer app. Plain Danish, sentence case, no exclamation marks.
 - No alarm colours for long waits: all bars share one spruce tint; only the user's own region is solid.
 - Accent spruce `#1e5b4f` on cool mineral paper `#f2f5f4` (deliberately not Lønspænd's blue, not cream + terracotta).
@@ -18,10 +20,10 @@
 - Lead with the answer: a treatment and "hele landet" are preselected so the page is never empty.
 - Say what the number is in one sentence next to it ("patienter bosat i ..."), and link to the publisher rather than paraphrasing rules.
 - No numbered markers, no eyebrows, no middle-dot meta strings, no arrows appended to links, no shadows.
-- Desktop: controls in a sticky left rail; reading column max 44rem.
+- Desktop: one reading column max 44rem with the selects side by side above the answer, and a 20rem side column on the right that opens with "Hvis du selv vil vælge sygehus" (v2 round 1, replaces the sticky left control rail: it was empty below the selects).
 - The answer comes first as one big figure (text-3xl) with a one-line explanation under it; the ranked list follows.
 - Row metadata (date, source link) is small and muted; the chosen region is marked by a spruce rule on the left, not a filled box.
-- Treatment pages get a static rail (regions, other treatments) instead of an empty right half at 1440 px.
+- Treatment and region pages get a side column (next step, then other treatments and regions) instead of an empty right half at 1440 px; on region pages the other-treatment links keep the region (v2 round 1).
 - Running text max 50ch (about 74 characters in Atkinson; 58ch ran to 86); heads and footer small print keep 58ch; headings use text-wrap: balance (round 3).
 - The user's region is not remembered across pages: that would need storage, and the tool stores nothing.
 - Describe the data in the publisher's words: "behandling på sygehus", never narrowed to "offentlige sygehuse".
@@ -47,3 +49,6 @@
 - Dates, quarters and quoted terms never split across lines (round 3).
 - Below 22.5rem gutters and panel padding are 12 px, so a row's date and source link share one line at 320 (round 3).
 - A list row prints "Oplyst {dato}" only when it differs from the source line's "Udgivet" date; old rows keep their date with "Ældre tal" on its own line below; the Sundhedsdatabanken link stays on every row (Dima, 21.11.2026).
+- Every result page says its scope under the H1: "Gælder behandling på sygehus, ikke hos praktiserende speciallæger", linking to the explanation on the front page; the name invites the eye-specialist question (v2 round 1).
+- The next step ("Hvis du selv vil vælge sygehus": borger.dk, Mit Sygehusvalg) follows the result on every result page, never only after the explanations (v2 round 1).
+- The region page has two figure blocks, each with its own source line: figure and all regions, then the history (v2 round 1; round 2's single block put the source line about 1,190 px below the figure on phones).
