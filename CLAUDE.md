@@ -22,7 +22,7 @@
 - The answer comes first as one big figure (text-3xl) with a one-line explanation under it; the ranked list follows.
 - Row metadata (date, source link) is small and muted; the chosen region is marked by a spruce rule on the left, not a filled box.
 - Treatment pages get a static rail (regions, other treatments) instead of an empty right half at 1440 px.
-- Running text max 58ch; headings use text-wrap: balance.
+- Running text max 50ch (about 74 characters in Atkinson; 58ch ran to 86); heads and footer small print keep 58ch; headings use text-wrap: balance (round 3).
 - The user's region is not remembered across pages: that would need storage, and the tool stores nothing.
 - Describe the data in the publisher's words: "behandling på sygehus", never narrowed to "offentlige sygehuse".
 - No "nummer X af Y" rank sentences: the list order says enough, and PRODUCT.md rules out rankings that shame a region.
@@ -41,3 +41,8 @@
 - Summary sentences that repeat the bars (the spread) come after the list in plain weight; the big figure is the only number read first.
 - The quarter is printed once above the figure (the context line), not again in the lead.
 - Multi-column link lists (404, `/metode` contents) read top to bottom (CSS columns), never across rows; the rail lists sit side by side from 48rem (round 2).
+- External links open in the same tab: a silent new tab breaks Back for older readers (GOV.UK and NHS practice); no icon or arrow (round 3).
+- Forced colours keep the list's picture: bars as CanvasText outlines, the chosen region solid, the tick in Highlight, Canvas where it crosses the solid bar (round 3).
+- Plain Danish on `/metode`: quarters written out, times in Danish time, Danish »…« quotes, no pipeline words (round 3).
+- Dates, quarters and quoted terms never split across lines (round 3).
+- Below 22.5rem gutters and panel padding are 12 px, so a row's date and source link share one line at 320 (round 3).

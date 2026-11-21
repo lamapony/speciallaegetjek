@@ -160,3 +160,24 @@ target and state above is still present. Counted `data-figure` attributes per pa
 | Rail | Headings muted; from 48rem to 64rem the two lists sit side by side |
 | `/metode` | "På denne side" section links also under the lead below 64rem |
 | 404 | Treatment list introduced by a plain sentence, two columns from 48rem; same links |
+
+### Round 3 (21.11.2026)
+
+Re-checked at the end of the round against the built pages in `out/`. Every route, control, figure, date, source-line
+target and state above is still present. Counted per page, unchanged from round 2: `data-figure` home default 7,
+`/speciale/kunstig-hofte` 10, `/speciale/kunstig-hofte/syddanmark` 25; one source line per figure block; 5 list rows on
+every list page, each with "Oplyst {dato}" and its Sundhedsdatabanken link; 8 history rows; 63 HTML pages; 62 sitemap
+URLs; 404 links to all 10 treatment pages. What moved or changed shape (nothing was removed):
+
+| Item | Round 3 |
+|---|---|
+| External links (row source links, source lines, `/metode`, info blocks) | Same targets, now open in the same tab (no `target="_blank"`) |
+| Home lead | From 40rem: "Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion." on its own line (was "…, {kvartal}."); the quarter is still in the context line and the source line |
+| `/metode` "Periode" | "1. kvartal 2020 til 2. kvartal 2026" (was "1K20 til 2K26 (seneste: 2. kvartal 2026)"); same facts |
+| `/metode` "Hentet" | Danish time, "18. november 2026 kl. 15.03" (was "kl. 14.03 UTC"); same instant |
+| `/metode` unmapped labels | Same check, plain wording: "Alle behandlingsgrupper i Excel-filen er med på listen ovenfor." (or the list of groups that are not) |
+| `/metode` desktop rail | Same links, now first in the DOM (keyboard order matches the screen) |
+| 404 | "Gå til forsiden" and the 10 treatment links; the body "Metode og kilder" link is gone because the header and the footer already carry it |
+| Quotes | Danish »…« on `/metode` and the treatment page note |
+| Forced colours | Bars as outlines, chosen region solid, tick in Highlight (was: bars and tick vanished) |
+| Gutters below 22.5rem | 12 px (was 16) so row meta stays on one line at 320 |
