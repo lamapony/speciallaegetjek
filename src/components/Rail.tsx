@@ -8,7 +8,7 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
   return (
     <nav aria-label="Regioner og andre behandlinger" className="mt-12 lg:sticky lg:top-6 lg:mt-0 lg:self-start">
       <h2 className="text-base font-bold">Regioner</h2>
-      <ul className="mt-2 grid grid-cols-2 gap-x-4 lg:grid-cols-1">
+      <ul className="mt-2 flex flex-wrap gap-x-6 lg:block">
         {placeRegions().map((r) => (
           <li key={r.slug}>
             {r.slug === current ? (

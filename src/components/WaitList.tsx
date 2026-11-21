@@ -12,9 +12,13 @@ type Props = {
   label: string;
 };
 
-/** The national tick: 2 px ink with a 2 px surface edge on each side, so it stays visible on the solid bar too. */
-function Tick({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
-  return <span aria-hidden="true" className={`block w-1.5 border-x-2 border-surface bg-ink bg-clip-padding ${className}`} style={style} />;
+/**
+ * The national tick: 2 px ink. On the solid bar (the user's region) it gets a 2 px surface edge on each side so it stays
+ * visible; on the light bars a plain line, so the bar does not read as two segments.
+ */
+function Tick({ className = "", style, onSolid = false }: { className?: string; style?: React.CSSProperties; onSolid?: boolean }) {
+  const look = onSolid ? "w-1.5 border-x-2 border-surface bg-clip-padding" : "w-0.5";
+  return <span aria-hidden="true" className={`block bg-ink ${look} ${className}`} style={style} />;
 }
 
 /**
@@ -97,7 +101,7 @@ export function WaitList({ ranked, national, highlight, regionHref, label }: Pro
               {r.waitDays !== null && (
                 <div className={`bar-fill h-3 rounded-[2px] ${mine ? "bg-spruce" : "bg-spruce-bar"}`} style={{ width: `${width}%` }} />
               )}
-              {tick !== null && <Tick className="absolute -top-1 h-5" style={{ left: `calc(${tick}% - 3px)` }} />}
+              {tick !== null && <Tick onSolid={mine} className="absolute -top-1.5 h-6" style={{ left: `calc(${tick}% - ${mine ? 3 : 1}px)` }} />}
             </div>
             <p className="mt-1 flex flex-wrap items-center justify-between gap-x-3 text-sm text-muted">
               <span className="flex flex-wrap items-center gap-x-2">

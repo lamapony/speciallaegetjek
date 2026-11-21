@@ -49,53 +49,56 @@ export default async function RegionPage({ params }: Params) {
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
         <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label, href: groupPath(g) }, { label: r.name }]} />
         <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower} i {r.name}</h1>
+        <p className="mt-3 text-lg text-muted">Tal fra Sundhedsdatastyrelsen for {DATA.source.period.latestLabel}, efter bopælsregion.</p>
       </div>
       <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
       <div className="lg:order-2">
 
+      {/* One block: the latest figure, then its history, with one source line (round 1: three identical source lines were noise). */}
       <section aria-labelledby="seneste" className="rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="region-latest">
-        <h2 id="seneste" className="text-base font-normal text-muted">{mine.record.periodLabel}</h2>
+        <h2 id="seneste" className="text-base font-normal text-muted">{r.name}, {mine.record.periodLabel}</h2>
         <div className="mt-1" data-testid="my-region" data-record-id={mine.record.id}>
           <p className="tabular text-3xl font-bold">
             {mine.record.waitDays !== null ? <span data-figure="wait">{formatDays(mine.record.waitDays)}</span> : "Ikke offentliggjort"}
           </p>
           <p className="mt-1 text-base">
-            gennemsnitlig ventetid for patienter bosat i {r.name}
+            gennemsnitlig ventetid for patienter bosat i regionen
             {mine.record.courses !== null && <>, <span data-figure="courses">{formatNumber(mine.record.courses)}</span> forløb</>}.
           </p>
           <StaleFlag periodEnd={mine.record.periodEnd} className="mt-2 inline-block" />
         </div>
         <TickLegend national={national} />
-        <SourceLine source={DATA.source} />
-      </section>
 
-      <section aria-labelledby="udvikling" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="history">
-        <h2 id="udvikling" className="text-xl font-bold">Udvikling, seneste {hist.length} kvartaler</h2>
-        {/* The newest row decides: older rows are history by design, but the whole table is old once the newest is. */}
-        <StaleFlag periodEnd={hist[0].periodEnd} className="mt-2 inline-block" />
-        <table className="tabular mt-4 w-full max-w-[32rem] text-left text-base">
-          <caption className="sr-only">Gennemsnitlig ventetid i dage for {r.name} og hele landet, pr. kvartal</caption>
-          <thead>
-            <tr className="border-b border-line text-sm text-muted">
-              <th scope="col" className="py-2 pr-3 align-bottom font-normal">Kvartal</th>
-              <th scope="col" className="py-2 pr-3 text-right align-bottom font-normal">Bosat i {r.name.replace("Region ", "")}</th>
-              <th scope="col" className="py-2 text-right align-bottom font-normal">Hele landet</th>
-            </tr>
-          </thead>
-          <tbody>
-            {hist.map((h, i) => (
-              <tr key={h.id} className="border-b border-line/60" data-testid="history-row" data-record-id={h.id}>
-                <th scope="row" className="py-2 pr-3 font-normal">{h.periodLabel.replace("kvartal", "kvt.")}</th>
-                <td className="py-2 pr-3 text-right font-bold">{h.waitDays !== null ? <span data-figure="wait">{formatDays(h.waitDays)}</span> : <span className="font-normal text-muted">Ikke offentliggjort</span>}</td>
-                <td className="py-2 text-right">{natHist[i].waitDays !== null ? <span data-figure="wait">{formatDays(natHist[i].waitDays)}</span> : <span className="text-muted">Ikke offentliggjort</span>}</td>
+        <div className="mt-8" data-testid="history">
+          <h3 id="udvikling" className="text-base font-bold">Udvikling, seneste {hist.length} kvartaler</h3>
+          {/* The newest row decides: older rows are history by design, but the whole table is old once the newest is. */}
+          <StaleFlag periodEnd={hist[0].periodEnd} className="mt-2 inline-block" />
+          <table className="tabular mt-2 w-full text-left text-base">
+            <caption className="sr-only">Gennemsnitlig ventetid i dage for {r.name} og hele landet, pr. kvartal</caption>
+            <thead>
+              <tr className="border-b border-line text-sm text-muted">
+                <th scope="col" className="py-2 pr-3 align-bottom font-normal">Kvartal</th>
+                <th scope="col" className="py-2 pr-3 text-right align-bottom font-normal sm:w-44">
+                  <span className="hidden sm:inline">Bosat i </span>{r.name.replace("Region ", "")}
+                </th>
+                <th scope="col" className="py-2 text-right align-bottom font-normal sm:w-36">Hele landet</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="mt-3 text-sm text-muted">
-          Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved sammenligning over tid, fordi registreringen stadig ensrettes.
-        </p>
-        <SourceLine source={DATA.source} />
+            </thead>
+            <tbody>
+              {hist.map((h, i) => (
+                <tr key={h.id} className="border-b border-line/60" data-testid="history-row" data-record-id={h.id}>
+                  <th scope="row" className="whitespace-nowrap py-2 pr-3 font-normal">{h.periodLabel.replace("kvartal", "kvt.")}</th>
+                  <td className="py-2 pr-3 text-right font-bold">{h.waitDays !== null ? <span data-figure="wait">{formatDays(h.waitDays)}</span> : <span className="font-normal text-muted">Ikke offentliggjort</span>}</td>
+                  <td className="py-2 text-right">{natHist[i].waitDays !== null ? <span data-figure="wait">{formatDays(natHist[i].waitDays)}</span> : <span className="text-muted">Ikke offentliggjort</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 max-w-[58ch] text-sm text-muted">
+            Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved sammenligning over tid, fordi registreringen stadig ensrettes.
+          </p>
+          <SourceLine source={DATA.source} />
+        </div>
       </section>
 
       <section aria-labelledby="alle" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="result">

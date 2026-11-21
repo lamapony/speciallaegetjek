@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mark } from "@/components/Mark";
+import { NavLink } from "@/components/NavLink";
 
 export function Wordmark() {
   return (
@@ -16,9 +17,7 @@ export function SiteHeader() {
     <header className="mx-auto flex w-full max-w-[72rem] items-center justify-between gap-4 px-4 py-3 sm:px-6">
       <Wordmark />
       <nav aria-label="Hovedmenu">
-        <Link href="/metode" className="inline-flex min-h-11 items-center px-1 text-base">
-          Metode og kilder
-        </Link>
+        <NavLink href="/metode">Metode og kilder</NavLink>
       </nav>
     </header>
   );

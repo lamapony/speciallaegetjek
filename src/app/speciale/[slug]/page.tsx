@@ -40,7 +40,7 @@ export default async function GroupPage({ params }: Params) {
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
         <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label }]} />
         <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower}</h1>
-        <p className="mt-3 text-lg text-muted">Gennemsnitlig ventetid til behandling på sygehus, {period}, efter bopælsregion.</p>
+        <p className="mt-3 text-lg text-muted">Tal fra Sundhedsdatastyrelsen for {period}, efter bopælsregion.</p>
       </div>
       <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
         <div className="lg:order-2">
@@ -51,7 +51,7 @@ export default async function GroupPage({ params }: Params) {
                 {national.waitDays !== null ? <span data-figure="wait">{formatDays(national.waitDays)}</span> : "Ikke offentliggjort"}
               </p>
               <p className="mt-1 text-base">
-                gennemsnitlig ventetid for patienter i hele landet
+                gennemsnitlig ventetid for alle patienter
                 {national.courses !== null && <>, <span data-figure="courses">{formatNumber(national.courses)}</span> forløb</>}.
               </p>
               <StaleFlag periodEnd={national.periodEnd} className="mt-2 inline-block" />

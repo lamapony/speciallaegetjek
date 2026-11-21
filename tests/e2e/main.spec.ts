@@ -87,7 +87,7 @@ test("stale flag appears when today is more than the threshold after the latest 
 test("region page: the big figure and the history table carry the stale cue too", async ({ page }) => {
   await page.clock.setFixedTime(daysAfterLatest(STALE_AFTER_DAYS.value + 1));
   await page.goto("/speciale/brok/syddanmark");
-  await expect(page.getByTestId("region-latest").getByTestId("stale-flag")).toHaveCount(1);
+  await expect(page.getByTestId("my-region").getByTestId("stale-flag")).toHaveCount(1);
   await expect(page.getByTestId("history").getByTestId("stale-flag")).toHaveCount(1);
   await expect(page.getByTestId("result").getByTestId("stale-flag")).toHaveCount(5);
 });
