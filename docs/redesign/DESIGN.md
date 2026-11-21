@@ -75,7 +75,9 @@ Type: one family, **Atkinson Hyperlegible Next**, weights 400 and 700, self-host
 figure only. Line height 1.5 body, 1.2 headings. Tabular figures for every number. Sentence case, no all-caps.
 Running text max `50ch`; heads and footer small print `58ch`; headings `text-wrap: balance`.
 
-Spacing: 4 px base (`4 8 12 16 24 32 48 64`). Sections 48 px apart, on every page including `/metode` (v2 r2). Tap targets at least 44 px, selects 48 px.
+Spacing: 4 px base (`4 8 12 16 24 32 48 64`). Sections 48 px apart, on every page including `/metode` (v2 r2). Inside
+the side column the next-step block and the lists are 32 px apart: one column, one group, and the region-keeping
+treatment links stay on the first 1440 × 900 screen (T6). Tap targets at least 44 px, selects 48 px.
 Gutters 12 px below 22.5rem, 16 px above, 24 px from 40rem.
 
 Shape: radius 6 px on inputs and the result panel, 2 px on bars. **No shadows.** Hierarchy comes from space, size and
