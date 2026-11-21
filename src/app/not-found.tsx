@@ -8,10 +8,8 @@ export default function NotFound() {
     <div className="max-w-[44rem] pt-6">
       <h1 className="text-2xl font-bold">Siden findes ikke</h1>
       <p className="mt-3 text-lg text-muted">Adressen er forkert, eller siden er flyttet.</p>
-      <ul className="mt-6">
-        <li><Link href="/" className="inline-flex min-h-11 items-center">Gå til forsiden</Link></li>
-        <li><Link href="/metode" className="inline-flex min-h-11 items-center">Metode og kilder</Link></li>
-      </ul>
+      {/* One way out above the list; "Metode og kilder" stays in the header and the footer (round 3). */}
+      <p className="mt-6"><Link href="/" className="inline-flex min-h-11 items-center">Gå til forsiden</Link></p>
       {/* A plain sentence, not a bold heading over ten identical links (round 2). Two columns from 48rem, read top to bottom. */}
       <h2 className="mt-8 text-base font-normal">Måske ledte du efter ventetiden for en af disse behandlinger:</h2>
       <ul className="mt-1 md:columns-2 md:gap-x-6" data-testid="notfound-groups">

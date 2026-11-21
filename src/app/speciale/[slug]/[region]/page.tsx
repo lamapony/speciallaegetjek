@@ -111,7 +111,7 @@ export default async function RegionPage({ params }: Params) {
               ))}
             </tbody>
           </table>
-          <p className="mt-3 max-w-[58ch] text-sm text-muted sm:w-0 sm:min-w-full">
+          <p className="mt-3 max-w-measure text-sm text-muted sm:w-0 sm:min-w-full">
             Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved sammenligning over tid, fordi registreringen stadig ensrettes.
           </p>
           </div>
@@ -120,9 +120,9 @@ export default async function RegionPage({ params }: Params) {
       </section>
 
 
-      <p className="mt-6 text-sm text-muted">
+      <p className="mt-6 max-w-measure text-sm text-muted">
         Regionen er patientens bopælsregion, ikke sygehusets. Vil du se den forventede ventetid på et bestemt sygehus,
-        så brug <a href={LINKS.mitSygehusvalg} target="_blank" rel="noopener noreferrer">Mit Sygehusvalg</a>.
+        så brug <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer">Mit Sygehusvalg</a>.
       </p>
       </div>
       <Rail group={g} current={r.slug} />

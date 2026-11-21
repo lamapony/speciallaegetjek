@@ -24,6 +24,8 @@
   --text-3xl: 2.25rem;
   --text-3xl--line-height: 1.15;
   --radius-panel: 6px;
+  /* Running text measure (round 3): 50ch is about 74 characters in Atkinson, whose zero is wide; 58ch ran to 86. */
+  --container-measure: 50ch;
 }
 
 @layer base {

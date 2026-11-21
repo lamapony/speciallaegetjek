@@ -37,3 +37,44 @@ test.describe("reduced motion", () => {
     for (const d of durations) expect(d).toBe("0s");
   });
 });
+
+test("region links sit above the bar, so the bar never covers their focus ring", async ({ page }) => {
+  await page.goto("/speciale/kunstig-hofte");
+  const link = page.getByTestId("wait-row").first().locator("a[href^='/speciale/']");
+  await link.focus();
+  // The bar track starts within 5 px of the link box, where the bottom of the 3 px ring (2 px offset) is drawn.
+  const hit = await link.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const zLink = getComputedStyle(el).zIndex;
+    const bar = el.closest("li")!.querySelector(".relative.mt-1")!;
+    return { zLink, barOverlaps: bar.getBoundingClientRect().top < r.bottom + 5, position: getComputedStyle(el).position };
+  });
+  expect(hit.position).toBe("relative");
+  expect(Number(hit.zLink)).toBeGreaterThan(0);
+  expect(hit.barOverlaps).toBe(true); // the case the z-index is for
+});
+
+test("external links open in the same tab, so Back works", async ({ page }) => {
+  for (const p of ["/", "/speciale/kunstig-hofte/syddanmark", "/metode"]) {
+    await page.goto(p);
+    await expect(page.locator('a[target="_blank"]'), p).toHaveCount(0);
+  }
+});
+
+test("header at 320 px: the menu link never breaks inside its name", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Hovedmenu" }).getByRole("link");
+  expect((await nav.boundingBox())!.height).toBeLessThanOrEqual(44);
+});
+
+test("method page at desktop: the contents rail is the first stop after the header", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/metode");
+  const first = await page.evaluate(() => {
+    const links = [...document.querySelectorAll("main a")].filter((a) => (a as HTMLElement).offsetParent !== null);
+    return links[0]?.closest("nav")?.getAttribute("aria-label");
+  });
+  expect(first).toBe("På denne side");
+  await expect(page.getByTestId("fetched-at")).not.toContainText("UTC");
+});

@@ -121,7 +121,7 @@ export function HomeTool() {
           regionHref={(r) => regionPath(group, { slug: r.region })}
           label={`Ventetid på ${lower}, efter bopælsregion, kortest først`}
         />
-        <ul className="mt-5 flex flex-col text-base">
+        <ul className="mt-5 flex flex-col gap-2 text-base">
           <li>
             <Link prefetch={false} href={`/speciale/${group.slug}`} className="inline-flex min-h-11 items-center">
               Ventetid på {lower}, alle regioner

@@ -89,7 +89,7 @@ export function WaitList({ ranked, national, highlight, regionHref, label, markL
               <p className="min-w-0 text-base">
                 {/* The link's hit area grows to 44 px with padding pulled back by a negative margin, so rows keep their rhythm. */}
                 {regionHref ? (
-                  <Link prefetch={false} href={regionHref(r)} className="-my-2.5 inline-block py-2.5">{r.regionName}</Link>
+                  <Link prefetch={false} href={regionHref(r)} className="relative z-10 -my-2.5 inline-block py-2.5">{r.regionName}</Link>
                 ) : (
                   <span className="font-bold">{r.regionName}</span>
                 )}
@@ -121,7 +121,7 @@ export function WaitList({ ranked, national, highlight, regionHref, label, markL
                 <StaleFlag periodEnd={r.periodEnd} />
               </span>
               {/* Muted ink, still underlined: spruce in the list means "region link" only (round 2). */}
-              <a href={r.url} target="_blank" rel="noopener noreferrer" data-testid="row-link" className="-my-3 inline-block py-3 text-muted">
+              <a href={r.url} rel="noopener noreferrer" data-testid="row-link" className="relative z-10 -my-3 inline-block py-3 text-muted">
                 <span className="sr-only">Kilde: </span>Sundhedsdatabanken
               </a>
             </p>

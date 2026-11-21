@@ -62,18 +62,18 @@ export default async function GroupPage({ params }: Params) {
             <WaitList ranked={ranked} national={national} regionHref={(r) => regionPath(g, { slug: r.region })} label={`Ventetid på ${lower}, efter bopælsregion, kortest først`} />
             {/* The spread summarises the list it follows, in plain text: the big figure above stays the one number to read (round 2). */}
             {s.shortest && s.longest ? (
-              <p className="mt-6 max-w-[58ch] text-base" data-testid="spread">
+              <p className="mt-6 max-w-measure text-base" data-testid="spread">
                 Fra <span className="tabular" data-figure="wait">{formatDays(s.shortest.waitDays)}</span> i {s.shortest.regionName} til{" "}
                 <span className="tabular" data-figure="wait">{formatDays(s.longest.waitDays)}</span> i {s.longest.regionName}. Den midterste af
                 de {s.n} regioner ligger på <span className="tabular" data-figure="median">{formatDays(s.median)}</span> (medianen).
               </p>
             ) : (
-              <p className="mt-6 max-w-[58ch] text-base" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>
+              <p className="mt-6 max-w-measure text-base" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>
             )}
             <SourceLine source={DATA.source} derived />
           </section>
-          <p className="mt-6 max-w-[58ch] text-base text-muted">
-            Tallene gælder Sundhedsdatastyrelsens gruppe &quot;{g.official.label ?? g.official.title}&quot;. Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en
+          <p className="mt-6 max-w-measure text-base text-muted">
+            Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«. Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en
             forventning. <Link href="/metode">Sådan er tallene opgjort</Link>.
           </p>
         </div>

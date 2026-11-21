@@ -6,10 +6,10 @@ import { NextRelease } from "./NextRelease";
 export function SourceLine({ source, derived = false }: { source: Source; derived?: boolean }) {
   return (
     <p className="mt-4 border-t border-line pt-3 text-sm text-muted" data-testid="source">
-      <span className="block max-w-[58ch]">
+      <span className="block max-w-measure">
         {derived ? "Kilde: Egne beregninger baseret på tal fra " : "Kilde: "}
         {source.publisher},{" "}
-        <a href={source.pageUrl} target="_blank" rel="noopener noreferrer">
+        <a href={source.pageUrl} rel="noopener noreferrer">
           {source.site}: {source.dataset}
         </a>
         , {source.period.latestLabel}. Udgivet {formatDate(source.published)}.
