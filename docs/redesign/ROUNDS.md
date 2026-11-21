@@ -355,3 +355,105 @@ Top structural problems: (1) the next step is buried on home and missing on the 
 treatment, not practising specialists) is invisible from the top, although the product name invites the question;
 (3) treatment links on region pages drop the region; (4) setup fills 62 % of the first phone screen on the default
 home; (5) repeated chrome in the old state and row meta (owner rules, placement only).
+
+### Two composition variants (critic 2)
+
+Both variants carry the shared fixes from the baseline: the scope line under the H1, the hospital-choice block right
+after every result, region-keeping treatment links on region pages, a one-line region hint, and the selects side by
+side above the answer from 48rem (the sticky left control rail is gone; it was empty below the selects). Phones are
+the same in both (same y positions to the pixel); the variants differ from 48rem.
+
+- **A, reading column plus side column:** one 44rem column (selects, result panel with the figure above the list),
+  a 20rem side column on the right: on home the hospital-choice block (sticky), on inner pages the navigation.
+- **B, answer and list side by side:** no side column; the result panel spans the 72rem container as one band,
+  answer on the left (5fr), ranked list on the right (7fr); navigation and next step below the band.
+
+| Task | A (375 / 768 / 1440) | B (375 / 768 / 1440) | Decisive evidence |
+|---|---|---|---|
+| T1 | pass / pass / pass | pass / pass / pass | Figure at y=552, national at 664 (375) |
+| T2 | pass / pass / pass | pass / pass / pass | Home 1440: Mit Sygehusvalg at y=371 in A, 1168 in B; region pages slow in both (A 1819, B 1650) |
+| T3 | pass | pass | History at 1034 (A) and 865 (B) at 1440 |
+| T4 | pass | pass | Scope link at y=198-354 on every first screen |
+| T5 | region page slow at 375 in both | same | Only source line after the history, about 1,190 px below the figure |
+| T6 | slow / slow / **pass** | slow / slow / **slow** | "Andre behandlinger" at y=583 (A, first screen) against 1823 (B) |
+| T7 | pass | pass | Flags at each figure |
+
+| Page (of 14) | A | B |
+|---|---|---|
+| Home default | 13 | 13 |
+| Home region | 13 | 13 |
+| Treatment | 13 | 12 |
+| Region | 12 | 10 |
+
+**Chosen: A.** It passes T6 at 1440 and keeps the T2 next step on the first desktop screen. B's one gain (all five
+rows on the first desktop screen; A shows three and needs one short scroll) did not outweigh an empty half beside the
+list on inner pages, a 290 px answer column at 768, and the treatment links two screens down.
+
+Fixes applied to A from the critic's list: (1) on inner pages the side column opens with the hospital-choice block
+and drops its stickiness (it is taller than a laptop screen), region pages list the other treatments before the
+regions; (2) the region page became two figure blocks, each with its own source line; (3) below 64rem the
+hospital-choice block follows the list, before the history; (4) on home the side column stays sticky down the whole
+reading column. The critic suggested dropping the side column's "Regioner" list because it repeats the list's region
+links; it stays, because the inventory may not lose a control.
+
+Encoded into `DESIGN.md`: the composition section, the scope line and next-step components, and three new named
+anti-patterns ("Dead end", "Hidden scope", "Region dropped"), plus reflexes 11-13 (empty column, setup filling the
+first phone screen, next step buried).
+
+### After (critic 3, a fresh session, on the final build)
+
+| Task | 375 | 768 | 1440 | Decisive position |
+|---|---|---|---|---|
+| T1 | pass | pass | pass | Figure bottom y=596, national y=688 (375) |
+| T2 | pass | pass | pass | Home with a region: borger.dk y=1555, Mit Sygehusvalg y=1603 (baseline 1945 / 1993); treatment page borger.dk y=1531 (baseline: none); 1440: side column y=323-395 |
+| T3 | pass | pass | pass | History heading y=1519 (375), 1210 (1440) |
+| T4 | pass | pass | pass | Scope line at y=193 on home (375) (baseline: fail, heading at 2170) |
+| T5 | pass | pass | pass | Source line under each block (y=1336 at 375 on the region page) |
+| T6 | slow | slow | pass | 1440: region-keeping links at y=827; 375: y=2481, after the history |
+| T7 | pass | pass | pass | "Ældre tal" at each figure, row and table; "Ikke offentliggjort" covered by unit and e2e tests (no null cell in the current data) |
+
+| Question | Home default | Home region | Treatment | Region |
+|---|---|---|---|---|
+| First viewport | 1 | 2 | 2 | 2 |
+| Time to answer | 2 | 2 | 2 | 2 |
+| Audit path | 2 | 2 | 2 | 2 |
+| Language | 2 | 2 | 1 | 2 |
+| Composition | 2 | 2 | 2 | 1 |
+| Evidence and restraint | 1 | 1 | 1 | 1 |
+| Mobile and trust | 2 | 2 | 2 | 2 |
+| **Total (of 14)** | **12** (was 10) | **13** (was 11) | **12** (was 10) | **12** (was 10) |
+
+Baseline fails cleared: T2 on the treatment page, T4 on home, treatment and region pages. No task fails; T6 is slow
+below 64rem only.
+
+### Checks
+
+- Lint, typecheck, `data:check`: clean. Unit tests: 66 passed. E2E: 56 passed (was 52; new `tests/e2e/v2r1.spec.ts`,
+  the round 2 region-page pin updated for the two blocks). Build: 63 static HTML pages.
+- No horizontal overflow at 375, 768 or 1440 on any page (`round-shots.mjs` reports overflow=0 for all 18 shots).
+  Choosing a treatment never moves the region select (`round1.spec.ts`, every treatment at 375).
+- Lighthouse (default build): performance 0.99, accessibility 1, best practices 1 on `/`, `/speciale/kunstig-hofte`
+  and `/speciale/kunstig-hofte/syddanmark`; SEO 0.66 only because of the deliberate preview `noindex`. With
+  `NEXT_PUBLIC_SITE_URL=https://example.dk`: SEO 1 on `/` and the region page.
+- Inventory: nothing dropped (`INVENTORY.md`, "Redesign v2 round 1").
+
+### Carried to v2 round 2 (review / fix round)
+
+1. T6 below 64rem: the region-keeping treatment links come after the history (y=2481 at 375). Find a way to switch
+   treatment near the result without pushing the history past two scrolls.
+2. Region page at 1440: the history table (368 px) floats in a 704 px panel, and the side column ends about 575 px
+   before the main column (reflex 11).
+3. Home default at 375: setup still fills about 63 % of the first screen; only the figure and the first row show.
+4. Old state: the boxed "Ældre tal" flag on every row reads like a badge (repeating it is the owner's rule, the box
+   is not).
+5. "(somatik)" in the treatment H1 and breadcrumb has no plain gloss.
+6. Then the polish pipeline: `baseline-ui`, `fixing-accessibility`, `fixing-motion-performance`, and the five
+   read-only checkers.
+
+### Round summary
+
+The visual-polish rounds had made the answer itself fast (T1, T3, T5 already passed). What failed were the parts of
+the reader's job around it: where to go next, what the tool does not cover, and switching treatment without losing
+the region. This round fixed those by structure, not polish: a scope line under every H1, the hospital-choice block
+right after every result, region-keeping links, a side column that is never empty on the first screen, and two
+region-page blocks with their own source lines. Task-rubric totals went from 10 / 11 / 10 / 10 to 12 / 13 / 12 / 12.
