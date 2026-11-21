@@ -70,3 +70,24 @@
     transition: width 180ms ease-out;
   }
 }
+
+/*
+ * Forced colours (Windows contrast themes, round 3). The browser replaces every background with Canvas, so the bars
+ * and the national tick would vanish and the list would lose its one picture. Here the bars keep their length as
+ * outlines in the theme's text colour, the chosen region stays solid, and the tick takes the theme's Highlight colour
+ * so it still reads as a different mark from the bars it crosses.
+ */
+@media (forced-colors: active) {
+  .bar-fill {
+    forced-color-adjust: none;
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  .bar-fill.bar-mine {
+    background: CanvasText;
+  }
+  .tick {
+    forced-color-adjust: none;
+    background: Highlight !important;
+  }
+}
