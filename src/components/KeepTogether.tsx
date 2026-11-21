@@ -10,7 +10,7 @@ export function KeepTogether({ text }: { text: string }) {
     <>
       {text.split(PATTERN).map((part, i) =>
         i % 2 === 1 ? (
-          <span key={i} className="whitespace-nowrap">
+          <span key={i} className="keep">
             {part}
           </span>
         ) : (

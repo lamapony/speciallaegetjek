@@ -55,7 +55,7 @@ export function TickLegend({ national, short = false, plain = false }: { nationa
       <span>
         Hele landet:{" "}
         {national.waitDays !== null ? (
-          <span data-figure="wait" className="tabular whitespace-nowrap font-bold text-ink">{formatDays(national.waitDays)}</span>
+          <span data-figure="wait" className="tabular keep font-bold text-ink">{formatDays(national.waitDays)}</span>
         ) : (
           "Ikke offentliggjort"
         )}

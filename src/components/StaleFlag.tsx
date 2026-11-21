@@ -37,7 +37,7 @@ export function StaleFlag({ periodEnd, className = "" }: { periodEnd: string; cl
 export function RowDate({ published, sourcePublished, periodEnd }: { published: string; sourcePublished: string; periodEnd: string }) {
   const stale = useStale(periodEnd);
   if (!showRowDate(published, sourcePublished, stale)) return null;
-  return <span data-testid="row-date" className="whitespace-nowrap">Oplyst {formatDateShort(published)}</span>;
+  return <span data-testid="row-date" className="keep">Oplyst {formatDateShort(published)}</span>;
 }
 
 /**

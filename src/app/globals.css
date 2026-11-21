@@ -77,6 +77,17 @@ html[data-pending] [data-pending-hide] {
   visibility: hidden;
 }
 
+/*
+ * Dates, quarters, figures with their unit and short quoted terms stay on one line (taste rule, round 3) while the
+ * screen has room for them in ems. Enlarged text (the browser's text size setting, which em media queries follow)
+ * lets them wrap instead of pushing the page sideways (WCAG 1.4.4, v2 r2). At default text size this holds from 320 px.
+ */
+@media (min-width: 20em) {
+  .keep {
+    white-space: nowrap;
+  }
+}
+
 .tabular {
   font-variant-numeric: tabular-nums;
 }

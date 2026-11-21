@@ -103,7 +103,7 @@ export default async function RegionPage({ params }: Params) {
           {/* The table spans the panel, as every evidence table does (DESIGN.md); at 1440 a fitted table left half the panel
               empty (v2 r1 carried item). The caution note keeps the running-text measure. */}
           <div>
-          <table className="tabular mt-2 w-full text-left text-base">
+          <table className="tabular mt-2 w-full text-left text-base [overflow-wrap:anywhere]">
             <caption className="sr-only">Gennemsnitlig ventetid i dage for {r.name} og hele landet, pr. kvartal</caption>
             <thead>
               <tr className="border-b border-line text-sm text-muted">
@@ -117,7 +117,7 @@ export default async function RegionPage({ params }: Params) {
             <tbody>
               {hist.map((h, i) => (
                 <tr key={h.id} className="border-b border-line" data-testid="history-row" data-record-id={h.id}>
-                  <th scope="row" className="whitespace-nowrap py-2 pr-3 font-normal sm:pr-8">
+                  <th scope="row" className="keep py-2 pr-3 font-normal sm:pr-8">
                     {/* Written out as everywhere else from 40rem; phones get the abbreviation, expanded for screen readers. */}
                     <abbr title={h.periodLabel} className="no-underline sm:hidden">{h.periodLabel.replace("kvartal", "kvt.")}</abbr>
                     <span className="hidden sm:inline">{h.periodLabel}</span>

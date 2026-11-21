@@ -32,7 +32,7 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
   const treatments = (
     <div>
       <h2 id="andre-behandlinger" className="text-base font-bold text-muted">
-        Andre behandlinger{region && <> <span className="whitespace-nowrap">i {region.name}</span></>}
+        Andre behandlinger{region && <> <span className="keep">i {region.name}</span></>}
       </h2>
       <ul className="mt-2">
         {DATA.groups.filter((o) => o.slug !== group.slug).map((o) => (

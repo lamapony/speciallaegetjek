@@ -4,7 +4,7 @@ import { NavLink } from "@/components/NavLink";
 
 export function Wordmark() {
   return (
-    <Link href="/" className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-lg font-bold text-ink no-underline">
+    <Link href="/" className="inline-flex min-h-11 min-w-0 items-center gap-2 keep text-lg [overflow-wrap:anywhere] font-bold text-ink no-underline">
       {/* The approved mark: three bars of falling length, a queue that echoes the ranked list. */}
       <Mark height={18} />
       Speciallægetjek

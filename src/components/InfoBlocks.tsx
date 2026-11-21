@@ -96,7 +96,7 @@ export function SpecialistsLater() {
       </ul>
       <p className="mt-2 text-sm text-muted">
         Gælder sygesikringsgruppe 1. Kilde:{" "}
-        <a href={REFERRAL.sourceUrl} rel="noopener noreferrer">Bekendtgørelse nr. 605 af 4. juni 2024, <span className="whitespace-nowrap">§ 7</span></a>.
+        <a href={REFERRAL.sourceUrl} rel="noopener noreferrer">Bekendtgørelse nr. 605 af 4. juni 2024, <span className="keep">§ 7</span></a>.
       </p>
       </div>
     </section>

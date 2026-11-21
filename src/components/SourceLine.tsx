@@ -12,7 +12,7 @@ export function SourceLine({ source, derived = false }: { source: Source; derive
         <a href={source.pageUrl} rel="noopener noreferrer">
           {source.site}: {source.dataset}
         </a>
-        , <span className="whitespace-nowrap">{source.period.latestLabel}</span>. Udgivet <span className="whitespace-nowrap">{formatDate(source.published)}</span>.
+        , <span className="keep">{source.period.latestLabel}</span>. Udgivet <span className="keep">{formatDate(source.published)}</span>.
         <NextRelease published={source.published} />
       </span>
     </p>

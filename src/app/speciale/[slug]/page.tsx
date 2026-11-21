@@ -68,9 +68,9 @@ export default async function GroupPage({ params }: Params) {
               {/* The spread summarises the list it follows, in plain text: the big figure above stays the one number to read (round 2). */}
               {s.shortest && s.longest ? (
                 <p className="mt-6 max-w-measure text-base" data-testid="spread">
-                  Fra <span className="tabular whitespace-nowrap" data-figure="wait">{formatDays(s.shortest.waitDays)}</span> i {s.shortest.regionName} til{" "}
-                  <span className="tabular whitespace-nowrap" data-figure="wait">{formatDays(s.longest.waitDays)}</span> i {s.longest.regionName}. Den midterste af
-                  de {s.n} regioner ligger på <span className="tabular whitespace-nowrap" data-figure="median">{formatDays(s.median)}</span> (medianen).
+                  Fra <span className="tabular keep" data-figure="wait">{formatDays(s.shortest.waitDays)}</span> i {s.shortest.regionName} til{" "}
+                  <span className="tabular keep" data-figure="wait">{formatDays(s.longest.waitDays)}</span> i {s.longest.regionName}. Den midterste af
+                  de {s.n} regioner ligger på <span className="tabular keep" data-figure="median">{formatDays(s.median)}</span> (medianen).
                 </p>
               ) : (
                 <p className="mt-6 max-w-measure text-base" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>

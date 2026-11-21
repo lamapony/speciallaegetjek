@@ -33,7 +33,7 @@ export function nextReleaseAhead(published: string, now: Date | null, planned: s
 export function NextRelease({ published }: { published: string }) {
   const [state, setState] = useState<ReleaseState>(() => releaseState(published, new Date(DATA.source.fetchedAt)));
   useEffect(() => setState(releaseState(published, new Date())), [published]);
-  const date = <span className="whitespace-nowrap">{formatDate(NEXT_RELEASE.value)}</span>;
+  const date = <span className="keep">{formatDate(NEXT_RELEASE.value)}</span>;
   if (state === "ahead") return <span data-testid="next-release"> Næste udgivelse er planlagt til {date}.</span>;
   if (state === "overdue")
     return (

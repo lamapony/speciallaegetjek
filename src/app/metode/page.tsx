@@ -34,7 +34,7 @@ const SECTIONS = [
 ] as const;
 
 const th = "block pt-3 pr-3 align-top text-sm font-normal text-muted sm:table-cell sm:py-2";
-const td = "block pb-1 align-top [overflow-wrap:break-word] sm:table-cell sm:py-2";
+const td = "block pb-1 align-top [overflow-wrap:anywhere] sm:table-cell sm:py-2";
 
 /** schema.org Dataset for search engines: only facts from the manifest and the client data, no figures. */
 function datasetLd(src: Manifest["sources"][number]) {
@@ -65,7 +65,7 @@ export default function Method() {
       <h1 className="mt-2 text-2xl font-bold">Metode og kilder</h1>
       <p className="mt-3 max-w-[58ch] text-lg text-muted">
         Alle tal på siden kommer fra én officiel kilde. Intet er skønnet, afrundet eller udfyldt. Mangler et tal, står
-        der <span className="whitespace-nowrap">»Ikke offentliggjort«</span>.
+        der <span className="keep">»Ikke offentliggjort«</span>.
       </p>
       {/* Below 64rem the section list sits under the lead, like GOV.UK's contents list; from 64rem it is the rail (round 2). */}
       <nav aria-label="På denne side" className="mt-8 lg:hidden" data-testid="metode-contents">
@@ -101,7 +101,7 @@ export default function Method() {
               <tr className="block sm:table-row"><th scope="row" className={th}>Datasæt</th><td className={td}><a href={src.pageUrl} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">{src.dataset}</a></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgave</th><td className={td}>»{src.edition}«</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Periode</th><td className={td}><KeepTogether text={`${DATA.quarters[0].label} til ${src.period.latestLabel}`} /></td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Udgivet</th><td className={td}><span className="whitespace-nowrap">{formatDate(src.published)}</span></td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Udgivet</th><td className={td}><span className="keep">{formatDate(src.published)}</span></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Hentet</th><td className={td} data-testid="fetched-at"><KeepTogether text={formatTimestamp(src.fetchedAt)} /></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Rækker</th><td className={td}>{formatNumber(src.rows.total)} i alt, {formatNumber(src.rows.withValue)} med tal, {formatNumber(src.rows.missing)} ikke offentliggjort</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Fil</th><td className={td}><a href={src.fileUrl} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">Excel-fil hos Sundhedsdatastyrelsen</a></td></tr>
@@ -147,7 +147,7 @@ export default function Method() {
           {manifest.unmappedLabels.length === 0
             ? "Alle behandlingsgrupper i Excel-filen er med på listen ovenfor."
             : `Grupper i Excel-filen, som ikke er med på listen: ${manifest.unmappedLabels.map((u) => `${u.sheet}: ${u.label}`).join(", ")}.`}{" "}
-          Operationskapitel KN er <span className="whitespace-nowrap">»Operationer på bevægeapparatet«</span> i{" "}
+          Operationskapitel KN er <span className="keep">»Operationer på bevægeapparatet«</span> i{" "}
           <a href={LINKS.sksOperationClassification} rel="noopener noreferrer">Sundhedsdatastyrelsens klassifikation af operationer</a>.
         </p>
       </section>
@@ -174,7 +174,7 @@ export default function Method() {
             <li key={c.label}>
               <span className="font-bold"><KeepTogether text={c.label} /></span>
               <span className="block text-sm text-muted">
-                Kilde: <a href={c.sourceUrl} rel="noopener noreferrer"><KeepTogether text={c.source} /></a>. Kontrolleret <span className="whitespace-nowrap">{formatDate(c.verifiedOn)}</span>.
+                Kilde: <a href={c.sourceUrl} rel="noopener noreferrer"><KeepTogether text={c.source} /></a>. Kontrolleret <span className="keep">{formatDate(c.verifiedOn)}</span>.
               </span>
             </li>
           ))}
