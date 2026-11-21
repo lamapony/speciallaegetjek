@@ -102,7 +102,7 @@ describe("WaitList region links look like links", () => {
       published: "2026-09-11", url: "https://sundhedsdatabank.dk/x",
     });
     const out = renderToStaticMarkup(
-      <WaitList ranked={rankRecords([rec("a", 3), rec("b", 5)])} national={rec("hele-landet", 4)} regionHref={(r) => `/r/${r.region}`} label="x" />,
+      <WaitList ranked={rankRecords([rec("a", 3), rec("b", 5)])} national={rec("hele-landet", 4)} sourcePublished="2026-09-11" regionHref={(r) => `/r/${r.region}`} label="x" />,
     );
     const links = [...out.matchAll(/<a [^>]*href="\/r\/\w+"[^>]*>/g)].map((m) => m[0]);
     expect(links).toHaveLength(2);

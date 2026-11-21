@@ -26,3 +26,6 @@ export const daDateShort = (iso: string) => {
   return `${d}. ${SHORT[m - 1]} ${y}`;
 };
 export const daDays = (n: number) => `${n} ${n === 1 ? "dag" : "dage"}`;
+
+/** The edition date printed in every source line ("Udgivet {dato}"). */
+export const sourcePublished: string = manifest.sources[0].published;

@@ -117,6 +117,7 @@ export function HomeTool() {
         <WaitList
           ranked={ranked}
           national={national}
+          sourcePublished={DATA.source.published}
           highlight={state.region}
           regionHref={(r) => regionPath(group, { slug: r.region })}
           label={`Ventetid på ${lower}, efter bopælsregion, kortest først`}

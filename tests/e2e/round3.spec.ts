@@ -1,6 +1,8 @@
 // Pins the round 3 redesign changes (docs/redesign/ROUNDS.md, INVENTORY.md "Round checks"): accessibility states that
 // a plain screenshot does not show.
 import { expect, test } from "@playwright/test";
+import { STALE_AFTER_DAYS } from "../../src/lib/constants";
+import { manifest } from "./helpers";
 
 test.describe("forced colours (Windows contrast themes)", () => {
   test.use({ forcedColors: "active" });
@@ -84,6 +86,9 @@ test("method page at desktop: the contents rail is the first stop after the head
 
 test("320 px: each list row keeps its date and source link on one line", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
+  // Old rows are the ones that print a date since 21.11.2026: the date and the link still share a line, the
+  // "Ældre tal" flag wraps below them when it does not fit.
+  await page.clock.setFixedTime(new Date(Date.parse(`${manifest.sources[0].period.latestEnd}T12:00:00Z`) + (STALE_AFTER_DAYS.value + 1) * 86_400_000));
   await page.goto("/speciale/somatik/nordjylland");
   for (const row of await page.getByTestId("wait-row").all()) {
     const date = (await row.getByTestId("row-date").boundingBox())!;

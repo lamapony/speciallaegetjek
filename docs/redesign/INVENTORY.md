@@ -38,7 +38,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Stale flag on the big figure | state | Client-side, > 200 days after quarter end |
 | H3 "Efter bopælsregion, kortest først" | copy | |
 | National legend: tick + "Hele landet: N dage (N forløb)" | figure | `data-figure="wait"`, `"courses"` |
-| Ranked list: 5 rows | figure | Region name, days or "Ikke offentliggjort", bar (one tint, chosen solid), national tick, "Oplyst {dato}", stale flag, "Se hos Sundhedsdatabanken" link |
+| Ranked list: 5 rows | figure | Region name, days or "Ikke offentliggjort", bar (one tint, chosen solid), national tick, "Oplyst {dato}" only when it differs from the source line's "Udgivet" date or the row is old (owner decision 21.11.2026), stale flag, "Se hos Sundhedsdatabanken" link |
 | Chosen region marker | state | Spruce rule on the left + "din region" |
 | Link "Alle regioner for {gruppe}" | nav | To `/speciale/{slug}`, no prefetch |
 | Link "Udvikling over tid i {region}" | nav | Only when a region is chosen |
@@ -181,3 +181,20 @@ URLs; 404 links to all 10 treatment pages. What moved or changed shape (nothing 
 | Quotes | Danish »…« on `/metode` and the treatment page note |
 | Forced colours | Bars as outlines, chosen region solid, tick in Highlight (was: bars and tick vanished) |
 | Gutters below 22.5rem | 12 px (was 16) so row meta stays on one line at 320 |
+
+### Owner decision: row dates (21.11.2026, branch `orch/sl-oplyst-date`)
+
+Approved inventory change, decided by Dima on 21.11.2026 (Copenhagen). It was carried open from round 2 and round 3.
+
+| Item | Before | Now |
+|---|---|---|
+| "Oplyst {dato}" in list rows | On every row, always the same date as the block's source line "Udgivet {dato}" | Only when the row's date differs from the source line's date. Today every row comes from the one edition (`build-client-data.mjs` refuses more than one publication date), so fresh rows print no date and the source line says it once |
+| Old rows ("Ældre tal") | Date, flag and link on one line where they fit | Keep their date; the flag sits on its own line under the date and the link, so date and link still share one line at 320 |
+| "Sundhedsdatabanken" row link | Every row | Every row, unchanged target and text, at the row's right edge under the figure whether or not a date is shown |
+| Source line "Udgivet {dato}" | Every figure block | Unchanged; it now is the one place the edition date is printed for fresh rows |
+
+Re-checked against the built pages in `out/` at 320, 375, 768 and 1440. Nothing else changed: `data-figure` counts per
+page as in round 3 (home default 7, `/speciale/kunstig-hofte` 10, `/speciale/kunstig-hofte/syddanmark` 25), one source
+line per figure block, 5 list rows on every list page each with its Sundhedsdatabanken link, 8 history rows, the stale
+flag on rows, big figures and the history table, 63 HTML pages. Pinned by `tests/unit/components.test.tsx`,
+`tests/unit/stale.test.ts` (`showRowDate`) and the "row dates" tests in `tests/e2e/main.spec.ts`.

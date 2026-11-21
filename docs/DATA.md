@@ -173,7 +173,9 @@ specialist types (e.g. "ortopædkirurg") would claim a mapping the publisher doe
 
 - Waits are shown **in days, exactly as published** (`Gns_ventetid`, whole days). They are not converted to weeks.
 - "Oplyst" date = the publication date of the edition, taken from the Excel file's HTTP `Last-Modified` header
-  (11 Sep 2026 for 2. kvartal 2026; the PDF carries the same date).
+  (11 Sep 2026 for 2. kvartal 2026; the PDF carries the same date). Every source line prints it as "Udgivet {dato}".
+  A list row prints its own "Oplyst {dato}" only when that date differs from the source line's, or when the row is
+  flagged "Ældre tal" (owner decision 21.11.2026; `showRowDate` in `src/lib/stale.ts`).
 - Stale flag: a figure is flagged "Ældre tal" when its quarter ended more than 200 days before today. Normal lag is about
   73 days to publication plus 91 days until the next edition (≈ 165 days); 200 days adds a month's grace. The constant
   lives in `src/lib/constants.ts` with this reasoning.

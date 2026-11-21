@@ -46,3 +46,4 @@
 - Plain Danish on `/metode`: quarters written out, times in Danish time, Danish »…« quotes, no pipeline words (round 3).
 - Dates, quarters and quoted terms never split across lines (round 3).
 - Below 22.5rem gutters and panel padding are 12 px, so a row's date and source link share one line at 320 (round 3).
+- A list row prints "Oplyst {dato}" only when it differs from the source line's "Udgivet" date; old rows keep their date with "Ældre tal" on its own line below; the Sundhedsdatabanken link stays on every row (Dima, 21.11.2026).
