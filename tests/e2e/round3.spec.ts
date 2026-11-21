@@ -25,6 +25,9 @@ test.describe("forced colours (Windows contrast themes)", () => {
     const ticks = await page.locator(".tick").evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundColor));
     expect(ticks.length).toBeGreaterThan(0);
     for (const t of ticks) expect(t).not.toBe(canvas);
+    // Across the solid bar the tick is Canvas between Highlight stubs, so it never sinks into the fill.
+    const solid = await page.locator(".tick-solid").evaluateAll((els) => els.map((el) => getComputedStyle(el).backgroundImage));
+    for (const g of solid) expect(g).toContain("linear-gradient");
   });
 });
 

@@ -22,7 +22,7 @@ type Props = {
 function Tick({ className = "", style, onSolid = false }: { className?: string; style?: React.CSSProperties; onSolid?: boolean }) {
   // On the solid fill: the same 6 px ink stubs above and below as every other row, white where it crosses the fill.
   const solid = onSolid ? { background: "linear-gradient(to bottom, var(--color-ink) 6px, var(--color-surface) 6px 18px, var(--color-ink) 18px)" } : undefined;
-  return <span aria-hidden="true" className={`tick block w-0.5 ${onSolid ? "" : "bg-ink"} ${className}`} style={{ ...solid, ...style }} />;
+  return <span aria-hidden="true" className={`tick block w-0.5 ${onSolid ? "tick-solid" : "bg-ink"} ${className}`} style={{ ...solid, ...style }} />;
 }
 
 /**

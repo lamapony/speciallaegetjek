@@ -95,4 +95,8 @@
     forced-color-adjust: none;
     background: Highlight !important;
   }
+  /* Across the solid bar the tick turns to the page colour, with Highlight stubs above and below, as in the normal design. */
+  .tick.tick-solid {
+    background: linear-gradient(to bottom, Highlight 6px, Canvas 6px 18px, Highlight 18px) !important;
+  }
 }
