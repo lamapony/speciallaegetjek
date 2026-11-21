@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { RightsBox, ScopeLine } from "@/components/InfoBlocks";
+import { ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { Rail } from "@/components/Rail";
 import { SourceLine } from "@/components/SourceLine";
 import { StaleFlag } from "@/components/StaleFlag";
@@ -78,11 +77,8 @@ export default async function GroupPage({ params }: Params) {
             </div>
             <SourceLine source={DATA.source} derived />
           </section>
-          <p className="mt-6 max-w-measure text-base text-muted">
-            {/* The plain gloss for "(somatik)" and the other group names, which home shows under the select (v2 r2). */}
-            {g.showNote && <>{g.note} </>}Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«. Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en
-            forventning. <Link href="/metode">Sådan er tallene opgjort</Link>.
-          </p>
+          {/* The plain gloss for "(somatik)" and the other group names, which home shows under the select (v2 r2). */}
+          <ResultNote lead={<>{g.showNote && <>{g.note} </>}Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«. </>} />
           {/* From 64rem the same block opens the side column (Rail), on the first screen. */}
           <RightsBox className="mt-12 lg:hidden" />
         </div>

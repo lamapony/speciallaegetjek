@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LINKS, REFERRAL } from "@/lib/constants";
 import type { Source } from "@/lib/types";
 
@@ -22,6 +23,22 @@ export function MeaningBox({ source }: { source: Source }) {
         </p>
       </div>
     </section>
+  );
+}
+
+/**
+ * The note under the result on treatment and region pages: what the figure is not. The region page is where a search
+ * lands (TASKS.md T3), and until the funnel pass of 21.11.2026 it said only "bopælsregion, ikke sygehusets": nothing
+ * there said the figure is not the reader's expected wait, nothing warned about comparing regions, and nothing linked
+ * to /metode, although the list ranks the regions. One component, so both pages say the same.
+ */
+export function ResultNote({ lead }: { lead?: React.ReactNode }) {
+  return (
+    <p className="mt-6 max-w-measure text-base text-muted" data-testid="result-note">
+      {lead}Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en forventning
+      til, hvor længe du skal vente. Registreringspraksis varierer mellem regionerne, så Sundhedsdatastyrelsen opfordrer
+      til ekstra varsomhed ved sammenligning mellem regioner. <Link href="/metode">Sådan er tallene opgjort</Link>.
+    </p>
   );
 }
 
