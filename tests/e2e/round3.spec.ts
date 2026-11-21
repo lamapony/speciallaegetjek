@@ -78,3 +78,13 @@ test("method page at desktop: the contents rail is the first stop after the head
   expect(first).toBe("På denne side");
   await expect(page.getByTestId("fetched-at")).not.toContainText("UTC");
 });
+
+test("320 px: each list row keeps its date and source link on one line", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/speciale/somatik/nordjylland");
+  for (const row of await page.getByTestId("wait-row").all()) {
+    const date = (await row.getByTestId("row-date").boundingBox())!;
+    const link = (await row.getByTestId("row-link").boundingBox())!;
+    expect(Math.abs(date.y + date.height / 2 - (link.y + link.height / 2))).toBeLessThan(4);
+  }
+});

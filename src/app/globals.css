@@ -24,6 +24,9 @@
   --text-3xl: 2.25rem;
   --text-3xl--line-height: 1.15;
   --radius-panel: 6px;
+  /* Below 22.5rem (320 px phones, 400 % zoom) gutters and panel padding drop from 16 to 12 px, so each list row's date
+     and source link still share one line (round 3). */
+  --breakpoint-xs: 22.5rem;
   /* Running text measure (round 3): 50ch is about 74 characters in Atkinson, whose zero is wide; 58ch ran to 86. */
   --container-measure: 50ch;
 }

@@ -54,7 +54,7 @@ export default function Method() {
       <h1 className="text-2xl font-bold">Metode og kilder</h1>
       <p className="mt-3 max-w-[58ch] text-lg text-muted">
         Alle tal på siden kommer fra én officiel kilde. Intet er skønnet, afrundet eller udfyldt. Mangler et tal, står
-        der »Ikke offentliggjort«.
+        der <span className="whitespace-nowrap">»Ikke offentliggjort«</span>.
       </p>
       {/* Below 64rem the section list sits under the lead, like GOV.UK's contents list; from 64rem it is the rail (round 2). */}
       <nav aria-label="På denne side" className="mt-8 lg:hidden" data-testid="metode-contents">
@@ -77,7 +77,9 @@ export default function Method() {
           ))}
         </ul>
       </nav>
-      <div className="max-w-measure lg:order-2">
+      {/* The column is the 44rem reading track, so the source card lines up with the panels on other pages; only running
+          text keeps the 50ch measure (round 3). */}
+      <div className="max-w-[44rem] lg:order-2 [&_p]:max-w-measure">
       <section aria-labelledby="kilde">
         <h2 id="kilde" className="text-xl font-bold">Kilde</h2>
         <div className="mt-3 overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface p-4" data-testid="manifest">

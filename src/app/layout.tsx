@@ -49,7 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <SampleBanner sample={DATA.sample} />
         <SiteHeader />
-        <main id="indhold" className="mx-auto w-full max-w-[72rem] flex-1 px-4 pb-16 sm:px-6">
+        <main id="indhold" className="mx-auto w-full max-w-[72rem] flex-1 px-3 pb-16 xs:px-4 sm:px-6">
           {children}
         </main>
         <SiteFooter />

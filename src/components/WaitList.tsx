@@ -83,7 +83,7 @@ export function WaitList({ ranked, national, highlight, regionHref, label, markL
             data-testid="wait-row"
             data-record-id={r.id}
             data-rank={rank ?? ""}
-            className={mine ? "-ml-4 border-l-4 border-spruce pl-3" : ""}
+            className={mine ? "-ml-3 border-l-4 border-spruce pl-2 xs:-ml-4 xs:pl-3" : ""}
           >
             <div className="flex items-baseline justify-between gap-x-3">
               <p className="min-w-0 text-base">
@@ -115,7 +115,7 @@ export function WaitList({ ranked, national, highlight, regionHref, label, markL
                   <Tick className="absolute -top-1.5 h-6" style={{ left: `calc(${tick}% - 1px)` }} />
                 ))}
             </div>
-            <p className="mt-1 flex flex-wrap items-center justify-between gap-x-3 text-sm text-muted">
+            <p className="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-sm text-muted xs:gap-x-3">
               <span className="flex flex-wrap items-center gap-x-2">
                 <span data-testid="row-date">Oplyst {formatDateShort(r.published)}</span>
                 <StaleFlag periodEnd={r.periodEnd} />

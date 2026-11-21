@@ -14,7 +14,7 @@ export function Wordmark() {
 
 export function SiteHeader() {
   return (
-    <header className="mx-auto flex w-full max-w-[72rem] flex-wrap items-center justify-between gap-x-4 px-4 py-3 sm:px-6">
+    <header className="mx-auto flex w-full max-w-[72rem] flex-wrap items-center justify-between gap-x-4 px-3 py-3 xs:px-4 sm:px-6">
       <Wordmark />
       <nav aria-label="Hovedmenu">
         <NavLink href="/metode">Metode og kilder</NavLink>
@@ -26,12 +26,12 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="mx-auto max-w-[72rem] px-4 py-8 text-sm text-muted sm:px-6">
-        <p className="max-w-measure">
+      <div className="mx-auto max-w-[72rem] px-3 py-8 text-sm text-muted xs:px-4 sm:px-6">
+        <p className="max-w-[58ch]">
           Uafhængigt værktøj. Ikke en del af sundhedsvæsenet. Tallene er afsluttede ventetider offentliggjort af
           Sundhedsdatastyrelsen, ikke en forventning til din ventetid. Kontakt altid behandlingsstedet eller din læge.
         </p>
-        <p className="mt-3 max-w-measure">
+        <p className="mt-3 max-w-[58ch]">
           Ingen cookies, ingen sporing, ingen annoncer. Valgene på forsiden bliver i din browser.{" "}
           <Link href="/metode">Metode og kilder</Link>
         </p>

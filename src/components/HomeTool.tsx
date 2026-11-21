@@ -94,7 +94,7 @@ export function HomeTool() {
         </noscript>
       </div>
 
-      <section aria-labelledby="svar" className="mt-6 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:mt-8 sm:p-6 lg:mt-0" data-testid="result">
+      <section aria-labelledby="svar" className="mt-6 rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:mt-8 sm:p-6 lg:mt-0" data-testid="result">
         <h2 id="svar" className="text-base font-normal text-muted">
           {/* Phones: the treatment is in the select right above, so only the quarter shows (screen readers hear both). */}
           <span className="sr-only sm:not-sr-only">{group.label}, </span>

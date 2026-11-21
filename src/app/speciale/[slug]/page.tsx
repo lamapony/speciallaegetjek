@@ -45,7 +45,7 @@ export default async function GroupPage({ params }: Params) {
       </div>
       <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
         <div className="lg:order-2">
-          <section aria-labelledby="landet" className="rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="result">
+          <section aria-labelledby="landet" className="rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6" data-testid="result">
             <h2 id="landet" className="text-base font-normal text-muted">Hele landet, {period}</h2>
             <div className="mt-1" data-testid="national-figure" data-record-id={national.id}>
               <p className="tabular text-3xl font-bold">
