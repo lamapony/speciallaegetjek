@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { Rail } from "@/components/Rail";
 import { SourceLine } from "@/components/SourceLine";
+import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
-import { formatDays } from "@/lib/format";
+import { formatDays, formatNumber } from "@/lib/format";
 import { rankRecords, spread } from "@/lib/rank";
 import { OG_IMAGES, groupMeta, groupPath, regionPath } from "@/lib/seo";
 
@@ -35,25 +37,36 @@ export default async function GroupPage({ params }: Params) {
 
   return (
     <>
-      <div className="max-w-[58ch] pb-8 pt-6">
-        <p className="text-sm"><Link href="/" className="inline-flex min-h-11 items-center">Alle behandlinger</Link></p>
-        <h1 className="text-2xl font-bold sm:text-3xl">Ventetid på {lower}</h1>
+      <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
+        <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label }]} />
+        <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower}</h1>
         <p className="mt-3 text-lg text-muted">Gennemsnitlig ventetid til behandling på sygehus, {period}, efter bopælsregion.</p>
       </div>
-      <div className="lg:grid lg:grid-cols-[18rem_minmax(0,44rem)] lg:gap-12">
+      <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
         <div className="lg:order-2">
-          <section aria-labelledby="regioner" className="rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="result">
-            <h2 id="regioner" className="text-xl font-bold">Forskellen mellem regionerne</h2>
+          <section aria-labelledby="landet" className="rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="result">
+            <h2 id="landet" className="text-base font-normal text-muted">Hele landet, {period}</h2>
+            <div className="mt-1" data-testid="national-figure" data-record-id={national.id}>
+              <p className="tabular text-3xl font-bold">
+                {national.waitDays !== null ? <span data-figure="wait">{formatDays(national.waitDays)}</span> : "Ikke offentliggjort"}
+              </p>
+              <p className="mt-1 text-base">
+                gennemsnitlig ventetid for patienter i hele landet
+                {national.courses !== null && <>, <span data-figure="courses">{formatNumber(national.courses)}</span> forløb</>}.
+              </p>
+              <StaleFlag periodEnd={national.periodEnd} className="mt-2 inline-block" />
+            </div>
+            <h3 className="mt-6 text-base font-bold">Forskellen mellem regionerne</h3>
             {s.shortest && s.longest ? (
-              <p className="mt-3 max-w-[58ch] text-lg" data-testid="spread">
+              <p className="mt-1 max-w-[58ch] text-base" data-testid="spread">
                 Fra <strong className="tabular" data-figure="wait">{formatDays(s.shortest.waitDays)}</strong> i {s.shortest.regionName} til{" "}
                 <strong className="tabular" data-figure="wait">{formatDays(s.longest.waitDays)}</strong> i {s.longest.regionName}. Den midterste af
                 de {s.n} regioner ligger på <strong className="tabular" data-figure="median">{formatDays(s.median)}</strong> (medianen).
               </p>
             ) : (
-              <p className="mt-3 max-w-[58ch] text-lg" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>
+              <p className="mt-1 max-w-[58ch] text-base" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>
             )}
-            <TickLegend national={national} />
+            <TickLegend national={national} short />
             <WaitList ranked={ranked} national={national} regionHref={(r) => regionPath(g, { slug: r.region })} label={`Ventetid på ${lower}, efter bopælsregion, kortest først`} />
             <SourceLine source={DATA.source} derived />
           </section>

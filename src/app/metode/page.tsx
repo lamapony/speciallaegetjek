@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import manifestJson from "../../../data/manifest.json";
-import { CONSTANTS, LINKS } from "@/lib/constants";
+import { CONSTANTS, LINKS, SITE_URL } from "@/lib/constants";
 import { DATA } from "@/lib/data";
 import { formatDate, formatNumber, formatTimestamp } from "@/lib/format";
 
@@ -13,14 +13,36 @@ export const metadata: Metadata = {
 type Manifest = Omit<typeof manifestJson, "unmappedLabels"> & { unmappedLabels: { sheet: string; label: string | null }[] };
 const manifest = manifestJson as unknown as Manifest;
 
-const th = "py-2 pr-3 align-top text-sm font-normal text-muted";
-const td = "py-2 align-top";
+// Below 40rem each label sits above its value, so long values (links, terms) get the full width instead of breaking.
+const th = "block pt-3 pr-3 align-top text-sm font-normal text-muted sm:table-cell sm:py-2";
+const td = "block pb-1 align-top [overflow-wrap:break-word] sm:table-cell sm:py-2";
+
+/** schema.org Dataset for search engines: only facts from the manifest and the client data, no figures. */
+function datasetLd(src: Manifest["sources"][number]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: `${src.dataset} (${src.edition})`,
+    description:
+      "Gennemsnitlig ventetid i dage til behandling på sygehus, efter patientens bopælsregion og behandlingsgruppe, pr. kvartal. Gengivet fra Sundhedsdatastyrelsen.",
+    url: `${SITE_URL}/metode`,
+    isBasedOn: src.pageUrl,
+    creator: { "@type": "GovernmentOrganization", name: src.publisher },
+    publisher: { "@type": "GovernmentOrganization", name: src.publisher },
+    inLanguage: "da",
+    datePublished: src.published,
+    temporalCoverage: `${DATA.quarters[0].start}/${src.period.latestEnd}`,
+    spatialCoverage: { "@type": "Place", name: "Danmark" },
+    license: src.termsUrls[0],
+  };
+}
 
 export default function Method() {
   const src = manifest.sources[0];
   return (
     <article className="max-w-[58ch] pt-6">
-      <h1 className="text-2xl font-bold sm:text-3xl">Metode og kilder</h1>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetLd(src)).replace(/</g, "\\u003c") }} />
+      <h1 className="text-2xl font-bold">Metode og kilder</h1>
       <p className="mt-3 text-lg text-muted">
         Alle tal på siden kommer fra én officiel kilde. Intet er skønnet, afrundet eller udfyldt. Mangler et tal, står
         der &quot;Ikke offentliggjort&quot;.
@@ -29,19 +51,19 @@ export default function Method() {
       <section aria-labelledby="kilde" className="mt-10">
         <h2 id="kilde" className="text-xl font-bold">Kilde</h2>
         <div className="mt-3 overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface p-4" data-testid="manifest">
-          <table className="w-full text-left text-base">
+          <table className="block w-full text-left text-base sm:table">
             <caption className="sr-only">Datakilde og hentning</caption>
-            <tbody>
-              <tr><th scope="row" className={th}>Udgiver</th><td className={td}>{src.publisher} ({src.site})</td></tr>
-              <tr><th scope="row" className={th}>Datasæt</th><td className={td}><a href={src.pageUrl} target="_blank" rel="noopener noreferrer">{src.dataset}</a></td></tr>
-              <tr><th scope="row" className={th}>Udgave</th><td className={td}>{src.edition}</td></tr>
-              <tr><th scope="row" className={th}>Periode</th><td className={td}>{src.period.first} til {src.period.latest} (seneste: {src.period.latestLabel})</td></tr>
-              <tr><th scope="row" className={th}>Udgivet</th><td className={td}>{formatDate(src.published)}</td></tr>
-              <tr><th scope="row" className={th}>Hentet</th><td className={td} data-testid="fetched-at">{formatTimestamp(src.fetchedAt)}</td></tr>
-              <tr><th scope="row" className={th}>Rækker</th><td className={td}>{formatNumber(src.rows.total)} i alt, {formatNumber(src.rows.withValue)} med tal, {formatNumber(src.rows.missing)} ikke offentliggjort</td></tr>
-              <tr><th scope="row" className={th}>Fil</th><td className={`${td} break-all`}><a href={src.fileUrl} target="_blank" rel="noopener noreferrer">Excel-fil hos Sundhedsdatastyrelsen</a></td></tr>
-              <tr><th scope="row" className={th}>Vilkår</th><td className={td}>{src.licence} <a href={src.termsUrls[0]} target="_blank" rel="noopener noreferrer">Anvendelsesvilkår</a>, <a href={src.termsUrls[1]} target="_blank" rel="noopener noreferrer">Om Sundhedsdatabanken</a>.</td></tr>
-              <tr><th scope="row" className={th}>Eksempeldata</th><td className={td} data-testid="sample-flag">{manifest.sample ? "Ja: tallene er eksempler, ikke rigtige tal" : "Nej: alle tal er hentet fra kilden"}</td></tr>
+            <tbody className="block sm:table-row-group">
+              <tr className="block sm:table-row"><th scope="row" className={th}>Udgiver</th><td className={td}>{src.publisher} ({src.site})</td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Datasæt</th><td className={td}><a href={src.pageUrl} target="_blank" rel="noopener noreferrer">{src.dataset}</a></td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Udgave</th><td className={td}>{src.edition}</td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Periode</th><td className={td}>{src.period.first} til {src.period.latest} (seneste: {src.period.latestLabel})</td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Udgivet</th><td className={td}>{formatDate(src.published)}</td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Hentet</th><td className={td} data-testid="fetched-at">{formatTimestamp(src.fetchedAt)}</td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Rækker</th><td className={td}>{formatNumber(src.rows.total)} i alt, {formatNumber(src.rows.withValue)} med tal, {formatNumber(src.rows.missing)} ikke offentliggjort</td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Fil</th><td className={td}><a href={src.fileUrl} target="_blank" rel="noopener noreferrer">Excel-fil hos Sundhedsdatastyrelsen</a></td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Vilkår</th><td className={td}>{src.licence} <a href={src.termsUrls[0]} target="_blank" rel="noopener noreferrer">Anvendelsesvilkår</a>, <a href={src.termsUrls[1]} target="_blank" rel="noopener noreferrer">Om Sundhedsdatabanken</a>.</td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Eksempeldata</th><td className={td} data-testid="sample-flag">{manifest.sample ? "Ja: tallene er eksempler, ikke rigtige tal" : "Nej: alle tal er hentet fra kilden"}</td></tr>
             </tbody>
           </table>
         </div>

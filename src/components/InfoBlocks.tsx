@@ -52,7 +52,8 @@ export function RightsBox() {
 /** Practising specialists: no allowed open source, so no figures and no promise of a date. Explained, with links to the official lookups. */
 export function SpecialistsLater() {
   return (
-    <section aria-labelledby="speciallaeger" className="mt-12 max-w-[58ch] rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="specialists-later">
+    <section aria-labelledby="speciallaeger" className="mt-12 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="specialists-later">
+      <div className="max-w-[58ch]">
       <h2 id="speciallaeger" className="text-xl font-bold">Ventetid hos praktiserende speciallæger</h2>
       <p className="mt-3">
         Øjenlæger, ørelæger, hudlæger, psykiatere og andre praktiserende speciallæger oplyser deres ventetid på
@@ -85,6 +86,7 @@ export function SpecialistsLater() {
         Gælder sygesikringsgruppe 1. Kilde:{" "}
         <a href={REFERRAL.sourceUrl} target="_blank" rel="noopener noreferrer">Bekendtgørelse nr. 605 af 4. juni 2024, <span className="whitespace-nowrap">§ 7</span></a>.
       </p>
+      </div>
     </section>
   );
 }

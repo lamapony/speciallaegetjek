@@ -12,11 +12,26 @@ type Props = {
   label: string;
 };
 
-/** Legend for the thin ink tick drawn across every bar. */
-export function TickLegend({ national }: { national: WaitRecord }) {
+/** The national tick: 2 px ink with a 2 px surface edge on each side, so it stays visible on the solid bar too. */
+function Tick({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
+  return <span aria-hidden="true" className={`block w-1.5 border-x-2 border-surface bg-ink bg-clip-padding ${className}`} style={style} />;
+}
+
+/**
+ * Legend for the tick drawn across every bar, with the national figure it stands for. `short` when the big figure
+ * right above already is the national one, so the same number is not printed twice in a row.
+ */
+export function TickLegend({ national, short = false }: { national: WaitRecord; short?: boolean }) {
+  if (short)
+    return (
+      <p className="mt-4 flex items-center gap-2 text-base text-muted" data-testid="national-row" data-record-id={national.id}>
+        <Tick className="h-5 shrink-0" />
+        <span>Stregen på hver linje er hele landet.</span>
+      </p>
+    );
   return (
-    <p className="mt-4 flex items-center gap-2 text-sm text-muted" data-testid="national-row" data-record-id={national.id}>
-      <span className="inline-block h-4 w-0.5 bg-ink" aria-hidden="true" />
+    <p className="mt-4 flex items-center gap-2 text-base text-muted" data-testid="national-row" data-record-id={national.id}>
+      <Tick className="h-5 shrink-0" />
       <span>
         Hele landet:{" "}
         {national.waitDays !== null ? (
@@ -42,7 +57,8 @@ export function barWidth(waitDays: number | null, max: number): number {
 
 /**
  * The ranked "queue": one bar per region, length = published mean in days. One calm colour for all bars; the chosen
- * region is solid and marked with a rule. The thin ink tick is the national figure. Missing figures come last, no bar.
+ * region is solid and marked with a rule. The tick is the national figure. Region names are ordinary links (no prefetch,
+ * so choosing on the home tool never sends the choice to the server). Missing figures come last, no bar.
  */
 export function WaitList({ ranked, national, highlight, regionHref, label }: Props) {
   const max = Math.max(1, national.waitDays ?? 0, ...ranked.map((r) => r.record.waitDays ?? 0));
@@ -62,13 +78,11 @@ export function WaitList({ ranked, national, highlight, regionHref, label }: Pro
           >
             <div className="flex items-baseline justify-between gap-x-3">
               <p className="min-w-0 text-base">
-                <span className="font-bold">
-                  {regionHref ? (
-                    <Link href={regionHref(r)}>{r.regionName}</Link>
-                  ) : (
-                    r.regionName
-                  )}
-                </span>
+                {regionHref ? (
+                  <Link prefetch={false} href={regionHref(r)}>{r.regionName}</Link>
+                ) : (
+                  <span className="font-bold">{r.regionName}</span>
+                )}
                 {mine && <span className="block text-sm text-muted">din region</span>}
               </p>
               <p className="tabular shrink-0 text-lg font-bold">
@@ -83,7 +97,7 @@ export function WaitList({ ranked, national, highlight, regionHref, label }: Pro
               {r.waitDays !== null && (
                 <div className={`bar-fill h-3 rounded-[2px] ${mine ? "bg-spruce" : "bg-spruce-bar"}`} style={{ width: `${width}%` }} />
               )}
-              {tick !== null && <div className="absolute -top-1 h-5 w-0.5 bg-ink" style={{ left: `calc(${tick}% - 1px)` }} />}
+              {tick !== null && <Tick className="absolute -top-1 h-5" style={{ left: `calc(${tick}% - 3px)` }} />}
             </div>
             <p className="mt-1 flex flex-wrap items-center justify-between gap-x-3 text-sm text-muted">
               <span className="flex flex-wrap items-center gap-x-2">
@@ -91,7 +105,7 @@ export function WaitList({ ranked, national, highlight, regionHref, label }: Pro
                 <StaleFlag periodEnd={r.periodEnd} />
               </span>
               <a href={r.url} target="_blank" rel="noopener noreferrer" data-testid="row-link" className="-my-3 inline-block py-3">
-                Se hos Sundhedsdatabanken
+                <span className="sr-only">Kilde: </span>Sundhedsdatabanken
               </a>
             </p>
           </li>

@@ -13,7 +13,7 @@ export function Wordmark() {
 
 export function SiteHeader() {
   return (
-    <header className="mx-auto flex w-full max-w-[66rem] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header className="mx-auto flex w-full max-w-[72rem] items-center justify-between gap-4 px-4 py-3 sm:px-6">
       <Wordmark />
       <nav aria-label="Hovedmenu">
         <Link href="/metode" className="inline-flex min-h-11 items-center px-1 text-base">
@@ -27,7 +27,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="mx-auto max-w-[66rem] px-4 py-8 text-sm text-muted sm:px-6">
+      <div className="mx-auto max-w-[72rem] px-4 py-8 text-sm text-muted sm:px-6">
         <p className="max-w-[58ch]">
           Uafhængigt værktøj. Ikke en del af sundhedsvæsenet. Tallene er afsluttede ventetider offentliggjort af
           Sundhedsdatastyrelsen, ikke en forventning til din ventetid. Kontakt altid behandlingsstedet eller din læge.

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { SourceLine } from "@/components/SourceLine";
 import { Rail } from "@/components/Rail";
 import { StaleFlag } from "@/components/StaleFlag";
@@ -46,18 +46,16 @@ export default async function RegionPage({ params }: Params) {
 
   return (
     <>
-      <div className="max-w-[58ch] pb-8 pt-6">
-        <p className="text-sm">
-          <Link href={groupPath(g)} className="inline-flex min-h-11 items-center">{g.label}: alle regioner</Link>
-        </p>
-        <h1 className="text-2xl font-bold sm:text-3xl">Ventetid på {lower} i {r.name}</h1>
+      <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
+        <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label, href: groupPath(g) }, { label: r.name }]} />
+        <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower} i {r.name}</h1>
       </div>
-      <div className="lg:grid lg:grid-cols-[18rem_minmax(0,44rem)] lg:gap-12">
+      <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
       <div className="lg:order-2">
 
       <section aria-labelledby="seneste" className="rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="region-latest">
-        <h2 id="seneste" className="text-xl font-bold">{mine.record.periodLabel}</h2>
-        <div className="mt-3" data-testid="my-region" data-record-id={mine.record.id}>
+        <h2 id="seneste" className="text-base font-normal text-muted">{mine.record.periodLabel}</h2>
+        <div className="mt-1" data-testid="my-region" data-record-id={mine.record.id}>
           <p className="tabular text-3xl font-bold">
             {mine.record.waitDays !== null ? <span data-figure="wait">{formatDays(mine.record.waitDays)}</span> : "Ikke offentliggjort"}
           </p>
@@ -75,21 +73,21 @@ export default async function RegionPage({ params }: Params) {
         <h2 id="udvikling" className="text-xl font-bold">Udvikling, seneste {hist.length} kvartaler</h2>
         {/* The newest row decides: older rows are history by design, but the whole table is old once the newest is. */}
         <StaleFlag periodEnd={hist[0].periodEnd} className="mt-2 inline-block" />
-        <table className="tabular mt-4 w-full text-left text-base">
+        <table className="tabular mt-4 w-full max-w-[32rem] text-left text-base">
           <caption className="sr-only">Gennemsnitlig ventetid i dage for {r.name} og hele landet, pr. kvartal</caption>
           <thead>
             <tr className="border-b border-line text-sm text-muted">
-              <th scope="col" className="py-2 pr-2 font-normal">Kvartal</th>
-              <th scope="col" className="py-2 pr-2 font-normal">{r.name.replace("Region ", "")}</th>
-              <th scope="col" className="py-2 font-normal">Hele landet</th>
+              <th scope="col" className="py-2 pr-3 align-bottom font-normal">Kvartal</th>
+              <th scope="col" className="py-2 pr-3 text-right align-bottom font-normal">Bosat i {r.name.replace("Region ", "")}</th>
+              <th scope="col" className="py-2 text-right align-bottom font-normal">Hele landet</th>
             </tr>
           </thead>
           <tbody>
             {hist.map((h, i) => (
               <tr key={h.id} className="border-b border-line/60" data-testid="history-row" data-record-id={h.id}>
-                <th scope="row" className="py-2 pr-2 font-normal">{h.periodLabel.replace("kvartal", "kvt.")}</th>
-                <td className="py-2 pr-2 font-bold">{h.waitDays !== null ? <span data-figure="wait">{formatDays(h.waitDays)}</span> : <span className="font-normal text-muted">Ikke offentliggjort</span>}</td>
-                <td className="py-2">{natHist[i].waitDays !== null ? <span data-figure="wait">{formatDays(natHist[i].waitDays)}</span> : <span className="text-muted">Ikke offentliggjort</span>}</td>
+                <th scope="row" className="py-2 pr-3 font-normal">{h.periodLabel.replace("kvartal", "kvt.")}</th>
+                <td className="py-2 pr-3 text-right font-bold">{h.waitDays !== null ? <span data-figure="wait">{formatDays(h.waitDays)}</span> : <span className="font-normal text-muted">Ikke offentliggjort</span>}</td>
+                <td className="py-2 text-right">{natHist[i].waitDays !== null ? <span data-figure="wait">{formatDays(natHist[i].waitDays)}</span> : <span className="text-muted">Ikke offentliggjort</span>}</td>
               </tr>
             ))}
           </tbody>

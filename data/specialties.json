@@ -14,7 +14,7 @@
       "slug": "psykiatri-voksne",
       "label": "Psykiatri, voksne",
       "short": "Psykiatri, voksne",
-      "seoTerm": "psykiatri voksne",
+      "seoTerm": "psykiatri for voksne",
       "note": "Behandling i psykiatrien for voksne (19 år og ældre).",
       "showNote": true,
       "official": { "sheet": "Data - psykiatri", "column": "Aldersgruppe", "label": "Voksne", "title": "Ventetid til behandling, psykiatri, voksne" }

@@ -43,13 +43,13 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="da" className={brand.variable}>
-      <body className="antialiased">
+      <body className="flex min-h-dvh flex-col antialiased">
         <a href="#indhold" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-surface focus:p-3">
           Gå til indhold
         </a>
         <SampleBanner sample={DATA.sample} />
         <SiteHeader />
-        <main id="indhold" className="mx-auto w-full max-w-[66rem] px-4 pb-16 sm:px-6">
+        <main id="indhold" className="mx-auto w-full max-w-[72rem] flex-1 px-4 pb-16 sm:px-6">
           {children}
         </main>
         <SiteFooter />
