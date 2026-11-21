@@ -77,7 +77,7 @@ export default async function RegionPage({ params }: Params) {
             <caption className="sr-only">Gennemsnitlig ventetid i dage for {r.name} og hele landet, pr. kvartal</caption>
             <thead>
               <tr className="border-b border-line text-sm text-muted">
-                <th scope="col" className="py-2 pr-3 align-bottom font-normal sm:w-36">Kvartal</th>
+                <th scope="col" className="py-2 pr-3 align-bottom font-normal sm:w-44">Kvartal</th>
                 <th scope="col" className="py-2 pr-3 text-right align-bottom font-normal sm:w-44">
                   <span className="hidden sm:inline">Bosat i </span>{r.name.replace("Region ", "")}
                 </th>
@@ -89,7 +89,11 @@ export default async function RegionPage({ params }: Params) {
             <tbody>
               {hist.map((h, i) => (
                 <tr key={h.id} className="border-b border-line/60" data-testid="history-row" data-record-id={h.id}>
-                  <th scope="row" className="whitespace-nowrap py-2 pr-3 font-normal">{h.periodLabel.replace("kvartal", "kvt.")}</th>
+                  <th scope="row" className="whitespace-nowrap py-2 pr-3 font-normal">
+                    {/* Written out as everywhere else from 40rem; phones get the abbreviation, expanded for screen readers. */}
+                    <abbr title={h.periodLabel} className="no-underline sm:hidden">{h.periodLabel.replace("kvartal", "kvt.")}</abbr>
+                    <span className="hidden sm:inline">{h.periodLabel}</span>
+                  </th>
                   <td className="py-2 pr-3 text-right font-bold">{h.waitDays !== null ? <span data-figure="wait">{formatDays(h.waitDays)}</span> : <span className="font-normal text-muted">Ikke offentliggjort</span>}</td>
                   <td className="py-2 text-right">{natHist[i].waitDays !== null ? <span data-figure="wait">{formatDays(natHist[i].waitDays)}</span> : <span className="text-muted">Ikke offentliggjort</span>}</td>
                   <td aria-hidden="true" className="hidden sm:table-cell" />
@@ -105,9 +109,9 @@ export default async function RegionPage({ params }: Params) {
       </section>
 
       <section aria-labelledby="alle" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="result">
-        <h2 id="alle" className="text-xl font-bold">Alle regioner, kortest først</h2>
+        <h2 id="alle" className="text-base font-bold">Alle regioner, kortest først</h2>
         <TickLegend national={national} short />
-        <WaitList ranked={ranked} national={national} highlight={r.slug} regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
+        <WaitList ranked={ranked} national={national} highlight={r.slug} markLabel="valgt region" regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
         <SourceLine source={DATA.source} />
       </section>
 
