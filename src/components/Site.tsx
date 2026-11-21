@@ -19,7 +19,8 @@ export function SiteHeader() {
       <nav aria-label="Hovedmenu">
         {/* Below 22.5rem the visible label is "Metode", so the header stays one line at 320 px; the name stays whole (v2 r2). */}
         <NavLink href="/metode">
-          Metode<span className="sr-only xs:not-sr-only"> og kilder</span>
+          {/* A no-break space: inside the flex link an ordinary leading space collapses ("Metodeog", v2 r2 critic). */}
+          Metode<span className="sr-only xs:not-sr-only">{"\u00a0"}og kilder</span>
         </NavLink>
       </nav>
     </header>
@@ -37,7 +38,7 @@ export function SiteFooter() {
         </p>
         <p className="mt-3 max-w-[58ch]">
           Ingen cookies, ingen sporing, ingen annoncer. Valgene på forsiden bliver i din browser.{" "}
-          <NavLink href="/metode" className="text-sm">Metode og kilder</NavLink>
+          <NavLink href="/metode" inline>Metode og kilder</NavLink>
         </p>
       </div>
     </footer>

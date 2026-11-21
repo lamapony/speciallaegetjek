@@ -12,6 +12,16 @@ test("in-page anchors on home keep the reader's choices (states and live-scenari
   await expect(treatment).toHaveValue("kunstig-hofte");
   await expect(region).toHaveValue("nordjylland");
   await expect(page.getByTestId("my-region")).toContainText("Region Nordjylland");
+  // The address keeps the choice too, so a reload or a shared link still shows it.
+  await expect(page).toHaveURL(/#behandling=kunstig-hofte&region=nordjylland$/);
+});
+
+test("the header label keeps its space: Metode og kilder", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Hovedmenu" })).toHaveText(/^Metode\s+og kilder$/);
+  const w = await page.getByRole("navigation", { name: "Hovedmenu" }).getByRole("link").evaluate((e) => (e as HTMLElement).innerText);
+  expect(w).not.toContain("Metodeog");
 });
 
 test("a shouted or broken hash falls back field by field and the address bar shows what the page shows", async ({ page }) => {

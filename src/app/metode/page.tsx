@@ -98,13 +98,13 @@ export default function Method() {
             <caption className="sr-only">Datakilde og hentning</caption>
             <tbody className="block sm:table-row-group">
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgiver</th><td className={td}>{src.publisher} ({src.site})</td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Datasæt</th><td className={td}><a href={src.pageUrl} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">{src.dataset}</a></td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Datasæt</th><td className={td}><a href={src.pageUrl} rel="noopener noreferrer">{src.dataset}</a></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgave</th><td className={td}>»{src.edition}«</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Periode</th><td className={td}><KeepTogether text={`${DATA.quarters[0].label} til ${src.period.latestLabel}`} /></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgivet</th><td className={td}><span className="keep">{formatDate(src.published)}</span></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Hentet</th><td className={td} data-testid="fetched-at"><KeepTogether text={formatTimestamp(src.fetchedAt)} /></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Rækker</th><td className={td}>{formatNumber(src.rows.total)} i alt, {formatNumber(src.rows.withValue)} med tal, {formatNumber(src.rows.missing)} ikke offentliggjort</td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Fil</th><td className={td}><a href={src.fileUrl} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">Excel-fil hos Sundhedsdatastyrelsen</a></td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Fil</th><td className={td}><a href={src.fileUrl} rel="noopener noreferrer">Excel-fil hos Sundhedsdatastyrelsen</a></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Vilkår</th><td className={td}>{src.licence} <a href={src.termsUrls[0]} rel="noopener noreferrer">Anvendelsesvilkår</a>, <a href={src.termsUrls[1]} rel="noopener noreferrer">Om Sundhedsdatabanken</a>.</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Eksempeldata</th><td className={td} data-testid="sample-flag">{manifest.sample ? "Ja: tallene er eksempler, ikke rigtige tal" : "Nej: alle tal er hentet fra kilden"}</td></tr>
             </tbody>

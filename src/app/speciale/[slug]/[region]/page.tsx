@@ -82,15 +82,16 @@ export default async function RegionPage({ params }: Params) {
         <SourceLine source={DATA.source} />
       </section>
 
+      <p className="mt-6 max-w-measure text-base text-muted">
+        {g.showNote && <>{g.note} </>}Regionen er patientens bopælsregion, ikke sygehusets.
+      </p>
       {/* Below 64rem the side column's treatment links come after the history, about three screens down: one link here
-          takes the reader to them, region kept (TASKS.md T6, v2 r2). From 64rem they are in view beside the result. */}
-      <p className="mt-4 lg:hidden">
+          takes the reader to them, region kept (TASKS.md T6, v2 r2). It follows the qualifier, so the qualifier still
+          reads as the result's note. From 64rem the links are in view beside the result. */}
+      <p className="mt-2 lg:hidden">
         <a href="#andre-behandlinger" className="inline-flex min-h-11 items-center" data-testid="other-treatments-jump">
           Andre behandlinger i {r.name}
         </a>
-      </p>
-      <p className="mt-4 max-w-measure text-base text-muted lg:mt-6">
-        {g.showNote && <>{g.note} </>}Regionen er patientens bopælsregion, ikke sygehusets.
       </p>
       {/* Below 64rem the next step follows the list, before the history (T2); from 64rem it opens the side column. */}
       <RightsBox className="mt-12 lg:hidden" />

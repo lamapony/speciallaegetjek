@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
 import type { Group } from "@/lib/types";
 import { rankRecords } from "@/lib/rank";
@@ -54,13 +54,20 @@ export function groupHint(g: Group): string {
 export function HomeTool() {
   const [state, setState] = useState<ToolState>(DEFAULT);
   const [ready, setReady] = useState(false);
+  // The choice as last shown, and whether the address carried one: an in-page anchor then puts it back (v2 r2 critic:
+  // after "#speciallaeger" a reload or a shared address showed the defaults).
+  const shown = useRef<ToolState | null>(null);
 
   useEffect(() => {
     const read = () => {
       const hash = window.location.hash;
       // In-page anchors (#speciallaeger, the skip link's #indhold) are not choices: keep the reader's state (v2 r2).
-      if (!isToolHash(hash)) return;
+      if (!isToolHash(hash)) {
+        if (shown.current) window.history.replaceState(null, "", toHash(shown.current));
+        return;
+      }
       const next = parseHash(hash, GROUPS, REGIONS, DEFAULT);
+      shown.current = next;
       setState(next);
       // A bad or shouted value falls back field by field; the address bar then shows what the page shows.
       if (toHash(next) !== hash) window.history.replaceState(null, "", toHash(next));
@@ -78,6 +85,7 @@ export function HomeTool() {
   }, [ready]);
 
   const update = (next: ToolState) => {
+    shown.current = next;
     setState(next);
     window.history.replaceState(null, "", toHash(next));
   };

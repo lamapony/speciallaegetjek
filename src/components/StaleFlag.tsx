@@ -18,10 +18,13 @@ function useStale(periodEnd: string): boolean {
 }
 
 /** Plain text, not a boxed badge (DESIGN.md reflex 4, v2 r2): the bold words carry it, as on every other line. */
-function Flag({ className = "" }: { className?: string }) {
+function Flag({ className = "", short = false }: { className?: string; short?: boolean }) {
+  // `short` on list rows: the words "Ældre tal" on their own line; the reason is printed once, at the big figure, and
+  // screen readers still hear it on every row (v2 r2 critic: the full sentence took two lines on each of five rows).
   return (
     <span data-testid="stale-flag" className={`text-sm text-ink ${className}`.trim()}>
-      <strong className="font-bold">Ældre tal:</strong> kvartalet sluttede for over {STALE_AFTER_DAYS.value} dage siden
+      <strong className="font-bold">Ældre tal{short ? "" : ":"}</strong>
+      <span className={short ? "sr-only" : undefined}>{short ? ": " : " "}kvartalet sluttede for over {STALE_AFTER_DAYS.value} dage siden</span>
     </span>
   );
 }
@@ -48,7 +51,7 @@ export function RowFlag({ periodEnd }: { periodEnd: string }) {
   if (!useStale(periodEnd)) return null;
   return (
     <span className="mt-3 basis-full">
-      <Flag className="inline-block" />
+      <Flag className="inline-block" short />
     </span>
   );
 }
