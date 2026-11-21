@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 export function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
   const here = usePathname() === href;
   return (
-    <Link href={href} aria-current={here ? "page" : undefined} className={`inline-flex min-h-11 items-center whitespace-nowrap px-1 text-base ${here ? "font-bold text-ink no-underline" : ""}`}>
+    <Link href={href} aria-current={here ? "page" : undefined} className={`inline-flex min-h-11 items-center whitespace-nowrap text-base ${here ? "font-bold text-ink no-underline" : ""}`}>
       {children}
     </Link>
   );

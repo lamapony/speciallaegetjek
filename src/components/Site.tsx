@@ -33,7 +33,7 @@ export function SiteFooter() {
         </p>
         <p className="mt-3 max-w-[58ch]">
           Ingen cookies, ingen sporing, ingen annoncer. Valgene på forsiden bliver i din browser.{" "}
-          <Link href="/metode">Metode og kilder</Link>
+          <Link href="/metode" className="whitespace-nowrap">Metode og kilder</Link>
         </p>
       </div>
     </footer>
