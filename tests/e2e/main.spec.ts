@@ -49,10 +49,11 @@ test("main flow at 375 px: pick treatment and region, get a ranked list with dat
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
-test("practising specialists are an explained 'kommer senere' block with links, no figures", async ({ page }) => {
+test("practising specialists are an explained block with links, no figures and no 'kommer senere' promise", async ({ page }) => {
   await page.goto("/");
   const block = page.getByTestId("specialists-later");
-  await expect(block).toContainText("kommer senere");
+  await expect(block.getByRole("heading", { level: 2 })).toHaveText("Ventetid hos praktiserende speciallæger");
+  await expect(block).not.toContainText("kommer senere");
   await expect(block.locator("[data-figure]")).toHaveCount(0);
   await expect(block.getByRole("link", { name: /sundhed\.dk/ })).toHaveAttribute("href", "https://www.sundhed.dk/findbehandler/");
   await expect(block.getByTestId("referral")).toContainText("Øjenlæge: kræver ikke henvisning");
