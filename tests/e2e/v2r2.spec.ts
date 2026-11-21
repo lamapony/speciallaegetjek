@@ -63,7 +63,7 @@ test("desktop region page: the history table spans its panel", async ({ page }) 
 test("320 px: the header stays one line", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/");
-  expect(await page.locator("header").evaluate((e) => e.offsetHeight)).toBeLessThanOrEqual(68);
+  expect(await page.locator("header").evaluate((e) => (e as HTMLElement).offsetHeight)).toBeLessThanOrEqual(68);
   await expect(page.getByRole("navigation", { name: "Hovedmenu" }).getByRole("link")).toHaveAccessibleName("Metode og kilder");
 });
 
@@ -88,4 +88,10 @@ test("secondary pages: /metode has a breadcrumb and its own share card; the 404 
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   await page.goto("/speciale/brok/sjaelland");
   await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "Speciallægetjek");
+});
+
+test("no layout-property animation: bars change with the figure, instantly (baseline-ui)", async ({ page }) => {
+  await page.goto("/");
+  const durations = await page.locator(".bar-fill").evaluateAll((els) => els.map((el) => getComputedStyle(el).transitionDuration));
+  for (const d of durations) expect(d).toBe("0s");
 });

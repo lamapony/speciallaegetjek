@@ -25,7 +25,8 @@ for (const width of [320, 375]) {
 }
 
 test("tap targets are at least 44 px (inline links in running text excepted, WCAG 2.5.8)", async ({ page }) => {
-  for (const p of ["/", "/speciale/kunstig-hofte", "/speciale/kunstig-hofte/syddanmark"]) {
+  // v2 r2: the secondary pages too (the /metode source-table links and the footer link were 18-21 px).
+  for (const p of ["/", "/speciale/kunstig-hofte", "/speciale/kunstig-hofte/syddanmark", "/metode", "/findes-ikke"]) {
     await page.goto(p);
     const small = await page.evaluate(() =>
       [...document.querySelectorAll("a, button, select")]
@@ -34,5 +35,23 @@ test("tap targets are at least 44 px (inline links in running text excepted, WCA
         .filter((x) => x.h < 44 && x.h > 2), // h <= 2: the visually hidden skip link, which is full size when focused
     );
     expect(small, p).toEqual([]);
+  }
+});
+
+// v2 r2: the old-figure state and the desktop layout get the same axe run (states checker).
+test("axe: old figures on home and a region page", async ({ page }) => {
+  const latestEnd = (await import("./helpers")).manifest.sources[0].period.latestEnd;
+  await page.clock.setFixedTime(new Date(Date.parse(`${latestEnd}T12:00:00Z`) + 201 * 86_400_000));
+  for (const p of ["/#behandling=kunstig-hofte&region=nordjylland", "/speciale/brok/sjaelland"]) {
+    await page.goto(p);
+    await axe(page);
+  }
+});
+
+test("axe: desktop layout with the side column", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const p of ["/", "/speciale/brok/sjaelland", "/metode"]) {
+    await page.goto(p);
+    await axe(page);
   }
 });

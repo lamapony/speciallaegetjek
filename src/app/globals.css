@@ -91,11 +91,8 @@ html[data-pending] [data-pending-hide] {
 .tabular {
   font-variant-numeric: tabular-nums;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .bar-fill {
-    transition: width 180ms ease-out;
-  }
-}
+/* No bar transition (v2 r2, baseline-ui and fixing-motion-performance): it animated `width`, a layout property, on
+   every row at once; the figure above changes instantly, and the bars now do too. */
 
 /*
  * Forced colours (Windows contrast themes, round 3). The browser replaces every background with Canvas, so the bars
