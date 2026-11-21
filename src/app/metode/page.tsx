@@ -79,7 +79,7 @@ export default function Method() {
       </nav>
       {/* The column is the 44rem reading track, so the source card lines up with the panels on other pages; only running
           text keeps the 50ch measure (round 3). */}
-      <div className="max-w-[44rem] lg:order-2 [&_p]:max-w-measure">
+      <div className="max-w-[44rem] lg:order-2 [&_li]:max-w-measure [&_p]:max-w-measure">
       <section aria-labelledby="kilde">
         <h2 id="kilde" className="text-xl font-bold">Kilde</h2>
         <div className="mt-3 overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface p-4" data-testid="manifest">
