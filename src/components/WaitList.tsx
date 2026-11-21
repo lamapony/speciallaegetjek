@@ -15,12 +15,11 @@ type Props = {
 };
 
 /**
- * The national tick: 2 px ink. On the solid bar (the user's region) it gets a 1 px surface edge on each side so it stays
- * visible; on the light bars a plain line, so the bar does not read as two segments.
+ * The national tick: a 2 px line. Ink on the light bars; on the solid bar (the user's region) it is white, which reads as
+ * a mark on one bar instead of a gap between two (round 2; any white edge around an ink line looked like a notch).
  */
 function Tick({ className = "", style, onSolid = false }: { className?: string; style?: React.CSSProperties; onSolid?: boolean }) {
-  const look = onSolid ? "w-1 border-x border-surface bg-clip-padding" : "w-0.5";
-  return <span aria-hidden="true" className={`block bg-ink ${look} ${className}`} style={style} />;
+  return <span aria-hidden="true" className={`block w-0.5 ${onSolid ? "bg-surface" : "bg-ink"} ${className}`} style={style} />;
 }
 
 /**
@@ -105,7 +104,13 @@ export function WaitList({ ranked, national, highlight, regionHref, label, markL
               {r.waitDays !== null && (
                 <div className={`bar-fill h-3 rounded-[2px] ${mine ? "bg-spruce" : "bg-spruce-bar"}`} style={{ width: `${width}%` }} />
               )}
-              {tick !== null && <Tick onSolid={mine} className="absolute -top-1.5 h-6" style={{ left: `calc(${tick}% - ${mine ? 2 : 1}px)` }} />}
+              {tick !== null &&
+                (mine && tick < width ? (
+                  // Inside the solid fill: a white line the height of the bar. Past its end the ink tick shows as usual.
+                  <Tick onSolid className="absolute top-0 h-3" style={{ left: `calc(${tick}% - 1px)` }} />
+                ) : (
+                  <Tick className="absolute -top-1.5 h-6" style={{ left: `calc(${tick}% - 1px)` }} />
+                ))}
             </div>
             <p className="mt-1 flex flex-wrap items-center justify-between gap-x-3 text-sm text-muted">
               <span className="flex flex-wrap items-center gap-x-2">

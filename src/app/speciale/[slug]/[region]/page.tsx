@@ -54,9 +54,13 @@ export default async function RegionPage({ params }: Params) {
       <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
       <div className="lg:order-2">
 
-      {/* One block: the latest figure, then its history, with one source line (round 1: three identical source lines were noise). */}
+      {/* One block: the latest figure, all regions, then the history, with one source line (round 1 and 2: repeated source lines were noise). */}
       <section aria-labelledby="seneste" className="rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="region-latest">
-        <h2 id="seneste" className="text-base font-normal text-muted">{r.name}, {mine.record.periodLabel}</h2>
+        <h2 id="seneste" className="text-base font-normal text-muted">
+          {/* Phones: the region is in the H1 right above, so only the quarter shows (screen readers hear both). */}
+          <span className="sr-only sm:not-sr-only">{r.name}, </span>
+          {mine.record.periodLabel}
+        </h2>
         <div className="mt-1" data-testid="my-region" data-record-id={mine.record.id}>
           <p className="tabular text-3xl font-bold">
             {mine.record.waitDays !== null ? <span data-figure="wait">{formatDays(mine.record.waitDays)}</span> : "Ikke offentliggjort"}
@@ -69,11 +73,18 @@ export default async function RegionPage({ params }: Params) {
         </div>
         <TickLegend national={national} plain />
 
-        <div className="mt-8" data-testid="history">
+        {/* Round 2: how the region compares comes before how it has changed; one block, one source line. */}
+        <div className="mt-8" data-testid="result">
+          <h3 id="alle" className="text-base font-bold">Alle regioner, kortest først</h3>
+          <TickLegend national={national} short />
+          <WaitList ranked={ranked} national={national} highlight={r.slug} markLabel="valgt region" regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
+        </div>
+
+        <div className="mt-10" data-testid="history">
           <h3 id="udvikling" className="text-base font-bold">Udvikling, seneste {hist.length} kvartaler</h3>
           {/* The newest row decides: older rows are history by design, but the whole table is old once the newest is. */}
           <StaleFlag periodEnd={hist[0].periodEnd} className="mt-2 inline-block" />
-          <table className="tabular mt-2 w-full text-left text-base">
+          <table className="tabular mt-2 w-full text-left text-base sm:w-auto">
             <caption className="sr-only">Gennemsnitlig ventetid i dage for {r.name} og hele landet, pr. kvartal</caption>
             <thead>
               <tr className="border-b border-line text-sm text-muted">
@@ -82,8 +93,6 @@ export default async function RegionPage({ params }: Params) {
                   <span className="hidden sm:inline">Bosat i </span>{r.name.replace("Region ", "")}
                 </th>
                 <th scope="col" className="py-2 text-right align-bottom font-normal sm:w-36">Hele landet</th>
-                {/* Filler from 40rem up, so the numbers stay next to their quarter while the row lines run the full width. */}
-                <td aria-hidden="true" className="hidden sm:table-cell" />
               </tr>
             </thead>
             <tbody>
@@ -96,7 +105,6 @@ export default async function RegionPage({ params }: Params) {
                   </th>
                   <td className="py-2 pr-3 text-right font-bold">{h.waitDays !== null ? <span data-figure="wait">{formatDays(h.waitDays)}</span> : <span className="font-normal text-muted">Ikke offentliggjort</span>}</td>
                   <td className="py-2 text-right">{natHist[i].waitDays !== null ? <span data-figure="wait">{formatDays(natHist[i].waitDays)}</span> : <span className="text-muted">Ikke offentliggjort</span>}</td>
-                  <td aria-hidden="true" className="hidden sm:table-cell" />
                 </tr>
               ))}
             </tbody>
@@ -108,12 +116,6 @@ export default async function RegionPage({ params }: Params) {
         </div>
       </section>
 
-      <section aria-labelledby="alle" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="result">
-        <h2 id="alle" className="text-base font-bold">Alle regioner, kortest først</h2>
-        <TickLegend national={national} short />
-        <WaitList ranked={ranked} national={national} highlight={r.slug} markLabel="valgt region" regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
-        <SourceLine source={DATA.source} />
-      </section>
 
       <p className="mt-6 text-sm text-muted">
         Regionen er patientens bopælsregion, ikke sygehusets. Vil du se den forventede ventetid på et bestemt sygehus,
