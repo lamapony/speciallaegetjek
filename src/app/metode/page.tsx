@@ -59,7 +59,7 @@ export default function Method() {
       {/* Below 64rem the section list sits under the lead, like GOV.UK's contents list; from 64rem it is the rail (round 2). */}
       <nav aria-label="På denne side" className="mt-8 lg:hidden" data-testid="metode-contents">
         <h2 className="text-base font-bold text-muted">På denne side</h2>
-        <ul className="mt-1 md:grid md:grid-cols-2 md:gap-x-6">
+        <ul className="mt-1 md:columns-2 md:gap-x-6">
           {SECTIONS.map(([id, label]) => (
             <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center">{label}</a></li>
           ))}
