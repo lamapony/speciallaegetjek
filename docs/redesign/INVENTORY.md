@@ -1,0 +1,136 @@
+# Speciallægetjek: inventory
+
+Every route, section, control, state and figure as built. A redesign round may move or restyle items but must not drop
+any of them. Each round re-checks this list at the end (see "Round checks" at the bottom).
+
+Read on 21.11.2026 from the code on `orch/sl-redesign-r1` (= `orch/sl-mvp-review-fixes` + `orch/sl-mvp-decide`) and
+from the built pages in `out/` at 375, 768 and 1440 px.
+
+## Global (every page)
+
+| Item | Where | Notes |
+|---|---|---|
+| Skip link "Gå til indhold" | `layout.tsx` | Visible on focus, jumps to `#indhold` |
+| Sample banner "Eksempeldata, ikke rigtige tal" | `SampleBanner.tsx` | Only when `manifest.sample` is true (false today) |
+| Header: approved mark + "Speciallægetjek" home link | `Site.tsx`, `Mark.tsx` | 44 px target, mark 36 × 18 px |
+| Header nav: "Metode og kilder" | `Site.tsx` | |
+| Footer: independence + not-a-forecast disclaimer | `Site.tsx` | |
+| Footer: privacy line + link to `/metode` | `Site.tsx` | "Valgene på forsiden bliver i din browser." |
+| `lang="da"`, title template "%s \| Speciallægetjek" | `layout.tsx` | |
+| Meta description, canonical, OG + Twitter card, `og.png` | `layout.tsx`, `seo.ts`, `og.png/route.tsx` | One OG image for all pages (no figures, never stale) |
+| Favicons: `icon.svg`, 32, 64, apple-touch | `layout.tsx` | Approved files |
+| `noindex` unless `NEXT_PUBLIC_SITE_URL` is a real domain | `constants.ts`, `robots.ts`, `_headers` | |
+| CSP `'self'` only, no cookies, storage or third-party requests | `public/_headers` | Pinned by `privacy.spec.ts` |
+
+## `/` (home tool)
+
+| Item | Kind | Notes |
+|---|---|---|
+| H1 "Hvor længe venter man på behandling på sygehus?" | copy | |
+| Lead "Vælg behandling og region. Tal fra Sundhedsdatastyrelsen, {kvartal}." | copy + period | |
+| Select "Behandling" (10 groups) | control | Native select, 48 px; default `somatik` |
+| Select "Din region" (Hele landet + 5 regions) | control | Default `hele-landet` |
+| Group note under the selects | copy | Only when `showNote` |
+| URL hash `#behandling=..&region=..` | state | `replaceState`, read on load and `hashchange`; unknown values fall back to defaults |
+| Answer panel H2 "{gruppe}, {kvt.}" | copy | |
+| Big answer figure (`my-region`, `data-figure="wait"`) | figure | Chosen region, or national when "Hele landet"; "Ikke offentliggjort" when null; only `aria-live` node |
+| One-line explanation under the figure | copy | "gennemsnitlig ventetid for patienter bosat i ..." / national variant |
+| Stale flag on the big figure | state | Client-side, > 200 days after quarter end |
+| H3 "Efter bopælsregion, kortest først" | copy | |
+| National legend: tick + "Hele landet: N dage (N forløb)" | figure | `data-figure="wait"`, `"courses"` |
+| Ranked list: 5 rows | figure | Region name, days or "Ikke offentliggjort", bar (one tint, chosen solid), national tick, "Oplyst {dato}", stale flag, "Se hos Sundhedsdatabanken" link |
+| Chosen region marker | state | Spruce rule on the left + "din region" |
+| Link "Alle regioner for {gruppe}" | nav | To `/speciale/{slug}`, no prefetch |
+| Link "Udvikling over tid i {region}" | nav | Only when a region is chosen |
+| Source line | source | Publisher, dataset link, quarter, published date |
+| "Hvad betyder tallet?" (3 paragraphs + link to publication) | copy | |
+| "Hvis du selv vil vælge sygehus": borger.dk, Mit Sygehusvalg + patientvejledning line | links | |
+| "Ventetid hos praktiserende speciallæger" block | copy + links | sundhed.dk, Min Læge; no figures |
+| "Skal du have en henvisning?" referral list | constant | 3 exceptions + "som udgangspunkt"; source BEK 605 § 7 |
+
+## `/speciale/[slug]` (10 pages)
+
+| Item | Kind | Notes |
+|---|---|---|
+| Back link "Alle behandlinger" | nav | |
+| H1 "Ventetid på {gruppe}" + lead with period | copy | |
+| "Forskellen mellem regionerne": spread sentence | figure | Shortest, longest, median (own calculation); empty-state sentence when no region has figures |
+| National legend | figure | |
+| Ranked list (region names link to region pages) | figure | Same row content as home |
+| Source line "Egne beregninger baseret på tal fra ..." | source | Derived because of the median |
+| Note: official group name, bopælsregion, not a forecast, link to `/metode` | copy | |
+| Rail: "{gruppe} pr. region" (5 links), "Andre behandlinger" (9 links) | nav | Sticky at desktop |
+
+## `/speciale/[slug]/[region]` (50 pages)
+
+| Item | Kind | Notes |
+|---|---|---|
+| Back link "{gruppe}: alle regioner" | nav | |
+| H1 "Ventetid på {gruppe} i {region}" | copy | |
+| Latest panel: quarter heading, big figure, "patienter bosat i ..., N forløb", stale flag | figure | |
+| National legend + source line | figure + source | |
+| "Udvikling, seneste 8 kvartaler" table: quarter, region, Hele landet | figure | Stale flag keyed on newest row; caution note; source line |
+| "Alle regioner, kortest først" ranked list, this region marked | figure | Source line |
+| Note: bopælsregion, link to Mit Sygehusvalg | copy | |
+| Rail with current region marked (`aria-current`) | nav | |
+
+## `/metode`
+
+| Item | Kind | Notes |
+|---|---|---|
+| H1 + lead (one source, nothing estimated, "Ikke offentliggjort") | copy | |
+| "Kilde" table: publisher, dataset, edition, period, published, fetched, rows, file, terms, sample flag | manifest | |
+| "Hvad tallet betyder" (4 paragraphs incl. median is own calculation) | copy | |
+| "Behandlinger og officielle betegnelser" (10 groups with sheet + title), unmapped labels, KN note | mapping | |
+| "Hvad værktøjet ikke viser endnu" (hospitals, practising specialists) | copy | |
+| "Faste værdier ..." (3 constants with source and verified date) | constants | |
+| "Privatliv" | copy | Pinned by `privacy.spec.ts` |
+
+## 404
+
+H1 "Siden findes ikke", one line, link "Gå til forsiden". Returns HTTP 404 from `serve-out.mjs` and Cloudflare Pages.
+
+## Other outputs
+
+`/sitemap.xml` (62 URLs, `lastmod` = published), `/robots.txt`, `/og.png`, `/data/waits.json` (client data, also
+read at build time).
+
+## States
+
+| State | Behaviour |
+|---|---|
+| Missing figure | "Ikke offentliggjort", no bar, sorted last, never 0 (rows, big figure, legend, history) |
+| Published 0 | "0 dage", no bar |
+| No region with figures (spread) | Sentence "Ingen regioner har offentliggjorte tal for {kvartal}." |
+| Old figures | "Ældre tal: ..." flag on rows, big figures and history table, computed in the browser |
+| Sample data | Black banner on every page + "Ja" on `/metode` |
+| Unknown hash values | Silently fall back to the defaults |
+| No JavaScript | Home renders the default (somatik, hele landet); the selects do nothing and the hash is ignored. Treatment and region pages are complete static HTML. (Round 1 adds a fallback, see below.) |
+| Unknown path | 404 page |
+
+## Round checks
+
+### Round 1 (21.11.2026)
+
+Re-checked at the end of the round against the built pages: every route, control, figure, date, source line target and
+state above is still present. What moved or changed shape (nothing was removed):
+
+| Item | Round 1 |
+|---|---|
+| Home answer H2 | Same text, now one muted 1rem line ("{gruppe}, {kvartal}" with the full quarter) |
+| Home national legend figure + courses | When the answer is the national figure, the courses move into the line under the big figure and the legend says "Stregen på hver linje er hele landet." (same figures, printed once) |
+| Group note under the selects | Now the hint under "Behandling" (two lines reserved); groups with `showNote: false` show the publisher's group name |
+| "Din region" | New hint under the select: "Den region, du bor i. Den bliver fremhævet i listen." |
+| Home list rows | Region names now link to the treatment × region page (no prefetch) |
+| Row link "Se hos Sundhedsdatabanken" | Same target, text "Sundhedsdatabanken" (screen readers: "Kilde: Sundhedsdatabanken"), on the date line |
+| Back links on inner pages | Replaced by a breadcrumb with the same targets plus "Forside" (phones: parent link only) |
+| Treatment page spread sentence | Kept, under an H3 after the new big national figure (figure + courses + stale flag) |
+| Region page | Latest figure and history table are one block with one source line (was two blocks with two identical source lines); the ranked list keeps its own source line; national line next to the figure has no tick |
+| History table column head | "Bosat i {region}" (phones: region name) |
+| Rail headings | "Regioner" and "Andre behandlinger" |
+| `/metode` | Section rail "På denne side" from 64rem; manifest table stacks below 40rem; JSON-LD `Dataset` |
+| 404 | Left aligned; links to the front page, `/metode` and all 10 treatment pages |
+| Header "Metode og kilder" | `aria-current` and bold on its own page |
+| Source lines | Add "Næste udgivelse er planlagt til {dato}." while that date is ahead (constant in `constants.ts`) |
+| No JavaScript | Home shows a list of all treatment pages under the selects (`<noscript>`) |
+| Titles | "Ventetid på {term} i {region}" / "... i alle regioner" |

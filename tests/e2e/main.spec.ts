@@ -49,10 +49,11 @@ test("main flow at 375 px: pick treatment and region, get a ranked list with dat
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
-test("practising specialists are an explained 'kommer senere' block with links, no figures", async ({ page }) => {
+test("practising specialists are an explained block with links, no figures and no 'kommer senere' promise", async ({ page }) => {
   await page.goto("/");
   const block = page.getByTestId("specialists-later");
-  await expect(block).toContainText("kommer senere");
+  await expect(block.getByRole("heading", { level: 2 })).toHaveText("Ventetid hos praktiserende speciallæger");
+  await expect(block).not.toContainText("kommer senere");
   await expect(block.locator("[data-figure]")).toHaveCount(0);
   await expect(block.getByRole("link", { name: /sundhed\.dk/ })).toHaveAttribute("href", "https://www.sundhed.dk/findbehandler/");
   await expect(block.getByTestId("referral")).toContainText("Øjenlæge: kræver ikke henvisning");
@@ -86,7 +87,7 @@ test("stale flag appears when today is more than the threshold after the latest 
 test("region page: the big figure and the history table carry the stale cue too", async ({ page }) => {
   await page.clock.setFixedTime(daysAfterLatest(STALE_AFTER_DAYS.value + 1));
   await page.goto("/speciale/brok/syddanmark");
-  await expect(page.getByTestId("region-latest").getByTestId("stale-flag")).toHaveCount(1);
+  await expect(page.getByTestId("my-region").getByTestId("stale-flag")).toHaveCount(1);
   await expect(page.getByTestId("history").getByTestId("stale-flag")).toHaveCount(1);
   await expect(page.getByTestId("result").getByTestId("stale-flag")).toHaveCount(5);
 });

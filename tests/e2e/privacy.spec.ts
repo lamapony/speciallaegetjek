@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Request } from "@playwright/test";
 
 test("no request leaves the origin; choices never travel in a request, cookie or storage", async ({ page }) => {
   const requests: string[] = [];
@@ -23,14 +23,18 @@ test("no request leaves the origin; choices never travel in a request, cookie or
 test("following a detail link is an ordinary same-origin page request, as the method page says", async ({ page, context }) => {
   await page.goto("/#behandling=menisk&region=nordjylland");
   await expect(page.getByTestId("my-region")).toContainText("Region Nordjylland");
-  const requests: { url: string; method: string; cookie?: string; body: string | null }[] = [];
-  page.on("request", async (r) => requests.push({ url: r.url(), method: r.method(), cookie: (await r.allHeaders())["cookie"], body: r.postData() }));
+  // Collect synchronously, read headers afterwards: an async push could miss late requests (review of #2).
+  const seen: Request[] = [];
+  page.on("request", (r) => seen.push(r));
 
   await page.getByRole("link", { name: "Udvikling over tid i Region Nordjylland" }).click();
   await expect(page).toHaveURL(/\/speciale\/menisk\/nordjylland$/);
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Region Nordjylland");
 
+  const requests = await Promise.all(
+    seen.map(async (r) => ({ url: r.url(), method: r.method(), cookie: (await r.allHeaders())["cookie"], body: r.postData() })),
+  );
   // The page path names the choice (that is the documented contract); nothing else is sent with it.
   expect(requests.some((r) => /\/speciale\/menisk\/nordjylland/.test(r.url))).toBe(true);
   for (const r of requests) {

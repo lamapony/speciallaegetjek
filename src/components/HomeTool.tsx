@@ -2,8 +2,10 @@
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
-import { formatDays } from "@/lib/format";
+import type { Group } from "@/lib/types";
+import { formatDays, formatNumber } from "@/lib/format";
 import { rankRecords } from "@/lib/rank";
+import { groupPath, regionPath } from "@/lib/seo";
 import { parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { SourceLine } from "./SourceLine";
 import { StaleFlag } from "./StaleFlag";
@@ -13,21 +15,32 @@ const DEFAULT: ToolState = { group: "somatik", region: "hele-landet" };
 const GROUPS = DATA.groups.map((g) => g.slug);
 const REGIONS = DATA.regions.map((r) => r.slug);
 
-function Select({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
+/**
+ * Label, native select, then its hint. `reserve` keeps two lines for a hint whose text changes with the choice, so the
+ * control below never moves under the finger (tests/e2e/round1.spec.ts measures it for every treatment).
+ */
+function Select({ label, hint, reserve = false, value, onChange, children }: { label: string; hint?: string; reserve?: boolean; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
   const id = useId();
   return (
     <div>
       <label htmlFor={id} className="block text-base font-bold">{label}</label>
       <select
         id={id}
+        aria-describedby={hint ? `${id}-hint` : undefined}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="mt-1 block h-12 w-full rounded-[var(--radius-panel)] border border-muted bg-surface px-3 text-base text-ink"
       >
         {children}
       </select>
+      {hint && <p id={`${id}-hint`} className={`mt-1 text-sm text-muted ${reserve ? "min-h-[2.9em]" : ""}`} data-testid="select-hint">{hint}</p>}
     </div>
   );
+}
+
+/** What the chosen group covers: the note where it adds something, otherwise the publisher's own group name. */
+export function groupHint(g: Group): string {
+  return g.showNote ? g.note : `Sundhedsdatastyrelsens gruppe: ${g.official.title}.`;
 }
 
 export function HomeTool() {
@@ -55,44 +68,55 @@ export function HomeTool() {
   const answer = mine ?? national;
 
   return (
-    <div className="lg:grid lg:grid-cols-[18rem_minmax(0,44rem)] lg:gap-12">
+    <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
       <div className="lg:sticky lg:top-6 lg:self-start">
-        <form className="space-y-4" onSubmit={(e) => e.preventDefault()} aria-label="Vælg behandling og region">
-          <Select label="Behandling" value={state.group} onChange={(g) => update({ ...state, group: g })}>
+        <form className="space-y-3 md:grid md:grid-cols-2 md:gap-x-6 md:space-y-0 lg:block lg:space-y-3" onSubmit={(e) => e.preventDefault()} aria-label="Vælg behandling og region">
+          <Select label="Behandling" hint={groupHint(group)} reserve value={state.group} onChange={(g) => update({ ...state, group: g })}>
             {DATA.groups.map((g) => (
               <option key={g.slug} value={g.slug}>{g.label}</option>
             ))}
           </Select>
-          <Select label="Din region" value={state.region} onChange={(r) => update({ ...state, region: r })}>
+          <Select label="Din region" hint="Den region, du bor i. Den bliver fremhævet i listen." value={state.region} onChange={(r) => update({ ...state, region: r })}>
             {DATA.regions.map((r) => (
               <option key={r.slug} value={r.slug}>{r.slug === "hele-landet" ? "Hele landet (alle regioner)" : r.name}</option>
             ))}
           </Select>
         </form>
-        {group.showNote && <p className="mt-3 text-sm text-muted">{group.note}</p>}
+        <noscript>
+          <div className="mt-4 text-base" data-testid="noscript-links">
+            <p>Valgene kræver JavaScript. Du kan i stedet åbne siden for hver behandling:</p>
+            <ul className="mt-1">
+              {DATA.groups.map((g) => (
+                <li key={g.slug}><a href={groupPath(g)} className="inline-flex min-h-11 items-center">{g.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </noscript>
       </div>
 
       <section aria-labelledby="svar" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6 lg:mt-0" data-testid="result">
-        <h2 id="svar" className="text-xl font-bold">
-          {group.label}, {period.replace("kvartal", "kvt.")}
+        <h2 id="svar" className="text-base font-normal text-muted">
+          {/* Phones: the treatment is in the select right above, so only the quarter shows (screen readers hear both). */}
+          <span className="sr-only sm:not-sr-only">{group.label}, </span>
+          {period}
         </h2>
-        <div className="mt-3" data-testid="my-region" data-record-id={answer.id} aria-live="polite" aria-atomic="true">
+        <div className="mt-1" data-testid="my-region" data-record-id={answer.id} aria-live="polite" aria-atomic="true">
           <p className="tabular text-3xl font-bold">
             {answer.waitDays !== null ? <span data-figure="wait">{formatDays(answer.waitDays)}</span> : "Ikke offentliggjort"}
           </p>
           <p className="mt-1 text-base">
-            {mine
-              ? `gennemsnitlig ventetid for patienter bosat i ${mine.regionName}.`
-              : "gennemsnitlig ventetid i hele landet. Vælg din region for at se den fremhævet."}
+            {mine ? `gennemsnitlig ventetid for patienter bosat i ${mine.regionName}` : "gennemsnitlig ventetid i hele landet"}
+            {answer.courses !== null && <>, <span data-figure="courses">{formatNumber(answer.courses)}</span> forløb</>}.
           </p>
           <StaleFlag periodEnd={answer.periodEnd} className="mt-2 inline-block" />
         </div>
         <h3 className="mt-6 text-base font-bold">Efter bopælsregion, kortest først</h3>
-        <TickLegend national={national} />
+        <TickLegend national={national} short={!mine} />
         <WaitList
           ranked={ranked}
           national={national}
           highlight={state.region}
+          regionHref={(r) => regionPath(group, { slug: r.region })}
           label={`Ventetid på ${lower}, efter bopælsregion, kortest først`}
         />
         <ul className="mt-5 flex flex-col text-base">

@@ -4,10 +4,11 @@
 
 Phone (375 px): one left-aligned column. Wordmark, a one-sentence question as H1, two native selects (treatment,
 region), then the answer: the chosen region's figure in a sentence, the ranked "queue" bars, the national reference,
-the source line. Below: what the number means, your rights (links), practising specialists ("kommer senere").
+the source line. Below: what the number means, your rights (links), practising specialists (explained, no figures).
 
-Desktop (1440 px): the same column, max 44rem for reading, with the controls in a sticky left rail (18rem) so the
-picker stays in reach while scanning results. Content is left aligned throughout; nothing centred except the 404.
+Desktop (1440 px): the same column, max 44rem for reading, with the controls in a sticky left rail (22rem, wide enough
+for the longest treatment name in the native select) so the picker stays in reach while scanning results. Container
+72rem. Content is left aligned throughout, the 404 included (round 1).
 
 Why: the task is "pick two things, read one ranked answer". A public-information page that leads with the question
 and answers immediately (somatik + hele landet preselected) beats a hero or a wizard. Native selects give 48 px tap
@@ -30,6 +31,16 @@ source line                   |                 |  Praktiserende speciallæger
 The ranked list is drawn as a queue: each region is a horizontal bar whose length is its published mean in days, all
 in one spruce tint, the chosen region in solid spruce, and a thin ink tick for the national figure. No red/amber/green.
 The wordmark echoes it: three bars of different length.
+
+## Round 1 additions
+
+- Answer panels open with a muted 1rem context line ("{behandling}, {kvartal}", "Hele landet, {kvartal}", "{Region},
+  {kvartal}"), then the 2.25rem figure, then one sentence. Treatment pages lead with the national figure.
+- Breadcrumb "Forside / {behandling} / {region}" above the H1 on inner pages (1rem, 44 px targets); below 40rem only the
+  parent link shows.
+- National tick: 2 px ink, 6 px past the bar on both sides; on the solid (own region) bar it gets a 2 px white edge.
+- Row meta on one line: "Oplyst {dato}" and a "Sundhedsdatabanken" link.
+- Source lines end with the planned next release while it is still ahead (hidden in the browser once it has passed).
 
 ## Logo
 
@@ -61,8 +72,9 @@ Tabular figures for numbers in lists.
 
 Measure: running text max `58ch` (Atkinson's wide zero makes 68ch ≈ 89 characters).
 
-Six sizes only (rem): `0.875` small/meta, `1` body, `1.125` lead and row figures, `1.375` H2, `1.75` H1 (phone),
-`2.25` H1 (desktop) and the "din region" figure. Weights: 400 and 700. Line height 1.5 body, 1.2 headings.
+Six sizes only (rem): `0.875` small/meta, `1` body, panel context labels and rail headings, `1.125` lead and row
+figures, `1.375` H2, `1.75` H1 (all widths), `2.25` the answer figure only, so the answer is always the largest text on
+the page (round 1). Weights: 400 and 700. Line height 1.5 body, 1.2 headings.
 Sentence case everywhere; no all-caps labels, no eyebrows.
 
 ## Spacing

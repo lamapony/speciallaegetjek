@@ -9,6 +9,8 @@ export function quarterRange(first, latest) {
     if (!m) throw new Error(`Unexpected quarter code "${code}"`);
     return (2000 + Number(m[2])) * 4 + Number(m[1]) - 1;
   };
+  // An inverted range would yield no quarters and pass every check vacuously (review of #2).
+  if (parse(first) > parse(latest)) throw new Error(`Quarter range is inverted: ${first} > ${latest}`);
   const out = [];
   for (let i = parse(first); i <= parse(latest); i++) out.push(`${(i % 4) + 1}K${String(Math.floor(i / 4) % 100).padStart(2, "0")}`);
   return out;

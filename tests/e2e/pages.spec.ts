@@ -26,7 +26,7 @@ test("favicons and the apple touch icon are linked from every page head", async 
 
 test("specialty page: spread and ranked regions with links to region pages", async ({ page }) => {
   await page.goto("/speciale/kunstig-hofte");
-  await expect(page).toHaveTitle("Ventetid kunstig hofte: alle regioner | Speciallægetjek");
+  await expect(page).toHaveTitle("Ventetid på kunstig hofte i alle regioner | Speciallægetjek");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/speciale\/kunstig-hofte$/);
   const latest = REGIONS.map((r) => byId.get(`kunstig-hofte|${r}|${waits.latestQuarter}`)!).filter((r) => r.waitDays !== null);
   const sorted = latest.sort((a, b) => a.waitDays! - b.waitDays!);
@@ -46,7 +46,7 @@ test("specialty page: spread and ranked regions with links to region pages", asy
 
 test("region pages have unique Danish titles and descriptions", async ({ page }) => {
   await page.goto("/speciale/brok/hovedstaden");
-  await expect(page).toHaveTitle("Ventetid brokoperation Region Hovedstaden | Speciallægetjek");
+  await expect(page).toHaveTitle("Ventetid på brokoperation i Region Hovedstaden | Speciallægetjek");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Region Hovedstaden/);
   await expect(page.locator("html")).toHaveAttribute("lang", "da");
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/og\.png$/);
