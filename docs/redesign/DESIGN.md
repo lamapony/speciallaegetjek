@@ -19,7 +19,38 @@ next?" (`PRODUCT.md`). Two reading speeds on every result page:
 
 ## Composition
 
-<!-- COMPOSITION: filled in after the variant decision (ROUNDS.md, v2 round 1). -->
+Chosen in v2 round 1 by the task rubric over a side-by-side band (variant B, `ROUNDS.md`). Container 72rem.
+
+```
+375 px                              1440 px
+Wordmark            Metode           Wordmark                                    Metode
+H1 (question)                        H1 + lead + scope line (58ch)
+scope line                           [Behandling v] [Din region v]  |  Hvis du selv vil
+[Behandling v]                       +-- result panel (44rem) ----+  |  vælge sygehus
+[Din region v]                       | context line                |  borger.dk
++-- result panel --+                 | 29 dage  (answer figure)    |  Mit Sygehusvalg
+| context, figure  |                 | sentence, national line     |  (sticky on home)
+| national line    |                 | Alle regioner, kortest først|
+| ranked list      |                 | ranked list, links, source  |  inner pages:
+| source line      |                 +-----------------------------+  Andre behandlinger
++------------------+                 Hvad betyder tallet? / specialists   Regioner
+Hvis du selv vil vælge sygehus
+Hvad betyder tallet? ...
+```
+
+- **One reading column, max 44rem**, holding the selects (side by side from 48rem), the result panel, then the
+  explanations. The answer figure opens the panel; the ranked list follows in the same panel.
+- **Side column 20rem from 64rem**, right of the reading column, never empty on the first screen: it opens with the
+  next step ("Hvis du selv vil vælge sygehus"). On home it is sticky down the whole reading column (one grid area
+  spanning both rows). On treatment and region pages it continues with the navigation (on region pages the other
+  treatments first, keeping the region) and is not sticky, because it is taller than a laptop screen.
+- **Below 64rem** the next step comes straight after the result (on region pages before the history), then the
+  explanations, then the navigation lists (two columns from 48rem).
+- **Region page:** two figure blocks, each closing with its own source line: (1) figure, national line and all
+  regions; (2) the history table with its caution note. The bopælsregion qualifier sits between them.
+- **Not chosen, and why:** a full-width band with the answer left and the list right (variant B) showed all five
+  rows on the first desktop screen but left an empty half beside the list on inner pages, squeezed the answer to
+  about 290 px at 768, and pushed the next step and the treatment links two screens down (T2, T6).
 
 ## Tokens
 
@@ -69,8 +100,8 @@ one hairline.
 - **Selects:** native `<select>`, label above, hint below; a hint whose text changes reserves two lines, so nothing
   under the finger moves.
 - **Breadcrumb** on inner pages; phones show only the parent link, worded as a way back.
-- **Rail / navigation lists:** "Regioner" and "Andre behandlinger"; on a region page the other treatments keep the
-  region ("Andre behandlinger i {region}").
+- **Side column / navigation lists:** the next-step block first (from 64rem), then "Regioner" and "Andre
+  behandlinger"; on a region page "Andre behandlinger i {region}" comes first and its links keep the region.
 
 ## Do
 

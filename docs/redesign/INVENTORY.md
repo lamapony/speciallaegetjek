@@ -202,7 +202,12 @@ flag on rows, big figures and the history table, 63 HTML pages. Pinned by `tests
 ### Redesign v2 round 1 (21.11.2026, branch `orch/sl-v2-r1`)
 
 Re-checked against the built pages in `out/` at 375, 768 and 1440. Every route, control, figure, date, source-line
-target and state above is still present. What moved, changed shape or was added (nothing was removed):
+target and state above is still present. Counted per page: `data-figure` home default 7, `/speciale/kunstig-hofte` 10,
+`/speciale/kunstig-hofte/syddanmark` 25 (unchanged); source lines 1 / 1 / **2** (the region page's history block got
+its own); 5 list rows on every list page, each with its Sundhedsdatabanken link; 8 history rows; 63 HTML pages. The
+hospital-choice block is in the HTML once on home and twice on inner pages (main column below 64rem, side column from
+64rem; the other copy is `display: none`, so a reader meets it once). What moved, changed shape or was added (nothing
+was removed):
 
 | Item | v2 round 1 |
 |---|---|
@@ -211,5 +216,8 @@ target and state above is still present. What moved, changed shape or was added 
 | "Hvis du selv vil vælge sygehus" (borger.dk, Mit Sygehusvalg, patient guidance) | Same links and text. On home it now follows the result directly instead of coming after "Hvad betyder tallet?"; it is **new** on treatment and region pages, right after the result and its note (T2) |
 | Region page note | Same qualifier ("Regionen er patientens bopælsregion, ikke sygehusets."); its Mit Sygehusvalg link moved into the hospital-choice block right below it |
 | "Din region" hint | "Hvor du bor. Den bliver fremhævet i listen." (one line at 375; was "Den region, du bor i. ...", two lines) |
+| Region page blocks | Two figure blocks instead of one: (1) figure, national line, all regions, source line; (2) history table, caution note, source line. Same figures; one more source line (round 2 merged them, which put the only source line after the history). The history heading is now that block's H2 |
+| Home side column | From 64rem the hospital-choice block sits right of the reading column, sticky down the whole column; below 64rem it follows the result |
+| Treatment / region side column | From 64rem: the hospital-choice block first, then the lists (region pages: "Andre behandlinger i {region}" before "Regioner"); no longer sticky (it is taller than a laptop screen). Below 64rem the hospital-choice block sits in the main column after the result, the lists at the end as before |
 | Home selects | Side by side above the result from 48rem at every wider width (the sticky control rail at 64rem is gone; the selects sit right above the answer they change) |
 | Rail "Andre behandlinger" on region pages | Heading "Andre behandlinger i {region}"; the 9 links go to the same region on the other treatment (`/speciale/{x}/{region}`) instead of the treatment page (T6). The treatment page stays one tap away in the breadcrumb and the list. Treatment pages unchanged |
