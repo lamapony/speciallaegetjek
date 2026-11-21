@@ -26,9 +26,9 @@ export function MeaningBox({ source }: { source: Source }) {
 }
 
 /** Patient rights: links to the official explanations, no paraphrased rules. */
-export function RightsBox() {
+export function RightsBox({ className = "mt-12" }: { className?: string }) {
   return (
-    <section aria-labelledby="rettigheder" className="mt-12">
+    <section aria-labelledby="rettigheder" className={className} data-testid="rights">
       <h2 id="rettigheder" className="text-xl font-bold">Hvis du selv vil vælge sygehus</h2>
       <ul className="mt-3 max-w-measure space-y-1">
         <li>
@@ -50,6 +50,18 @@ export function RightsBox() {
 }
 
 /** Practising specialists: no allowed open source, so no figures and no promise of a date. Explained, with links to the official lookups. */
+/**
+ * What the figures cover, said near the top: the name "Speciallægetjek" makes some readers look for an eye specialist's
+ * wait, which the tool does not have (TASKS.md T4). Links to the explanation on the front page.
+ */
+export function ScopeLine({ href = "#speciallaeger" }: { href?: string }) {
+  return (
+    <>
+      Gælder behandling på sygehus, ikke hos <a href={href}>praktiserende speciallæger</a>.
+    </>
+  );
+}
+
 export function SpecialistsLater() {
   return (
     <section aria-labelledby="speciallaeger" className="mt-12 border-t border-line pt-8" data-testid="specialists-later">

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
 import { Rail } from "@/components/Rail";
 import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions } from "@/lib/data";
 import { formatDays, formatNumber } from "@/lib/format";
-import { LINKS } from "@/lib/constants";
+import { LAYOUT } from "@/lib/layout";
 import { rankRecords } from "@/lib/rank";
 import { OG_IMAGES, groupPath, regionMeta, regionPath } from "@/lib/seo";
 
@@ -43,6 +44,7 @@ export default async function RegionPage({ params }: Params) {
   const hist = history(g.slug, r.slug, 8);
   const natHist = history(g.slug, "hele-landet", 8);
   const lower = g.label.charAt(0).toLowerCase() + g.label.slice(1);
+  const b = LAYOUT === "b";
 
   return (
     <>
@@ -50,13 +52,20 @@ export default async function RegionPage({ params }: Params) {
         <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label, href: groupPath(g), phoneLabel: "Alle regioner for denne behandling" }, { label: r.name }]} />
         {/* "i {region}" never splits: the long somatik title otherwise leaves "i" alone at a line end on phones (round 3). */}
         <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower} <span className="whitespace-nowrap">i {r.name}</span></h1>
-        <p className="mt-3 text-lg text-muted">Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion.</p>
+        <p className="mt-3 text-lg text-muted">
+          Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion. <ScopeLine href="/#speciallaeger" />
+        </p>
       </div>
-      <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
-      <div className="lg:order-2">
+      <div className={b ? "" : "lg:grid lg:grid-cols-[minmax(0,44rem)_20rem] lg:justify-between lg:gap-12"}>
+      <div>
 
       {/* One block: the latest figure, all regions, then the history, with one source line (round 1 and 2: repeated source lines were noise). */}
-      <section aria-labelledby="seneste" className="rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6" data-testid="region-latest">
+      <section
+        aria-labelledby="seneste"
+        className={`rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6 ${b ? "md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-x-10" : ""}`}
+        data-testid="region-latest"
+      >
+        <div>
         <h2 id="seneste" className="text-base font-normal text-muted">
           {/* Phones: the region is in the H1 right above, so only the quarter shows (screen readers hear both). */}
           <span className="sr-only sm:not-sr-only">{r.name}, </span>
@@ -73,15 +82,16 @@ export default async function RegionPage({ params }: Params) {
           <StaleFlag periodEnd={mine.record.periodEnd} className="mt-2 inline-block" />
         </div>
         <TickLegend national={national} plain />
+        </div>
 
         {/* Round 2: how the region compares comes before how it has changed; one block, one source line. */}
-        <div className="mt-8" data-testid="result">
+        <div className={`mt-8 ${b ? "md:mt-0" : ""}`} data-testid="result">
           <h3 id="alle" className="text-base font-bold">Alle regioner, kortest først</h3>
           <TickLegend national={national} short />
           <WaitList ranked={ranked} national={national} sourcePublished={DATA.source.published} highlight={r.slug} markLabel="valgt region" regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
         </div>
 
-        <div className="mt-10" data-testid="history">
+        <div className={`mt-10 ${b ? "md:col-span-2" : ""}`} data-testid="history">
           <h3 id="udvikling" className="text-base font-bold">Udvikling, seneste {hist.length} kvartaler</h3>
           {/* The newest row decides: older rows are history by design, but the whole table is old once the newest is. */}
           <StaleFlag periodEnd={hist[0].periodEnd} className="mt-2 inline-block" />
@@ -121,12 +131,14 @@ export default async function RegionPage({ params }: Params) {
       </section>
 
 
+      {/* The Mit Sygehusvalg link moved into the next-step block right below (v2 r1); the qualifier stays here. */}
       <p className="mt-6 max-w-measure text-sm text-muted">
-        Regionen er patientens bopælsregion, ikke sygehusets. Vil du se den forventede ventetid på et bestemt sygehus,
-        så brug <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer">Mit Sygehusvalg</a>.
+        Regionen er patientens bopælsregion, ikke sygehusets. Den forventede ventetid på et bestemt sygehus står på Mit
+        Sygehusvalg.
       </p>
+      <RightsBox />
       </div>
-      <Rail group={g} current={r.slug} />
+      <Rail group={g} current={r.slug} bottom={b} />
       </div>
     </>
   );
