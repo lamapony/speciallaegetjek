@@ -587,3 +587,33 @@ figure, and metadata that called the 404 the front page. It also put `/metode` a
 rest. Task totals across v2: Home default 10 → 12, Home region 11 → 13, Treatment 10 → 13, Region 10 → 12; `/metode` 13
 and 404 14 after round 2. No task fails, and none is slow at any width. Every figure is still traceable to `data/`,
 its publisher and date. Nothing in the inventory was dropped.
+
+## Funnel pass: the region page says what its figure is not (21.11.2026, base `orch/sl-v2-r2`)
+
+One small change after v2, not a redesign round. Analytics: no data (the product has none by decision, PR #5).
+
+**Audit (local build of `orch/sl-v2-r2`, 375 and 1440):** home choices, treatment page, region page (also
+`/speciale/boerne-og-ungdomspsykiatri/nordjylland`), `/metode`, all outside links (8 of 8 answer HTTP 200 on
+21.11.2026). Empty and old states only through the existing e2e pins: no record of the latest quarter is missing,
+and the old state needs a mocked clock. Weakest point found: the region page, which is where a search lands (T3, 50 of the 63 pages), was the
+only result page without the two qualifiers that stop the most likely misreading:
+
+- "afsluttet ventetid, ikke en forventning": on home ("Hvad betyder tallet?") and in the treatment page note, missing
+  on region pages. Lise reads "53 dage" for her father's hip and nothing on the page says it is not his expected wait.
+- The publisher's caution on comparing regions (varying registration practice): on home and `/metode` only, although
+  treatment and region pages rank all five regions. The region page carried only the caution on comparing over time.
+- No link to `/metode` in the region page body (header only).
+
+**Change:** one `ResultNote` component under the result panel on treatment and region pages, same sentences on both.
+No new figure, no new block, no layout change beyond the longer note.
+
+| Position (y, px) | Before | After |
+|---|---|---|
+| Region page 375: note / hospital-choice block / history | 1218 / 1366 / 1615 | 1218 / 1486 / 1735 |
+| Treatment page 375: note / hospital-choice block | 1256 / 1424 | 1256 / 1520 |
+| Region page 1440: history (side column unchanged) | 1230 | 1326 |
+
+Task check: T3 qualifier now on the page that T3 lands on; T2 hospital-choice block 120 px later at 375, still the
+first block after the result; T3 history within two phone screens and one desktop scroll; T6 desktop first-screen pin
+(`v2r1.spec.ts`) still green. Shots: `.orchestra/shots/funnel/{before,after}/{treatment,region}-{375,768,1440}.png`
+(not committed). Pins: `tests/e2e/funnel.spec.ts` (all 50 region pages carry the note).

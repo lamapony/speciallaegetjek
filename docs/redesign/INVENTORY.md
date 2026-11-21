@@ -252,3 +252,12 @@ rows; 63 HTML pages. What moved, changed shape or was added (nothing was removed
 | 404 | Own title "Siden findes ikke", no canonical, `noindex, follow` |
 | Metadata | `og:site_name`, `og:locale`, `og:type` on every page; `/metode` has its own share card; no canonical inherited from the layout; region descriptions about 150 characters |
 | Bar transition | Removed (it animated `width`); bars change with the figure, instantly |
+
+### Funnel pass (21.11.2026, branch `orch/sl-funnel-20261121`)
+
+Nothing dropped or moved. Counted per page: `data-figure` and source lines unchanged; 63 HTML pages.
+
+| Item | Funnel pass |
+|---|---|
+| Region page note | Was only "Regionen er patientens bopælsregion, ikke sygehusets." Now also: the figure is completed waiting, not an expectation of how long the reader will wait; the publisher's caution on comparing regions; a "Sådan er tallene opgjort" link to `/metode`. Group gloss still first when `showNote` |
+| Treatment page note | Same sentences as the region page (one `ResultNote` component); keeps "Tallene gælder Sundhedsdatastyrelsens gruppe »…«" first; "ikke en forventning" now says "til, hvor længe du skal vente" as on home; adds the caution on comparing regions |
