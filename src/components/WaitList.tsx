@@ -15,11 +15,14 @@ type Props = {
 };
 
 /**
- * The national tick: a 2 px line. Ink on the light bars; on the solid bar (the user's region) it is white, which reads as
- * a mark on one bar instead of a gap between two (round 2; any white edge around an ink line looked like a notch).
+ * The national tick: a 2 px line, 6 px past the bar on both sides. Ink on the light bars; on the solid bar (the user's
+ * region) it turns white where it crosses the fill, so it stays one straight line with the rows above and never reads
+ * as a notch (round 2).
  */
 function Tick({ className = "", style, onSolid = false }: { className?: string; style?: React.CSSProperties; onSolid?: boolean }) {
-  return <span aria-hidden="true" className={`block w-0.5 ${onSolid ? "bg-surface" : "bg-ink"} ${className}`} style={style} />;
+  // On the solid fill: the same 6 px ink stubs above and below as every other row, white where it crosses the fill.
+  const solid = onSolid ? { background: "linear-gradient(to bottom, var(--color-ink) 6px, var(--color-surface) 6px 18px, var(--color-ink) 18px)" } : undefined;
+  return <span aria-hidden="true" className={`block w-0.5 ${onSolid ? "" : "bg-ink"} ${className}`} style={{ ...solid, ...style }} />;
 }
 
 /**
@@ -106,8 +109,8 @@ export function WaitList({ ranked, national, highlight, regionHref, label, markL
               )}
               {tick !== null &&
                 (mine && tick < width ? (
-                  // Inside the solid fill: a white line the height of the bar. Past its end the ink tick shows as usual.
-                  <Tick onSolid className="absolute top-0 h-3" style={{ left: `calc(${tick}% - 1px)` }} />
+                  // Inside the solid fill: one straight line with the other rows, white where it crosses the fill.
+                  <Tick onSolid className="absolute -top-1.5 h-6" style={{ left: `calc(${tick}% - 1px)` }} />
                 ) : (
                   <Tick className="absolute -top-1.5 h-6" style={{ left: `calc(${tick}% - 1px)` }} />
                 ))}

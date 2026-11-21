@@ -49,7 +49,7 @@ export default async function RegionPage({ params }: Params) {
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
         <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label, href: groupPath(g), phoneLabel: "Alle regioner for denne behandling" }, { label: r.name }]} />
         <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower} i {r.name}</h1>
-        <p className="mt-3 text-lg text-muted">Tal fra Sundhedsdatastyrelsen for {DATA.source.period.latestLabel}, efter bopælsregion.</p>
+        <p className="mt-3 text-lg text-muted">Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion.</p>
       </div>
       <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
       <div className="lg:order-2">
@@ -84,34 +84,37 @@ export default async function RegionPage({ params }: Params) {
           <h3 id="udvikling" className="text-base font-bold">Udvikling, seneste {hist.length} kvartaler</h3>
           {/* The newest row decides: older rows are history by design, but the whole table is old once the newest is. */}
           <StaleFlag periodEnd={hist[0].periodEnd} className="mt-2 inline-block" />
+          {/* From 40rem the table fits its columns and the caution note wraps to the table's width (it does not widen it), so the block has one right edge. */}
+          <div className="sm:w-fit">
           <table className="tabular mt-2 w-full text-left text-base sm:w-auto">
             <caption className="sr-only">Gennemsnitlig ventetid i dage for {r.name} og hele landet, pr. kvartal</caption>
             <thead>
               <tr className="border-b border-line text-sm text-muted">
-                <th scope="col" className="py-2 pr-3 align-bottom font-normal sm:w-44">Kvartal</th>
-                <th scope="col" className="py-2 pr-3 text-right align-bottom font-normal sm:w-44">
+                <th scope="col" className="py-2 pr-3 align-bottom font-normal sm:pr-8">Kvartal</th>
+                <th scope="col" className="py-2 pr-3 text-right align-bottom font-normal sm:pr-8">
                   <span className="hidden sm:inline">Bosat i </span>{r.name.replace("Region ", "")}
                 </th>
-                <th scope="col" className="py-2 text-right align-bottom font-normal sm:w-36">Hele landet</th>
+                <th scope="col" className="py-2 text-right align-bottom font-normal">Hele landet</th>
               </tr>
             </thead>
             <tbody>
               {hist.map((h, i) => (
                 <tr key={h.id} className="border-b border-line/60" data-testid="history-row" data-record-id={h.id}>
-                  <th scope="row" className="whitespace-nowrap py-2 pr-3 font-normal">
+                  <th scope="row" className="whitespace-nowrap py-2 pr-3 font-normal sm:pr-8">
                     {/* Written out as everywhere else from 40rem; phones get the abbreviation, expanded for screen readers. */}
                     <abbr title={h.periodLabel} className="no-underline sm:hidden">{h.periodLabel.replace("kvartal", "kvt.")}</abbr>
                     <span className="hidden sm:inline">{h.periodLabel}</span>
                   </th>
-                  <td className="py-2 pr-3 text-right font-bold">{h.waitDays !== null ? <span data-figure="wait">{formatDays(h.waitDays)}</span> : <span className="font-normal text-muted">Ikke offentliggjort</span>}</td>
+                  <td className="py-2 pr-3 text-right font-bold sm:pr-8">{h.waitDays !== null ? <span data-figure="wait">{formatDays(h.waitDays)}</span> : <span className="font-normal text-muted">Ikke offentliggjort</span>}</td>
                   <td className="py-2 text-right">{natHist[i].waitDays !== null ? <span data-figure="wait">{formatDays(natHist[i].waitDays)}</span> : <span className="text-muted">Ikke offentliggjort</span>}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="mt-3 max-w-[58ch] text-sm text-muted">
+          <p className="mt-3 max-w-[58ch] text-sm text-muted sm:w-0 sm:min-w-full">
             Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved sammenligning over tid, fordi registreringen stadig ensrettes.
           </p>
+          </div>
           <SourceLine source={DATA.source} />
         </div>
       </section>
