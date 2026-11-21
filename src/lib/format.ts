@@ -41,10 +41,17 @@ export function formatDateShort(iso: string): string {
   return `${day} ${SHORT[MONTHS.indexOf(month)]} ${year}`;
 }
 
-/** "2026-11-18T14:03:33.931Z" -> "18. november 2026 kl. 14.03 UTC" */
+/**
+ * "2026-11-18T14:03:33.931Z" -> "18. november 2026 kl. 15.03", in Danish time (summer time included), because the
+ * reader is Danish and "UTC" is not plain Danish (round 3). Runs at build time, so the build's ICU does the zone maths.
+ */
 export function formatTimestamp(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) throw new Error(`Not a timestamp: ${iso}`);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${formatDate(d.toISOString())} kl. ${pad(d.getUTCHours())}.${pad(d.getUTCMinutes())} UTC`;
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Copenhagen", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(d)
+      .map((p) => [p.type, p.value]),
+  );
+  return `${formatDate(`${parts.year}-${parts.month}-${parts.day}`)} kl. ${parts.hour}.${parts.minute}`;
 }

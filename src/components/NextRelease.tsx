@@ -18,5 +18,5 @@ export function NextRelease({ published }: { published: string }) {
   const [ahead, setAhead] = useState(() => nextReleaseAhead(published, null));
   useEffect(() => setAhead(nextReleaseAhead(published, new Date())), [published]);
   if (!ahead) return null;
-  return <span data-testid="next-release"> Næste udgivelse er planlagt til {formatDate(NEXT_RELEASE.value)}.</span>;
+  return <span data-testid="next-release"> Næste udgivelse er planlagt til <span className="whitespace-nowrap">{formatDate(NEXT_RELEASE.value)}</span>.</span>;
 }

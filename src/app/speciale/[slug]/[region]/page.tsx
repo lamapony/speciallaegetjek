@@ -48,14 +48,15 @@ export default async function RegionPage({ params }: Params) {
     <>
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
         <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label, href: groupPath(g), phoneLabel: "Alle regioner for denne behandling" }, { label: r.name }]} />
-        <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower} i {r.name}</h1>
+        {/* "i {region}" never splits: the long somatik title otherwise leaves "i" alone at a line end on phones (round 3). */}
+        <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower} <span className="whitespace-nowrap">i {r.name}</span></h1>
         <p className="mt-3 text-lg text-muted">Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion.</p>
       </div>
       <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
       <div className="lg:order-2">
 
       {/* One block: the latest figure, all regions, then the history, with one source line (round 1 and 2: repeated source lines were noise). */}
-      <section aria-labelledby="seneste" className="rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="region-latest">
+      <section aria-labelledby="seneste" className="rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6" data-testid="region-latest">
         <h2 id="seneste" className="text-base font-normal text-muted">
           {/* Phones: the region is in the H1 right above, so only the quarter shows (screen readers hear both). */}
           <span className="sr-only sm:not-sr-only">{r.name}, </span>
@@ -111,7 +112,7 @@ export default async function RegionPage({ params }: Params) {
               ))}
             </tbody>
           </table>
-          <p className="mt-3 max-w-[58ch] text-sm text-muted sm:w-0 sm:min-w-full">
+          <p className="mt-3 max-w-measure text-sm text-muted sm:w-0 sm:min-w-full">
             Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved sammenligning over tid, fordi registreringen stadig ensrettes.
           </p>
           </div>
@@ -120,9 +121,9 @@ export default async function RegionPage({ params }: Params) {
       </section>
 
 
-      <p className="mt-6 text-sm text-muted">
+      <p className="mt-6 max-w-measure text-sm text-muted">
         Regionen er patientens bopælsregion, ikke sygehusets. Vil du se den forventede ventetid på et bestemt sygehus,
-        så brug <a href={LINKS.mitSygehusvalg} target="_blank" rel="noopener noreferrer">Mit Sygehusvalg</a>.
+        så brug <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer">Mit Sygehusvalg</a>.
       </p>
       </div>
       <Rail group={g} current={r.slug} />

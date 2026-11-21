@@ -64,6 +64,15 @@ The wordmark echoes it: three bars of different length.
   top to bottom). `/metode` shows "På denne side" under the lead below 64rem.
 - Practising specialists block sits on the paper under a hairline (no white card: it holds no figures).
 
+## Round 3 additions
+
+- Forced colours (`@media (forced-colors: active)` in `globals.css`): bars are CanvasText outlines, the chosen region's
+  bar is solid CanvasText, the tick is Highlight and turns Canvas where it crosses the solid bar (stubs stay Highlight).
+- Focus: region and source links in list rows sit above the bar (`relative z-10`), so the 3 px ring is never covered.
+- Breakpoint `xs` = 22.5rem: below it gutters and panel padding are 12 px (16 above, 24 from 40rem in panels).
+- External links open in the same tab. Dates, quarters and quoted terms are `whitespace-nowrap`.
+- Header at 320: the menu link wraps whole under the wordmark, flush left.
+
 ## Logo
 
 The approved logo is Recraft direction A, "three-bar queue" (approved 18.11.2026): one solid spruce bar over two
@@ -92,7 +101,8 @@ One family: **Atkinson Hyperlegible Next** (Braille Institute, 2024 successor of
 Chosen for legibility of digits and similar letterforms for older or low-vision readers; it is not a default UI face.
 Tabular figures for numbers in lists.
 
-Measure: running text max `58ch` (Atkinson's wide zero makes 68ch ≈ 89 characters).
+Measure: running text max `50ch` (`max-w-measure`, about 74 characters; Atkinson's wide zero made 58ch ≈ 86). Heads
+(H1 + lead) and the footer small print keep `58ch` (round 3).
 
 Six sizes only (rem): `0.875` small/meta, `1` body, panel context labels and rail headings, `1.125` lead and row
 figures, `1.375` H2, `1.75` H1 (all widths), `2.25` the answer figure only, so the answer is always the largest text on
