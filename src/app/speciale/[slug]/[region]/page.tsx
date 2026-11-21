@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { RightsBox, ScopeLine } from "@/components/InfoBlocks";
+import { ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
 import { Rail } from "@/components/Rail";
 import { StaleFlag } from "@/components/StaleFlag";
@@ -82,9 +82,7 @@ export default async function RegionPage({ params }: Params) {
         <SourceLine source={DATA.source} />
       </section>
 
-      <p className="mt-6 max-w-measure text-base text-muted">
-        {g.showNote && <>{g.note} </>}Regionen er patientens bopælsregion, ikke sygehusets.
-      </p>
+      <ResultNote lead={g.showNote && <>{g.note} </>} />
       {/* Below 64rem the side column's treatment links come after the history, about three screens down: one link here
           takes the reader to them, region kept (TASKS.md T6, v2 r2). It follows the qualifier, so the qualifier still
           reads as the result's note. From 64rem the links are in view beside the result. */}

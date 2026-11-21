@@ -58,3 +58,4 @@
 - On region pages below 64rem one link under the result, "Andre behandlinger i {region}", jumps to the region-keeping treatment list (v2 round 2).
 - `/metode` uses the same grid as every page: reading column left, contents as the 20rem side column right, plus a breadcrumb (v2 round 2).
 - No motion: the bars change with the figure, instantly (v2 round 2).
+- Treatment and region pages share one note under the result (`ResultNote`): bopælsregion not hospital, completed wait not the reader's expected wait, the publisher's caution on comparing regions, and a link to `/metode`; a search lands on the region page, so it may never carry less (funnel pass, 21.11.2026).
