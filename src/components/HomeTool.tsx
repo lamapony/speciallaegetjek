@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
+import type { Group } from "@/lib/types";
 import { formatDays, formatNumber } from "@/lib/format";
 import { rankRecords } from "@/lib/rank";
 import { groupPath, regionPath } from "@/lib/seo";
@@ -14,12 +15,15 @@ const DEFAULT: ToolState = { group: "somatik", region: "hele-landet" };
 const GROUPS = DATA.groups.map((g) => g.slug);
 const REGIONS = DATA.regions.map((r) => r.slug);
 
-function Select({ label, hint, value, onChange, children }: { label: string; hint?: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
+/**
+ * Label, native select, then its hint. `reserve` keeps two lines for a hint whose text changes with the choice, so the
+ * control below never moves under the finger (tests/e2e/round1.spec.ts measures it for every treatment).
+ */
+function Select({ label, hint, reserve = false, value, onChange, children }: { label: string; hint?: string; reserve?: boolean; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
   const id = useId();
   return (
     <div>
       <label htmlFor={id} className="block text-base font-bold">{label}</label>
-      {hint && <p id={`${id}-hint`} className="text-sm text-muted">{hint}</p>}
       <select
         id={id}
         aria-describedby={hint ? `${id}-hint` : undefined}
@@ -29,8 +33,14 @@ function Select({ label, hint, value, onChange, children }: { label: string; hin
       >
         {children}
       </select>
+      {hint && <p id={`${id}-hint`} className={`mt-1 text-sm text-muted ${reserve ? "min-h-[2.9em]" : ""}`} data-testid="select-hint">{hint}</p>}
     </div>
   );
+}
+
+/** What the chosen group covers: the note where it adds something, otherwise the publisher's own group name. */
+export function groupHint(g: Group): string {
+  return g.showNote ? g.note : `Sundhedsdatastyrelsens gruppe: ${g.official.title}.`;
 }
 
 export function HomeTool() {
@@ -60,8 +70,8 @@ export function HomeTool() {
   return (
     <div className="lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
       <div className="lg:sticky lg:top-6 lg:self-start">
-        <form className="space-y-4" onSubmit={(e) => e.preventDefault()} aria-label="Vælg behandling og region">
-          <Select label="Behandling" value={state.group} onChange={(g) => update({ ...state, group: g })}>
+        <form className="space-y-3" onSubmit={(e) => e.preventDefault()} aria-label="Vælg behandling og region">
+          <Select label="Behandling" hint={groupHint(group)} reserve value={state.group} onChange={(g) => update({ ...state, group: g })}>
             {DATA.groups.map((g) => (
               <option key={g.slug} value={g.slug}>{g.label}</option>
             ))}
@@ -72,7 +82,6 @@ export function HomeTool() {
             ))}
           </Select>
         </form>
-        {group.showNote && <p className="mt-3 text-sm text-muted">{group.note}</p>}
         <noscript>
           <div className="mt-4 text-base" data-testid="noscript-links">
             <p>Valgene kræver JavaScript. Du kan i stedet åbne siden for hver behandling:</p>

@@ -29,3 +29,8 @@
 - Region names in lists are ordinary spruce, underlined links, so they read as links without relying on weight.
 - Old figures carry the "Ældre tal" flag wherever they appear: list rows, the big answer figure and the history table.
 - Screen readers hear only the answer figure when a picker changes, not the whole list.
+- The answer figure (2.25rem) is the largest text on every page; H1 is 1.75rem at all widths (round 1).
+- Panel headings above an answer figure are one muted 1rem context line, not a bold H2 that repeats the picker.
+- Inner pages carry a breadcrumb (after NHS My Planned Care, see `docs/redesign/REFERENCE.md`); phones show only the parent link.
+- The national tick is a plain ink line on light bars; only the solid own-region bar gets a white edge, so no bar looks split.
+- The 404 is left aligned like every other page and links to all treatment pages.

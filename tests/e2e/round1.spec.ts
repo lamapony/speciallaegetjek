@@ -62,3 +62,28 @@ test("method page carries a schema.org Dataset with the publisher and period", a
   expect(ld.isBasedOn).toBe(manifest.sources[0].pageUrl);
   expect(ld.temporalCoverage).toMatch(new RegExp(`/${manifest.sources[0].period.latestEnd}$`));
 });
+
+test("choosing a treatment never moves the region select under the finger (every treatment, 375 px)", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  const region = page.getByLabel("Din region", { exact: true });
+  const top = async () => (await region.boundingBox())!.y;
+  const first = await top();
+  for (const g of groups) {
+    await page.getByLabel("Behandling", { exact: true }).selectOption(g.slug);
+    expect(await top(), g.slug).toBe(first);
+  }
+  // Each select is described by its hint.
+  await expect(page.getByLabel("Behandling", { exact: true })).toHaveAttribute("aria-describedby", /hint/);
+});
+
+test("method page: section rail at desktop links to every section", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/metode");
+  const rail = page.getByRole("navigation", { name: "På denne side" });
+  for (const a of await rail.getByRole("link").all()) {
+    const id = (await a.getAttribute("href"))!.slice(1);
+    await expect(page.locator(`h2#${id}`)).toHaveCount(1);
+  }
+  await expect(rail.getByRole("link")).toHaveCount(6);
+});

@@ -41,6 +41,7 @@
   h2,
   h3 {
     text-wrap: balance;
+    scroll-margin-top: 1.5rem;
   }
   p {
     text-wrap: pretty;

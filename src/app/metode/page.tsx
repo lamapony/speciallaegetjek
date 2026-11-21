@@ -14,6 +14,15 @@ type Manifest = Omit<typeof manifestJson, "unmappedLabels"> & { unmappedLabels: 
 const manifest = manifestJson as unknown as Manifest;
 
 // Below 40rem each label sits above its value, so long values (links, terms) get the full width instead of breaking.
+const SECTIONS = [
+  ["kilde", "Kilde"],
+  ["definition", "Hvad tallet betyder"],
+  ["behandlinger", "Behandlinger og officielle betegnelser"],
+  ["mangler", "Hvad værktøjet ikke viser endnu"],
+  ["konstanter", "Faste værdier"],
+  ["privatliv", "Privatliv"],
+] as const;
+
 const th = "block pt-3 pr-3 align-top text-sm font-normal text-muted sm:table-cell sm:py-2";
 const td = "block pb-1 align-top [overflow-wrap:break-word] sm:table-cell sm:py-2";
 
@@ -40,15 +49,17 @@ function datasetLd(src: Manifest["sources"][number]) {
 export default function Method() {
   const src = manifest.sources[0];
   return (
-    <article className="max-w-[58ch] pt-6">
+    <article className="pt-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetLd(src)).replace(/</g, "\\u003c") }} />
       <h1 className="text-2xl font-bold">Metode og kilder</h1>
-      <p className="mt-3 text-lg text-muted">
+      <p className="mt-3 max-w-[58ch] text-lg text-muted">
         Alle tal på siden kommer fra én officiel kilde. Intet er skønnet, afrundet eller udfyldt. Mangler et tal, står
         der &quot;Ikke offentliggjort&quot;.
       </p>
 
-      <section aria-labelledby="kilde" className="mt-10">
+      <div className="mt-10 lg:mt-12 lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
+      <div className="max-w-[58ch] lg:order-2">
+      <section aria-labelledby="kilde">
         <h2 id="kilde" className="text-xl font-bold">Kilde</h2>
         <div className="mt-3 overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface p-4" data-testid="manifest">
           <table className="block w-full text-left text-base sm:table">
@@ -95,7 +106,7 @@ export default function Method() {
           {DATA.groups.map((g) => (
             <li key={g.slug}>
               <span className="font-bold">{g.label}</span>
-              <span className="block text-sm text-muted">{g.official.title} (ark &quot;{g.official.sheet}&quot;)</span>
+              <span className="mt-0.5 block text-sm text-muted">{g.official.title} <span className="whitespace-nowrap">(ark &quot;{g.official.sheet}&quot;)</span></span>
             </li>
           ))}
         </ul>
@@ -144,6 +155,17 @@ export default function Method() {
           intet indhold fra andre domæner.
         </p>
       </section>
+      </div>
+      {/* Static rail at desktop, like the treatment pages: the page is long, and the rail would otherwise be empty. */}
+      <nav aria-label="På denne side" className="hidden lg:sticky lg:top-6 lg:block lg:self-start">
+        <h2 className="text-base font-bold">På denne side</h2>
+        <ul className="mt-2">
+          {SECTIONS.map(([id, label]) => (
+            <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center">{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      </div>
     </article>
   );
 }

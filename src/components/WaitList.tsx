@@ -25,7 +25,7 @@ function Tick({ className = "", style, onSolid = false }: { className?: string; 
  * Legend for the tick drawn across every bar, with the national figure it stands for. `short` when the big figure
  * right above already is the national one, so the same number is not printed twice in a row.
  */
-export function TickLegend({ national, short = false }: { national: WaitRecord; short?: boolean }) {
+export function TickLegend({ national, short = false, plain = false }: { national: WaitRecord; short?: boolean; plain?: boolean }) {
   if (short)
     return (
       <p className="mt-4 flex items-center gap-2 text-base text-muted" data-testid="national-row" data-record-id={national.id}>
@@ -35,7 +35,8 @@ export function TickLegend({ national, short = false }: { national: WaitRecord; 
     );
   return (
     <p className="mt-4 flex items-center gap-2 text-base text-muted" data-testid="national-row" data-record-id={national.id}>
-      <Tick className="h-5 shrink-0" />
+      {/* `plain`: the national comparison next to a single figure, where there are no bars for a tick to refer to. */}
+      {!plain && <Tick className="h-5 shrink-0" />}
       <span>
         Hele landet:{" "}
         {national.waitDays !== null ? (
