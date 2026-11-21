@@ -457,3 +457,133 @@ the reader's job around it: where to go next, what the tool does not cover, and 
 the region. This round fixed those by structure, not polish: a scope line under every H1, the hospital-choice block
 right after every result, region-keeping links, a side column that is never empty on the first screen, and two
 region-page blocks with their own source lines. Task-rubric totals went from 10 / 11 / 10 / 10 to 12 / 13 / 12 / 12.
+
+## Redesign v2 round 2: review and one fix pass (21.11.2026, branch `orch/sl-v2-r2`)
+
+Builds on v2 round 1 (`orch/sl-v2-r1`, which carries the approved `orch/sl-oplyst-date` rule: "Oplyst {dato}" only
+when the row date differs from the source line's date; kept unchanged). No new visual identity: same tokens, type and
+composition. Shots: `.orchestra/shots/v2-r2/before/` and `.orchestra/shots/v2-r2/after/` (375, 768, 1440, full page and
+`-fold`, plus the old-figure state).
+
+### Five read-only checkers (parallel, no edits)
+
+Run on the r1 tip served from `out/`. Each walked every page type, including `/metode`, the 404 and all 60 treatment
+and region pages. Combined list, duplicates merged, most severe first:
+
+| # | Finding | Checkers | Fixed |
+|---|---|---|---|
+| 1 | In-page anchors on home (`#speciallaeger`, skip link `#indhold`) reset the tool to the defaults | states, live | yes |
+| 2 | At 200 % text the region H1 (`nowrap` region name) and the list rows (name over figure) broke the layout | mobile | yes |
+| 3 | "Ældre tal" was a bordered box with an off-scale radius, 6-7 times per page | consistency, states | yes |
+| 4 | T6 below 64rem: region-keeping treatment links only after the history (y about 2,200-2,560 at 375) | consistency, mobile, live | yes |
+| 5 | Home default at 375: setup filled 63 % of the first screen | consistency, mobile | partly (59 %) |
+| 6 | Region page at 1440: history table 372 px in a 704 px panel | consistency | yes (table spans the panel) |
+| 7 | Before hydration (or if JS fails) a select could disagree with the figure; no-JS note pushed the answer below the fold | states | yes |
+| 8 | A shared link flashed the default figure first | states | yes |
+| 9 | Old-figure flags appeared only after hydration (layout shift, none without JS); next-release line silent once overdue | states | yes |
+| 10 | Focus ring drawn on the 44 px hit box, cutting through the bar and "din region" | states | yes |
+| 11 | 404 had the home title and canonical; `/metode` inherited the home share card; inner pages lost `og:site_name`, locale, type | launch, states, live | yes |
+| 12 | `/metode`: side column on the left at 22rem, no breadcrumb, 40 px section gaps, contents label differed from its heading | consistency | yes |
+| 13 | Region note 14 px against 16 px on the treatment page; footer on white `surface`; `border-line/60` off-token | consistency | yes |
+| 14 | "(somatik)" without a plain gloss on inner pages | consistency | yes (note under the panel) |
+| 15 | Header wrapped to two lines at 320 px | mobile | yes |
+| 16 | Dates, quarters, quoted terms and "N dage" split across lines on `/metode` and in the spread sentence | mobile | yes |
+| 17 | Own region linked to its own page; five identical "Kilde: Sundhedsdatabanken" names | live | yes |
+| 18 | Region meta descriptions 195-211 characters | launch | yes (about 150) |
+| 19 | Bad or upper-case hash stayed in the address bar | states | yes |
+| 20 | No owner or contact; privacy text names no host or controller | launch | **no: needs Dima** (`ORCHESTRA_BLOCKED.md`) |
+| 21 | No HSTS; trailing-slash URLs 404 locally | launch, states | no: only matters on a real domain (blocked note) |
+
+Not changed, by decision: the "Sundhedsdatabanken" link on every row and the source line (owner rules); choices use
+`replaceState`, so Back leaves the page rather than undoing a choice (recorded since round 1); the side column's
+"Regioner" list (inventory).
+
+### Fix pass (main session only), then the polish pipeline
+
+One pass over the list above, then a critic pass (see below) that caught one regression of my own (the header read
+"Metodeog kilder" above 360 px, because a leading space collapses inside the flex link) and four smaller items, all fixed:
+
+- Home: only a hash with `behandling` or `region` changes the tool; an anchor puts the choice back in the address.
+  Selects are disabled until the script runs; a head script hides the panel of a shared link until it shows the
+  linked choice. Region hint moved to the label's line.
+- `AnswerFigure` component for the big figure on all three page types, with a quiet "Ikke offentliggjort" state.
+- "Ældre tal": plain bold-led text; the full reason at the big figure and the history, short "Ældre tal" on rows (the
+  reason stays for screen readers). Static HTML judges against the fetch date. Next release gets an overdue state.
+- Region page: "Andre behandlinger i {region}" jump link after the qualifier (below 64rem), full-width history table,
+  own row as `aria-current` text, group gloss in the note.
+- `keep` class: keep-together text is `nowrap` only from `20em`, so the reader's own text size can wrap it.
+- `/metode`: breadcrumb, contents as the 20rem side column on the right (still first in the DOM, sticky), 48 px gaps.
+- Metadata: `OG_BASE` on every page, `/metode` share card, 404 title, no inherited canonical.
+- `baseline-ui`: one violation, the bars' `width` transition (layout property). `fixing-motion-performance`: the
+  compositor version (`scaleX`) distorts the 2 px radius and the forced-colours outline, and FLIP would add JS
+  measurement for a 180 ms effect, so the transition was removed; nothing else animates. `fixing-accessibility`: axe
+  extended to the old-figure state and the desktop layout, tap targets checked on `/metode` and the 404; focus ring
+  moved onto the words of padded links. All clean.
+
+Encoded into `DESIGN.md`: heading roles (four), motion (none), the `/metode` grid, the flag and own-row components,
+the select inline hint, the `keep` rule, per-page metadata, anchors never change state, and six named anti-patterns
+("Anchor reset", "Boxed flag", "Nowrap overflow", "Inherited canonical", "Self link", "Ring on the hit box").
+
+### Task scores, before and after (critic: a fresh read-only session)
+
+Before = the v2 r1 tip, from shots. After = the fix-pass build, live, at 375 × 812, 768 × 1024 and 1440 × 900.
+
+| Task | Before 375 / 768 / 1440 | After 375 / 768 / 1440 | Decisive position (after) |
+|---|---|---|---|
+| T1 | pass / pass / pass | pass / pass / pass | Home with a region at 375: figure y=523, national line y=636 |
+| T2 | pass / pass / pass | pass / pass / pass | Home with a region at 375: borger.dk y=1515, Mit Sygehusvalg y=1563; 1440: side column y=327 |
+| T3 | pass / pass / pass | pass / pass / pass | Region page at 375: figure y=386, history y=1615 (two screens); 1440: history y=1230 |
+| T4 | pass / pass / pass | pass / pass / pass | Scope link y=218 (375); after a choice the tap no longer resets it |
+| T5 | pass / pass / pass | pass / pass / pass | Region page source lines at y=1062 and 2101 (375) |
+| T6 | **slow** / **slow** / pass | pass / pass / pass | 375: jump link y≈1250, lands on the region-keeping list (was y≈2264, after the history); 1440: links y=571 |
+| T7 | pass / pass / pass | pass / pass / pass | Old state at 375: flag y=629 under the figure, on every row and in the history; overdue-release line shown |
+
+| Page (of 14) | Before | After |
+|---|---|---|
+| Home default | 12 | 12 |
+| Home region | 13 | 13 |
+| Treatment | 12 | 13 |
+| Region | 11 | 12 |
+| Metode | 13 | 13 |
+| 404 | 14 | 14 |
+
+The critic scored the after build at 11 / 12 / 12 / 11 / 12 / 13 because of the "Metodeog kilder" regression, which
+cost one Language point on every page, and wrote that without it the totals are 12 / 13 / 13 / 12 / 13 / 14. The
+regression is fixed and pinned (`tests/e2e/v2r2.spec.ts`, "the header label keeps its space"); the table shows those
+totals. Gains: Treatment (the "(somatik)" gloss), Region (T6 on phones, mobile and trust 1 → 2). What still holds
+points down: Evidence and restraint 1 on result pages (row source links plus the source line, an owner rule) and
+Composition 1 on the region page and `/metode`.
+
+### Checks
+
+- Lint, typecheck, `data:check`: clean. Unit tests: 67 passed. E2E: 69 passed (was 56; new `tests/e2e/v2r2.spec.ts`
+  with 11 pins, axe on the old state and desktop, tap targets on secondary pages). Build: 63 static HTML pages.
+- No horizontal overflow at 375, 768 or 1440 on any shot (18 shots, overflow=0), nor at 320 and 375 with 125 %, 150 %
+  and 200 % browser text (real text size over CDP, all 7 page types). Header one line at 320.
+- Lighthouse on `/`, `/speciale/kunstig-hofte/syddanmark` and `/metode`: performance, accessibility, best practices 1,
+  CLS 0; SEO 0.66 on the default build (deliberate preview `noindex`), 1 with `NEXT_PUBLIC_SITE_URL` set.
+- Choosing a treatment never moves the region select (`round1.spec.ts`). Inventory: nothing dropped (`INVENTORY.md`,
+  "Redesign v2 round 2").
+
+### Still open after v2 round 2
+
+1. Owner and contact line, privacy controller and host: needs Dima (`ORCHESTRA_BLOCKED.md`).
+2. Home default at 375: setup still fills about 59 % of the first screen; the figure shows, the first row only just.
+   Further cuts would drop the hint or shorten the H1 question; left for a content decision.
+3. Region page at 1440: the side column ends about 590 px before the main column, and the full-width history table
+   puts about 380 px between the quarter and its figure (hairlines carry the eye).
+4. The "(somatik)" gloss sits under the result panel, not near the H1.
+5. Human tests (from round 3): think-aloud with five readers over 40 on a phone; Windows contrast themes plus NVDA or
+   VoiceOver.
+
+### v2 summary (rounds 1 and 2)
+
+The visual-polish rounds had made the answer fast. v2 changed what was around it. Round 1 restructured by task: a scope
+line under every H1, the hospital-choice step right after every result, region-keeping treatment links, a side column
+that is never empty on the first screen, two region-page blocks with their own source lines. Round 2 was a review by
+five independent checkers and one fix pass. It found real faults the polish rounds had missed: in-page links that wiped
+the reader's choices, enlarged text that broke the region pages, a boxed flag, a select that could disagree with its
+figure, and metadata that called the 404 the front page. It also put `/metode` and the 404 on the same system as the
+rest. Task totals across v2: Home default 10 → 12, Home region 11 → 13, Treatment 10 → 13, Region 10 → 12; `/metode` 13
+and 404 14 after round 2. No task fails, and none is slow at any width. Every figure is still traceable to `data/`,
+its publisher and date. Nothing in the inventory was dropped.
