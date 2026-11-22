@@ -72,9 +72,11 @@ export function HistoryBlock({ national, region, headingId, testId, className = 
                 return (
                   <tr key={h.id} className="border-b border-line" data-testid="history-row" data-record-id={h.id}>
                     <th scope="row" className="keep py-2 pr-3 font-normal sm:pr-8">
-                      {/* Written out as everywhere else from 40rem; phones get the abbreviation, expanded for screen readers. */}
-                      <abbr title={h.periodLabel} className="no-underline sm:hidden">{h.periodLabel.replace("kvartal", "kvt.")}</abbr>
-                      <span className="hidden sm:inline">{h.periodLabel}</span>
+                      {/* Written out as everywhere else from 40rem; phones show the abbreviation. Screen readers hear the
+                          quarter written out at every width: an <abbr title> is not read by VoiceOver or NVDA, so on
+                          phones every cell of the row was announced as "2. kvt. 2026" (a11y pass 22.11.2026). */}
+                      <span aria-hidden="true" className="sm:hidden">{h.periodLabel.replace("kvartal", "kvt.")}</span>
+                      <span className="sr-only sm:not-sr-only">{h.periodLabel}</span>
                     </th>
                     {region && (
                       <td className="py-2 pr-3 text-right font-bold sm:pr-8"><Cell record={h} bold /></td>

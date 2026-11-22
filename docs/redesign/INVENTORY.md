@@ -155,7 +155,7 @@ target and state above is still present. Counted `data-figure` attributes per pa
 | Marked row label | "din region" on home; "valgt region" on region pages |
 | Treatment page spread sentence | Same text and figures (`data-figure` kept), now after the list in plain weight, right before its "Egne beregninger" source line; the "Forskellen mellem regionerne" subheading is gone (the list heading covers it) |
 | Region page | One block: figure, national line, all regions, history, **one** source line. The list's own source line was a word-for-word duplicate of the block's, so it was merged. The `result` and `history` test ids are kept on the inner parts |
-| History table | Quarter written out from 40rem (`<abbr>` on phones); the table fits its columns, and the caution note wraps to the table's width |
+| History table | Quarter written out from 40rem ("kvt." on phones, aria-hidden; screen readers hear the quarter written out at every width, a11y pass 22.11.2026); the table fits its columns, and the caution note wraps to the table's width |
 | Inner-page leads | "Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion." The quarter is still in the context line above the figure and in the source line |
 | Home lead | Phones: "Vælg behandling og region." (the quarter sentence is in the DOM and shows from 40rem; the quarter is also in the context line) |
 | Home link to the treatment page | "Ventetid på {behandling}, alle regioner" (was "Alle regioner for {behandling}"), same target |
