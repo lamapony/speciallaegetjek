@@ -10,6 +10,7 @@ import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
 import { formatDays } from "@/lib/format";
 import { rankRecords, spread } from "@/lib/rank";
+import { isStale } from "@/lib/stale";
 import { OG_BASE, groupMeta, groupPath, regionPath } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -22,7 +23,11 @@ type Params = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const g = findGroup((await params).slug);
   if (!g) return {};
-  const m = groupMeta(g, DATA.source.period.latestLabel);
+  const m = groupMeta(g, DATA.source.period.latestLabel, {
+    national: nationalRecord(g.slug),
+    regions: latestRecords(g.slug),
+    stale: isStale(DATA.source.period.latestEnd, new Date(DATA.source.fetchedAt)),
+  });
   return { ...m, alternates: { canonical: groupPath(g) }, openGraph: { ...OG_BASE, ...m, url: groupPath(g) } };
 }
 

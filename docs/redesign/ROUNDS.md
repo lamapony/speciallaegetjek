@@ -683,3 +683,34 @@ Task check: T1 national figure still in the first phone screen (660 of 812); T2 
 later (320 only); T3 figure and national line in the first viewport; T6 desktop first-screen pin (`v2r1.spec.ts`) green.
 No sideways scroll at 320, 375 or 1440, also at 200 % text. Shots: `.orchestra/shots/funnel22m/{before,after}/` (not
 committed). Pins: `tests/e2e/funnel.spec.ts`, `tests/unit/courses-label.test.tsx`.
+
+## Funnel pass: search results and shared links carry the answer (22.11.2026, base `orch/sl-funnel-20261122m`)
+
+One small change, not a redesign round. Analytics: no data (the product has none by decision, PR #5).
+
+**Audit (local build of `orch/sl-funnel-20261122m`, 375 and 1440):** home with a region
+(`#behandling=kunstig-hofte&region=nordjylland`), treatment page, region page, `/metode`, all ten outside links (10 of
+10 answer HTTP 200 on 22.11.2026), titles and meta, OG and Twitter descriptions of every route. On the page itself the
+qualifiers from #12-#14 hold: figure, what it is, course count, national line, note, next step, source line. No record
+of the latest quarter is missing; the old and overdue states need a mocked clock (pinned).
+
+Weakest point found: the step before the page. A search lands on the region page (TASKS.md T3) and a relative sends
+the link (T1), and both show the description first. Every region description read "Ventetid på kunstig hofte for
+patienter bosat i Region Syddanmark, 2. kvartal 2026: udvikling og hele landet. Kilde: Sundhedsdatastyrelsen.", and every
+treatment description "..., for hver region og hele landet. Officielle tal fra Sundhedsdatastyrelsen med dato og
+kilde.": a promise of a number without the number. Hanne's daughter's link preview did not say whether it is 20 or 80
+days, and a searcher had to open the page to learn it. Not covered by #1-#14 (v2 r2 only shortened the region
+descriptions to about 150 characters).
+
+**Change:** `regionMeta` and `groupMeta` take the page's records. Region pages: "..., 2. kvartal 2026: 53 dage i
+gennemsnit, hele landet 41 dage. Kilde: Sundhedsdatastyrelsen." Treatment pages: "Gennemsnitlig ventetid til kunstig
+hofte på sygehus i 2. kvartal 2026: hele landet 41 dage, regionerne fra 20 til 53 dage. Kilde: Sundhedsdatastyrelsen."
+The quarter stays in the same sentence, so a cached preview is a dated, true statement after the next release (the OG
+image keeps no figures for exactly that reason). "(ældre tal)" follows the quarter when the static page already
+carries the flag (quarter old at fetch time). A missing figure is left out, never 0; with no figure the old wording
+stays. Lengths 148-170 characters; the figure comes before the source, so a trimmed result keeps the number. No change
+on the page itself, so no layout shift and positions are unchanged at 375, 768 and 1440.
+
+Pins: `tests/unit/meta-figures.test.ts` (every group and region, figures from the data, missing and old states),
+`tests/e2e/funnel.spec.ts` (each built page's description matches its own big figure and quarter; OG equals meta).
+

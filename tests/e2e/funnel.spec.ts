@@ -87,3 +87,35 @@ test("the count of courses reads as the basis of the mean on home, treatment and
     "Antallet af forløb ved hvert tal er Sundhedsdatastyrelsens »Antal forløb i alt«: de forløb, gennemsnittet er beregnet ud fra. Det er ikke antallet af patienter på venteliste.",
   );
 });
+
+// Funnel pass 22.11.2026 (d): a search result or a shared link carries the answer the page leads with, dated by its
+// quarter, instead of promising "ventetid ... udvikling og hele landet" without a number.
+test("every region and treatment page's description carries the page's own figure, the national figure and the quarter", async ({ request }) => {
+  const attr = (html: string, sel: string) => html.match(new RegExp(`<meta ${sel} content="([^"]*)"`))?.[1] ?? "";
+  const figure = (html: string, testid: string) =>
+    html.match(new RegExp(`data-testid="${testid}"[\\s\\S]*?data-figure="wait">([^<]+)<`))?.[1];
+  let checked = 0;
+  for (const g of groups) {
+    const page = await (await request.get(`/speciale/${g.slug}`)).text();
+    const quarter = page.match(/id="landet"[^>]*>Hele landet, (?:<!-- -->)?([^<]+)</)![1];
+    const national = figure(page, "national-figure");
+    const d = attr(page, 'name="description"');
+    expect(d, g.slug).toContain(quarter);
+    if (national) expect(d, g.slug).toContain(`hele landet ${national}`);
+    expect(attr(page, 'property="og:description"'), g.slug).toBe(d);
+    for (const r of REGIONS) {
+      const html = await (await request.get(`/speciale/${g.slug}/${r}`)).text();
+      const mine = figure(html, "my-region");
+      const rd = attr(html, 'name="description"');
+      expect(rd, `${g.slug}/${r}`).toContain(quarter);
+      if (mine) expect(rd, `${g.slug}/${r}`).toContain(`${quarter}: ${mine} i gennemsnit`);
+      if (mine && national) {
+        expect(rd, `${g.slug}/${r}`).toContain(`hele landet ${national}`);
+        checked++;
+      }
+      expect(attr(html, 'property="og:description"'), `${g.slug}/${r}`).toBe(rd);
+    }
+  }
+  // The pin must not pass by finding no figure at all (a later edition may leave single cells unpublished).
+  expect(checked).toBeGreaterThan(0);
+});

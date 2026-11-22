@@ -17,7 +17,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Footer: independence + not-a-forecast disclaimer | `Site.tsx` | |
 | Footer: privacy line + link to `/metode` | `Site.tsx` | "Valgene på forsiden bliver i din browser." |
 | `lang="da"`, title template "%s \| Speciallægetjek" | `layout.tsx` | |
-| Meta description, canonical, OG + Twitter card, `og.png` | `layout.tsx`, `seo.ts`, `og.png/route.tsx` | One OG image for all pages (no figures, never stale) |
+| Meta description, canonical, OG + Twitter card, `og.png` | `layout.tsx`, `seo.ts`, `og.png/route.tsx` | One OG image for all pages (no figures, never stale); treatment and region descriptions carry the page's figure and quarter (funnel 22.11, d) |
 | Favicons: `icon.svg`, 32, 64, apple-touch | `layout.tsx` | Approved files |
 | `noindex` unless `NEXT_PUBLIC_SITE_URL` is a real domain | `constants.ts`, `robots.ts`, `_headers` | |
 | CSP `'self'` only, no cookies, storage or third-party requests | `public/_headers` | Pinned by `privacy.spec.ts` |
@@ -281,3 +281,9 @@ Nothing dropped or moved. The same `data-figure="courses"` spans, now inside a `
 | Answer sentence (home, treatment, region) | "..., N forløb." is now "..., beregnet ud fra N forløb." ("N forløb" kept together) |
 | National line (home with a region, region page, list legend) | "Hele landet: N dage (N forløb)" is now "(ud fra N forløb)" |
 | `/metode` "Hvad tallet betyder" | New paragraph: the count is the publisher's »Antal forløb i alt«, the courses the mean is taken over, not the number of patients on a waiting list |
+
+| Item | Funnel pass 22.11 (d) |
+|---|---|
+| Region page description (meta, OG, Twitter) | "...: udvikling og hele landet." is now "...: N dage i gennemsnit, hele landet N dage." (quarter kept in the same sentence; missing figure: old wording) |
+| Treatment page description (meta, OG, Twitter) | "..., for hver region og hele landet. Officielle tal ... med dato og kilde." is now "...: hele landet N dage, regionerne fra N til N dage. Kilde: Sundhedsdatastyrelsen." (none published: old wording) |
+| Home and `/metode` descriptions | Unchanged (home has no single answer; `/metode` has no figure) |
