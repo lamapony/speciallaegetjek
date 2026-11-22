@@ -116,15 +116,16 @@ export default function Method() {
         <h2 id="definition" className="text-xl font-bold">Hvad tallet betyder</h2>
         <p>
           Gennemsnitlig ventetid til behandling i hele dage, for forløb hvor behandlingen begyndte i kvartalet, inklusive
-          forløb med 0 dages ventetid. Kilden er Landspatientregisteret og CPR.
+          forløb med <span className="keep">0 dages</span> ventetid. Kilden er Landspatientregisteret og CPR.
         </p>
         <p>
           Regionen er patientens bopælsregion, da behandlingen begyndte. Børn og unge er 0-18 år, voksne 19 år og ældre.
         </p>
         <p>
           Sundhedsdatastyrelsen skriver, at opgørelsen bygger på et indberetningsområde, som stadig valideres og ensrettes,
-          og at registreringen af forløb med 0 dages ventetid varierer mellem regionerne. Sammenligninger over tid og
-          mellem regioner skal derfor foretages med ekstra varsomhed.
+          og at registreringen af forløb med <span className="keep">0 dages</span> ventetid, typisk patienter, der udredes
+          og begynder behandling samme dag, varierer mellem regionerne. Sammenligninger over tid og mellem regioner skal
+          derfor foretages med ekstra varsomhed.
         </p>
         <p>
           Medianen på siderne for hver behandling er vores egen beregning: den midterste af de fem regioners

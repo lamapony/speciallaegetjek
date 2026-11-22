@@ -617,3 +617,37 @@ Task check: T3 qualifier now on the page that T3 lands on; T2 hospital-choice bl
 first block after the result; T3 history within two phone screens and one desktop scroll; T6 desktop first-screen pin
 (`v2r1.spec.ts`) still green. Shots: `.orchestra/shots/funnel/{before,after}/{treatment,region}-{375,768,1440}.png`
 (not committed). Pins: `tests/e2e/funnel.spec.ts` (all 50 region pages carry the note).
+
+## Funnel pass: the caution says what varies between regions (22.11.2026, base `orch/sl-funnel-20261121`)
+
+One small change, not a redesign round. Analytics: no data (the product has none by decision, PR #5).
+
+**Audit (local build of `orch/sl-funnel-20261121`, 375 and 1440):** home with a region chosen
+(`#behandling=kunstig-hofte&region=nordjylland`), treatment page, region page, `/metode`, 404. Data: no record of the
+latest quarter or the last eight quarters is missing, so "Ikke offentliggjort" is reachable only through the existing
+pins; the old state and the overdue release line need a mocked clock (pinned in `v2r2.spec.ts` and unit tests).
+Weakest point found: every result page warned that "registreringspraksis varierer mellem regionerne" but never said
+what varies. The publisher says it in its own table title, "Ventetid til behandling (inkl. forløb med 0 dages
+ventetid)", and in its note: the differing registration is "forløb med 0 dages ventetid til behandling, dvs. typisk
+patienter som udredes og påbegynder behandling samme dag. Den varierende registreringspraksis påvirker de opgjorte
+ventetider" (live PDF `ventetid_beh_2k26.pdf`, re-read 22.11.2026). Only `/metode` said the mean includes 0-day courses.
+A reader who sees 20 dage in Region Nordjylland against 53 in Region Syddanmark for a hip could not tell that part of
+that gap may be how each region records same-day courses, and that a mean including same-day courses can sit below the
+wait of someone who is not treated the same day. Not covered by #1-#12.
+
+**Change:** one sentence in `ResultNote` (treatment and region pages) and in home's "Hvad betyder tallet?", in the
+publisher's words; the "comparing regions" caution now names the 0-day courses as what differs. `/metode` adds the same
+gloss. "0 dages" never splits across lines (`keep`). No new figure, block or layout change beyond a longer note.
+
+| Position (y, px) | Before | After |
+|---|---|---|
+| Region page 375: note height / hospital-choice block / history | 168 / 1486 / 1718 | 240 / 1558 / 1790 |
+| Treatment page 375: note height / hospital-choice block | 216 / 1520 | 264 / 1568 |
+| Region page 1440: history (side column unchanged) | 1301 | 1349 |
+| Home: hospital-choice block / "Hvad betyder tallet?" | unchanged (1375 / 1607 at 375) | unchanged |
+
+Task check: T2 hospital-choice block 72 px later at 375, still the first block after the result note; T3 history
+within two phone scrolls and one desktop scroll; T6 desktop first-screen pin (`v2r1.spec.ts`) still green. No sideways
+scroll at 375, 768 or 1440. Shots: `.orchestra/shots/funnel22/{before,after}/` (not committed). Pins:
+`tests/e2e/funnel.spec.ts` (all 10 treatment and 50 region pages name the 0-day courses before the caution; home
+meaning block), `tests/unit/review-fixes.test.tsx`.

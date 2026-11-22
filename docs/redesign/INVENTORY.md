@@ -261,3 +261,13 @@ Nothing dropped or moved. Counted per page: `data-figure` and source lines uncha
 |---|---|
 | Region page note | Was only "Regionen er patientens bopælsregion, ikke sygehusets." Now also: the figure is completed waiting, not an expectation of how long the reader will wait; the publisher's caution on comparing regions; a "Sådan er tallene opgjort" link to `/metode`. Group gloss still first when `showNote` |
 | Treatment page note | Same sentences as the region page (one `ResultNote` component); keeps "Tallene gælder Sundhedsdatastyrelsens gruppe »…«" first; "ikke en forventning" now says "til, hvor længe du skal vente" as on home; adds the caution on comparing regions |
+
+### Funnel pass (22.11.2026, branch `orch/sl-funnel-20261122n`)
+
+Nothing dropped or moved. Counted per page: `data-figure` and source lines unchanged; 63 HTML pages.
+
+| Item | Funnel pass 22.11 |
+|---|---|
+| Treatment and region page note (`ResultNote`) | The caution on comparing regions now says what varies: "Gennemsnittet omfatter også forløb med 0 dages ventetid, typisk patienter, der udredes og begynder behandling samme dag. Regionerne registrerer de forløb forskelligt, så ..." (was "Registreringspraksis varierer mellem regionerne, så ..."). Other sentences and the `/metode` link unchanged |
+| Home "Hvad betyder tallet?" | Third paragraph opens with the same 0-day sentence; same caution and publication link |
+| `/metode` "Hvad tallet betyder" | Same facts; adds the publisher's gloss "typisk patienter, der udredes og begynder behandling samme dag" |

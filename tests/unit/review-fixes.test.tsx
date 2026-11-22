@@ -30,6 +30,8 @@ describe("copy says 'på sygehus' as the publisher does, never 'offentlige sygeh
     const html = renderToStaticMarkup(<MeaningBox source={DATA.source} />);
     expect(html).not.toMatch(UNSUPPORTED);
     expect(html).toContain("begyndte en behandling på sygehus");
+    // The publisher's table title: "inkl. forløb med 0 dages ventetid" (funnel pass 22.11.2026).
+    expect(html.replace(/<[^>]+>/g, "")).toContain("forløb med 0 dages ventetid");
   });
   it("source files that render copy, and the group notes", () => {
     for (const f of ["src/app/speciale/[slug]/page.tsx", "src/components/InfoBlocks.tsx", "src/lib/seo.ts", "data/specialties.json"]) {

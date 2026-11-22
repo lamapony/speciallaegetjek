@@ -17,8 +17,9 @@ export function MeaningBox({ source }: { source: Source }) {
           patienten blev behandlet på.
         </p>
         <p>
-          Sundhedsdatastyrelsen skriver, at registreringspraksis varierer mellem regionerne, og at regionale
-          sammenligninger derfor skal foretages med ekstra varsomhed.{" "}
+          Gennemsnittet omfatter også forløb med <span className="keep">0 dages</span> ventetid, typisk patienter, der
+          udredes og begynder behandling samme dag. Sundhedsdatastyrelsen skriver, at regionerne registrerer de forløb
+          forskelligt, og at regionale sammenligninger derfor skal foretages med ekstra varsomhed.{" "}
           <a href={source.pageUrl} rel="noopener noreferrer">Læs publikationen hos Sundhedsdatabanken</a>.
         </p>
       </div>
@@ -31,13 +32,18 @@ export function MeaningBox({ source }: { source: Source }) {
  * lands (TASKS.md T3), and until the funnel pass of 21.11.2026 it said only "bopælsregion, ikke sygehusets": nothing
  * there said the figure is not the reader's expected wait, nothing warned about comparing regions, and nothing linked
  * to /metode, although the list ranks the regions. One component, so both pages say the same.
+ * Funnel pass 22.11.2026: the caution now says what varies. The publisher's own table title reads "inkl. forløb med 0
+ * dages ventetid", and its note names exactly those courses ("typisk patienter som udredes og påbegynder behandling
+ * samme dag") as the registration that differs between regions; until then only /metode said so.
  */
 export function ResultNote({ lead }: { lead?: React.ReactNode }) {
   return (
     <p className="mt-6 max-w-measure text-base text-muted" data-testid="result-note">
       {lead}Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en forventning
-      til, hvor længe du skal vente. Registreringspraksis varierer mellem regionerne, så Sundhedsdatastyrelsen opfordrer
-      til ekstra varsomhed ved sammenligning mellem regioner. <Link href="/metode">Sådan er tallene opgjort</Link>.
+      til, hvor længe du skal vente. Gennemsnittet omfatter også forløb med{" "}
+      <span className="keep">0 dages</span> ventetid, typisk patienter, der udredes og begynder behandling samme dag.
+      Regionerne registrerer de forløb forskelligt, så Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved
+      sammenligning mellem regioner. <Link href="/metode">Sådan er tallene opgjort</Link>.
     </p>
   );
 }
