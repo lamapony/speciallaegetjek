@@ -85,7 +85,9 @@ Running text max `50ch`; heads and footer small print `58ch`; headings `text-wra
 
 Spacing: 4 px base (`4 8 12 16 24 32 48 64`). Sections 48 px apart, on every page including `/metode` (v2 r2). Inside
 the side column the next-step block and the lists are 32 px apart: one column, one group, and the region-keeping
-treatment links stay on the first 1440 × 900 screen (T6). Tap targets at least 44 px, selects 48 px.
+treatment links stay on the first 1440 × 900 screen (T6). On region pages those links carry their figure on the right,
+body size and tabular, under one muted quarter line, and the list closes with its own source line (funnel pass k). Tap
+targets at least 44 px, selects 48 px.
 Gutters 12 px below 22.5rem, 16 px above, 24 px from 40rem.
 
 Shape: radius 6 px on inputs and the result panel, 2 px on bars. **No shadows.** Hierarchy comes from space, size and

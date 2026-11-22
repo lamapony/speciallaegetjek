@@ -1,15 +1,19 @@
 import Link from "next/link";
-import { DATA, placeRegions } from "@/lib/data";
+import { DATA, latestIndex, makeRecord, placeRegions } from "@/lib/data";
+import { formatDays } from "@/lib/format";
 import { groupPath, regionPath } from "@/lib/seo";
 import type { Group } from "@/lib/types";
 import { RightsBox } from "./InfoBlocks";
+import { SourceLine } from "./SourceLine";
+import { StaleFlag } from "./StaleFlag";
 
 /**
  * The side column of treatment and region pages (v2 r1). From 64rem it starts with the next step (choosing a
  * hospital), so it is on the first screen; below 64rem that block follows the ranked list in the main column instead
- * (the page renders it there with `lg:hidden`). Then the navigation: on a region page the other treatments come first
- * and keep the region, so comparing two treatments where you live is one tap (TASKS.md T6). Not sticky: the column is
- * taller than a laptop screen, and a sticky element taller than the viewport hides its own end.
+ * (the page renders it there with `lg:hidden`). Then the navigation: on a region page the other treatments come first,
+ * keep the region and show their figure there, so comparing two treatments where you live needs no tap (TASKS.md T6,
+ * funnel pass k). Not sticky: the column is taller than a laptop screen, and a sticky element taller than the viewport
+ * hides its own end.
  */
 export function Rail({ group, current }: { group: Group; current?: string }) {
   const region = current ? placeRegions().find((r) => r.slug === current) : undefined;
@@ -29,15 +33,43 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
       </ul>
     </div>
   );
-  const treatments = (
-    <div>
+  // Funnel pass 22.11.2026 (k): on a region page every other treatment carries its own figure for the same region and
+  // quarter, so comparing two treatments where you live (TASKS.md T6) needs no tap; before, the list was names only and
+  // each second figure cost a page load. A figure block needs its source line, so the list is a section with one.
+  const others = DATA.groups.filter((o) => o.slug !== group.slug);
+  const treatments = region ? (
+    <section aria-labelledby="andre-behandlinger" data-testid="other-treatments">
       <h2 id="andre-behandlinger" className="text-base font-bold text-muted">
-        Andre behandlinger{region && <> <span className="keep">i {region.name}</span></>}
+        Andre behandlinger <span className="keep">i {region.name}</span>
       </h2>
+      <p className="mt-1 text-sm text-muted">
+        Gennemsnitlig ventetid for patienter bosat i regionen, <span className="keep">{DATA.quarters[latestIndex()].label}</span>
+      </p>
+      <StaleFlag periodEnd={DATA.quarters[latestIndex()].end} className="mt-1 block" />
       <ul className="mt-2">
-        {DATA.groups.filter((o) => o.slug !== group.slug).map((o) => (
+        {others.map((o) => {
+          const rec = makeRecord(DATA, o.slug, region.slug, latestIndex());
+          return (
+            <li key={o.slug} className="flex items-center justify-between gap-4">
+              <Link href={regionPath(o, region)} className="inline-flex min-h-11 items-center">{o.label}</Link>
+              {rec.waitDays === null ? (
+                <span className="shrink-0 text-sm text-muted" data-testid="other-treatment-figure">Ikke offentliggjort</span>
+              ) : (
+                <span className="tabular keep shrink-0" data-figure="wait" data-testid="other-treatment-figure">{formatDays(rec.waitDays)}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <SourceLine source={DATA.source} />
+    </section>
+  ) : (
+    <div>
+      <h2 id="andre-behandlinger" className="text-base font-bold text-muted">Andre behandlinger</h2>
+      <ul className="mt-2">
+        {others.map((o) => (
           <li key={o.slug}>
-            <Link href={region ? regionPath(o, region) : groupPath(o)} className="inline-flex min-h-11 items-center">{o.label}</Link>
+            <Link href={groupPath(o)} className="inline-flex min-h-11 items-center">{o.label}</Link>
           </li>
         ))}
       </ul>
