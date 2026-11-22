@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { HistoryBlock, HistoryJump } from "@/components/History";
+import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
 import { ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { Rail } from "@/components/Rail";
 import { SourceLine } from "@/components/SourceLine";
@@ -65,7 +65,7 @@ export default async function GroupPage({ params }: Params) {
                 <AnswerFigure record={national} who="patienter i hele landet" />
                 <StaleFlag periodEnd={national.periodEnd} className="mt-2 inline-block" />
               </div>
-              <HistoryJump place="hele landet" href="#udvikling" />
+              <HistoryJump place="hele landet" />
             </div>
             <div>
               <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
@@ -90,7 +90,7 @@ export default async function GroupPage({ params }: Params) {
           <RightsBox className="mt-12 lg:hidden" />
           {/* Funnel pass 22.11.2026 (f): the national history, as the region page has its region's. Below 64rem it follows
               the next step, as on the region page; from 64rem it follows the note, beside the side column. */}
-          <HistoryBlock national={history(g.slug, "hele-landet", 8)} headingId="udvikling" testId="national-history" />
+          <HistoryBlock national={history(g.slug, "hele-landet", 8)} headingId={HISTORY_ID} testId="national-history" />
         </div>
         <Rail group={g} />
       </div>

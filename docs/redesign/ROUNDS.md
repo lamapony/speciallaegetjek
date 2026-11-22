@@ -816,7 +816,7 @@ next step; nothing on the first screen said a history existed. Home's "Udvikling
 history but opened the region page top, while the same link with "Hele landet" already landed on the table
 (`#udvikling`, pass f). Not covered by #1-#18.
 
-**Change:** one link under the national line in the answer panel of treatment and region pages, "Udvikling over tid i
+**Change:** one link in the answer panel of treatment and region pages, under the national figure or line, "Udvikling over tid i
 {region}" / "Udvikling over tid i hele landet", the words home already uses, an in-page jump to the history table at
 every width (44 px target). Home's region link now lands on the table too. No new number, no new comparison: the
 caution on comparing over time stays with the table, where the link lands.

@@ -7,6 +7,7 @@ import { rankRecords } from "@/lib/rank";
 import { groupPath, regionPath } from "@/lib/seo";
 import { isToolHash, parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { AnswerFigure } from "./AnswerFigure";
+import { HISTORY_ID } from "./History";
 import { NOT_LISTED_ID } from "./InfoBlocks";
 import { SourceLine } from "./SourceLine";
 import { StaleFlag } from "./StaleFlag";
@@ -113,11 +114,11 @@ export function HomeTool() {
           Both links land on the table itself; the region link opened the page top, 2.2 screens above it at 375 (h). */}
       <li>
         {state.region !== "hele-landet" ? (
-          <Link prefetch={false} href={`/speciale/${group.slug}/${state.region}#udvikling`} className="inline-flex min-h-11 items-center">
+          <Link prefetch={false} href={`/speciale/${group.slug}/${state.region}#${HISTORY_ID}`} className="inline-flex min-h-11 items-center">
             Udvikling over tid i {mine?.regionName}
           </Link>
         ) : (
-          <Link prefetch={false} href={`/speciale/${group.slug}#udvikling`} className="inline-flex min-h-11 items-center">
+          <Link prefetch={false} href={`/speciale/${group.slug}#${HISTORY_ID}`} className="inline-flex min-h-11 items-center">
             Udvikling over tid i hele landet
           </Link>
         )}

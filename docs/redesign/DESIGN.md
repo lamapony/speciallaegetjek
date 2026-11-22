@@ -55,7 +55,7 @@ Hvad betyder tallet? ...
   regions and the spread; (2) "Udvikling i hele landet", the national history with its caution and source line, after
   the next step below 64rem. Home with "Hele landet" links to it, as home with a region links to the region page.
 - **The history is named from the answer** (funnel pass 22.11.2026 h): on treatment and region pages one link under
-  the national line, "Udvikling over tid i {region}" / "Udvikling over tid i hele landet", jumps to the history table
+  the national comparison, "Udvikling over tid i {region}" / "Udvikling over tid i hele landet", jumps to the history table
   at every width; home's links with the same words land on the same table (`#udvikling`), never on a page top. The
   table sat 1.5 screens down at 1440 and 2.2 at 375, behind the note and the next step, with nothing in the first
   screen to say it was there (T3).
