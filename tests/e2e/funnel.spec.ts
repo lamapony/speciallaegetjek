@@ -1,7 +1,8 @@
 // Pins the funnel pass of 21.11.2026: the region page, where a search lands (TASKS.md T3), says what its figure is not,
 // as the treatment page and the home tool already did.
 import { expect, test } from "@playwright/test";
-import { REGIONS, byId, daDate, daDays, groups, sourcePublished, waits } from "./helpers";
+import { REGIONS, byId, daDate, daDays, groups, manifest, sourcePublished, waits } from "./helpers";
+import { STALE_AFTER_DAYS } from "../../src/lib/constants";
 
 const NOT_EXPECTED = "afsluttet ventetid, ikke en forventning til, hvor længe du skal vente";
 const COMPARE = "ekstra varsomhed ved sammenligning mellem regioner";
@@ -242,4 +243,52 @@ test("home: 'Mangler din behandling?' sits on the label line, keeps the choices 
     };
   });
   expect(order).toEqual({ afterMeaning: true, beforeSpecialists: true });
+});
+
+// Funnel pass 22.11.2026 (k): comparing two treatments in one region (TASKS.md T6) needs no tap. Every other treatment
+// in the region page's side list carries its own figure for the same region and quarter, read from data/waits.json.
+test("region pages: each other treatment shows its figure for the same region and quarter, with a source line", async ({ request }) => {
+  for (const g of groups) {
+    for (const r of REGIONS) {
+      const html = await (await request.get(`/speciale/${g.slug}/${r}`)).text();
+      const block = html.match(/<section[^>]*data-testid="other-treatments"[^>]*>([\s\S]*?)<\/section>/);
+      expect(block, `${g.slug}/${r}`).not.toBeNull();
+      const body = block![1];
+      const text = body.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+      const quarter = waits.records.find((x) => x.quarter === waits.latestQuarter)!.periodLabel;
+      expect(text, `${g.slug}/${r}`).toContain(`Gennemsnitlig ventetid for patienter bosat i regionen, ${quarter}`);
+      expect(body, `${g.slug}/${r}`).toContain('data-testid="source"');
+      const rows = [...body.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+      expect(rows, `${g.slug}/${r}`).toHaveLength(groups.length - 1);
+      for (const o of groups.filter((x) => x.slug !== g.slug)) {
+        const row = rows.find((x) => x.includes(`href="/speciale/${o.slug}/${r}"`));
+        expect(row, `${g.slug}/${r} -> ${o.slug}`).toBeDefined();
+        const rec = byId.get(`${o.slug}|${r}|${waits.latestQuarter}`)!;
+        const shown = row!.match(/data-testid="other-treatment-figure"[^>]*>([^<]+)</)![1];
+        expect(shown, `${g.slug}/${r} -> ${o.slug}`).toBe(rec.waitDays === null ? "Ikke offentliggjort" : daDays(rec.waitDays));
+      }
+    }
+  }
+});
+
+test("region page at 1440: the other treatments' figures sit beside their links in the side column, no sideways scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/speciale/galdesten/sjaelland");
+  const block = page.getByTestId("other-treatments");
+  const link = block.getByRole("link", { name: "Brokoperation" });
+  const fig = link.locator("xpath=..").getByTestId("other-treatment-figure");
+  const rec = byId.get(`brok|sjaelland|${waits.latestQuarter}`)!;
+  await expect(fig).toHaveText(daDays(rec.waitDays!));
+  const [l, f] = [(await link.boundingBox())!, (await fig.boundingBox())!];
+  expect(f.x).toBeGreaterThan(l.x + l.width);
+  expect(Math.abs(f.y + f.height / 2 - (l.y + l.height / 2))).toBeLessThan(4);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1440);
+});
+
+test("region page: old figures in the other-treatments list carry the 'Ældre tal' flag once, under its quarter", async ({ page }) => {
+  const old = Date.parse(`${manifest.sources[0].period.latestEnd}T12:00:00Z`) + (STALE_AFTER_DAYS.value + 1) * 86_400_000;
+  await page.clock.setFixedTime(new Date(old));
+  await page.goto("/speciale/galdesten/sjaelland");
+  await expect(page.getByTestId("other-treatments").getByTestId("stale-flag")).toHaveCount(1);
+  await expect(page.getByTestId("other-treatments").getByTestId("stale-flag")).toContainText("Ældre tal");
 });
