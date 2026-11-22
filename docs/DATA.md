@@ -37,8 +37,10 @@ them. Practising specialists are an explained "kommer senere" block with links t
   - "**Region er patientens bopælsregion ved start af behandling.** Børne og unge er 0-18-årige, mens voksne er 19+ årige."
   - "Anm.: Opgørelsen er baseret på et indberetningsområde for regionerne, som fortsat er under validering og ensretning.
     [...] der er konstateret en varierende registreringspraksis på tværs af regioner, hvad angår forløb med 0 dages
-    ventetid til behandling [...] sammenligning af ventetider over tid såvel som regionale sammenligninger skal derfor
-    foretages med ekstra varsomhed."
+    ventetid til behandling, dvs. typisk patienter som udredes og påbegynder behandling samme dag. Den varierende
+    registreringspraksis påvirker de opgjorte ventetider, og sammenligning af ventetider over tid såvel som regionale
+    sammenligninger skal derfor foretages med ekstra varsomhed." (full sentence re-read in the live PDF
+    `ventetid_beh_2k26.pdf` on 22 Nov 2026; the result notes quote "typisk patienter som udredes ...")
   - The PDF's Q2 2026 figures match the Excel rows the fetcher reads (e.g. somatik, Hele landet: 154.417 forløb, 29 dage;
     psykiatri børn og unge, Hele landet: 3.823 forløb, 42 dage).
 - Sheets read: `Data - somatik` (`Aar, Kvartal, Region, ANTAL, Gns_ventetid`), `Data - psykiatri`
