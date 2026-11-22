@@ -651,3 +651,35 @@ within two phone scrolls and one desktop scroll; T6 desktop first-screen pin (`v
 scroll at 375, 768 or 1440. Shots: `.orchestra/shots/funnel22/{before,after}/` (not committed). Pins:
 `tests/e2e/funnel.spec.ts` (all 10 treatment and 50 region pages name the 0-day courses before the caution; home
 meaning block), `tests/unit/review-fixes.test.tsx`.
+
+## Funnel pass: the count next to a figure says what it is (22.11.2026, base `orch/sl-funnel-20261122n`)
+
+One small change, not a redesign round. Analytics: no data (the product has none by decision, PR #5).
+
+**Audit (local build of `orch/sl-funnel-20261122n`, 375 and 1440):** home with a region
+(`#behandling=kunstig-hofte&region=nordjylland`), treatment page, region page (also
+`/speciale/boerne-og-ungdomspsykiatri/nordjylland`), `/metode`, page titles and share descriptions. Data: no record of
+the latest quarter is missing, so "Ikke offentliggjort" stays reachable only through the existing pins; the old state
+and the overdue release line need a mocked clock (pinned). Weakest point found: every answer figure carried its count
+bare, "53 dage / gennemsnitlig ventetid for patienter bosat i regionen, 761 forløb", and the national line
+"Hele landet: 41 dage (2.804 forløb)". Nothing on the page said what the count is. Next to a waiting time, "761 forløb"
+reads easily as 761 people in the queue. It is the publisher's "Antal forløb i alt" (live PDF `ventetid_beh_2k26.pdf`,
+re-read 22.11.2026), the courses the mean is taken over; it also tells the reader how many courses a region's mean
+rests on (93 for a meniscus in Region Nordjylland, 154.417 for all somatic treatment in the country). `/metode` did not
+name the count either. Not covered by #1-#13.
+
+**Change:** "beregnet ud fra N forløb" in the answer sentence (home, treatment and region pages), "(ud fra N forløb)" in
+the national line, "N forløb" kept together (`keep`), and one paragraph on `/metode`: the count is the publisher's
+»Antal forløb i alt«, not the number of patients on a waiting list. No new figure, block or layout change.
+
+| Position (y, px) | Before | After |
+|---|---|---|
+| Home with a region, 375: national line / hospital-choice block | 636 / 1475 | 660 / 1499 |
+| Region and treatment page, 375: national line / hospital-choice block | 498 / 1558, 512 / 1568 | unchanged |
+| Region page, 320: national line / hospital-choice block | 528 / 1631 | 552 / 1679 |
+| 1440, all three pages | unchanged | unchanged |
+
+Task check: T1 national figure still in the first phone screen (660 of 812); T2 hospital-choice block at most 48 px
+later (320 only); T3 figure and national line in the first viewport; T6 desktop first-screen pin (`v2r1.spec.ts`) green.
+No sideways scroll at 320, 375 or 1440, also at 200 % text. Shots: `.orchestra/shots/funnel22m/{before,after}/` (not
+committed). Pins: `tests/e2e/funnel.spec.ts`, `tests/unit/courses-label.test.tsx`.

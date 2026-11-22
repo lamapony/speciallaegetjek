@@ -96,11 +96,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
 - **Context line:** muted 1rem above the big figure: "{behandling}, {kvartal}" / "Hele landet, {kvartal}" /
   "{Region}, {kvartal}". Phones drop the part already in the select or H1 right above (screen readers hear it all).
 - **Answer figure** (`AnswerFigure.tsx`): 2.25rem bold, the largest text on every page; under it one sentence at body
-  size in ink that says what the number is ("gennemsnitlig ventetid for patienter bosat i ..., N forløb"). Only the
+  size in ink that says what the number is ("gennemsnitlig ventetid for patienter bosat i ..., beregnet ud fra N forløb"; never a bare "N forløb", which reads as N people waiting). Only the
   figure and its sentence are `aria-live` (polite from the first render); the "Ældre tal" flag sits just outside. When
   no figure was published the slot keeps its height and says "Ikke offentliggjort" in muted 1.375rem, and the sentence
   says no mean was published.
-- **National line:** "Hele landet: N dage (N forløb)" right under the answer whenever a region is the answer.
+- **National line:** "Hele landet: N dage (ud fra N forløb)" right under the answer whenever a region is the answer.
 - **Ranked list ("the queue"):** heading "Alle regioner, kortest først", legend "Stregen på hver linje er hele
   landet.", one bar per region on one shared scale, the chosen region solid spruce with a 4 px spruce rule on the left,
   a 2 px national tick through every row. Region names are spruce links; row source links are muted and underlined.

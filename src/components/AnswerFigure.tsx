@@ -21,7 +21,7 @@ export function AnswerFigure({ record, who }: { record: WaitRecord; who: string 
         ) : (
           <>
             gennemsnitlig ventetid for {who}
-            {record.courses !== null && <>, beregnet ud fra <span data-figure="courses">{formatNumber(record.courses)}</span> forløb</>}.
+            {record.courses !== null && <>, beregnet ud fra <span className="keep"><span data-figure="courses">{formatNumber(record.courses)}</span> forløb</span></>}.
           </>
         )}
       </p>
