@@ -45,3 +45,29 @@ test("treatment and region pages carry the same note, the treatment page adds th
   await page.goto("/speciale/psykiatri-voksne/sjaelland");
   await expect(page.getByTestId("result-note")).toContainText(/^Behandling i psykiatrien for voksne \(19 år og ældre\)\. Regionen er/);
 });
+
+// Funnel pass 22.11.2026: the caution says what varies between regions. Sundhedsdatastyrelsen's table title reads "inkl.
+// forløb med 0 dages ventetid", and its note names those courses as the registration that differs.
+const ZERO_DAY = "Gennemsnittet tæller også forløb med 0 dages ventetid, typisk patienter, der udredes og begynder behandling samme dag.";
+const VARIES = "Regionerne registrerer de forløb forskelligt";
+
+test("every treatment and region page names the 0-day courses before the caution on comparing regions", async ({ request }) => {
+  for (const g of groups) {
+    for (const path of [`/speciale/${g.slug}`, ...REGIONS.map((r) => `/speciale/${g.slug}/${r}`)]) {
+      const html = await (await request.get(path)).text();
+      const note = html.match(/<p[^>]*data-testid="result-note"[^>]*>([\s\S]*?)<\/p>/);
+      expect(note, path).not.toBeNull();
+      const text = note![1].replace(/<[^>]+>/g, "").replace(/<!-- -->/g, "").replace(/\s+/g, " ");
+      expect(text, path).toContain(ZERO_DAY);
+      expect(text, path).toContain(VARIES);
+      expect(text.indexOf(VARIES), path).toBeLessThan(text.indexOf(COMPARE));
+    }
+  }
+});
+
+test("home: 'Hvad betyder tallet?' names the 0-day courses the regions register differently", async ({ page }) => {
+  await page.goto("/");
+  const meaning = page.locator("section[aria-labelledby='betydning']");
+  await expect(meaning).toContainText(ZERO_DAY);
+  await expect(meaning).toContainText("regionerne registrerer de forløb forskelligt");
+});

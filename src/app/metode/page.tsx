@@ -123,7 +123,8 @@ export default function Method() {
         </p>
         <p>
           Sundhedsdatastyrelsen skriver, at opgørelsen bygger på et indberetningsområde, som stadig valideres og ensrettes,
-          og at registreringen af forløb med 0 dages ventetid varierer mellem regionerne. Sammenligninger over tid og
+          og at registreringen af forløb med 0 dages ventetid, typisk patienter, der udredes og begynder behandling samme
+          dag, varierer mellem regionerne. Sammenligninger over tid og
           mellem regioner skal derfor foretages med ekstra varsomhed.
         </p>
         <p>
