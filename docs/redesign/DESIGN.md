@@ -117,8 +117,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   "Udgivet {dato}", planned next release while ahead.
 - **Scope line:** under the H1 on every result page: "Gælder behandling på sygehus, ikke hos praktiserende
   speciallæger", the last words linking to the specialists explanation on the front page.
-- **Next step ("Hvis du selv vil vælge sygehus"):** borger.dk (frit sygehusvalg) and Mit Sygehusvalg (expected wait
-  per hospital) plus the patient-guidance line, directly after the result on home, treatment and region pages.
+- **Next step ("Hvis du selv vil vælge sygehus"):** borger.dk (frit sygehusvalg), Mit Sygehusvalg (expected wait
+  per hospital) and borger.dk's patient-adviser page ("Råd om sygehusvalg og ventetider"), then one short line
+  pointing to the doctor, directly after the result on home, treatment and region pages. Every place the block names
+  a person to ask, it links the official page; it never says "regionens", which on a region page reads as the region
+  on screen.
 - **Selects:** native `<select>`, label above, hint below; a hint whose text changes reserves two lines, so nothing
   under the finger moves. A short fixed hint sits on the label's line, outside the `<label>` (the control's name is
   the label alone). Disabled until the script has started; hover darkens the border to ink.

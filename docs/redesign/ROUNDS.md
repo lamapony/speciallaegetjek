@@ -714,3 +714,42 @@ on the page itself, so no layout shift and positions are unchanged at 375, 768 a
 Pins: `tests/unit/meta-figures.test.ts` (every group and region, figures from the data, missing and old states),
 `tests/e2e/funnel.spec.ts` (each built page's description matches its own big figure and quarter; OG equals meta).
 
+
+## Funnel pass: the next step links the patient adviser (22.11.2026, base `orch/sl-funnel-20261122d`)
+
+One small change, not a redesign round. Analytics: no data (the product has none by decision, PR #5).
+
+**Audit (local build of `orch/sl-funnel-20261122d`, 375 and 1440):** home with a region
+(`#behandling=kunstig-hofte&region=nordjylland`), treatment page, region pages (`kunstig-hofte/syddanmark`,
+`psykiatri-voksne/nordjylland`, `boerne-og-ungdomspsykiatri`), `/metode`. The qualifiers from #12-#15 hold. No record of
+the latest quarter is missing; the old and overdue states need a mocked clock (pinned). Also checked: when the wait
+starts counting. Neither the publisher's page, the PDF `ventetid_beh_2k26.pdf` nor the Excel file (re-read 22.11.2026)
+defines it, so the tool cannot say it without guessing; left out.
+
+Weakest point found: the last step of T2. The next-step block (on every result page, right after the result) ended
+with "Spørg din læge eller regionens patientvejledning, hvis du er i tvivl om dine muligheder." with no link, so a
+reader who wanted that advice had to search for it. On a region page "regionens" also reads as the region on screen,
+which may not be where the reader lives (T3: Lise looks up her father's region). borger.dk has the official page,
+"Hjælp fra patientvejledere" (HTTP 200, 22.11.2026): a patient adviser helps you "blive informeret bredt om fx
+sygehusvalg, ventetider og patientrettigheder generelt", and "Der findes et eller flere patientkontorer i hver region".
+borger.dk's frit sygehusvalg page, already linked, points to "en patientvejleder i din bopælsregion". Not covered by
+#1-#15.
+
+**Change:** a third link in the block, "Råd om sygehusvalg og ventetider: patientvejledere på borger.dk" (URL in
+`config/sources.json`), and the closing line shortened to "Spørg også din læge, hvis du er i tvivl." No new figure.
+
+| Position (y, px) | Before | After |
+|---|---|---|
+| Home 375: next-step block height / "Hvad betyder tallet?" | 184 / 1607 | 216 / 1639 |
+| Region page 375: block height / history | 184 / 1807 | 216 / 1838 |
+| Region page 320: block height / history | 236 / 1976 | 247 / 1987 |
+| Region page 1440: rail block height / "Galdestensoperation" in the rail (`brok/sjaelland`, `kunstig-hofte/syddanmark`) | 184 / 830, 863 | 216 / 862, 895 |
+
+Task check: T2 the block still comes right after the result note, and the outside link it lacked is one tap away; T3
+history within two phone scrolls; T6 desktop first-screen pin (`v2r1.spec.ts`) green. Cost at 1440 × 900: on all 50
+region pages, 3 rail links move just below the fold, all "Meniskoperation" (the last treatment) on Sjælland
+pages, from 874 to 906; the other 397 links that were in the first screen stay there. A first version kept the longer closing line and
+pushed "Galdestensoperation" to 915 on `kunstig-hofte/syddanmark`, so the line was cut to one line. No sideways scroll at
+320, 375, 768 or 1440, also at 200 % text. Shots: `.orchestra/shots/funnel22e/{before,after}/` (not committed). Pins:
+`tests/e2e/funnel.spec.ts` (home, all 10 treatment and 50 region pages link the adviser and never say "regionens";
+the link is a 44 px target), `tests/unit/patient-adviser.test.tsx`.

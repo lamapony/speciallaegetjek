@@ -78,7 +78,7 @@ export function RightsBox({ className = "mt-12", headingId = "rettigheder" }: { 
         </li>
       </ul>
       <p className="mt-2 max-w-measure text-sm text-muted">
-        Spørg også din læge, hvis du er i tvivl om dine muligheder.
+        Spørg også din læge, hvis du er i tvivl.
       </p>
     </section>
   );

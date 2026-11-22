@@ -22,7 +22,7 @@ describe("the next step links the patient adviser", () => {
   });
   it("no longer points at 'regionens' adviser, which on a region page reads as the region on screen", () => {
     const t = text(html);
-    expect(t).toContain("Spørg også din læge, hvis du er i tvivl om dine muligheder.");
+    expect(t).toContain("Spørg også din læge, hvis du er i tvivl.");
     expect(t).not.toContain("regionens");
     expect(t).not.toContain("din region");
   });
