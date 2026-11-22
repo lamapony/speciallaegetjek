@@ -54,6 +54,11 @@ Hvad betyder tallet? ...
 - **Treatment page:** the same two-block shape for the country (funnel pass 22.11.2026 f): (1) national figure, all
   regions and the spread; (2) "Udvikling i hele landet", the national history with its caution and source line, after
   the next step below 64rem. Home with "Hele landet" links to it, as home with a region links to the region page.
+- **The history is named from the answer** (funnel pass 22.11.2026 h): on treatment and region pages one link under
+  the national comparison, "Udvikling over tid i {region}" / "Udvikling over tid i hele landet", jumps to the history table
+  at every width; home's links with the same words land on the same table (`#udvikling`), never on a page top. The
+  table sat 1.5 screens down at 1440 and 2.2 at 375, behind the note and the next step, with nothing in the first
+  screen to say it was there (T3).
 - **Not chosen, and why:** a full-width band with the answer left and the list right (variant B) showed all five
   rows on the first desktop screen but left an empty half beside the list on inner pages, squeezed the answer to
   about 290 px at 768, and pushed the next step and the treatment links two screens down (T2, T6).

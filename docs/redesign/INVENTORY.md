@@ -41,7 +41,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Ranked list: 5 rows | figure | Region name, days or "Ikke offentliggjort", bar (one tint, chosen solid), national tick, "Oplyst {dato}" only when it differs from the source line's "Udgivet" date or the row is old (owner decision 21.11.2026), stale flag, "Se hos Sundhedsdatabanken" link |
 | Chosen region marker | state | Spruce rule on the left + "din region" |
 | Link "Alle regioner for {gruppe}" | nav | To `/speciale/{slug}`, no prefetch |
-| Link "Udvikling over tid i {region}" | nav | With a region chosen; with "Hele landet": "Udvikling over tid i hele landet" to the treatment page history (funnel pass 22.11 f) |
+| Link "Udvikling over tid i {region}" | nav | With a region chosen, to the region page's history table (`#udvikling`, funnel pass 22.11 h); with "Hele landet": "Udvikling over tid i hele landet" to the treatment page history (funnel pass 22.11 f) |
 | Source line | source | Publisher, dataset link, quarter, published date |
 | "Hvad betyder tallet?" (3 paragraphs + link to publication) | copy | |
 | "Hvis du selv vil vælge sygehus": borger.dk, Mit Sygehusvalg + patientvejledning line | links | |
@@ -313,3 +313,15 @@ specialists. No new figure.
 | Home: "Mangler din behandling?" (`not-listed-link`) | New: on the "Behandling" label line, outside the `<label>` and its description; in-page link to `#ikke-paa-listen` that keeps the reader's choices; the 44 px target is an absolute `::after`, so the label line and both selects stay where they were |
 | Home: "Hvis din behandling ikke står på listen" (`not-listed`) | New, after "Hvad betyder tallet?", before "Ventetid hos praktiserende speciallæger": the publisher has waits by region for the ten groups only; "Alle operationer" or "Alle behandlinger på sygehus (somatik)" comes closest, as means over many kinds of courses; Mit Sygehusvalg for the one treatment (the hospitals' own expected waits in weeks) |
 | Treatment, region, `/metode`, 404 | Unchanged |
+
+### Funnel pass (22.11.2026, branch `orch/sl-funnel-20261122h`)
+
+Nothing dropped or moved out of its block. One link under the answer on treatment and region pages; home's region link
+gets an anchor. No new figure.
+
+| Item | Funnel pass 22.11 (h) |
+|---|---|
+| Region page: "Udvikling over tid i {region}" (`history-jump`) | New, in the answer panel under the national line, all widths: in-page link to the history table (`#udvikling`); 44 px target. The list below moves 48 px down |
+| Treatment page: "Udvikling over tid i hele landet" (`history-jump`) | New, in the answer panel under the national figure, all widths: in-page link to the national history table; 44 px target. The list below moves 48 px down |
+| Home link "Udvikling over tid i {region}" | Now `/speciale/{slug}/{region}#udvikling` (was the page top, 2.2 screens above the table at 375); same words, same destination as the new page links |
+| Region page "Andre behandlinger i {region}", note, next step, history, side column | Unchanged |

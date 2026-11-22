@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { HistoryBlock } from "@/components/History";
+import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
 import { ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
 import { Rail } from "@/components/Rail";
@@ -77,6 +77,7 @@ export default async function RegionPage({ params }: Params) {
           <StaleFlag periodEnd={mine.record.periodEnd} className="mt-2 inline-block" />
         </div>
         <TickLegend national={national} plain />
+        <HistoryJump place={r.name} />
 
         {/* Round 2: how the region compares comes before how it has changed. */}
         <div className="mt-8" data-testid="result">
@@ -99,7 +100,7 @@ export default async function RegionPage({ params }: Params) {
       {/* Below 64rem the next step follows the list, before the history (T2); from 64rem it opens the side column. */}
       <RightsBox className="mt-12 lg:hidden" />
 
-      <HistoryBlock national={natHist} region={{ name: r.name, rows: hist }} headingId="udvikling" testId="region-history" />
+      <HistoryBlock national={natHist} region={{ name: r.name, rows: hist }} headingId={HISTORY_ID} testId="region-history" />
       </div>
       <Rail group={g} current={r.slug} />
       </div>

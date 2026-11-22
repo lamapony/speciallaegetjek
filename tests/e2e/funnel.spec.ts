@@ -156,18 +156,44 @@ test("treatment page on a phone: the history follows the next step; region page 
   await expect(page.getByTestId("region-history").locator("thead th")).toHaveCount(3);
 });
 
-test("home with Hele landet links the national history; with a region, the region page", async ({ page }) => {
+test("home links the history it names: the national table with Hele landet, the region page's table with a region", async ({ page }) => {
   await page.goto("/#behandling=kunstig-hofte&region=hele-landet");
   const national = page.getByRole("link", { name: "Udvikling over tid i hele landet" });
   await expect(national).toHaveAttribute("href", "/speciale/kunstig-hofte#udvikling");
   expect((await national.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await page.getByLabel("Din region").selectOption("nordjylland");
   await expect(page.getByRole("link", { name: "Udvikling over tid i hele landet" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Udvikling over tid i Region Nordjylland" })).toHaveAttribute("href", "/speciale/kunstig-hofte/nordjylland");
+  await expect(page.getByRole("link", { name: "Udvikling over tid i Region Nordjylland" })).toHaveAttribute("href", "/speciale/kunstig-hofte/nordjylland#udvikling");
   await page.getByLabel("Din region").selectOption("hele-landet");
   await page.getByRole("link", { name: "Udvikling over tid i hele landet" }).click();
   await expect(page).toHaveURL(/\/speciale\/kunstig-hofte#udvikling$/);
   await expect(page.getByRole("heading", { name: "Udvikling i hele landet, seneste 8 kvartaler" })).toBeInViewport();
+});
+
+// Funnel pass 22.11.2026 h (TASKS.md T3): the history sat 1.5 screens down at 1440 and 2.2 at 375, and nothing in the
+// first screen said it was there. One link under the answer, in home's words, lands on the table.
+test("treatment and region pages link the history from the answer, in the first screen, and land on the table", async ({ page }) => {
+  for (const [w, h] of [[375, 812], [1440, 900]]) {
+    await page.setViewportSize({ width: w, height: h });
+    for (const [url, name, heading] of [
+      ["/speciale/kunstig-hofte/syddanmark", "Udvikling over tid i Region Syddanmark", "Udvikling, seneste 8 kvartaler"],
+      ["/speciale/kunstig-hofte", "Udvikling over tid i hele landet", "Udvikling i hele landet, seneste 8 kvartaler"],
+    ]) {
+      await page.goto(url);
+      const link = page.getByTestId("history-jump");
+      await expect(link, `${url} ${w}`).toHaveCount(1);
+      await expect(link).toHaveAccessibleName(name);
+      await expect(link).toHaveAttribute("href", "#udvikling");
+      // Inside the answer block, after the figure, and on the first screen.
+      const block = url.includes("syddanmark") ? page.getByTestId("region-latest") : page.getByTestId("result");
+      await expect(block.getByTestId("history-jump")).toHaveCount(1);
+      await expect(link).toBeInViewport();
+      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`${url}#udvikling$`));
+      await expect(page.getByRole("heading", { level: 2, name: heading })).toBeInViewport();
+    }
+  }
 });
 
 // Funnel pass 22.11.2026 g (TASKS.md T8): a reader whose treatment is not one of the ten groups had no word on what to

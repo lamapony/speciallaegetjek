@@ -42,7 +42,8 @@ path** (what must stay one step away).
   the last two years.
 - **Walk:** read the figure in the first viewport, then find the history table.
 - **Time box:** figure and national figure in the first viewport; history in one scroll at 1440, two at 375.
-- **Executive path:** H1 that repeats her search, the figure, the national line, the history table's newest rows.
+- **Executive path:** H1 that repeats her search, the figure, the national line, the history table's newest rows,
+  one tap away through "Udvikling over tid i {region}" under the national line (funnel pass 22.11.2026 h).
 - **Audit path:** the caution note on comparisons over time, one source line for the block, `/metode`.
 
 ## T4. Looking for an eye specialist's wait (home, phone)
