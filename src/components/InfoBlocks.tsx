@@ -48,7 +48,14 @@ export function ResultNote({ lead }: { lead?: React.ReactNode }) {
   );
 }
 
-/** Patient rights: links to the official explanations, no paraphrased rules. */
+/**
+ * Patient rights: links to the official explanations, no paraphrased rules.
+ * Funnel pass 22.11.2026: the closing line sent the reader to "regionens patientvejledning" with no link, and on a region
+ * page "regionens" reads as the region on screen, which may not be where the reader lives (T3: Lise looks up her
+ * father's region). borger.dk's own page now sits in the list in its words ("sygehusvalg, ventetider") and explains
+ * where the offices are; the line keeps only the doctor, so the desktop rail still shows the other treatments on the
+ * first screen (T6, `v2r1.spec.ts`).
+ */
 export function RightsBox({ className = "mt-12", headingId = "rettigheder" }: { className?: string; headingId?: string }) {
   return (
     <section aria-labelledby={headingId} className={className} data-testid="rights">
@@ -64,9 +71,14 @@ export function RightsBox({ className = "mt-12", headingId = "rettigheder" }: { 
             Forventet ventetid på det enkelte sygehus: Mit Sygehusvalg
           </a>
         </li>
+        <li>
+          <a href={LINKS.patientvejledere} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
+            Råd om sygehusvalg og ventetider: patientvejledere på borger.dk
+          </a>
+        </li>
       </ul>
       <p className="mt-2 max-w-measure text-sm text-muted">
-        Spørg din læge eller regionens patientvejledning, hvis du er i tvivl om dine muligheder.
+        Spørg også din læge, hvis du er i tvivl om dine muligheder.
       </p>
     </section>
   );
