@@ -756,3 +756,45 @@ its own source line. T6 desktop first-screen pin (`v2r1.spec.ts`) green; on trea
 `.orchestra/shots/funnel22f/{before,after}/` (not committed). Pins: `tests/e2e/funnel.spec.ts` (all 10 treatment pages:
 8 national rows matching `data/waits.json`, newest first, caution, source line; phone order; home link in both states,
 landing on the heading).
+
+## Funnel pass: a treatment that is not on the list (22.11.2026, base `orch/sl-funnel-20261122f`)
+
+One small change, not a redesign round. Analytics: no data (the product has none by decision, PR #5).
+
+**Audit (local build of `orch/sl-funnel-20261122f`, 375 and 1440):** home default and with a region
+(`#behandling=kunstig-hofte&region=nordjylland`), treatment page (`kunstig-hofte`), region pages
+(`kunstig-hofte/syddanmark`, `boerne-og-ungdomspsykiatri/nordjylland`), `/metode`, links and descriptions. The
+qualifiers from #12-#15 and #17 hold. Data: no record of the latest quarter or the last eight is missing, so "Ikke
+offentliggjort" stays reachable only through the existing pins; the old and overdue states need a mocked clock
+(pinned). #16 (patient adviser link) is on another branch and untouched here.
+
+Weakest point found: the reader whose treatment is not one of the ten groups. The picker lists ten groups, five of them
+single operations; a reader referred for a cataract, a back or a shoulder operation found nothing for them and nothing
+said what to pick or where their treatment's wait is. The home page explained only the practising specialists' case
+(T4). The groups are every group the publisher's file has (`unmappedLabels` is empty in `data/manifest.json`; `/metode`
+says so), so the tool cannot add more; it can only send the reader on. Not covered by #1-#17.
+
+**Change:** "Mangler din behandling?" on the treatment select's label line (outside the `<label>` and its description,
+so the control's name stays "Behandling"), an in-page link to a new home block "Hvis din behandling ikke står på
+listen", placed after "Hvad betyder tallet?" and before the practising specialists: the publisher has waits by region
+for the ten groups only; "Alle operationer" comes closest for an operation, otherwise "Alle behandlinger på sygehus
+(somatik)", both linked to their treatment pages, and both are means over many kinds of courses, not the wait for one
+treatment; Mit Sygehusvalg shows the hospitals' own expected waits in weeks for the single examination or treatment,
+"for eksempel grå stær" (the publisher's own example, MSV4, `links.mitSygehusvalgMethod`). The link's 44 px target is an
+absolute `::after` (20 px up, 4 px down, ending 1.7 px above the select), so the label line keeps its height. No new
+number.
+
+| Position (y, px) | Before | After |
+|---|---|---|
+| Home first viewport, 375 / 768 / 1440 (selects, answer) | unchanged | unchanged; pixel diff only in the link's own box |
+| Home: "Hvis din behandling ikke står på listen" 375 / 768 / 1440 | none | 2123 / 1865 / 1637 |
+| Home: practising specialists 375 / 768 / 1440 | 2123 / 1864 / 1637 | 2630 / 2220 / 1992 |
+| Treatment, region, `/metode` pages | unchanged | unchanged (pixel-identical full-page shots at 375) |
+
+Task check: T1, T2, T3, T5, T6, T7 unchanged (nothing above the explanations moves; the next step on home stays at
+1419 at 375). T4 one block lower on home (507 px at 375, 355 at 1440); the scope line's link still lands on its heading.
+T8 (new): the link is in the first viewport next to the picker; one tap lands on the heading with the reader's choices
+kept; the closest group and Mit Sygehusvalg are in that block. No sideways scroll at 320, 375, 768 or 1440. Shots:
+`.orchestra/shots/funnel22g/{before,after}/` (not committed). Pins: `tests/e2e/funnel.spec.ts` (label line, target size
+and gap, select alignment at 768, choices kept, landing, links, order); `tests/e2e/a11y.spec.ts` counts an absolute
+`::after` target at its size.

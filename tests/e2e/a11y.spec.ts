@@ -31,7 +31,13 @@ test("tap targets are at least 44 px (inline links in running text excepted, WCA
     const small = await page.evaluate(() =>
       [...document.querySelectorAll("a, button, select")]
         .filter((el) => getComputedStyle(el).display !== "inline" && (el as HTMLElement).offsetParent !== null)
-        .map((el) => ({ el: el.textContent?.trim().slice(0, 40), h: el.getBoundingClientRect().height }))
+        .map((el) => {
+          // A target widened by an absolute ::after (the label-line link on home, funnel pass 22.11.2026 g) counts at
+          // the size of that pseudo-element; the target-size test in funnel.spec.ts checks it really takes the tap.
+          const after = getComputedStyle(el, "::after");
+          const grow = after.position === "absolute" ? -Math.min(0, parseFloat(after.top) || 0) - Math.min(0, parseFloat(after.bottom) || 0) : 0;
+          return { el: el.textContent?.trim().slice(0, 40), h: el.getBoundingClientRect().height + grow };
+        })
         .filter((x) => x.h < 44 && x.h > 2), // h <= 2: the visually hidden skip link, which is full size when focused
     );
     expect(small, p).toEqual([]);

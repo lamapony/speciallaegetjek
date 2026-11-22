@@ -169,3 +169,51 @@ test("home with Hele landet links the national history; with a region, the regio
   await expect(page).toHaveURL(/\/speciale\/kunstig-hofte#udvikling$/);
   await expect(page.getByRole("heading", { name: "Udvikling i hele landet, seneste 8 kvartaler" })).toBeInViewport();
 });
+
+// Funnel pass 22.11.2026 g (TASKS.md T8): a reader whose treatment is not one of the ten groups had no word on what to
+// pick. The treatment select's label line links the explanation, without moving the selects, and the choices survive.
+test("home: 'Mangler din behandling?' sits on the label line, keeps the choices and lands on the explanation", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/#behandling=kunstig-hofte&region=nordjylland");
+  const link = page.getByRole("link", { name: "Mangler din behandling?" });
+  await expect(link).toHaveAttribute("href", "#ikke-paa-listen");
+  // Not part of the select's name or description.
+  await expect(page.getByLabel("Behandling", { exact: true })).not.toHaveAccessibleDescription(/Mangler/);
+  // The label line keeps its height: the link's box is the label's line, its 44 px target is a pseudo-element that
+  // stops above the select, and the two selects line up side by side from 48rem as before.
+  const geo = await link.evaluate((a) => {
+    const box = a.getBoundingClientRect();
+    const after = getComputedStyle(a, "::after");
+    const top = box.top + parseFloat(after.top);
+    const bottom = box.bottom - parseFloat(after.bottom);
+    const select = document.querySelector("select")!.getBoundingClientRect();
+    const hit = (y: number) => document.elementFromPoint(box.left + 4, y);
+    return { target: bottom - top, gap: select.top - bottom, topHit: hit(top + 1) === a, bottomHit: hit(bottom - 1) === a };
+  });
+  expect(geo.target).toBeGreaterThanOrEqual(44);
+  expect(geo.gap).toBeGreaterThan(0);
+  expect(geo.topHit && geo.bottomHit).toBe(true);
+  await page.setViewportSize({ width: 768, height: 900 });
+  const [a, b] = await page.locator("select").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+  expect(a).toBe(b);
+  await page.setViewportSize({ width: 375, height: 812 });
+
+  await link.click();
+  await expect(page.getByRole("heading", { name: "Hvis din behandling ikke står på listen" })).toBeInViewport();
+  await expect(page).toHaveURL(/#behandling=kunstig-hofte&region=nordjylland$/);
+  await expect(page.getByLabel("Din region")).toHaveValue("nordjylland");
+  const box = page.getByTestId("not-listed");
+  await expect(box.getByRole("link", { name: "Alle operationer" })).toHaveAttribute("href", "/speciale/alle-operationer");
+  await expect(box.getByRole("link", { name: "Alle behandlinger på sygehus (somatik)" })).toHaveAttribute("href", "/speciale/somatik");
+  await expect(box).toContainText("ikke ventetiden på netop din behandling");
+  await expect(box.getByRole("link", { name: /Mit Sygehusvalg$/ })).toHaveAttribute("href", "https://www.esundhed.dk/Emner/Patienter-og-sygehuse/MitSygehusvalg");
+  // Before the practising specialists, so both "not what I came for" blocks sit together.
+  const order = await page.evaluate(() => {
+    const n = document.querySelector('[data-testid="not-listed"]')!;
+    return {
+      afterMeaning: !!(document.getElementById("betydning")!.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING),
+      beforeSpecialists: !!(n.compareDocumentPosition(document.getElementById("speciallaeger")!) & Node.DOCUMENT_POSITION_FOLLOWING),
+    };
+  });
+  expect(order).toEqual({ afterMeaning: true, beforeSpecialists: true });
+});

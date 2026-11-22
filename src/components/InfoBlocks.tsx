@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { LINKS, REFERRAL } from "@/lib/constants";
+import { findGroup } from "@/lib/data";
+import { groupPath } from "@/lib/seo";
 import type { Source } from "@/lib/types";
 
 /** What the number means, as defined by the publisher. */
@@ -68,6 +70,46 @@ export function RightsBox({ className = "mt-12", headingId = "rettigheder" }: { 
       <p className="mt-2 max-w-measure text-sm text-muted">
         Spørg din læge eller regionens patientvejledning, hvis du er i tvivl om dine muligheder.
       </p>
+    </section>
+  );
+}
+
+export const NOT_LISTED_ID = "ikke-paa-listen";
+
+/**
+ * For the reader whose treatment is not one of the ten groups (TASKS.md T8, funnel pass 22.11.2026 g). The groups are
+ * every group the publisher's file has (`unmappedLabels` is empty in data/manifest.json), so the tool cannot add more;
+ * it can say which group comes closest, that a mean over many kinds of courses is not the wait for one treatment, and
+ * where the wait for the one treatment is: Mit Sygehusvalg, "for en given undersøgelse eller behandling (f.eks. grå
+ * stær)", the hospitals' own expected waits in weeks (MSV4, `links.mitSygehusvalgMethod`).
+ */
+export function NotListedBox() {
+  return (
+    <section aria-labelledby={NOT_LISTED_ID} className="mt-12" data-testid="not-listed">
+      <div className="max-w-measure">
+        <h2 id={NOT_LISTED_ID} className="text-xl font-bold">Hvis din behandling ikke står på listen</h2>
+        <p className="mt-3">
+          Sundhedsdatastyrelsen offentliggør ventetiden efter bopælsregion for de ti grupper på listen, ikke for hver
+          enkelt behandling.
+        </p>
+        <p className="mt-3">
+          Skal du opereres, kommer <Link href={groupPath(findGroup("alle-operationer")!)}>Alle operationer</Link>{" "}
+          nærmest. Ellers er det <Link href={groupPath(findGroup("somatik")!)}>Alle behandlinger på sygehus
+          (somatik)</Link>. Begge er gennemsnit for mange
+          slags forløb. De viser niveauet i regionerne, ikke ventetiden på netop din behandling.
+        </p>
+        <p className="mt-3">
+          Mit Sygehusvalg viser sygehusenes egne forventede ventetider i uger for den enkelte undersøgelse eller
+          behandling, for eksempel grå stær.
+        </p>
+        <ul className="mt-2">
+          <li>
+            <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
+              Ventetid på din behandling på det enkelte sygehus: Mit Sygehusvalg
+            </a>
+          </li>
+        </ul>
+      </div>
     </section>
   );
 }

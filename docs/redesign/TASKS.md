@@ -87,6 +87,20 @@ path** (what must stay one step away).
 - **Executive path:** "Ikke offentliggjort" in the figure slot, the row sorted last with no bar, the "Ældre tal" flag.
 - **Audit path:** "Hvad værktøjet ikke viser endnu" and the source table on `/metode`.
 
+## T8. My treatment is not on the list (home, phone)
+
+- **Who:** Birgit, 70, Vejle, referred for a cataract operation (grå stær). She opens the treatment picker and finds
+  ten groups, none of them hers.
+- **Must understand:** that the publisher has waits by region only for these ten groups, which group comes closest
+  (and that its mean is not the wait for her operation), and where the wait for her own treatment is (Mit Sygehusvalg).
+- **Walk:** open `/`, open the treatment picker, find "Mangler din behandling?" on its label line, read the block it
+  lands on, keep her region choice.
+- **Time box:** the link is in the first viewport next to the picker; the block and the Mit Sygehusvalg link in one tap.
+- **Executive path:** the label-line link, the closest group, the Mit Sygehusvalg link.
+- **Audit path:** `/metode` "Behandlinger og officielle betegnelser" (every group in the publisher's file is listed).
+
+Added in the funnel pass of 22.11.2026 (g).
+
 ## How the critic scores a task
 
 For each task and page in the round: **pass**, **slow** (answer found, but over the time box or only after reading
