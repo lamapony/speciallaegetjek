@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { HistoryBlock } from "@/components/History";
 import { ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
 import { Rail } from "@/components/Rail";
 import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions } from "@/lib/data";
-import { formatDays } from "@/lib/format";
 import { rankRecords } from "@/lib/rank";
 import { isStale } from "@/lib/stale";
 import { OG_BASE, groupPath, regionMeta, regionPath } from "@/lib/seo";
@@ -99,46 +99,7 @@ export default async function RegionPage({ params }: Params) {
       {/* Below 64rem the next step follows the list, before the history (T2); from 64rem it opens the side column. */}
       <RightsBox className="mt-12 lg:hidden" />
 
-      <section aria-labelledby="udvikling" className="mt-12 rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6" data-testid="region-history">
-        <div data-testid="history">
-          <h2 id="udvikling" className="text-base font-bold">Udvikling, seneste {hist.length} kvartaler</h2>
-          {/* The newest row decides: older rows are history by design, but the whole table is old once the newest is. */}
-          <StaleFlag periodEnd={hist[0].periodEnd} className="mt-2 inline-block" />
-          {/* The table spans the panel, as every evidence table does (DESIGN.md); at 1440 a fitted table left half the panel
-              empty (v2 r1 carried item). The caution note keeps the running-text measure. */}
-          <div>
-          <table className="tabular mt-2 w-full text-left text-base [overflow-wrap:anywhere]">
-            <caption className="sr-only">Gennemsnitlig ventetid i dage for {r.name} og hele landet, pr. kvartal</caption>
-            <thead>
-              <tr className="border-b border-line text-sm text-muted">
-                <th scope="col" className="py-2 pr-3 align-bottom font-normal sm:pr-8">Kvartal</th>
-                <th scope="col" className="py-2 pr-3 text-right align-bottom font-normal sm:pr-8">
-                  <span className="hidden sm:inline">Bosat i </span>{r.name.replace("Region ", "")}
-                </th>
-                <th scope="col" className="py-2 text-right align-bottom font-normal">Hele landet</th>
-              </tr>
-            </thead>
-            <tbody>
-              {hist.map((h, i) => (
-                <tr key={h.id} className="border-b border-line" data-testid="history-row" data-record-id={h.id}>
-                  <th scope="row" className="keep py-2 pr-3 font-normal sm:pr-8">
-                    {/* Written out as everywhere else from 40rem; phones get the abbreviation, expanded for screen readers. */}
-                    <abbr title={h.periodLabel} className="no-underline sm:hidden">{h.periodLabel.replace("kvartal", "kvt.")}</abbr>
-                    <span className="hidden sm:inline">{h.periodLabel}</span>
-                  </th>
-                  <td className="py-2 pr-3 text-right font-bold sm:pr-8">{h.waitDays !== null ? <span data-figure="wait">{formatDays(h.waitDays)}</span> : <span className="font-normal text-muted">Ikke offentliggjort</span>}</td>
-                  <td className="py-2 text-right">{natHist[i].waitDays !== null ? <span data-figure="wait">{formatDays(natHist[i].waitDays)}</span> : <span className="text-muted">Ikke offentliggjort</span>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-3 max-w-measure text-sm text-muted">
-            Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved sammenligning over tid, fordi registreringen stadig ensrettes.
-          </p>
-          </div>
-          <SourceLine source={DATA.source} />
-        </div>
-      </section>
+      <HistoryBlock national={natHist} region={{ name: r.name, rows: hist }} headingId="udvikling" testId="region-history" />
       </div>
       <Rail group={g} current={r.slug} />
       </div>

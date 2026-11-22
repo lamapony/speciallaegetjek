@@ -106,13 +106,18 @@ export function HomeTool() {
           Ventetid på {lower}, alle regioner
         </Link>
       </li>
-      {state.region !== "hele-landet" && (
-        <li>
+      {/* With "Hele landet" (the default) the history is the treatment page's national table (funnel pass 22.11.2026 f). */}
+      <li>
+        {state.region !== "hele-landet" ? (
           <Link prefetch={false} href={`/speciale/${group.slug}/${state.region}`} className="inline-flex min-h-11 items-center">
             Udvikling over tid i {mine?.regionName}
           </Link>
-        </li>
-      )}
+        ) : (
+          <Link prefetch={false} href={`/speciale/${group.slug}#udvikling`} className="inline-flex min-h-11 items-center">
+            Udvikling over tid i hele landet
+          </Link>
+        )}
+      </li>
     </ul>
   );
 

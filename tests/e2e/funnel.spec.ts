@@ -1,7 +1,7 @@
 // Pins the funnel pass of 21.11.2026: the region page, where a search lands (TASKS.md T3), says what its figure is not,
 // as the treatment page and the home tool already did.
 import { expect, test } from "@playwright/test";
-import { REGIONS, groups } from "./helpers";
+import { REGIONS, byId, daDate, daDays, groups, sourcePublished, waits } from "./helpers";
 
 const NOT_EXPECTED = "afsluttet ventetid, ikke en forventning til, hvor længe du skal vente";
 const COMPARE = "ekstra varsomhed ved sammenligning mellem regioner";
@@ -118,4 +118,54 @@ test("every region and treatment page's description carries the page's own figur
   }
   // The pin must not pass by finding no figure at all (a later edition may leave single cells unpublished).
   expect(checked).toBeGreaterThan(0);
+});
+
+// Funnel pass 22.11.2026 (f): the national history. The treatment page had none, and home with "Hele landet" (the
+// default) linked to none, so "is the wait getting longer in the country?" had only a region page's second column.
+test("every treatment page carries the national history: 8 quarters from data/, newest first, caution and source line", async ({ page }) => {
+  for (const g of groups) {
+    await page.goto(`/speciale/${g.slug}`);
+    const block = page.getByTestId("national-history");
+    await expect(block.getByRole("heading", { level: 2 }), g.slug).toHaveText("Udvikling i hele landet, seneste 8 kvartaler");
+    const rows = block.getByTestId("history-row");
+    await expect(rows, g.slug).toHaveCount(8);
+    const ids = await rows.evaluateAll((els) => els.map((e) => e.getAttribute("data-record-id")!));
+    const quarters = ids.map((id) => id.split("|")[2]);
+    // Newest first, ending with the latest quarter of the edition, and all national records.
+    expect(quarters[0], g.slug).toBe(waits.latestQuarter);
+    for (const [i, id] of ids.entries()) {
+      expect(id, g.slug).toBe(`${g.slug}|hele-landet|${quarters[i]}`);
+      const rec = byId.get(id);
+      const cell = rows.nth(i).locator("td");
+      await expect(cell, id).toHaveCount(1);
+      await expect(cell, id).toHaveText(rec?.waitDays != null ? daDays(rec.waitDays) : "Ikke offentliggjort");
+    }
+    await expect(block).toContainText("ekstra varsomhed ved sammenligning over tid");
+    await expect(block.getByTestId("source")).toContainText(`Udgivet ${daDate(sourcePublished)}`);
+  }
+});
+
+test("treatment page on a phone: the history follows the next step; region page unchanged", async ({ page }) => {
+  await page.goto("/speciale/kunstig-hofte");
+  const rights = (await page.getByTestId("rights").first().boundingBox())!;
+  const hist = (await page.getByTestId("national-history").boundingBox())!;
+  expect(hist.y).toBeGreaterThan(rights.y + rights.height);
+  await page.goto("/speciale/kunstig-hofte/syddanmark");
+  await expect(page.getByTestId("national-history")).toHaveCount(0);
+  await expect(page.getByTestId("region-history").getByRole("heading", { level: 2 })).toHaveText("Udvikling, seneste 8 kvartaler");
+  await expect(page.getByTestId("region-history").locator("thead th")).toHaveCount(3);
+});
+
+test("home with Hele landet links the national history; with a region, the region page", async ({ page }) => {
+  await page.goto("/#behandling=kunstig-hofte&region=hele-landet");
+  const national = page.getByRole("link", { name: "Udvikling over tid i hele landet" });
+  await expect(national).toHaveAttribute("href", "/speciale/kunstig-hofte#udvikling");
+  expect((await national.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await page.getByLabel("Din region").selectOption("nordjylland");
+  await expect(page.getByRole("link", { name: "Udvikling over tid i hele landet" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Udvikling over tid i Region Nordjylland" })).toHaveAttribute("href", "/speciale/kunstig-hofte/nordjylland");
+  await page.getByLabel("Din region").selectOption("hele-landet");
+  await page.getByRole("link", { name: "Udvikling over tid i hele landet" }).click();
+  await expect(page).toHaveURL(/\/speciale\/kunstig-hofte#udvikling$/);
+  await expect(page.getByRole("heading", { name: "Udvikling i hele landet, seneste 8 kvartaler" })).toBeInViewport();
 });

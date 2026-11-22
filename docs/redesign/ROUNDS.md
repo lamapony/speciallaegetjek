@@ -714,3 +714,45 @@ on the page itself, so no layout shift and positions are unchanged at 375, 768 a
 Pins: `tests/unit/meta-figures.test.ts` (every group and region, figures from the data, missing and old states),
 `tests/e2e/funnel.spec.ts` (each built page's description matches its own big figure and quarter; OG equals meta).
 
+
+## Funnel pass: the country's history has a page (22.11.2026, base `orch/sl-funnel-20261122d`)
+
+One small change, not a redesign round. Analytics: no data (the product has none by decision, PR #5).
+
+**Audit (local build of `orch/sl-funnel-20261122d`, 375 and 1440):** home default and with a region
+(`#behandling=kunstig-hofte&region=nordjylland`), treatment page, region pages (`kunstig-hofte/syddanmark`,
+`psykiatri-voksne/nordjylland`), `/metode`, titles and descriptions. The qualifiers from #12-#15 hold. Data: in the
+last eight quarters no figure is missing (child and youth psychiatry starts in 3. kvartal 2024, exactly the window), so
+"Ikke offentliggjort" stays reachable only through the existing pins; the old and overdue states need a mocked clock
+(pinned).
+
+Weakest point found: "is the wait getting longer?" for the country. Home opens on "Hele landet" (the default), and with
+that choice its links stopped at "Ventetid på {gruppe}, alle regioner"; "Udvikling over tid" appeared only once a
+region was chosen. The treatment page, where that link goes, had no history at all. The national series was in
+`data/` and printed only as the second column of a region page's table, so a reader without a region in mind (a
+journalist checking a figure, T5; a relative before a region is known) had to pick some region to see the country's
+trend. Not covered by #1-#16 (#16's patient-adviser link is on another branch and untouched here).
+
+**Change:** the region page's history table becomes one `HistoryBlock` component (same HTML on region pages). The
+treatment page adds it with the national column only: "Udvikling i hele landet, seneste 8 kvartaler", stale flag keyed
+on the newest row, the publisher's caution on comparing over time, its own source line. Below 64rem it follows the next
+step, as on the region page; from 64rem it follows the note. Home with "Hele landet" shows "Udvikling over tid i hele
+landet" (to `/speciale/{slug}#udvikling`) where a chosen region shows "Udvikling over tid i {region}", so the link list
+is two links in both states. No new number: every cell is a national record already in `data/`.
+
+| Position (y, px) | Before | After |
+|---|---|---|
+| Home default 375: hospital-choice block / "Hvad betyder tallet?" | 1375 / 1607 | 1419 / 1651 |
+| Home with a region, 375 and 1440 | unchanged | unchanged |
+| Treatment 375: hospital-choice block / national history / side lists | 1568 / none / 1800 | 1568 / 1800 / 2507 |
+| Treatment 1440: national history (side column unchanged at 490) | none | 1363 |
+| Region page, 375, 768, 1440 | unchanged (history 1807 / 1638 / 1374) | unchanged |
+
+Task check: T1 unchanged (home with a region does not move); T2 hospital-choice block unchanged on result pages, 44 px
+later on home default (the second link); switching from "Hele landet" to a region now moves the blocks below the list
+by 80 px instead of 124. T3 unchanged. T5 national trend now one tap from home default and on the treatment page with
+its own source line. T6 desktop first-screen pin (`v2r1.spec.ts`) green; on treatment pages at 375 the side lists move
+707 px down, after the history, as on region pages. No sideways scroll at 375, 768 or 1440. Shots:
+`.orchestra/shots/funnel22f/{before,after}/` (not committed). Pins: `tests/e2e/funnel.spec.ts` (all 10 treatment pages:
+8 national rows matching `data/waits.json`, newest first, caution, source line; phone order; home link in both states,
+landing on the heading).
