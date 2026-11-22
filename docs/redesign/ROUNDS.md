@@ -851,3 +851,39 @@ every cell in its row, so a phone screen-reader user heard the abbreviation eigh
 text below 40rem and the visible text from 40rem. Screenshots of the history block at 375, 768 and 1440 are
 pixel-identical before and after. Pin: `tests/e2e/a11y.spec.ts` (every row header on a region and a treatment page is
 named with the full quarter, none contains "kvt.", at 375 and 1440); it fails on the old markup.
+
+## Funnel pass: the treatment list carries its figures (22.11.2026, base `orch/sl-a11y-20261122j`)
+
+One small change, not a redesign round. Analytics: no data (the product has none by decision, PR #5).
+
+**Audit (local build of `orch/sl-a11y-20261122j`, 375, 768 and 1440):** home with a region, treatment page
+(`kunstig-hofte`), region pages (`kunstig-hofte/syddanmark`, `galdesten/sjaelland`). The qualifiers and links from
+#12-#21 hold. Every group shares one quarter axis in `public/data/waits.json`, so one quarter line covers the list.
+
+Weakest point found: T6, "compare treatments in my region". Mette on `/speciale/galdesten/sjaelland` saw the
+region-keeping links "Andre behandlinger i Region Sjælland" on the first screen at 1440, but they were names only:
+each other figure cost a page load. The task's own words are "both figures for her region side by side in her head". Not covered by #1-#21.
+
+**Change:** on region pages each of the nine links has the figure for the same region and quarter on its right (body
+size, tabular; "Ikke offentliggjort" in muted text when the publisher printed none). The heading stays; a muted line
+under it says what the figures are, "Gennemsnitlig ventetid for patienter bosat i regionen, {kvartal}"; one "Ældre tal"
+flag when the quarter is old; the list closes with its own source line, since every figure sits in a block with one.
+Link names and targets are unchanged. No new number: each figure is the one the linked page shows as its answer.
+Treatment pages keep plain links (their list is navigation; the national figures are one tap away and are not what the
+reader came to compare).
+
+| Measure, `/speciale/galdesten/sjaelland` | Before | After |
+|---|---|---|
+| Taps to read a second treatment's figure in the region, any width | 1 page load per treatment | 0 |
+| Other treatments' figures on the first 1440 × 900 screen | 0 | 6 of 9 |
+| "Andre behandlinger" heading y, 375 / 768 / 1440 | 2554 / 2299 / 523 | unchanged |
+| Page height, 375 / 768 / 1440 | 3541 / 2969 / 2229 | 3704 / 3132 / 2229 (quarter line and source line at the end) |
+
+Task check: T6 pass without a tap at 1440 (was one page load per figure); at 375 and 768 the jump link under the result
+still lands on the list, now with the figures. T1, T2, T3, T5, T7, T8 unchanged (nothing above the side list moves at any
+width; first-screen pins in `v2r1.spec.ts` stay green). T5: the list has its own source line. T7: missing figures read
+"Ikke offentliggjort", old ones get the flag once. No sideways scroll at 375, 768 or 1440. Shots:
+`.orchestra/shots/k-{before,after}/` (not committed). Pins: `tests/e2e/funnel.spec.ts` (all 50 region pages: 9 rows,
+each figure equals `data/waits.json` for that treatment, region and latest quarter, quarter line and source line in the
+block; 1440: figure right of its link on the same line; old quarter: one flag in the block).
+

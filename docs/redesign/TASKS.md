@@ -74,7 +74,8 @@ path** (what must stay one step away).
 - **Walk:** on the region page for one treatment, switch to the other treatment for the same region (rail or home tool),
   read both figures.
 - **Time box:** 30 seconds at 1440 for the second figure.
-- **Executive path:** the treatment links next to the result, the region kept.
+- **Executive path:** the treatment links next to the result, the region kept, each with its figure for the region and
+  quarter, so the second figure is read without a tap (funnel pass 22.11.2026 k).
 - **Audit path:** the group's official name (hint under the select, note on treatment pages, `/metode`).
 
 ## T7. A missing or old figure (any page)

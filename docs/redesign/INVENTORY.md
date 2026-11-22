@@ -325,3 +325,15 @@ gets an anchor. No new figure.
 | Treatment page: "Udvikling over tid i hele landet" (`history-jump`) | New, in the answer panel under the national figure, all widths: in-page link to the national history table; 44 px target. The list below moves 48 px down |
 | Home link "Udvikling over tid i {region}" | Now `/speciale/{slug}/{region}#udvikling` (was the page top, 2.2 screens above the table at 375); same words, same destination as the new page links |
 | Region page "Andre behandlinger i {region}", note, next step, history, side column | Unchanged |
+
+### Funnel pass (22.11.2026, branch `orch/sl-funnel-20261122k`)
+
+Nothing dropped or moved. Region pages only: the side column's treatment list gains figures. Treatment pages, home,
+`/metode` and the 404 unchanged.
+
+| Item | Funnel pass 22.11 (k) |
+|---|---|
+| Region page: "Andre behandlinger i {region}" (`other-treatments`) | Now a figure block (`section`): heading unchanged; new muted line "Gennemsnitlig ventetid for patienter bosat i regionen, {kvartal}"; one "Ældre tal" flag when the quarter is old; each of the 9 links keeps its target (`/speciale/{x}/{region}`) and has the figure for that region and quarter on its right (`other-treatment-figure`, `data-figure="wait"`), or "Ikke offentliggjort" in muted text; a source line closes the list |
+| Region page jump "Andre behandlinger i {region}" (`other-treatments-jump`) | Unchanged, still lands on the heading |
+| Treatment page "Andre behandlinger" | Unchanged: plain links to the treatment pages |
+
