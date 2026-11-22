@@ -61,3 +61,29 @@ test("axe: desktop layout with the side column", async ({ page }) => {
     await axe(page);
   }
 });
+
+// a11y pass 22.11.2026: phones show "2. kvt. 2026" in the history table, but an <abbr title> is not read by VoiceOver or
+// NVDA, so the row header (announced with every cell) was the abbreviation. Screen readers now hear it written out.
+for (const width of [375, 1440]) {
+  test(`history row headers are named with the quarter written out at ${width} px`, async ({ page }) => {
+    const { byId } = await import("./helpers");
+    await page.setViewportSize({ width, height: 800 });
+    for (const p of ["/speciale/kunstig-hofte/syddanmark", "/speciale/kunstig-hofte"]) {
+      await page.goto(p);
+      const rows = page.getByTestId("history-row");
+      await expect(rows, p).toHaveCount(8);
+      for (const id of await rows.evaluateAll((els) => els.map((e) => e.getAttribute("data-record-id")!))) {
+        const label = byId.get(id)!.periodLabel;
+        await expect(page.getByRole("rowheader", { name: label, exact: true }), `${p} ${id}`).toHaveCount(1);
+      }
+      await expect(page.getByRole("rowheader", { name: /kvt\./ }), p).toHaveCount(0);
+      // Sighted readers on phones still get the short form that fits the column; from 40rem the long form.
+      const short = rows.first().locator('th [aria-hidden="true"]');
+      await expect(short, p).toHaveText(/^\d\. kvt\. \d{4}$/);
+      if (width < 640) await expect(short, p).toBeVisible();
+      else await expect(short, p).toBeHidden();
+      const long = await rows.first().locator("th span:not([aria-hidden])").evaluate((s) => getComputedStyle(s).position);
+      expect(long, p).toBe(width < 640 ? "absolute" : "static");
+    }
+  });
+}

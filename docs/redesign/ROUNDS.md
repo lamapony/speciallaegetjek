@@ -835,3 +835,19 @@ Lighthouse: `/` and `/speciale/kunstig-hofte/syddanmark` 0.99 / 1 / 1, SEO 0.66 
 noindex. Shots: `.orchestra/shots/h-{before,after}/` (not committed). Pins: `tests/e2e/funnel.spec.ts` (link inside the
 answer block, in the first screen at 375 and 1440, 44 px, lands on the heading; home's region link has the anchor);
 `tests/e2e/privacy.spec.ts` follows the anchored link (the fragment is never sent to the server).
+
+## A11y pass, 22.11.2026 (sl-a11y-20261122j)
+
+Scan: axe (WCAG 2.0/2.1/2.2 A and AA plus best practice) on all 63 built pages at 375 and 1440, heading order, a
+Tab walk checking every focus ring, WCAG 1.4.12 text spacing at 320 and 375, duplicate titles, same-name links to
+different targets, skip link on every page, and every outbound link (11 URLs, all 200). All clean.
+
+**Finding (accessibility tree, not axe):** on phones the history table's row headers were `<abbr title="2. kvartal
+2026">2. kvt. 2026</abbr>`. The code comment said "expanded for screen readers", but VoiceOver and NVDA do not read an
+`abbr` title by default, and the computed name of each row header was "2. kvt. 2026". A row header is announced with
+every cell in its row, so a phone screen-reader user heard the abbreviation eight to sixteen times per table.
+
+**Change:** the short form stays on screen (aria-hidden); the written-out quarter is in the same cell as screen-reader
+text below 40rem and the visible text from 40rem. Screenshots of the history block at 375, 768 and 1440 are
+pixel-identical before and after. Pin: `tests/e2e/a11y.spec.ts` (every row header on a region and a treatment page is
+named with the full quarter, none contains "kvt.", at 375 and 1440); it fails on the old markup.
