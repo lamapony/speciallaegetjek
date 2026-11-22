@@ -7,6 +7,7 @@ import { rankRecords } from "@/lib/rank";
 import { groupPath, regionPath } from "@/lib/seo";
 import { isToolHash, parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { AnswerFigure } from "./AnswerFigure";
+import { NOT_LISTED_ID } from "./InfoBlocks";
 import { SourceLine } from "./SourceLine";
 import { StaleFlag } from "./StaleFlag";
 import { TickLegend, WaitList } from "./WaitList";
@@ -20,8 +21,9 @@ const REGIONS = DATA.regions.map((r) => r.slug);
  * control below never moves under the finger (tests/e2e/round1.spec.ts measures it for every treatment). `inlineHint`
  * puts a short, fixed hint on the label's line instead (v2 r2: the region hint cost a line of the first phone screen).
  * `disabled` until the script has started: before that a choice would not change the answer below it.
+ * `aside` is a link on the label's line (not a description of the control, so not in aria-describedby).
  */
-function Select({ label, hint, inlineHint, reserve = false, disabled = false, value, onChange, children }: { label: string; hint?: string; inlineHint?: string; reserve?: boolean; disabled?: boolean; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
+function Select({ label, hint, inlineHint, aside, reserve = false, disabled = false, value, onChange, children }: { label: string; hint?: string; inlineHint?: string; aside?: React.ReactNode; reserve?: boolean; disabled?: boolean; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
   const id = useId();
   const described = hint || inlineHint ? `${id}-hint` : undefined;
   return (
@@ -30,6 +32,7 @@ function Select({ label, hint, inlineHint, reserve = false, disabled = false, va
       <div className="flex flex-wrap items-baseline gap-x-2">
         <label htmlFor={id} className="block text-base font-bold">{label}</label>
         {inlineHint && <span id={described} className="text-sm text-muted" data-testid="select-hint">{inlineHint}</span>}
+        {aside}
       </div>
       <select
         id={id}
@@ -125,7 +128,17 @@ export function HomeTool() {
     <>
       {/* Both selects side by side from 48rem, right above the answer they change (v2 r1: no separate control rail). */}
       <form className="space-y-3 md:grid md:grid-cols-2 md:gap-x-6 md:space-y-0" onSubmit={(e) => e.preventDefault()} aria-label="Vælg behandling og region">
-        <Select label="Behandling" hint={groupHint(group)} reserve disabled={!ready} value={state.group} onChange={(g) => update({ ...state, group: g })}>
+        {/* Most referrals are for a treatment that is not one of the ten groups; the label's line says where that reader
+            goes, at no cost to the first screen (funnel pass 22.11.2026 g). An in-page anchor keeps the choices (v2 r2). */}
+        <Select
+          label="Behandling"
+          hint={groupHint(group)}
+          aside={<a href={`#${NOT_LISTED_ID}`} className="relative text-sm after:absolute after:inset-x-0 after:-bottom-1 after:-top-5 after:content-['']" data-testid="not-listed-link">Mangler din behandling?</a>}
+          reserve
+          disabled={!ready}
+          value={state.group}
+          onChange={(g) => update({ ...state, group: g })}
+        >
           {DATA.groups.map((g) => (
             <option key={g.slug} value={g.slug}>{g.label}</option>
           ))}
