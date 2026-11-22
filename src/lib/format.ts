@@ -23,6 +23,14 @@ export function formatWeeks(weeks: number | null): string {
   return `${formatNumber(weeks)} ${weeks === 1 ? "uge" : "uger"}`;
 }
 
+/**
+ * A link's address as printed on paper, after the link text (print stylesheet): no scheme and no "www.", so the
+ * reader can type it. "https://www.borger.dk/a" -> "borger.dk/a".
+ */
+export function printableUrl(href: string): string {
+  return href.replace(/^https?:\/\//, "").replace(/^www\./, "");
+}
+
 /** "2026-09-11" -> "11. september 2026". Throws on anything that is not an ISO date. */
 export function formatDate(iso: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);

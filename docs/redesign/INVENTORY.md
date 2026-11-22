@@ -325,3 +325,16 @@ gets an anchor. No new figure.
 | Treatment page: "Udvikling over tid i hele landet" (`history-jump`) | New, in the answer panel under the national figure, all widths: in-page link to the national history table; 44 px target. The list below moves 48 px down |
 | Home link "Udvikling over tid i {region}" | Now `/speciale/{slug}/{region}#udvikling` (was the page top, 2.2 screens above the table at 375); same words, same destination as the new page links |
 | Region page "Andre behandlinger i {region}", note, next step, history, side column | Unchanged |
+
+### Funnel pass (22.11.2026, branch `orch/sl-funnel-20261122i`)
+
+Nothing dropped or moved on screen. Print only (`@media print` in `globals.css`, `print:hidden` where rendered). No
+new figure.
+
+| Item | Funnel pass 22.11 (i) |
+|---|---|
+| Bars and national tick on paper | Now printed (`print-color-adjust: exact`); were dropped with all backgrounds, leaving the tick legend pointing at nothing |
+| Source lines, list rows, answer figure, next step, history rows on paper | Never split across a sheet (`break-inside: avoid`); headings stay with what follows |
+| Outside links on paper (source line, next step, practising specialists, Mit Sygehusvalg) | Print their address after the words, without scheme and "www." (`data-print-url`, `printableUrl`) |
+| Header menu, breadcrumb, history jump, "Andre behandlinger i {region}" jump, side lists, `/metode` contents, "Mangler din behandling?" | Hidden on paper only (they work only on a screen); unchanged on screen |
+| Row source links "Sundhedsdatabanken", footer, all figures and notes | Unchanged on paper and on screen |

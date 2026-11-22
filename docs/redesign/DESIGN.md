@@ -150,6 +150,10 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   table and `/metode` cells); at default size they never do.
 - Every page sets its own title; no page inherits a canonical or `og:url` it does not own (the 404 has none).
 - In-page anchors never change tool state: only a hash with `behandling` or `region` does.
+- Paper keeps the answer (funnel pass 22.11.2026 i, TASKS.md T9): bars and tick print (`print-color-adjust: exact`),
+  figure blocks, rows and source lines never split across a sheet, outside links print their address
+  (`data-print-url`), and anything that only works on a screen (menus, in-page jumps, side lists) carries
+  `print:hidden`. A new outside link in a figure block or next step gets `data-print-url`.
 
 ## Do not
 
@@ -214,6 +218,7 @@ Recurring critic complaints, now rules:
 | Nowrap overflow | Keep-together text uses `keep` (em-gated), never a bare `whitespace-nowrap` on content | v2 round 2 |
 | Inherited canonical | Canonical and `og:url` are set per page; the layout sets neither | v2 round 2 |
 | Self link | The current region or page is text with `aria-current`, not a link to itself | v2 round 2 |
+| Blank sheet | On paper the bars and tick print and outside links print their address; screen-only navigation is hidden | funnel 22.11 (i) |
 | Ring on the hit box | Padded hit areas draw their focus ring on the words (`group-focus-visible`), not around the box | v2 round 2 |
 
 ## How to check a change

@@ -23,7 +23,7 @@ export const HISTORY_ID = "udvikling";
  */
 export function HistoryJump({ place }: { place: string }) {
   return (
-    <p className="mt-1">
+    <p className="mt-1 print:hidden">
       <a href={`#${HISTORY_ID}`} className="inline-flex min-h-11 items-center" data-testid="history-jump">
         Udvikling over tid i {place}
       </a>

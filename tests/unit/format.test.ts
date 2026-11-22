@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatDateShort, formatDays, formatNumber, formatTimestamp, formatWeeks, NOT_PUBLISHED } from "@/lib/format";
+import { formatDate, formatDateShort, formatDays, formatNumber, formatTimestamp, formatWeeks, NOT_PUBLISHED, printableUrl } from "@/lib/format";
 
 describe("format", () => {
+  it("printed addresses drop the scheme and www., keep the path", () => {
+    expect(printableUrl("https://www.borger.dk/a/B-c")).toBe("borger.dk/a/B-c");
+    expect(printableUrl("https://sundhedsdatabank.dk/x")).toBe("sundhedsdatabank.dk/x");
+    expect(printableUrl("http://minlaegeapp.dk/")).toBe("minlaegeapp.dk/");
+  });
   it("days as published, singular and plural", () => {
     expect(formatDays(1)).toBe("1 dag");
     expect(formatDays(29)).toBe("29 dage");

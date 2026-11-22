@@ -102,6 +102,21 @@ path** (what must stay one step away).
 
 Added in the funnel pass of 22.11.2026 (g).
 
+## T9. Take the figure to the doctor (region page, printed or saved as PDF)
+
+- **Who:** Hanne's daughter (T1) prints the region page for her mother's GP appointment; a journalist saves it as a PDF
+  for the file (T5).
+- **Must keep on paper:** the figure and what it is, the list with its bars and the national tick (the legend says
+  "Stregen på hver linje er hele landet"), the source line with an address she can type, and the next step with its
+  addresses.
+- **Walk:** print `/speciale/kunstig-hofte/syddanmark` from a desktop browser (A4); read the first sheet.
+- **Time box:** figure, list and source line on the first sheet; no block cut across a sheet break.
+- **Executive path:** figure, national line, the five bars with the tick, the source line with the dataset's address.
+- **Audit path:** the history table and its own source line on the next sheet, the next step with borger.dk and Mit
+  Sygehusvalg addresses.
+
+Added in the funnel pass of 22.11.2026 (i).
+
 ## How the critic scores a task
 
 For each task and page in the round: **pass**, **slow** (answer found, but over the time box or only after reading
