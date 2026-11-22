@@ -51,6 +51,9 @@ Hvad betyder tallet? ...
   the right (sticky), first in the DOM; below 64rem the contents list sits under the lead (v2 r2).
 - **Region page:** two figure blocks, each closing with its own source line: (1) figure, national line and all
   regions; (2) the history table with its caution note. The bopælsregion qualifier sits between them.
+- **Treatment page:** the same two-block shape for the country (funnel pass 22.11.2026 f): (1) national figure, all
+  regions and the spread; (2) "Udvikling i hele landet", the national history with its caution and source line, after
+  the next step below 64rem. Home with "Hele landet" links to it, as home with a region links to the region page.
 - **Not chosen, and why:** a full-width band with the answer left and the list right (variant B) showed all five
   rows on the first desktop screen but left an empty half beside the list on inner pages, squeezed the answer to
   about 290 px at 768, and pushed the next step and the treatment links two screens down (T2, T6).

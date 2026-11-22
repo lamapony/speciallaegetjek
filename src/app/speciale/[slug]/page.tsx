@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { HistoryBlock } from "@/components/History";
 import { ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { Rail } from "@/components/Rail";
 import { SourceLine } from "@/components/SourceLine";
 import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
-import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
+import { DATA, findGroup, history, latestRecords, nationalRecord } from "@/lib/data";
 import { formatDays } from "@/lib/format";
 import { rankRecords, spread } from "@/lib/rank";
 import { isStale } from "@/lib/stale";
@@ -86,6 +87,9 @@ export default async function GroupPage({ params }: Params) {
           <ResultNote lead={<>{g.showNote && <>{g.note} </>}Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«. </>} />
           {/* From 64rem the same block opens the side column (Rail), on the first screen. */}
           <RightsBox className="mt-12 lg:hidden" />
+          {/* Funnel pass 22.11.2026 (f): the national history, as the region page has its region's. Below 64rem it follows
+              the next step, as on the region page; from 64rem it follows the note, beside the side column. */}
+          <HistoryBlock national={history(g.slug, "hele-landet", 8)} headingId="udvikling" testId="national-history" />
         </div>
         <Rail group={g} />
       </div>

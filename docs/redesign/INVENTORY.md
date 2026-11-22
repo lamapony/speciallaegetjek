@@ -41,7 +41,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Ranked list: 5 rows | figure | Region name, days or "Ikke offentliggjort", bar (one tint, chosen solid), national tick, "Oplyst {dato}" only when it differs from the source line's "Udgivet" date or the row is old (owner decision 21.11.2026), stale flag, "Se hos Sundhedsdatabanken" link |
 | Chosen region marker | state | Spruce rule on the left + "din region" |
 | Link "Alle regioner for {gruppe}" | nav | To `/speciale/{slug}`, no prefetch |
-| Link "Udvikling over tid i {region}" | nav | Only when a region is chosen |
+| Link "Udvikling over tid i {region}" | nav | With a region chosen; with "Hele landet": "Udvikling over tid i hele landet" to the treatment page history (funnel pass 22.11 f) |
 | Source line | source | Publisher, dataset link, quarter, published date |
 | "Hvad betyder tallet?" (3 paragraphs + link to publication) | copy | |
 | "Hvis du selv vil vælge sygehus": borger.dk, Mit Sygehusvalg + patientvejledning line | links | |
@@ -59,6 +59,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Ranked list (region names link to region pages) | figure | Same row content as home |
 | Source line "Egne beregninger baseret på tal fra ..." | source | Derived because of the median |
 | Note: official group name, bopælsregion, not a forecast, link to `/metode` | copy | |
+| "Udvikling i hele landet, seneste 8 kvartaler" table | figure | Funnel pass 22.11 f; stale flag keyed on newest row; caution note; source line |
 | Rail: "{gruppe} pr. region" (5 links), "Andre behandlinger" (9 links) | nav | Sticky at desktop |
 
 ## `/speciale/[slug]/[region]` (50 pages)
@@ -287,3 +288,15 @@ Nothing dropped or moved. The same `data-figure="courses"` spans, now inside a `
 | Region page description (meta, OG, Twitter) | "...: udvikling og hele landet." is now "...: N dage i gennemsnit, hele landet N dage." (quarter kept in the same sentence; missing figure: old wording) |
 | Treatment page description (meta, OG, Twitter) | "..., for hver region og hele landet. Officielle tal ... med dato og kilde." is now "...: hele landet N dage, regionerne fra N til N dage. Kilde: Sundhedsdatastyrelsen." (none published: old wording) |
 | Home and `/metode` descriptions | Unchanged (home has no single answer; `/metode` has no figure) |
+
+### Funnel pass (22.11.2026, branch `orch/sl-funnel-20261122f`)
+
+Nothing dropped or moved. One block added on treatment pages (8 national figures from `data/`, its own source line, so
+treatment pages now carry 2 source lines); home's link list always has two links; region pages render the same HTML
+through the shared `HistoryBlock`.
+
+| Item | Funnel pass 22.11 (f) |
+|---|---|
+| Treatment page: "Udvikling i hele landet, seneste 8 kvartaler" table (`national-history`) | New: quarter, Hele landet, newest first; stale flag keyed on the newest row; the caution on comparing over time; source line. Below 64rem after the next step, from 64rem after the note |
+| Home link under the list, "Hele landet" chosen | New: "Udvikling over tid i hele landet" to `/speciale/{slug}#udvikling` (with a region chosen: "Udvikling over tid i {region}", unchanged) |
+| Region page history table | Unchanged; now the shared `HistoryBlock` component |
