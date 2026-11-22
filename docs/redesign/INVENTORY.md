@@ -45,6 +45,8 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Source line | source | Publisher, dataset link, quarter, published date |
 | "Hvad betyder tallet?" (3 paragraphs + link to publication) | copy | |
 | "Hvis du selv vil vælge sygehus": borger.dk, Mit Sygehusvalg + patientvejledning line | links | |
+| Link "Mangler din behandling?" on the treatment select's label line | nav | To `#ikke-paa-listen`; keeps the choices; 44 px target without moving the selects (funnel pass 22.11 g) |
+| "Hvis din behandling ikke står på listen" block | copy + links | Ten groups only; closest group links (`/speciale/alle-operationer`, `/speciale/somatik`); a group mean is not one treatment's wait; Mit Sygehusvalg (funnel pass 22.11 g) |
 | "Ventetid hos praktiserende speciallæger" block | copy + links | sundhed.dk, Min Læge; no figures |
 | "Skal du have en henvisning?" referral list | constant | 3 exceptions + "som udgangspunkt"; source BEK 605 § 7 |
 
@@ -300,3 +302,14 @@ through the shared `HistoryBlock`.
 | Treatment page: "Udvikling i hele landet, seneste 8 kvartaler" table (`national-history`) | New: quarter, Hele landet, newest first; stale flag keyed on the newest row; the caution on comparing over time; source line. Below 64rem after the next step, from 64rem after the note |
 | Home link under the list, "Hele landet" chosen | New: "Udvikling over tid i hele landet" to `/speciale/{slug}#udvikling` (with a region chosen: "Udvikling over tid i {region}", unchanged) |
 | Region page history table | Unchanged; now the shared `HistoryBlock` component |
+
+### Funnel pass (22.11.2026, branch `orch/sl-funnel-20261122g`)
+
+Nothing dropped or moved. Home only: one link on the treatment select's label line and one block before the practising
+specialists. No new figure.
+
+| Item | Funnel pass 22.11 (g) |
+|---|---|
+| Home: "Mangler din behandling?" (`not-listed-link`) | New: on the "Behandling" label line, outside the `<label>` and its description; in-page link to `#ikke-paa-listen` that keeps the reader's choices; the 44 px target is an absolute `::after`, so the label line and both selects stay where they were |
+| Home: "Hvis din behandling ikke står på listen" (`not-listed`) | New, after "Hvad betyder tallet?", before "Ventetid hos praktiserende speciallæger": the publisher has waits by region for the ten groups only; "Alle operationer" or "Alle behandlinger på sygehus (somatik)" comes closest, as means over many kinds of courses; Mit Sygehusvalg for the one treatment (the hospitals' own expected waits in weeks) |
+| Treatment, region, `/metode`, 404 | Unchanged |

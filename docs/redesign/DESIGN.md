@@ -124,7 +124,9 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   per hospital) plus the patient-guidance line, directly after the result on home, treatment and region pages.
 - **Selects:** native `<select>`, label above, hint below; a hint whose text changes reserves two lines, so nothing
   under the finger moves. A short fixed hint sits on the label's line, outside the `<label>` (the control's name is
-  the label alone). Disabled until the script has started; hover darkens the border to ink.
+  the label alone). Disabled until the script has started; hover darkens the border to ink. The treatment select's
+  label line also carries "Mangler din behandling?", an in-page link to the block for treatments outside the ten
+  groups; its 44 px target is an absolute `::after`, so the label line keeps its height (funnel pass 22.11.2026 g).
 - **Breadcrumb** on inner pages; phones show only the parent link, worded as a way back.
 - **Side column / navigation lists:** the next-step block first (from 64rem), then "Regioner" and "Andre
   behandlinger"; on a region page "Andre behandlinger i {region}" comes first and its links keep the region.
