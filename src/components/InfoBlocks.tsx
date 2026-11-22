@@ -17,9 +17,9 @@ export function MeaningBox({ source }: { source: Source }) {
           patienten blev behandlet på.
         </p>
         <p>
-          Gennemsnittet tæller også forløb med 0 dages ventetid, typisk patienter, der udredes og begynder behandling
-          samme dag. Sundhedsdatastyrelsen skriver, at regionerne registrerer de forløb forskelligt, og at regionale
-          sammenligninger derfor skal foretages med ekstra varsomhed.{" "}
+          Gennemsnittet omfatter også forløb med <span className="keep">0 dages</span> ventetid, typisk patienter, der
+          udredes og begynder behandling samme dag. Sundhedsdatastyrelsen skriver, at regionerne registrerer de forløb
+          forskelligt, og at regionale sammenligninger derfor skal foretages med ekstra varsomhed.{" "}
           <a href={source.pageUrl} rel="noopener noreferrer">Læs publikationen hos Sundhedsdatabanken</a>.
         </p>
       </div>
@@ -40,9 +40,10 @@ export function ResultNote({ lead }: { lead?: React.ReactNode }) {
   return (
     <p className="mt-6 max-w-measure text-base text-muted" data-testid="result-note">
       {lead}Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en forventning
-      til, hvor længe du skal vente. Gennemsnittet tæller også forløb med 0 dages ventetid, typisk patienter, der udredes
-      og begynder behandling samme dag. Regionerne registrerer de forløb forskelligt, så Sundhedsdatastyrelsen opfordrer
-      til ekstra varsomhed ved sammenligning mellem regioner. <Link href="/metode">Sådan er tallene opgjort</Link>.
+      til, hvor længe du skal vente. Gennemsnittet omfatter også forløb med{" "}
+      <span className="keep">0 dages</span> ventetid, typisk patienter, der udredes og begynder behandling samme dag.
+      Regionerne registrerer de forløb forskelligt, så Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved
+      sammenligning mellem regioner. <Link href="/metode">Sådan er tallene opgjort</Link>.
     </p>
   );
 }
