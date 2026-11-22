@@ -160,6 +160,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
 - No estimates, no "your expected wait", no hospital-level or practising-specialist figures until an allowed source
   exists (`docs/DATA.md`). Say where those figures live instead (sundhed.dk, Mit Sygehusvalg).
 - Constants not in the data live in `src/lib/constants.ts` with source URL and verified date.
+- Treatment and region pages' meta and share descriptions carry the page's own answer from `data/`, dated by its
+  quarter in the same sentence (a cached preview stays true after the next release): region pages "N dage i
+  gennemsnit, hele landet N dage", treatment pages "hele landet N dage, regionerne fra N til N dage". "(ældre tal)"
+  after the quarter when the static page already carries the flag. A missing figure is left out, never written as 0;
+  with none at all the old wording stays. The OG image keeps no figures (funnel pass 22.11, d).
 
 ## Reject generated-design reflexes
 
