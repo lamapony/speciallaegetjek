@@ -798,3 +798,40 @@ kept; the closest group and Mit Sygehusvalg are in that block. No sideways scrol
 `.orchestra/shots/funnel22g/{before,after}/` (not committed). Pins: `tests/e2e/funnel.spec.ts` (label line, target size
 and gap, select alignment at 768, choices kept, landing, links, order); `tests/e2e/a11y.spec.ts` counts an absolute
 `::after` target at its size.
+
+## Funnel pass: the answer names the history (22.11.2026, base `orch/sl-funnel-20261122g`)
+
+One small change, not a redesign round. Analytics: no data (the product has none by decision, PR #5).
+
+**Audit (local build of `orch/sl-funnel-20261122g`, 375, 768 and 1440):** home default and with a region
+(`#behandling=kunstig-hofte&region=nordjylland`), treatment page (`kunstig-hofte`), region pages
+(`kunstig-hofte/syddanmark`, `boerne-og-ungdomspsykiatri/midtjylland`), `/metode`, links. Data: the latest quarter and
+the last eight are complete for every group and region (only "Børn og unge" 2020-2021 is missing, outside the
+8-quarter table), so "Ikke offentliggjort" and "Ældre tal" stay reachable only through the existing pins with a mocked
+clock. The qualifiers from #12-#15, #17 and #18 hold. #16 (patient adviser link) is on another branch and untouched.
+
+Weakest point found: T3, the search lander's second question, "is it getting longer here?". The history table sat
+1,807 px down at 375 (2.2 screens), 1,638 at 768 and 1,374 at 1440 (1.5 screens), behind the note and, below 64rem, the
+next step; nothing on the first screen said a history existed. Home's "Udvikling over tid i {region}" promised the
+history but opened the region page top, while the same link with "Hele landet" already landed on the table
+(`#udvikling`, pass f). Not covered by #1-#18.
+
+**Change:** one link under the national line in the answer panel of treatment and region pages, "Udvikling over tid i
+{region}" / "Udvikling over tid i hele landet", the words home already uses, an in-page jump to the history table at
+every width (44 px target). Home's region link now lands on the table too. No new number, no new comparison: the
+caution on comparing over time stays with the table, where the link lands.
+
+| Position (y, px) | Before | After |
+|---|---|---|
+| Region page: history link 375 / 768 / 1440 | none | 526 / 458 / 474 (first screen at every width) |
+| Treatment page: history link 375 / 768 / 1440 | none | 452 / 384 / 400 |
+| "Alle regioner, kortest først" and everything below | | 48 px lower |
+| Home: region link target | page top, 2.2 screens above the table at 375 | the table's heading |
+
+Task check: T3 history one tap from the first screen at every width (was two-plus scrolls at 375: slow, now pass).
+T1, T2, T6, T7 unchanged apart from the list starting 48 px lower; the first-screen pins (`v2r1.spec.ts`) stay green.
+T5 unchanged (the source lines did not move relative to their blocks). No sideways scroll at 375, 768 or 1440.
+Lighthouse: `/` and `/speciale/kunstig-hofte/syddanmark` 0.99 / 1 / 1, SEO 0.66 only because of the deliberate
+noindex. Shots: `.orchestra/shots/h-{before,after}/` (not committed). Pins: `tests/e2e/funnel.spec.ts` (link inside the
+answer block, in the first screen at 375 and 1440, 44 px, lands on the heading; home's region link has the anchor);
+`tests/e2e/privacy.spec.ts` follows the anchored link (the fragment is never sent to the server).
