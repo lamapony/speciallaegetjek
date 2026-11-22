@@ -128,8 +128,8 @@ export function HomeTool() {
     <>
       {/* Both selects side by side from 48rem, right above the answer they change (v2 r1: no separate control rail). */}
       <form className="space-y-3 md:grid md:grid-cols-2 md:gap-x-6 md:space-y-0" onSubmit={(e) => e.preventDefault()} aria-label="Vælg behandling og region">
-        {/* Most referrals are for a treatment that is not one of the ten groups; the label's line says where that reader
-            goes, at no cost to the first screen (funnel pass 22.11.2026 g). An in-page anchor keeps the choices (v2 r2). */}
+        {/* Many treatments are not one of the ten groups; the label's line says where that reader goes, at no cost to the
+            first screen (funnel pass 22.11.2026 g). An in-page anchor keeps the choices (v2 r2). */}
         <Select
           label="Behandling"
           hint={groupHint(group)}

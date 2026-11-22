@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { LINKS, REFERRAL } from "@/lib/constants";
+import { findGroup } from "@/lib/data";
+import { groupPath } from "@/lib/seo";
 import type { Source } from "@/lib/types";
 
 /** What the number means, as defined by the publisher. */
@@ -91,8 +93,9 @@ export function NotListedBox() {
           enkelt behandling.
         </p>
         <p className="mt-3">
-          Skal du opereres, kommer <Link href="/speciale/alle-operationer">Alle operationer</Link> nærmest. Ellers er
-          det <Link href="/speciale/somatik">Alle behandlinger på sygehus (somatik)</Link>. Begge er gennemsnit for mange
+          Skal du opereres, kommer <Link href={groupPath(findGroup("alle-operationer")!)}>Alle operationer</Link>{" "}
+          nærmest. Ellers er det <Link href={groupPath(findGroup("somatik")!)}>Alle behandlinger på sygehus
+          (somatik)</Link>. Begge er gennemsnit for mange
           slags forløb. De viser niveauet i regionerne, ikke ventetiden på netop din behandling.
         </p>
         <p className="mt-3">
