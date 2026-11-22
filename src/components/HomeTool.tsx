@@ -135,7 +135,7 @@ export function HomeTool() {
         <Select
           label="Behandling"
           hint={groupHint(group)}
-          aside={<a href={`#${NOT_LISTED_ID}`} className="relative text-sm after:absolute after:inset-x-0 after:-bottom-1 after:-top-5 after:content-['']" data-testid="not-listed-link">Mangler din behandling?</a>}
+          aside={<a href={`#${NOT_LISTED_ID}`} className="relative text-sm print:hidden after:absolute after:inset-x-0 after:-bottom-1 after:-top-5 after:content-['']" data-testid="not-listed-link">Mangler din behandling?</a>}
           reserve
           disabled={!ready}
           value={state.group}

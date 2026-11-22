@@ -11,7 +11,7 @@ export type Crumb = { label: string; href?: string; phoneLabel?: string };
 export function Breadcrumb({ items }: { items: Crumb[] }) {
   const parent = items.length - 2;
   return (
-    <nav aria-label="Brødkrumme" data-testid="breadcrumb">
+    <nav aria-label="Brødkrumme" data-testid="breadcrumb" className="print:hidden">
       <ol className="flex flex-wrap items-center gap-x-2 text-base">
         {items.map((c, i) => (
           <li key={c.label} className={`${i === parent ? "flex" : "hidden sm:flex"} items-center gap-x-2`}>

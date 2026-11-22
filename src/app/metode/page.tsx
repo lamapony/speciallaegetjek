@@ -68,7 +68,7 @@ export default function Method() {
         der <span className="keep">»Ikke offentliggjort«</span>.
       </p>
       {/* Below 64rem the section list sits under the lead, like GOV.UK's contents list; from 64rem it is the rail (round 2). */}
-      <nav aria-label="På denne side" className="mt-8 lg:hidden" data-testid="metode-contents">
+      <nav aria-label="På denne side" className="mt-8 lg:hidden print:hidden" data-testid="metode-contents">
         <h2 className="text-base font-bold text-muted">På denne side</h2>
         <ul className="mt-1 md:columns-2 md:gap-x-6">
           {SECTIONS.map(([id, label]) => (
@@ -80,7 +80,7 @@ export default function Method() {
       <div className="mt-12 lg:grid lg:grid-cols-[minmax(0,44rem)_20rem] lg:justify-between lg:gap-12">
       {/* From 64rem the contents list is the side column on the right, 20rem, as on every other page (v2 r2; it was a
           22rem column on the left). It stays first in the DOM, so keyboard users reach the contents before the article. */}
-      <nav aria-label="På denne side" className="hidden lg:order-2 lg:sticky lg:top-6 lg:block lg:self-start">
+      <nav aria-label="På denne side" className="hidden print:hidden lg:order-2 lg:sticky lg:top-6 lg:block lg:self-start">
         <h2 className="text-base font-bold text-muted">På denne side</h2>
         <ul className="mt-2">
           {SECTIONS.map(([id, label]) => (

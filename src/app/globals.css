@@ -118,3 +118,40 @@ html[data-pending] [data-pending-hide] {
     background: linear-gradient(to bottom, Highlight 6px, Canvas 6px 18px, Highlight 18px) !important;
   }
 }
+
+/*
+ * Paper (funnel pass 22.11.2026 i). A reader takes the figure to the GP or the hospital, or a journalist files it as a
+ * PDF (TASKS.md T9). Browsers drop backgrounds when printing, so the bars and the national tick vanished and the
+ * legend "Stregen på hver linje er hele landet" pointed at nothing; boxes split across pages, cutting a source line in
+ * two; and every link lost its address. Here the list keeps its picture, the answer figure, list rows, the next step
+ * and source lines stay on one sheet, and outside links print their address after the words. Navigation that only works on a screen (header
+ * menu, breadcrumb, in-page jumps, the side lists) is hidden with `print:hidden` where it is rendered.
+ */
+@media print {
+  .bar-fill,
+  .tick {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  [data-testid="source"],
+  [data-testid="wait-row"],
+  [data-testid="my-region"],
+  [data-testid="rights"],
+  tr {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  /* The links are inline-flex for their 44 px target; on paper they flow as text, so the address follows the words. */
+  a[data-print-url] {
+    display: inline;
+  }
+  a[data-print-url]::after {
+    content: " (" attr(data-print-url) ")";
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+  }
+}

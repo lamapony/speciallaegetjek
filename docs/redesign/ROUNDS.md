@@ -835,3 +835,48 @@ Lighthouse: `/` and `/speciale/kunstig-hofte/syddanmark` 0.99 / 1 / 1, SEO 0.66 
 noindex. Shots: `.orchestra/shots/h-{before,after}/` (not committed). Pins: `tests/e2e/funnel.spec.ts` (link inside the
 answer block, in the first screen at 375 and 1440, 44 px, lands on the heading; home's region link has the anchor);
 `tests/e2e/privacy.spec.ts` follows the anchored link (the fragment is never sent to the server).
+
+## Funnel pass: a result page on paper (22.11.2026, base `orch/sl-funnel-20261122h`)
+
+One small change, not a redesign round. Analytics: no data (the product has none by decision, PR #5), so how many
+readers print is unknown; the case is the product's own reader (40+, worried, "Kontakt altid behandlingsstedet eller
+din læge" in the footer) taking the figure to the appointment, and T5's journalist filing a PDF.
+
+**Audit (local build of `orch/sl-funnel-20261122h`, 375 and 1440, plus Chromium print to A4):** home default and with a
+region (`#behandling=kunstig-hofte&region=nordjylland`), treatment page (`kunstig-hofte`), region page
+(`kunstig-hofte/syddanmark`), `/metode`, 404. On screen the qualifiers and links from #12-#19 hold and the data has no
+missing or old cell in the latest quarter (those states stay pinned with a mocked clock). The app had no print
+stylesheet at all.
+
+Weakest point found: the page on paper. Printed (or saved as PDF) from a desktop browser, a region page lost what the
+screen design is built on: browsers drop backgrounds, so all five bars and the national tick vanished while the legend
+still said "Stregen på hver linje er hele landet"; the answer panel's source line was cut across sheets 1 and 2 (the
+history's across 2 and 3); every outside link printed as underlined words with no address, so the dataset, borger.dk
+and Mit Sygehusvalg could not be found from the sheet; the breadcrumb, header menu, in-page jumps and both side lists
+took most of sheet 3. Not covered by #1-#19.
+
+**Change:** one `@media print` block in `globals.css`: bars and tick keep their colours (`print-color-adjust: exact`;
+the white crossing on the solid bar prints too); source lines, list rows, the answer figure, the next step and history
+rows never split (`break-inside: avoid`), headings stay with what follows; outside links in source lines, the next
+step, the practising-specialists block and the not-on-the-list block print their address after the words, without
+scheme and "www." (`data-print-url`, `printableUrl()`; inline on paper, so the address follows the words). Screen-only
+navigation carries `print:hidden`: header menu, breadcrumb, history jump, "Andre behandlinger i {region}" jump, the side
+lists, `/metode` contents, "Mangler din behandling?". The row source links and the footer stay. No new number, no
+on-screen change.
+
+| A4 print (Chromium) | Before | After |
+|---|---|---|
+| Region page, sheet 1 | figure and names without bars or tick; source line cut at the sheet break | figure, five bars with the tick, whole source line with the dataset's address |
+| Region page, sheets 2-3 | rest of the source line, note, next step without addresses, history cut, side lists | note, next step with addresses, whole history block with its source line; sheet 3 the footer only |
+| Treatment page | same faults | same fixes; sheet 1 ends with the spread sentence and the whole source line |
+| Home with a region | bars and tick missing; menu and "Mangler din behandling?" printed | bars and tick print; screen-only links hidden; outside links with addresses |
+| Screen, all six pages at 375 and 1440 | | pixel-identical to before (24 shots, AE 0) |
+
+Task check: T9 (new) passes on the region and treatment pages. T1-T8 unchanged (no screen change). Shots:
+`.orchestra/shots/i-{before,after}/` (screen) and `.orchestra/shots/i-print-{before,after3}/` (PDFs and sheet images),
+not committed. Pins: `tests/e2e/print.spec.ts` (print media on region, treatment and home: bars and tick `exact`,
+source and next-step addresses, screen-only navigation hidden, rows and source lines unbroken; on screen no address and
+the jumps still there); `tests/unit/format.test.ts` (`printableUrl`).
+
+Not done here: printing the page's own address on the sheet. Browsers print it in their header by default; a
+print-only line would need the real site URL, which is not set (`NEXT_PUBLIC_SITE_URL`, Dima's call).

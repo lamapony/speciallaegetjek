@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LINKS, REFERRAL } from "@/lib/constants";
+import { printableUrl } from "@/lib/format";
 import { findGroup } from "@/lib/data";
 import { groupPath } from "@/lib/seo";
 import type { Source } from "@/lib/types";
@@ -57,12 +58,12 @@ export function RightsBox({ className = "mt-12", headingId = "rettigheder" }: { 
       <h2 id={headingId} className="text-xl font-bold">Hvis du selv vil vælge sygehus</h2>
       <ul className="mt-3 max-w-measure space-y-1">
         <li>
-          <a href={LINKS.fritSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
+          <a href={LINKS.fritSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center" data-print-url={printableUrl(LINKS.fritSygehusvalg)}>
             Frit og udvidet frit sygehusvalg på borger.dk
           </a>
         </li>
         <li>
-          <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
+          <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center" data-print-url={printableUrl(LINKS.mitSygehusvalg)}>
             Forventet ventetid på det enkelte sygehus: Mit Sygehusvalg
           </a>
         </li>
@@ -104,7 +105,7 @@ export function NotListedBox() {
         </p>
         <ul className="mt-2">
           <li>
-            <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
+            <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center" data-print-url={printableUrl(LINKS.mitSygehusvalg)}>
               Ventetid på din behandling på det enkelte sygehus: Mit Sygehusvalg
             </a>
           </li>
@@ -139,12 +140,12 @@ export function SpecialistsLater() {
       </p>
       <ul className="mt-3 space-y-1">
         <li>
-          <a href={LINKS.findBehandler} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
+          <a href={LINKS.findBehandler} rel="noopener noreferrer" className="inline-flex min-h-11 items-center" data-print-url={printableUrl(LINKS.findBehandler)}>
             Find speciallæge og ventetid på sundhed.dk
           </a>
         </li>
         <li>
-          <a href={LINKS.minLaegeApp} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
+          <a href={LINKS.minLaegeApp} rel="noopener noreferrer" className="inline-flex min-h-11 items-center" data-print-url={printableUrl(LINKS.minLaegeApp)}>
             Min Læge-appen (Find speciallæge)
           </a>
         </li>
