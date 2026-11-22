@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { HistoryBlock } from "@/components/History";
+import { HistoryBlock, HistoryJump } from "@/components/History";
 import { ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
 import { Rail } from "@/components/Rail";
@@ -77,6 +77,7 @@ export default async function RegionPage({ params }: Params) {
           <StaleFlag periodEnd={mine.record.periodEnd} className="mt-2 inline-block" />
         </div>
         <TickLegend national={national} plain />
+        <HistoryJump place={r.name} href="#udvikling" />
 
         {/* Round 2: how the region compares comes before how it has changed. */}
         <div className="mt-8" data-testid="result">

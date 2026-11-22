@@ -19,6 +19,22 @@ function Cell({ record, bold = false }: { record: WaitRecord; bold?: boolean }) 
  * Funnel pass 22.11.2026 (f): the treatment page had no history, and home with "Hele landet" (the default) had no link
  * to one, so "is the wait getting longer in the country?" could only be answered from a region page's second column.
  */
+/**
+ * One link from the answer to the history block on the same page, in the words home uses for the same destination
+ * ("Udvikling over tid i {region}" / "... i hele landet"). Funnel pass 22.11.2026 (h): the history sat 1.5 screens
+ * down at 1440 and 2.2 at 375, behind the note and the next step, and nothing in the first screen said it was there;
+ * a reader from a search ("is it getting longer here?", TASKS.md T3) had to scroll past everything to find out.
+ */
+export function HistoryJump({ place, href }: { place: string; href: string }) {
+  return (
+    <p className="mt-1">
+      <a href={href} className="inline-flex min-h-11 items-center" data-testid="history-jump">
+        Udvikling over tid i {place}
+      </a>
+    </p>
+  );
+}
+
 export function HistoryBlock({ national, region, headingId, testId, className = "mt-12" }: { national: WaitRecord[]; region?: { name: string; rows: WaitRecord[] }; headingId: string; testId: string; className?: string }) {
   const newest = (region?.rows ?? national)[0];
   return (

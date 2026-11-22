@@ -28,7 +28,7 @@ test("following a detail link is an ordinary same-origin page request, as the me
   page.on("request", (r) => seen.push(r));
 
   await page.getByRole("link", { name: "Udvikling over tid i Region Nordjylland" }).click();
-  await expect(page).toHaveURL(/\/speciale\/menisk\/nordjylland$/);
+  await expect(page).toHaveURL(/\/speciale\/menisk\/nordjylland#udvikling$/);
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Region Nordjylland");
 

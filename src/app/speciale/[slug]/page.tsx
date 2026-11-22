@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { HistoryBlock } from "@/components/History";
+import { HistoryBlock, HistoryJump } from "@/components/History";
 import { ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { Rail } from "@/components/Rail";
 import { SourceLine } from "@/components/SourceLine";
@@ -65,6 +65,7 @@ export default async function GroupPage({ params }: Params) {
                 <AnswerFigure record={national} who="patienter i hele landet" />
                 <StaleFlag periodEnd={national.periodEnd} className="mt-2 inline-block" />
               </div>
+              <HistoryJump place="hele landet" href="#udvikling" />
             </div>
             <div>
               <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
