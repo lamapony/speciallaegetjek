@@ -5,6 +5,8 @@ import { formatDays, formatNumber } from "@/lib/format";
  * The one big figure and the sentence that says what it is. When the publisher printed no figure, the slot keeps its
  * height but says so in muted text, not in the loudest type on the page, and the sentence says no mean was published
  * instead of describing a number that is not there (v2 r2).
+ * Funnel pass 22.11.2026 (m): the count says what it is, "beregnet ud fra N forløb". A bare "761 forløb" after a wait
+ * could be read as 761 people waiting; it is the publisher's "Antal forløb i alt", the courses the mean is taken over.
  */
 export function AnswerFigure({ record, who }: { record: WaitRecord; who: string }) {
   const missing = record.waitDays === null;
@@ -19,7 +21,7 @@ export function AnswerFigure({ record, who }: { record: WaitRecord; who: string 
         ) : (
           <>
             gennemsnitlig ventetid for {who}
-            {record.courses !== null && <>, <span data-figure="courses">{formatNumber(record.courses)}</span> forløb</>}.
+            {record.courses !== null && <>, beregnet ud fra <span data-figure="courses">{formatNumber(record.courses)}</span> forløb</>}.
           </>
         )}
       </p>

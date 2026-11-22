@@ -71,3 +71,19 @@ test("home: 'Hvad betyder tallet?' names the 0-day courses the regions register 
   await expect(meaning).toContainText(ZERO_DAY);
   await expect(meaning).toContainText("regionerne registrerer de forløb forskelligt");
 });
+
+// Funnel pass 22.11.2026 (m): the count next to a figure says the mean is taken over it, so "761 forløb" does not read
+// as 761 people waiting. /metode names the publisher's term and says it is not a waiting list.
+test("the count of courses reads as the basis of the mean on home, treatment and region pages, and /metode explains it", async ({ page }) => {
+  await page.goto("/speciale/kunstig-hofte/syddanmark");
+  await expect(page.getByTestId("region-latest")).toContainText(/regionen, beregnet ud fra [\d.]+ forløb\./);
+  await expect(page.getByTestId("national-row").first()).toContainText(/Hele landet: [\d.]+ dage \(ud fra [\d.]+ forløb\)/);
+  await page.goto("/speciale/kunstig-hofte");
+  await expect(page.getByText(/^gennemsnitlig ventetid for patienter i hele landet, beregnet ud fra [\d.]+ forløb\.$/)).toBeVisible();
+  await page.goto("/#behandling=kunstig-hofte&region=nordjylland");
+  await expect(page.getByTestId("my-region")).toContainText(/patienter bosat i Region Nordjylland, beregnet ud fra [\d.]+ forløb\./);
+  await page.goto("/metode");
+  await expect(page.locator("section[aria-labelledby='definition']")).toContainText(
+    "Antallet af forløb ved hvert tal er Sundhedsdatastyrelsens »Antal forløb i alt«: de forløb, gennemsnittet er beregnet ud fra. Det er ikke antallet af patienter på venteliste.",
+  );
+});

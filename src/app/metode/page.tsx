@@ -119,6 +119,10 @@ export default function Method() {
           forløb med <span className="keep">0 dages</span> ventetid. Kilden er Landspatientregisteret og CPR.
         </p>
         <p>
+          Antallet af forløb ved hvert tal er Sundhedsdatastyrelsens <span className="keep">»Antal forløb i alt«</span>: de forløb, gennemsnittet er
+          beregnet ud fra. Det er ikke antallet af patienter på venteliste.
+        </p>
+        <p>
           Regionen er patientens bopælsregion, da behandlingen begyndte. Børn og unge er 0-18 år, voksne 19 år og ældre.
         </p>
         <p>
