@@ -18,7 +18,7 @@ export const regionPath = (g: Pick<Group, "slug">, r: Pick<Region, "slug">) => `
  * without a number, so the reader had to open the page to learn whether it was 20 or 80 days. The figure is dated by
  * its quarter in the same sentence, so a cached preview stays a true statement after the next release. `stale` is the
  * static page's own flag (the quarter was already old when the data was fetched): the description then says so too.
- * A missing figure is left out, never written as 0; with no regional figure the description keeps its old wording.
+ * A missing figure is left out, never written as 0; with no figure to give, the description keeps its old wording.
  */
 export type MetaFigures = { national: WaitRecord; regions?: WaitRecord[]; mine?: WaitRecord; stale?: boolean };
 
@@ -32,7 +32,11 @@ export function groupMeta(g: Group, periodLabel: string, figures?: MetaFigures) 
   if (figures && (hasWait(figures.national) || regions.length)) {
     const parts = [
       hasWait(figures.national) ? `hele landet ${formatDays(figures.national.waitDays)}` : null,
-      regions.length > 1 ? `regionerne fra ${formatNumber(Math.min(...regions))} til ${formatDays(Math.max(...regions))}` : null,
+      regions.length > 1
+        ? Math.min(...regions) === Math.max(...regions)
+          ? `alle regioner ${formatDays(regions[0])}`
+          : `regionerne fra ${formatNumber(Math.min(...regions))} til ${formatDays(Math.max(...regions))}`
+        : null,
     ].filter(Boolean);
     if (parts.length) {
       return { title, description: `Gennemsnitlig ventetid til ${where} i ${when(periodLabel, figures.stale)}: ${parts.join(", ")}. Kilde: Sundhedsdatastyrelsen.` };
@@ -46,7 +50,8 @@ export function groupMeta(g: Group, periodLabel: string, figures?: MetaFigures) 
 
 export function regionMeta(g: Group, r: Region, periodLabel: string, figures?: MetaFigures) {
   const title = `Ventetid på ${g.seoTerm} i ${r.name}`;
-  // About 150 characters, so search results keep the source at the end (v2 r2: 195-211 were cut).
+  // v2 r2 cut 195-211 characters to about 150. With the figure 148-170 (tests/unit/meta-figures.test.ts); the figure
+  // comes before the source, so a result that trims the end still shows the number.
   if (figures && hasWait(figures.mine)) {
     const national = hasWait(figures.national) ? `, hele landet ${formatDays(figures.national.waitDays)}` : "";
     return {
@@ -56,6 +61,7 @@ export function regionMeta(g: Group, r: Region, periodLabel: string, figures?: M
   }
   return {
     title,
+    // About 150 characters, so search results keep the source at the end (v2 r2: 195-211 were cut).
     description: `Ventetid på ${g.seoTerm} for patienter bosat i ${r.name}, ${periodLabel}: udvikling og hele landet. Kilde: Sundhedsdatastyrelsen.`,
   };
 }

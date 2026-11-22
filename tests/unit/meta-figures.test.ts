@@ -61,6 +61,14 @@ describe("treatment page description", () => {
     }
   });
 
+  it("equal regional figures read as one figure, not 'fra 30 til 30 dage'", () => {
+    const g = DATA.groups[0];
+    const regions = latestRecords(g.slug).map((r) => ({ ...r, waitDays: 30 }));
+    const d = groupMeta(g, period, { national: nationalRecord(g.slug), regions }).description;
+    expect(d).toContain("alle regioner 30 dage");
+    expect(d).not.toContain("fra 30 til");
+  });
+
   it("with no published figure at all, keeps the old wording", () => {
     const g = DATA.groups[0];
     const d = groupMeta(g, period, { national: blank(nationalRecord(g.slug)), regions: latestRecords(g.slug).map(blank) }).description;
