@@ -61,7 +61,7 @@ export function TickLegend({ national, short = false, plain = false }: { nationa
         )}
         {national.courses !== null && (
           <>
-            {" "}(<span data-figure="courses">{formatNumber(national.courses)}</span> forløb)
+            {" "}(ud fra <span className="keep"><span data-figure="courses">{formatNumber(national.courses)}</span> forløb</span>)
           </>
         )}
       </span>

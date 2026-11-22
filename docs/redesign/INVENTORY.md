@@ -271,3 +271,13 @@ Nothing dropped or moved. Counted per page: `data-figure` and source lines uncha
 | Treatment and region page note (`ResultNote`) | The caution on comparing regions now says what varies: "Gennemsnittet omfatter også forløb med 0 dages ventetid, typisk patienter, der udredes og begynder behandling samme dag. Regionerne registrerer de forløb forskelligt, så ..." (was "Registreringspraksis varierer mellem regionerne, så ..."). Other sentences and the `/metode` link unchanged |
 | Home "Hvad betyder tallet?" | Third paragraph opens with the same 0-day sentence; same caution and publication link |
 | `/metode` "Hvad tallet betyder" | Same facts; adds the publisher's gloss "typisk patienter, der udredes og begynder behandling samme dag" |
+
+### Funnel pass (22.11.2026, branch `orch/sl-funnel-20261122m`)
+
+Nothing dropped or moved. The same `data-figure="courses"` spans, now inside a `keep` span; source lines unchanged.
+
+| Item | Funnel pass 22.11 (m) |
+|---|---|
+| Answer sentence (home, treatment, region) | "..., N forløb." is now "..., beregnet ud fra N forløb." ("N forløb" kept together) |
+| National line (home with a region, region page, list legend) | "Hele landet: N dage (N forløb)" is now "(ud fra N forløb)" |
+| `/metode` "Hvad tallet betyder" | New paragraph: the count is the publisher's »Antal forløb i alt«, the courses the mean is taken over, not the number of patients on a waiting list |
