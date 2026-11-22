@@ -44,7 +44,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Link "Udvikling over tid i {region}" | nav | Only when a region is chosen |
 | Source line | source | Publisher, dataset link, quarter, published date |
 | "Hvad betyder tallet?" (3 paragraphs + link to publication) | copy | |
-| "Hvis du selv vil vælge sygehus": borger.dk, Mit Sygehusvalg + patientvejledning line | links | |
+| "Hvis du selv vil vælge sygehus": borger.dk, Mit Sygehusvalg, patientvejledere on borger.dk + "Spørg også din læge" line | links | The patient-adviser link replaced the bare "regionens patientvejledning" (funnel pass 22.11.2026) |
 | "Ventetid hos praktiserende speciallæger" block | copy + links | sundhed.dk, Min Læge; no figures |
 | "Skal du have en henvisning?" referral list | constant | 3 exceptions + "som udgangspunkt"; source BEK 605 § 7 |
 

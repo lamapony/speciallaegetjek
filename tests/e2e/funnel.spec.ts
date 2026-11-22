@@ -119,3 +119,29 @@ test("every region and treatment page's description carries the page's own figur
   // The pin must not pass by finding no figure at all (a later edition may leave single cells unpublished).
   expect(checked).toBeGreaterThan(0);
 });
+
+// Funnel pass 22.11.2026 (e): the next step links borger.dk's patient adviser page; the closing line no longer says
+// "regionens patientvejledning", which on a region page read as the region on screen, not where the reader lives.
+const ADVISER = "https://www.borger.dk/sundhed-og-sygdom/dine-rettigheder-som-patient/Patientvejledere";
+
+test("every result page's next step links the patient adviser and never says 'regionens'", async ({ request }) => {
+  const paths = ["/", ...groups.flatMap((g) => [`/speciale/${g.slug}`, ...REGIONS.map((r) => `/speciale/${g.slug}/${r}`)])];
+  for (const path of paths) {
+    const html = await (await request.get(path)).text();
+    const blocks = [...html.matchAll(/<section[^>]*data-testid="rights"[^>]*>([\s\S]*?)<\/section>/g)];
+    expect(blocks.length, path).toBeGreaterThan(0);
+    for (const b of blocks) {
+      expect(b[1], path).toContain(`href="${ADVISER}"`);
+      const text = b[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+      expect(text, path).toContain("Råd om sygehusvalg og ventetider: patientvejledere på borger.dk");
+      expect(text, path).not.toContain("regionens");
+    }
+  }
+});
+
+test("region page, phone: the adviser link is a full-size target in the next-step block", async ({ page }) => {
+  await page.goto("/speciale/kunstig-hofte/syddanmark");
+  const link = page.getByTestId("rights").getByRole("link", { name: /patientvejledere på borger\.dk/ });
+  await expect(link).toBeVisible();
+  expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+});
