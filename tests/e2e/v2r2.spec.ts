@@ -66,7 +66,7 @@ test("desktop region page: the history table spans its panel", async ({ page }) 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/speciale/kunstig-hofte/syddanmark");
   const panel = (await page.getByTestId("region-history").boundingBox())!;
-  const table = (await page.getByTestId("history").locator("table").boundingBox())!;
+  const table = (await page.getByTestId("history").locator("table").first().boundingBox())!;
   expect(table.width).toBeGreaterThan(panel.width - 60);
 });
 

@@ -94,7 +94,7 @@ export default async function GroupPage({ params }: Params) {
           <RightsBox className="mt-12 lg:hidden" />
           {/* Funnel pass 22.11.2026 (f): the national history, as the region page has its region's. Below 64rem it follows
               the next step, as on the region page; from 64rem it follows the note, beside the side column. */}
-          <HistoryBlock national={history(g.slug, "hele-landet", 8)} headingId={HISTORY_ID} testId="national-history" />
+          <HistoryBlock national={history(g.slug, "hele-landet", DATA.quarters.length)} headingId={HISTORY_ID} testId="national-history" />
         </div>
         <Rail group={g} />
       </div>
