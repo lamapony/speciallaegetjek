@@ -163,6 +163,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
 - Say what a number is next to it, in the publisher's words ("behandling på sygehus", "bopælsregion").
 - Keep peer values on one scale, in one row shape, with the same type role.
 - Use a table for exact lookup (history), bars only for the one comparison that is faster to see (regions).
+- The history reaches as far back as the data: the table shows the last eight quarters, and every older quarter with a
+  figure follows in a closed native disclosure under it, "Ældre kvartaler: 1. kvartal 2020 til 2. kvartal 2024", styled
+  like home's "Hvilken region hører min kommune til?" (one 44 px line, link look, no marker). Never print a period on
+  `/metode` that no page shows. Oldest quarters with no figure in any column are cut, so a series that starts later
+  gets no disclosure (funnel pass 23.11.2026 f).
 - Keep links in the same tab; no icons or arrows on links.
 - Dates, quarters, figures with their unit and short quoted terms never split across lines: class `keep`, which is
   `nowrap` only from `20em` (an em media query, so the reader's own text size lets them wrap rather than scroll the
