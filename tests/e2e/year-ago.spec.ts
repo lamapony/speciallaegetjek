@@ -51,3 +51,50 @@ test("the year-before line sits between the national comparison and the history 
     }
   }
 });
+
+// Funnel pass 23.11.2026 (m): home's answer prints the same line, so the page a reader is sent (and the breadcrumb's way
+// home) answers "is it getting longer here?" without a trip to the region page.
+test("home prints the committed year-before figure for every treatment and place, and follows both pickers", async ({ page }) => {
+  await page.goto("/");
+  for (const g of groups) {
+    for (const r of ["hele-landet", ...REGIONS]) {
+      await page.goto(`/#behandling=${g.slug}&region=${r}`);
+      const id = `${g.slug}|${r}|${prior}`;
+      const rec = byId.get(id)!;
+      const line = page.getByTestId("result").getByTestId("year-ago");
+      await expect(line, id).toHaveCount(1);
+      await expect(line, id).toHaveAttribute("data-record-id", id);
+      const where = r === "hele-landet" ? "i hele landet" : "i regionen";
+      const figure = rec.waitDays === null ? "Ikke offentliggjort" : daDays(rec.waitDays);
+      expect((await line.innerText()).replace(/\s+/g, " ").trim(), id).toBe(`Et år før ${where}: ${figure} (${rec.periodLabel})`);
+    }
+  }
+  // The pickers move it too, not only the address.
+  await page.goto("/");
+  const line = page.getByTestId("result").getByTestId("year-ago");
+  await page.getByLabel("Behandling", { exact: true }).selectOption("kunstigt-knae");
+  await expect(line).toHaveAttribute("data-record-id", `kunstigt-knae|hele-landet|${prior}`);
+  await page.getByLabel("Din region").selectOption("nordjylland");
+  await expect(line).toHaveAttribute("data-record-id", `kunstigt-knae|nordjylland|${prior}`);
+  await expect(line).toContainText("Et år før i regionen:");
+});
+
+test("on home the line sits under the share within 30 days, above the ranked list, outside the live region; its figure is on the first screen", async ({ page }) => {
+  for (const [w, h] of [[375, 812], [768, 900], [1440, 900]]) {
+    await page.setViewportSize({ width: w, height: h });
+    for (const r of ["syddanmark", "hele-landet"]) {
+      await page.goto(`/#behandling=kunstig-hofte&region=${r}`);
+      const result = page.getByTestId("result");
+      const line = result.getByTestId("year-ago");
+      const figure = line.locator('[data-figure="wait"]');
+      await expect(figure, `${r} ${w}`).toBeInViewport();
+      const lineBox = (await line.boundingBox())!;
+      const share = (await result.getByTestId("within30").boundingBox())!;
+      const list = (await result.getByRole("heading", { name: "Alle regioner, kortest først" }).boundingBox())!;
+      expect(lineBox.y, `${r} ${w}`).toBeGreaterThanOrEqual(share.y + share.height);
+      expect(lineBox.y + lineBox.height, `${r} ${w}`).toBeLessThanOrEqual(list.y);
+      expect(await line.evaluate((el) => el.closest("[aria-live]") === null), `${r} ${w}`).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${r} ${w}`).toBe(true);
+    }
+  }
+});

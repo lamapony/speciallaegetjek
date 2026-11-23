@@ -2,14 +2,14 @@
 import Link from "next/link";
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { MUNICIPALITIES } from "@/lib/constants";
-import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
+import { DATA, findGroup, latestRecords, nationalRecord, yearBefore } from "@/lib/data";
 import type { Group } from "@/lib/types";
 import { rankRecords } from "@/lib/rank";
 import { groupPath, regionPath } from "@/lib/seo";
 import { pageMeta } from "@/lib/share";
 import { isToolHash, parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { AnswerFigure } from "./AnswerFigure";
-import { HISTORY_ID } from "./History";
+import { HISTORY_ID, YearAgoLine } from "./History";
 import { NOT_LISTED_ID } from "./InfoBlocks";
 import { OTHER_TREATMENTS_ID } from "./Rail";
 import { ShareButton } from "./ShareButton";
@@ -243,6 +243,9 @@ export function HomeTool() {
           {mine && <TickLegend national={national} plain />}
           {/* The share within 30 days, after the national line, as on the result pages (funnel pass 23.11.2026 k). */}
           <Within30Line record={answer} national={mine ? national : undefined} />
+          {/* The same place's figure a year before, in the result pages' words and order (funnel pass 23.11.2026 m). Not
+              in the live region: like the share, it is read where it sits, not announced on every change. */}
+          <YearAgoLine record={yearBefore(state.group, answer.region)} where={mine ? "i regionen" : "i hele landet"} />
         </div>
         <div>
           <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>

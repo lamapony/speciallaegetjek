@@ -64,6 +64,8 @@ Hvad betyder tallet? ...
   on treatment pages), figure in bold like the national line. The same quarter, never the previous one, so holiday
   quarters meet holiday quarters. No verb, arrow, colour or percentage: the publisher asks for caution on comparing over
   time, and that caution sits with the table the link opens. The figure is a row of that table.
+  Home's answer prints the same line under the share within 30 days (funnel pass 23.11.2026 m): one answer, one set
+  of lines, on every page that gives it.
 - **Not chosen, and why:** a full-width band with the answer left and the list right (variant B) showed all five
   rows on the first desktop screen but left an empty half beside the list on inner pages, squeezed the answer to
   about 290 px at 768, and pushed the next step and the treatment links two screens down (T2, T6).
