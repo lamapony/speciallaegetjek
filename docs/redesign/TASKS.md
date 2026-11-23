@@ -20,7 +20,8 @@ path** (what must stay one step away).
   talks to the hospital or her GP.
 - **Walk:** open `/`, choose "Kunstig hofte" and "Region Nordjylland", read the figure and the national figure. If
   she knows only "Aalborg", "Hvilken region hører min kommune til?" under the region select names her region
-  without leaving the picker (funnel pass 23.11.2026).
+  without leaving the picker (funnel pass 23.11.2026). If the link her daughter pasted picked up the message's full
+  stop (`.../nordjylland.`), the 404 says "Mente du:" and links the page she was sent (funnel pass 23.11.2026 e).
 - **Time box:** 30 seconds, two choices, no more than one short scroll after the second choice.
 - **Executive path:** her region's figure, what it is (mean, patients living in the region, quarter), the national
   figure next to it.

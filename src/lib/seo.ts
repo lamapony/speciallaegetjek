@@ -11,6 +11,9 @@ export const OG_BASE = { type: "website" as const, locale: "da_DK", siteName: "S
 
 export const groupPath = (g: Pick<Group, "slug">) => `/speciale/${g.slug}`;
 export const regionPath = (g: Pick<Group, "slug">, r: Pick<Region, "slug">) => `/speciale/${g.slug}/${r.slug}`;
+/** Page titles, shared with the 404's "Mente du" link (funnel pass 23.11.2026 e), so it names the page it opens. */
+export const groupTitle = (g: Pick<Group, "seoTerm">) => `Ventetid på ${g.seoTerm} i alle regioner`;
+export const regionTitle = (g: Pick<Group, "seoTerm">, r: Pick<Region, "name">) => `Ventetid på ${g.seoTerm} i ${r.name}`;
 
 /**
  * The figures a search result or a shared link can carry (funnel pass 22.11.2026, d). Search lands on these pages
@@ -27,7 +30,7 @@ const hasWait = (r: WaitRecord | undefined): r is WaitRecord & { waitDays: numbe
 
 export function groupMeta(g: Group, periodLabel: string, figures?: MetaFigures) {
   const where = `${g.seoTerm}${g.seoTerm.includes("sygehus") ? "" : " på sygehus"}`;
-  const title = `Ventetid på ${g.seoTerm} i alle regioner`;
+  const title = groupTitle(g);
   const regions = (figures?.regions ?? []).filter(hasWait).map((r) => r.waitDays);
   if (figures && (hasWait(figures.national) || regions.length)) {
     const parts = [
@@ -49,7 +52,7 @@ export function groupMeta(g: Group, periodLabel: string, figures?: MetaFigures) 
 }
 
 export function regionMeta(g: Group, r: Region, periodLabel: string, figures?: MetaFigures) {
-  const title = `Ventetid på ${g.seoTerm} i ${r.name}`;
+  const title = regionTitle(g, r);
   // v2 r2 cut 195-211 characters to about 150. With the figure 148-170 (tests/unit/meta-figures.test.ts); the figure
   // comes before the source, so a result that trims the end still shows the number.
   if (figures && hasWait(figures.mine)) {
