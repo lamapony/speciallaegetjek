@@ -349,3 +349,16 @@ and the 404 unchanged.
 | Region page: "Et år før i regionen: N dage ({kvartal})" (`year-ago`) | New, in the answer panel between the national line and "Udvikling over tid i {region}", all widths: the region's figure for the same quarter one year before the latest (`data-figure="wait"`, `data-record-id`), muted line with the figure bold like the national line; "Ikke offentliggjort" when that figure was not published; left out when the data does not reach a year back. The record is the history table's fifth row |
 | Treatment page: "Et år før i hele landet: N dage ({kvartal})" (`year-ago`) | New, in the answer panel between the figure's sentence and "Udvikling over tid i hele landet", same rules |
 | "Udvikling over tid" links, history tables, caution note, source lines | Unchanged (the links move 28 to 52 px down; still on the first screen at 375, 768 and 1440) |
+
+
+### Funnel pass (23.11.2026, branch `orch/sl-funnel-20261123c`)
+
+Nothing dropped or moved out of its block. One sentence in the next step, one constant on `/metode`.
+
+| Item | Funnel pass 23.11 (c) |
+|---|---|
+| "Hvis du selv vil vælge sygehus": the 30-day rule (`extended-choice`) | New, under the heading before the links, on home (side column at 1440, in the flow below 64rem) and inside the next-step block on treatment and region pages below 64rem: udvidet frit sygehusvalg after 30 days, about the reader's own course, not the mean, with "Kilde: Sundheds- og Kirkeministeriet" (inline link, skim.dk) |
+| Treatment and region pages from 64rem: the same sentence | In the reading column under the result note (`hidden lg:block`); the side column's next step leaves it out (`RightsBox rule={false}`), so it is printed once per width |
+| borger.dk link, Mit Sygehusvalg link, patient-guidance line | Unchanged |
+| `/metode` "Faste værdier, der ikke kommer fra datasættet": "Udvidet frit sygehusvalg: fristen for udredning og behandling er 30 dage" | New constant `EXTENDED_CHOICE_DAYS` with source and "Kontrolleret 23. november 2026" (5 items, was 4) |
+
