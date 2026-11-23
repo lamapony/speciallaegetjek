@@ -64,4 +64,20 @@ export const MUNICIPALITIES: Constant<Record<"hovedstaden" | "midtjylland" | "no
   verifiedOn: "2026-11-23",
 };
 
-export const CONSTANTS = [STALE_AFTER_DAYS, NEXT_RELEASE, REFERRAL, MUNICIPALITIES] as const;
+/**
+ * Udvidet frit sygehusvalg: the deadline after which a referred patient may choose a private hospital with a regional
+ * agreement (aftalesygehus). The ministry's page (skim.dk, Sundheds- og Kirkeministeriet), verified 23.11.2026: "Skal
+ * patienten vente mere end 30 dage på udredning eller behandling, kan patienten vælge et privat tilbud", and for somatic
+ * treatment the deadline "igen er 30 dage" for patients referred and assessed from 1 January 2025 (it was 2 months from
+ * 1 June 2023 to 31 December 2024). The borger.dk page still describes that ended 2-month period, so the ministry page is
+ * the source. See docs/DATA.md "Udvidet frit sygehusvalg" (funnel pass 23.11.2026 c).
+ */
+export const EXTENDED_CHOICE_DAYS: Constant<number> = {
+  value: 30,
+  label: "Udvidet frit sygehusvalg: fristen for udredning og behandling er 30 dage",
+  source: "Sundheds- og Kirkeministeriet, Ret til hurtig udredning, frit sygehusvalg og udvidet frit sygehusvalg",
+  sourceUrl: sources.links.extendedHospitalChoice,
+  verifiedOn: "2026-11-23",
+};
+
+export const CONSTANTS = [STALE_AFTER_DAYS, NEXT_RELEASE, REFERRAL, MUNICIPALITIES, EXTENDED_CHOICE_DAYS] as const;

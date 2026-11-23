@@ -292,3 +292,26 @@ test("region page: old figures in the other-treatments list carry the 'Ældre ta
   await expect(page.getByTestId("other-treatments").getByTestId("stale-flag")).toHaveCount(1);
   await expect(page.getByTestId("other-treatments").getByTestId("stale-flag")).toContainText("Ældre tal");
 });
+
+// Funnel pass 23.11.2026 (c): T2's decision needs the rule, not only a link to it.
+for (const width of [375, 1440]) {
+  test(`home, treatment and region pages at ${width}: the 30-day rule is printed once, with its source`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/", "/speciale/kunstigt-knae", "/speciale/kunstigt-knae/syddanmark"]) {
+      await page.goto(path);
+      const rule = page.locator('[data-testid="extended-choice"]:visible');
+      await expect(rule, path).toHaveCount(1);
+      // Inside the next-step block, except in a result page's side column at 1440, where it would push T6's links below
+      // the first screen: there it follows the result note in the reading column.
+      if (width < 1024 || path === "/") {
+        await expect(page.locator('[data-testid="rights"]:visible').getByTestId("extended-choice"), path).toHaveCount(1);
+      } else {
+        expect((await rule.boundingBox())!.y, path).toBeGreaterThan((await page.getByTestId("result-note").boundingBox())!.y);
+      }
+      await expect(rule).toContainText("inden for 30 dage, kan du vælge et privathospital");
+      await expect(rule).toContainText("ikke regionens gennemsnit");
+      await expect(rule.getByRole("link", { name: "Sundheds- og Kirkeministeriet" })).toHaveAttribute("href", /skim\.dk/);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(width);
+    }
+  });
+}

@@ -130,6 +130,22 @@ behandler and the Min Læge app. A request for a documented export or permission
 - Sundhedsdatabanken "Praktiserende speciallæger" (Excel, live 200 per prep note): capacities and ydernumre for 15
   hovedspecialer, no wait column. Could later show supply per region; out of scope for this MVP.
 
+## Udvidet frit sygehusvalg (next step, funnel pass 23.11.2026 c)
+
+Source: [Sundheds- og Kirkeministeriet, "Ret til hurtig udredning, frit sygehusvalg og udvidet frit
+sygehusvalg"](https://www.skim.dk/sundhed/patientrettigheder/ret-til-hurtig-udredning-frit-sygehusvalg-og-udvidet-frit-sygehusvalg-),
+read live on 23 Nov 2026 (200). Quoted: "Skal patienten vente mere end 30 dage på udredning eller behandling, kan
+patienten vælge et privat tilbud." "En patient, som er henvist til sygehusbehandling og udredt, kan vælge at blive
+behandlet på et aftalesygehus, hvis bopælsregionen ikke inden for 30 dage kan tilbyde behandling ved et offentligt
+sygehus eller et samarbejdssygehus." "Det betyder, at fristen for retten til udvidet frit sygehusvalg for somatisk
+behandling igen er 30 dage, for patienter, der er henvist til sygehusbehandling og udredt fra og med 1. januar 2025."
+The borger.dk page linked in the next step still mentions the 2-month deadline of 1 June 2023 to 31 December 2024, so
+it is not the source for the number. A link and a constant (`EXTENDED_CHOICE_DAYS`), nothing fetched.
+
+Use in the UI: one sentence in the next step, "Er du henvist, og kan din region ikke udrede eller behandle dig inden
+for 30 dage, ...", ending "Fristen gælder dit eget forløb, ikke regionens gennemsnit.", with the ministry as source.
+Recheck the page when the constant's date is more than a quarter old.
+
 ## Referral labels (question 3)
 
 Source: [BEK nr 605 af 04/06/2024](https://www.retsinformation.dk/eli/lta/2024/605), marked "(Gældende)" on the print

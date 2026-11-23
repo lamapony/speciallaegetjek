@@ -33,8 +33,11 @@ path** (what must stay one step away).
 - **Walk:** from the answer, read all five regions in order, see where his region sits, then find the official place
   for hospital-level waits and the rules for choosing a hospital (Mit Sygehusvalg, borger.dk).
 - **Time box:** 45 seconds from the answer to the right outside link, without reading the whole page.
-- **Executive path:** the ranked list on one scale with his region marked, then a visible "where to look next".
-- **Audit path:** the patient-guidance line, the caveat that regions register differently.
+- **Executive path:** the ranked list on one scale with his region marked, then a visible "where to look next" that
+  states the 30-day rule for udvidet frit sygehusvalg and that it is about his own course, not the mean (funnel pass
+  23.11.2026 c).
+- **Audit path:** the rule's source (Sundheds- og Kirkeministeriet) and `/metode` constants, the patient-guidance line,
+  the caveat that regions register differently.
 
 ## T3. Is it getting longer here? (region page, landed from a search engine)
 

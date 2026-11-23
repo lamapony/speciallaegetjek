@@ -77,7 +77,7 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
   );
   return (
     <aside className="mt-12 lg:mt-0">
-      <RightsBox className="hidden lg:block" headingId="rettigheder-rail" />
+      <RightsBox className="hidden lg:block" headingId="rettigheder-rail" rule={false} />
       {/* Between 48rem and 64rem the two lists sit side by side, so the page does not end in a long single file of links. */}
       <nav aria-label="Regioner og andre behandlinger" className="space-y-6 md:grid md:grid-cols-2 md:gap-x-6 md:space-y-0 lg:mt-8 lg:block lg:space-y-6">
         {region ? (

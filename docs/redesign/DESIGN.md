@@ -134,6 +134,15 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   speciallæger", the last words linking to the specialists explanation on the front page.
 - **Next step ("Hvis du selv vil vælge sygehus"):** borger.dk (frit sygehusvalg) and Mit Sygehusvalg (expected wait
   per hospital) plus the patient-guidance line, directly after the result on home, treatment and region pages.
+  Under the heading, before the links, the one rule a reader weighs the figure against (funnel pass 23.11.2026 c):
+  "Er du henvist, og kan din region ikke udrede eller behandle dig inden for 30 dage, kan du vælge et privathospital,
+  som regionerne har aftale med. Det hedder udvidet frit sygehusvalg. Fristen gælder dit eget forløb, ikke regionens
+  gennemsnit." in body size, with a muted inline "Kilde: Sundheds- og Kirkeministeriet". The days come from
+  `EXTENDED_CHOICE_DAYS` (constants, listed on `/metode`). A rule printed on the page carries its own source line, in
+  the ministry's words, and says it is about the reader's course, so a mean over 30 days never reads as an entitlement.
+  On treatment and region pages from 64rem the side column's copy leaves the sentence out (at 1440 × 900 it pushed the
+  region page's other-treatment links below the first screen, T6) and the reading column prints it under the result
+  note; home's side column keeps it.
 - **Selects:** native `<select>`, label above, hint below; a hint whose text changes reserves two lines, so nothing
   under the finger moves. A short fixed hint sits on the label's line, outside the `<label>` (the control's name is
   the label alone). Disabled until the script has started; hover darkens the border to ink. The treatment select's

@@ -968,3 +968,47 @@ Pins: `tests/unit/year-before.test.ts` (same quarter not previous, decade step, 
 real data complete) and `tests/e2e/year-ago.spec.ts` (all 60 pages print the committed figure and quarter from
 `data/waits.json`, the same record is a history row, one line per page; between the national line and the link, on the
 first screen at 375, 768 and 1440).
+
+
+## Funnel pass: the next step states the 30-day rule (23.11.2026 c, base `orch/sl-funnel-20261123b`)
+
+One small change, not a redesign round. Analytics: no data (the product has none by decision, PR #5).
+
+**Audit (local build of `orch/sl-funnel-20261123b`, 375, 768 and 1440):** home, treatment and region pages, plus every
+external link in `out/` (all 200 on 23.11.2026, except the `speciallaegetjek.pages.dev` canonicals, which wait for a
+deploy). The last three passes worked on the answer panel (#24), home's region picker (#23) and the region page side
+list (#22); this one looks at the next step.
+
+Weakest point found: T2's decision. Peter reads 65 days for a knee in Syddanmark against 52 for the country. The
+question that follows is "do I have to wait that long?", and the page answered it with a link, "Frit og udvidet frit
+sygehusvalg på borger.dk". Nothing on the page said there is a 30-day deadline. The borger.dk page it opens still
+reads "I perioden 1. juni til og med 31. december 2024 er fristen for behandling dog 2 måneder", so a reader who
+opens it meets an ended rule next to the current one. The ministry page (skim.dk, Sundheds- og Kirkeministeriet,
+read 23.11.2026) says: "Skal patienten vente mere end 30 dage på udredning eller behandling, kan patienten vælge et
+privat tilbud", and the somatic deadline "igen er 30 dage" for patients referred and assessed from 1 January 2025.
+
+**Change:** under "Hvis du selv vil vælge sygehus", before the links: "Er du henvist, og kan din region ikke udrede
+eller behandle dig inden for 30 dage, kan du vælge et privathospital, som regionerne har aftale med. Det hedder
+udvidet frit sygehusvalg. Fristen gælder dit eget forløb, ikke regionens gennemsnit." plus a muted inline "Kilde:
+Sundheds- og Kirkeministeriet". The 30 is a constant (`EXTENDED_CHOICE_DAYS`) with source and date, listed on
+`/metode`. The last clause keeps the mean from reading as an entitlement. On treatment and region pages from 64rem the
+side column's copy leaves the sentence out and the reading column prints it under the result note: in the side
+column it pushed the region page's other-treatment links about 170 px down, below the first screen at 1440 × 900 (the
+T6 pin in `v2r1.spec.ts` failed, so the placement changed, not the pin). No figure from the data changes.
+
+| Measure | Before | After |
+|---|---|---|
+| Steps from the figure to the 30-day rule | leave the site for borger.dk, then read past an ended 2-month rule | 0, on the page next to the links |
+| Rule bottom y, region page `/speciale/kunstigt-knae/syddanmark`, 375 / 768 / 1440 | none | 1841 / 1596 / 1489 |
+| Rule bottom y, treatment page `/speciale/kunstigt-knae`, 375 / 768 / 1440 | none | 1864 / 1571 / 1515 |
+| Rule bottom y, home, 375 / 768 / 1440 | none | 1651 / 1424 / 463 (side column, first screen) |
+| Region page side column at 1440 (other-treatment links) | first screen | unchanged |
+
+Task check: T2 pass, the rule and its source now on the page (was: slow, one outside page and a stale rule to read
+past). T1, T3, T5, T6, T7, T8 unchanged; the first-screen pins in `v2r1.spec.ts`, `funnel.spec.ts` and
+`year-ago.spec.ts` stay green. T5: the rule carries its own source and the constant is on `/metode`. axe clean
+(existing `a11y.spec.ts`); the source link is inline in running text (WCAG 2.5.8 exception, as elsewhere); no sideways
+scroll at 375 or 1440. Shots: `.orchestra/shots/funnel-20261123c/{before,after}/` (not committed). Pins:
+`tests/unit/extended-choice.test.tsx` (sentence from the constant, own-course clause, ministry link, both old links
+kept, constant listed) and `tests/e2e/funnel.spec.ts` (printed once per page at 375 and 1440 on home, treatment and
+region pages, in the next-step block or under the result note, with the skim.dk source).

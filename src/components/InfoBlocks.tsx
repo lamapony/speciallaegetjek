@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LINKS, REFERRAL } from "@/lib/constants";
+import { EXTENDED_CHOICE_DAYS, LINKS, REFERRAL } from "@/lib/constants";
 import { findGroup } from "@/lib/data";
 import { groupPath } from "@/lib/seo";
 import type { Source } from "@/lib/types";
@@ -50,12 +50,49 @@ export function ResultNote({ lead }: { lead?: React.ReactNode }) {
   );
 }
 
-/** Patient rights: links to the official explanations, no paraphrased rules. */
-export function RightsBox({ className = "mt-12", headingId = "rettigheder" }: { className?: string; headingId?: string }) {
+/**
+ * Udvidet frit sygehusvalg in one sentence, in the ministry's words, with its own source line.
+ * Funnel pass 23.11.2026 c: the next step only linked "Frit og udvidet frit sygehusvalg på borger.dk", so a reader
+ * looking at 53 or 65 days (T2) could not tell from the page that a wait over 30 days for her own course gives a right
+ * to a private hospital; she had to open borger.dk, which still describes the 2-month period that ended 31.12.2024. The
+ * last clause says the deadline is about her course, not the mean, so the figure is never read as an entitlement.
+ */
+export function ExtendedChoiceRule({ className = "mt-3" }: { className?: string }) {
+  return (
+    <p className={`${className} max-w-measure`} data-testid="extended-choice">
+      Er du henvist, og kan din region ikke udrede eller behandle dig inden for{" "}
+      <span className="keep">{EXTENDED_CHOICE_DAYS.value} dage</span>, kan du vælge et privathospital, som regionerne har
+      aftale med. Det hedder udvidet frit sygehusvalg. Fristen gælder dit eget forløb, ikke regionens gennemsnit.{" "}
+      <span className="text-sm text-muted">
+        Kilde:{" "}
+        <a href={EXTENDED_CHOICE_DAYS.sourceUrl} rel="noopener noreferrer">
+          Sundheds- og Kirkeministeriet
+        </a>
+        .
+      </span>
+    </p>
+  );
+}
+
+/**
+ * Patient rights: the 30-day rule (`ExtendedChoiceRule`), then links to the official explanations.
+ * `rule={false}` in the result pages' side column: at 1440 × 900 the sentence pushed the region page's other-treatment
+ * links (T6) below the first screen, so from 64rem those pages print it in the reading column under the result note.
+ */
+export function RightsBox({
+  className = "mt-12",
+  headingId = "rettigheder",
+  rule = true,
+}: {
+  className?: string;
+  headingId?: string;
+  rule?: boolean;
+}) {
   return (
     <section aria-labelledby={headingId} className={className} data-testid="rights">
       <h2 id={headingId} className="text-xl font-bold">Hvis du selv vil vælge sygehus</h2>
-      <ul className="mt-3 max-w-measure space-y-1">
+      {rule && <ExtendedChoiceRule />}
+      <ul className={`${rule ? "mt-2" : "mt-3"} max-w-measure space-y-1`}>
         <li>
           <a href={LINKS.fritSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
             Frit og udvidet frit sygehusvalg på borger.dk
