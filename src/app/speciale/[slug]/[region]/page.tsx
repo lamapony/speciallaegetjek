@@ -106,7 +106,7 @@ export default async function RegionPage({ params }: Params) {
         </a>
       </p>
       {/* Below 64rem the next step follows the list, before the history (T2); from 64rem it opens the side column. */}
-      <RightsBox className="mt-12 lg:hidden" />
+      <RightsBox className="mt-12 lg:hidden" group={g.slug} />
 
       <HistoryBlock national={natHist} region={{ name: r.name, rows: hist }} headingId={HISTORY_ID} testId="region-history" />
       </div>
