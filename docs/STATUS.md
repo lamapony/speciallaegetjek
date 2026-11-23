@@ -112,7 +112,8 @@ _Last updated: 2026-11-21_
 - Waits per hospital/clinic from Mit Sygehusvalg, if Sundhedsdatastyrelsen offers a documented export (request drafted in `docs/DATA-REQUESTS.md`, not sent).
 - Practising specialists' waits from sundhed.dk, if a documented export or written permission exists (request drafted in `docs/DATA-REQUESTS.md`, not sent).
 - "Praktiserende speciallæger" supply per region (Sundhedsdatabanken Excel, allowed) as context.
-- Share of courses within 30/60/90 days (interval sheets of the same Excel).
+- Share of courses within 30 days: done in the funnel pass of 23.11.2026 (k), "Højst 30 dages ventetid" next to every
+  answer. The 31-60, 61-90 and 90+ day counts of the same sheets are read but not stored or shown.
 - English version, share-card image generator, LinkedIn/Reddit drafts (out of scope for this track).
 - Dark mode. Lighthouse CI gate (the blueprint has one; not added here).
 - After 1 Dec 2026: re-check every URL in `config/sources.json` against Digital Sundhed Danmark's new site. Automated from 23.11.2026: `npm run links` and the weekly `links.yml` (also on 2 December) fail on any broken, unreachable or moved link (`docs/DECISIONS.md` #10).

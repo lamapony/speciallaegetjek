@@ -26,7 +26,9 @@ path** (what must stay one step away).
   whose message and preview carry the figure and the quarter (funnel pass 23.11.2026 g).
 - **Time box:** 30 seconds, two choices, no more than one short scroll after the second choice.
 - **Executive path:** her region's figure, what it is (mean, patients living in the region, quarter), the national
-  figure next to it.
+  figure next to it, and how many of the region's courses waited at most 30 days, with the country's share in brackets
+  ("Højst 30 dages ventetid: 36 % af forløbene (hele landet 52 %)", funnel pass 23.11.2026 k): a mean of 53 days does
+  not say whether most waited a month or a few waited a year.
 - **Audit path:** the source line (publisher, dataset link, quarter, published date), "Hvad betyder tallet?".
 
 ## T2. Would another region be shorter? (home or treatment page, phone or desktop)
@@ -36,7 +38,8 @@ path** (what must stay one step away).
 - **Walk:** from the answer, read all five regions in order, see where his region sits, then find the official place
   for hospital-level waits and the rules for choosing a hospital (Mit Sygehusvalg, borger.dk).
 - **Time box:** 45 seconds from the answer to the right outside link, without reading the whole page.
-- **Executive path:** the ranked list on one scale with his region marked, then a visible "where to look next" that
+- **Executive path:** under the answer, the share of his region's courses that waited at most 30 days, next to the
+  country's (funnel pass 23.11.2026 k), then the ranked list on one scale with his region marked, then a visible "where to look next" that
   states the 30-day rule for udvidet frit sygehusvalg and that it is about his own course, not the mean (funnel pass
   23.11.2026 c), and before it, that a referred patient may choose the regions' hospitals anywhere in the country,
   in another region too, by asking his doctor for the referral (frit sygehusvalg, funnel pass 23.11.2026 i).
