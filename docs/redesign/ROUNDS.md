@@ -1012,3 +1012,35 @@ scroll at 375 or 1440. Shots: `.orchestra/shots/funnel-20261123c/{before,after}/
 `tests/unit/extended-choice.test.tsx` (sentence from the constant, own-course clause, ministry link, both old links
 kept, constant listed) and `tests/e2e/funnel.spec.ts` (printed once per page at 375 and 1440 on home, treatment and
 region pages, in the next-step block or under the result note, with the skim.dk source).
+
+## Funnel pass: the way home keeps the reader's choice (23.11.2026 d, base `orch/sl-funnel-20261123c`)
+
+**Finding (no analytics, by decision):** a local audit of the stack tip at 375, 768 and 1440 walked T1 and T3 back
+the other way. A reader who lands from a search on `/speciale/kunstig-hofte` (phone) and taps the breadcrumb's "Til
+forsiden" got home at its defaults, "Alle behandlinger på sygehus (somatik)" and "Hele landet": the hip she was
+reading about was gone, and she had to pick the treatment again before picking her region. From a region page at
+desktop ("Forside" in the full trail) both choices were lost. The header logo, the 404 and `/metode` are a fresh start
+and stay that way.
+
+**Change:** the breadcrumb's home link on treatment and region pages carries the page's choice in the hash, the same
+hash home itself writes (`homeHref` in `src/lib/url-state.ts`): `/#behandling=kunstig-hofte` from a treatment page
+(home fills in its default region), `/#behandling=brok&region=sjaelland` from a region page. The hash never reaches
+the server and nothing is stored (the privacy text on `/metode` already describes the hash). The breadcrumb link is a
+client-side navigation, where `layout.tsx`'s pending guard does not run, so home now reads the hash in a layout effect
+(before paint): with a plain effect the default figure painted for one frame first in 8 of 10 runs, 0 of 10 after.
+No figure, text or link target other than the hash changes.
+
+| Measure | Before | After |
+|---|---|---|
+| Picks on home to see one's own region for the treatment page one came from ("Til forsiden") | 2 (treatment, then region) | 1 (region) |
+| Picks on home to get back the region page's choice ("Forside", 768 and up) | 2 | 0 |
+| Frames showing the default figure after the breadcrumb navigation (10 runs, 1440) | 1 frame in 8 of 10 | 0 in 10 |
+| Requests carrying `behandling=` or `region=` | 0 | 0 |
+| Page heights, first-screen positions | unchanged | unchanged |
+
+Task check: T1 and T3 pass as before; the way back no longer throws the treatment away. T2, T4 to T8 unchanged. Pins:
+`tests/e2e/back-home.spec.ts` (phone "Til forsiden" lands on the treatment with home's default region, one pick to
+her region; desktop "Forside" lands on treatment and region with "din region" marked, reload keeps it, no console
+errors; every treatment page and all five region pages of one treatment link home with their own choice; the header
+logo still links `/`; no request carries the choice), `tests/unit/home-href.test.ts`, and the updated breadcrumb
+test in `round1.spec.ts`. Shots: `.orchestra/shots/d/` (not committed).

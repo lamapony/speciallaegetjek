@@ -362,3 +362,9 @@ Nothing dropped or moved out of its block. One sentence in the next step, one co
 | borger.dk link, Mit Sygehusvalg link, patient-guidance line | Unchanged |
 | `/metode` "Faste værdier, der ikke kommer fra datasættet": "Udvidet frit sygehusvalg: fristen for udredning og behandling er 30 dage" | New constant `EXTENDED_CHOICE_DAYS` with source and "Kontrolleret 23. november 2026" (5 items, was 4) |
 
+
+| Item | Funnel pass 23.11 (d) |
+|---|---|
+| Breadcrumb "Forside" / phone "Til forsiden" on treatment pages | Same text and place; target `/#behandling={gruppe}` instead of `/`, so home opens on that treatment |
+| Breadcrumb "Forside" on region pages (768 and up) | Same text and place; target `/#behandling={gruppe}&region={region}` instead of `/` |
+| Header logo, 404 "Gå til forsiden", `/metode` breadcrumb | Unchanged: `/`, a fresh start |
