@@ -53,7 +53,8 @@ path** (what must stay one step away).
 - **Executive path:** H1 that repeats her search, the figure, the national line, the region's figure for the same
   quarter a year before ("Et år før i regionen", funnel pass 23.11.2026 b), the history table's newest rows one tap away
   through "Udvikling over tid i {region}" under the national line (funnel pass 22.11.2026 h).
-- **Audit path:** the caution note on comparisons over time, one source line for the block, `/metode`.
+- **Audit path:** the caution note on comparisons over time, one source line for the block, `/metode`, and the older
+  quarters back to 1. kvartal 2020 behind "Ældre kvartaler" under the table (funnel pass 23.11.2026 f).
 
 ## T4. Looking for an eye specialist's wait (home, phone)
 
@@ -74,7 +75,9 @@ path** (what must stay one step away).
 - **Walk:** from any figure, find its source line; open `/metode` and find the source table and "Hvad tallet betyder".
 - **Time box:** 15 seconds to the source line from any figure; one tap to `/metode`.
 - **Executive path:** context line (quarter) above the figure, source line under the block.
-- **Audit path:** `/metode` source table, the mapping to official group names, constants with their sources.
+- **Audit path:** `/metode` source table, the mapping to official group names, constants with their sources. The period
+  the source table names (1. kvartal 2020 til 2. kvartal 2026) is on the result pages too: the older quarters sit
+  behind "Ældre kvartaler" under each history table (funnel pass 23.11.2026 f).
 
 ## T6. Compare treatments in my region (desktop, a relative or a GP's secretary)
 

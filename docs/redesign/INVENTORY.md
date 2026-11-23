@@ -63,6 +63,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Source line "Egne beregninger baseret på tal fra ..." | source | Derived because of the median |
 | Note: official group name, bopælsregion, not a forecast, link to `/metode` | copy | |
 | "Udvikling i hele landet, seneste 8 kvartaler" table | figure | Funnel pass 22.11 f; stale flag keyed on newest row; caution note; source line |
+| "Ældre kvartaler: {first} til {last}" closed disclosure under the history table, older quarters as a second table | figure | Funnel pass 23.11 f; same columns; left out when the series has no older figure (børne- og ungdomspsykiatri) |
 | Rail: "{gruppe} pr. region" (5 links), "Andre behandlinger" (9 links) | nav | Sticky at desktop |
 
 ## `/speciale/[slug]/[region]` (50 pages)
@@ -74,6 +75,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Latest panel: quarter heading, big figure, "patienter bosat i ..., N forløb", stale flag | figure | |
 | National legend + source line | figure + source | |
 | "Udvikling, seneste 8 kvartaler" table: quarter, region, Hele landet | figure | Stale flag keyed on newest row; caution note; source line |
+| "Ældre kvartaler: {first} til {last}" closed disclosure under the history table: quarter, region, Hele landet | figure | Funnel pass 23.11 f; every older quarter with a figure; one 44 px line closed |
 | "Alle regioner, kortest først" ranked list, this region marked | figure | Source line |
 | Note: bopælsregion, link to Mit Sygehusvalg | copy | |
 | Rail with current region marked (`aria-current`) | nav | |

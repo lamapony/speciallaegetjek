@@ -1089,3 +1089,43 @@ and short names, no guess, every real page reads back as itself) and `tests/e2e/
 "Mente du" above "Gå til forsiden", the link opens the page with that title, the town case on the first screen at 375,
 no block for unreadable paths, nothing sent, no layout shift, links shown without JavaScript, axe). Shots:
 `.orchestra/shots/e/{before,after}/` (not committed).
+
+## Funnel pass: the history reaches as far back as the data (23.11.2026 f, base `orch/sl-funnel-20261123e`)
+
+**Finding (no analytics, by decision; local build of the stack tip at 375, 768 and 1440):** the last three passes
+worked on the next step (#25), the breadcrumb (#26) and the 404 (#27); this one walks T3 and T5 down to the history
+table. `/metode`'s source table names the period as "1. kvartal 2020 til 2. kvartal 2026", and the Dataset JSON-LD
+says `2020-01-01/2026-06-30`. The committed data holds all 26 quarters (`data/waits.json`), but every history table
+stopped at eight: 18 of 26 quarters were on no page. A reader who asks "was it like this before?" (T3: 53 days for a
+hip in Syddanmark, 81 two years ago) or a journalist checking a figure against the source period (T5) had to leave the
+site for the publisher's Excel file. Also checked and fine: all 1,677 internal links and anchors in `out/` resolve;
+Lighthouse on `/` and a region page is 99 / 100 / 100 for performance, accessibility, best practices (SEO 66 is the
+intended `noindex` until a real domain is set, a Dima decision).
+
+**Change:** the history table keeps the last eight quarters; every older quarter with a figure follows under it in a
+closed native disclosure, "Ældre kvartaler: 1. kvartal 2020 til 2. kvartal 2024", a second table with the same
+columns (region and Hele landet on region pages, Hele landet on treatment pages), the same "Ikke offentliggjort" for
+a gap. The oldest quarters are cut while no column has a figure, so børne- og ungdomspsykiatri (published from
+3. kvartal 2024, eight quarters) gets no disclosure instead of 18 empty rows. Same summary style as home's "Hvilken
+region hører min kommune til?". No JavaScript; opening it is the reader's own act, so nothing above moves. No figure
+is computed: each row is a committed record.
+
+| Measure | Before | After |
+|---|---|---|
+| Quarters on the page, of the 26 the source period names (all groups except børne- og ungdomspsykiatri) | 8 | 26 |
+| Børne- og ungdomspsykiatri (8 published quarters) | 8 | 8, no disclosure |
+| Taps from the table to 1. kvartal 2020 | none: leave for the publisher's Excel file | 1 |
+| Page height closed, region page `/speciale/kunstig-hofte/syddanmark`, 375 / 768 / 1440 | 3874 / 3264 / 2369 | 3922 / 3312 / 2417 (+48, one line) |
+| Summary bottom y on that page, 375 / 768 / 1440 | none | 2504 / 2263 / 2007 |
+| Page height open, same page, 375 / 768 / 1440 | none | 4702 / 4091 / 3196 |
+| First screens, answer and side column | unchanged | unchanged |
+
+Task check: T3 pass as before, and the long view is one tap under the table (was: not on the site). T5 pass: the
+period `/metode` names is on the result pages. T1, T2, T4, T6, T7, T8 unchanged; the first-screen pins in
+`v2r1.spec.ts`, `funnel.spec.ts` and `year-ago.spec.ts` stay green. Two existing tests now pick the first table in the
+history block (`v2r2.spec.ts` table width, `funnel.spec.ts` column heads); their intent is unchanged. Pins:
+`tests/unit/history-older.test.tsx` (cut rule, gap kept, region-only figure kept, eight rows plus 18 older on the
+committed data, closed, summary names first and last quarter, no disclosure for børne- og ungdomspsykiatri) and
+`tests/e2e/history-older.spec.ts` (every treatment and region page holds every committed older quarter with its
+committed figure per column; closed by default, 44 px summary, opening moves nothing above, no sideways scroll at
+375; axe clean open). Shots: `.orchestra/shots/f/{before,after}/` (not committed).

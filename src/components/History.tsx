@@ -51,63 +51,104 @@ export function HistoryJump({ place, yearAgo, where, gap = "mt-1" }: { place: st
   );
 }
 
+/** Quarters in the history table itself; older quarters sit in a closed disclosure under it. */
+export const RECENT_QUARTERS = 8;
+
+type Place = { name: string; rows: WaitRecord[] };
+
+/**
+ * The older quarters, newest first, with the oldest quarters cut off while no column of the table has a figure (the
+ * publisher's børne- og ungdomspsykiatri series starts in 3rd quarter 2024, so its region page would otherwise list 18
+ * rows of "Ikke offentliggjort"). A gap inside the series stays, written "Ikke offentliggjort", never 0.
+ */
+export function olderRows(national: WaitRecord[], region?: WaitRecord[], recent = RECENT_QUARTERS) {
+  let end = national.length;
+  while (end > recent && national[end - 1].waitDays === null && (region?.[end - 1]?.waitDays ?? null) === null) end--;
+  return { national: national.slice(recent, end), region: region?.slice(recent, end) };
+}
+
+function HistoryTable({ national, region, caption, rowTestId, className }: { national: WaitRecord[]; region?: Place; caption: string; rowTestId: string; className: string }) {
+  return (
+    <table className={`tabular w-full text-left text-base [overflow-wrap:anywhere] ${className}`}>
+      <caption className="sr-only">{caption}</caption>
+      <thead>
+        <tr className="border-b border-line text-sm text-muted">
+          <th scope="col" className="py-2 pr-3 align-bottom font-normal sm:pr-8">Kvartal</th>
+          {region && (
+            <th scope="col" className="py-2 pr-3 text-right align-bottom font-normal sm:pr-8">
+              <span className="hidden sm:inline">Bosat i </span>{region.name.replace("Region ", "")}
+            </th>
+          )}
+          <th scope="col" className="py-2 text-right align-bottom font-normal">Hele landet</th>
+        </tr>
+      </thead>
+      <tbody>
+        {national.map((n, i) => {
+          const h = region ? region.rows[i] : n;
+          return (
+            <tr key={h.id} className="border-b border-line" data-testid={rowTestId} data-record-id={h.id}>
+              <th scope="row" className="keep py-2 pr-3 font-normal sm:pr-8">
+                {/* Written out as everywhere else from 40rem; phones show the abbreviation. Screen readers hear the
+                    quarter written out at every width: an <abbr title> is not read by VoiceOver or NVDA, so on
+                    phones every cell of the row was announced as "2. kvt. 2026" (a11y pass 22.11.2026). */}
+                <span aria-hidden="true" className="sm:hidden">{h.periodLabel.replace("kvartal", "kvt.")}</span>
+                <span className="sr-only sm:not-sr-only">{h.periodLabel}</span>
+              </th>
+              {region && (
+                <td className="py-2 pr-3 text-right font-bold sm:pr-8"><Cell record={h} bold /></td>
+              )}
+              {/* Alone on a treatment page, the national column is the table's figure and reads bold like the region's. */}
+              <td className={`py-2 text-right ${region ? "" : "font-bold"}`}><Cell record={n} bold={!region} /></td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
 /**
  * The history block: the last quarters as a table, newest first, with the caution on comparing over time and its own
  * source line. On a region page the region's column comes first and the national column beside it; on a treatment page
  * (`region` left out) the table holds the national column only.
  * Funnel pass 22.11.2026 (f): the treatment page had no history, and home with "Hele landet" (the default) had no link
  * to one, so "is the wait getting longer in the country?" could only be answered from a region page's second column.
+ * Funnel pass 23.11.2026 (f): the rows passed in run back as far as the data does. The table keeps the last eight
+ * quarters; the older ones follow in a closed native disclosure, "Ældre kvartaler: 1. kvartal 2020 til 2. kvartal
+ * 2024". Until then 18 of the 26 quarters that `/metode` names as the source period ("1. kvartal 2020 til 2. kvartal
+ * 2026") were on no page, so "was it like this before?" (T3, T5) had no answer on the site.
  */
-export function HistoryBlock({ national, region, headingId, testId, className = "mt-12" }: { national: WaitRecord[]; region?: { name: string; rows: WaitRecord[] }; headingId: string; testId: string; className?: string }) {
+export function HistoryBlock({ national, region, headingId, testId, className = "mt-12" }: { national: WaitRecord[]; region?: Place; headingId: string; testId: string; className?: string }) {
+  const recent = { national: national.slice(0, RECENT_QUARTERS), region: region && { ...region, rows: region.rows.slice(0, RECENT_QUARTERS) } };
+  const older = olderRows(national, region?.rows);
+  const olderRegion = region && older.region ? { ...region, rows: older.region } : undefined;
   const newest = (region?.rows ?? national)[0];
+  const places = region ? `${region.name} og hele landet` : "hele landet";
   return (
     <section aria-labelledby={headingId} className={`${className} rounded-[var(--radius-panel)] border border-line bg-surface p-3 xs:p-4 sm:p-6`} data-testid={testId}>
       <div data-testid="history">
         <h2 id={headingId} className="text-base font-bold">
-          {region ? <>Udvikling, seneste {national.length} kvartaler</> : <>Udvikling i hele landet, seneste {national.length} kvartaler</>}
+          {region ? <>Udvikling, seneste {recent.national.length} kvartaler</> : <>Udvikling i hele landet, seneste {recent.national.length} kvartaler</>}
         </h2>
         {/* The newest row decides: older rows are history by design, but the whole table is old once the newest is. */}
         <StaleFlag periodEnd={newest.periodEnd} className="mt-2 inline-block" />
         {/* The table spans the panel, as every evidence table does (DESIGN.md); at 1440 a fitted table left half the panel
             empty (v2 r1 carried item). The caution note keeps the running-text measure. */}
         <div>
-          <table className="tabular mt-2 w-full text-left text-base [overflow-wrap:anywhere]">
-            <caption className="sr-only">
-              Gennemsnitlig ventetid i dage for {region ? <>{region.name} og hele landet</> : <>hele landet</>}, pr. kvartal
-            </caption>
-            <thead>
-              <tr className="border-b border-line text-sm text-muted">
-                <th scope="col" className="py-2 pr-3 align-bottom font-normal sm:pr-8">Kvartal</th>
-                {region && (
-                  <th scope="col" className="py-2 pr-3 text-right align-bottom font-normal sm:pr-8">
-                    <span className="hidden sm:inline">Bosat i </span>{region.name.replace("Region ", "")}
-                  </th>
-                )}
-                <th scope="col" className="py-2 text-right align-bottom font-normal">Hele landet</th>
-              </tr>
-            </thead>
-            <tbody>
-              {national.map((n, i) => {
-                const h = region ? region.rows[i] : n;
-                return (
-                  <tr key={h.id} className="border-b border-line" data-testid="history-row" data-record-id={h.id}>
-                    <th scope="row" className="keep py-2 pr-3 font-normal sm:pr-8">
-                      {/* Written out as everywhere else from 40rem; phones show the abbreviation. Screen readers hear the
-                          quarter written out at every width: an <abbr title> is not read by VoiceOver or NVDA, so on
-                          phones every cell of the row was announced as "2. kvt. 2026" (a11y pass 22.11.2026). */}
-                      <span aria-hidden="true" className="sm:hidden">{h.periodLabel.replace("kvartal", "kvt.")}</span>
-                      <span className="sr-only sm:not-sr-only">{h.periodLabel}</span>
-                    </th>
-                    {region && (
-                      <td className="py-2 pr-3 text-right font-bold sm:pr-8"><Cell record={h} bold /></td>
-                    )}
-                    {/* Alone on a treatment page, the national column is the table's figure and reads bold like the region's. */}
-                    <td className={`py-2 text-right ${region ? "" : "font-bold"}`}><Cell record={n} bold={!region} /></td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <HistoryTable national={recent.national} region={recent.region} caption={`Gennemsnitlig ventetid i dage for ${places}, pr. kvartal`} rowTestId="history-row" className="mt-2" />
+          {older.national.length > 0 && (
+            // Closed, it costs one 44 px line under the table; opening it is the reader's own act, so nothing moves under
+            // the finger (the same native disclosure as home's "Hvilken region hører min kommune til?").
+            <details className="mt-1" data-testid="history-older">
+              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden text-sm text-spruce underline underline-offset-[0.18em] hover:decoration-2">
+                <span>
+                  Ældre kvartaler: <span className="keep">{older.national[older.national.length - 1].periodLabel}</span> til{" "}
+                  <span className="keep">{older.national[0].periodLabel}</span>
+                </span>
+              </summary>
+              <HistoryTable national={older.national} region={olderRegion} caption={`Gennemsnitlig ventetid i dage for ${places}, ældre kvartaler`} rowTestId="history-row-older" className="mt-1" />
+            </details>
+          )}
           <p className="mt-3 max-w-measure text-sm text-muted">
             Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved sammenligning over tid, fordi registreringen stadig ensrettes.
           </p>

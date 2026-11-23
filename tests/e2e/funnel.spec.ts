@@ -154,7 +154,7 @@ test("treatment page on a phone: the history follows the next step; region page 
   await page.goto("/speciale/kunstig-hofte/syddanmark");
   await expect(page.getByTestId("national-history")).toHaveCount(0);
   await expect(page.getByTestId("region-history").getByRole("heading", { level: 2 })).toHaveText("Udvikling, seneste 8 kvartaler");
-  await expect(page.getByTestId("region-history").locator("thead th")).toHaveCount(3);
+  await expect(page.getByTestId("region-history").locator("table").first().locator("thead th")).toHaveCount(3);
 });
 
 test("home links the history it names: the national table with Hele landet, the region page's table with a region", async ({ page }) => {

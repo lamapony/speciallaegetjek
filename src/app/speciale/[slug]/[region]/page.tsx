@@ -47,8 +47,8 @@ export default async function RegionPage({ params }: Params) {
   const ranked = rankRecords(latestRecords(g.slug));
   const national = nationalRecord(g.slug);
   const mine = ranked.find((x) => x.record.region === r.slug)!;
-  const hist = history(g.slug, r.slug, 8);
-  const natHist = history(g.slug, "hele-landet", 8);
+  const hist = history(g.slug, r.slug, DATA.quarters.length);
+  const natHist = history(g.slug, "hele-landet", DATA.quarters.length);
   const lower = g.label.charAt(0).toLowerCase() + g.label.slice(1);
 
   return (
