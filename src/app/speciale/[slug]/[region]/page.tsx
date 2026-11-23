@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
 import { ExtendedChoiceRule, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
-import { Rail } from "@/components/Rail";
+import { OTHER_TREATMENTS_ID, Rail } from "@/components/Rail";
 import { ShareButton } from "@/components/ShareButton";
 import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
@@ -97,7 +97,7 @@ export default async function RegionPage({ params }: Params) {
           takes the reader to them, region kept (TASKS.md T6, v2 r2). It follows the qualifier, so the qualifier still
           reads as the result's note. From 64rem the links are in view beside the result. */}
       <p className="mt-2 lg:hidden">
-        <a href="#andre-behandlinger" className="inline-flex min-h-11 items-center" data-testid="other-treatments-jump">
+        <a href={`#${OTHER_TREATMENTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="other-treatments-jump">
           Andre behandlinger i {r.name}
         </a>
       </p>

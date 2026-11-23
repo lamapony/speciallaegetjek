@@ -7,6 +7,9 @@ import { RightsBox } from "./InfoBlocks";
 import { SourceLine } from "./SourceLine";
 import { StaleFlag } from "./StaleFlag";
 
+/** Anchor of the side column's treatment list: the region page's phone jump and home's link with a region land on it. */
+export const OTHER_TREATMENTS_ID = "andre-behandlinger";
+
 /**
  * The side column of treatment and region pages (v2 r1). From 64rem it starts with the next step (choosing a
  * hospital), so it is on the first screen; below 64rem that block follows the ranked list in the main column instead
@@ -38,8 +41,8 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
   // each second figure cost a page load. A figure block needs its source line, so the list is a section with one.
   const others = DATA.groups.filter((o) => o.slug !== group.slug);
   const treatments = region ? (
-    <section aria-labelledby="andre-behandlinger" data-testid="other-treatments">
-      <h2 id="andre-behandlinger" className="text-base font-bold text-muted">
+    <section aria-labelledby={OTHER_TREATMENTS_ID} data-testid="other-treatments">
+      <h2 id={OTHER_TREATMENTS_ID} className="text-base font-bold text-muted">
         Andre behandlinger <span className="keep">i {region.name}</span>
       </h2>
       <p className="mt-1 text-sm text-muted">
@@ -65,7 +68,7 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
     </section>
   ) : (
     <div>
-      <h2 id="andre-behandlinger" className="text-base font-bold text-muted">Andre behandlinger</h2>
+      <h2 id={OTHER_TREATMENTS_ID} className="text-base font-bold text-muted">Andre behandlinger</h2>
       <ul className="mt-2">
         {others.map((o) => (
           <li key={o.slug}>
