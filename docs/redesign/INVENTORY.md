@@ -338,3 +338,14 @@ Nothing dropped or moved. Region pages only: the side column's treatment list ga
 | Region page jump "Andre behandlinger i {region}" (`other-treatments-jump`) | Unchanged, still lands on the heading |
 | Treatment page "Andre behandlinger" | Unchanged: plain links to the treatment pages |
 
+
+### Funnel pass (23.11.2026, branch `orch/sl-funnel-20261123b`)
+
+Nothing dropped or moved out of its block. One line in the answer panel on treatment and region pages; home, `/metode`
+and the 404 unchanged.
+
+| Item | Funnel pass 23.11 (b) |
+|---|---|
+| Region page: "Et år før i regionen: N dage ({kvartal})" (`year-ago`) | New, in the answer panel between the national line and "Udvikling over tid i {region}", all widths: the region's figure for the same quarter one year before the latest (`data-figure="wait"`, `data-record-id`), muted line with the figure bold like the national line; "Ikke offentliggjort" when that figure was not published; left out when the data does not reach a year back. The record is the history table's fifth row |
+| Treatment page: "Et år før i hele landet: N dage ({kvartal})" (`year-ago`) | New, in the answer panel between the figure's sentence and "Udvikling over tid i hele landet", same rules |
+| "Udvikling over tid" links, history tables, caution note, source lines | Unchanged (the links move 28 to 52 px down; still on the first screen at 375, 768 and 1440) |
