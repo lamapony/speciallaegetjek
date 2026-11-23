@@ -47,7 +47,21 @@ them. Practising specialists are an explained "kommer senere" block with links t
   (`Aar, Kvartal, Region, Aldersgruppe, antal_ny, Gns_ventetid_ny`), `Data - kirurgi (kap) `
   (`Aar, Kvartal, REGION, Operationskapitel, Antal, Gns_ventetid`), `Data - kirurgi (grp)`
   (`Aar, Kvartal, REGION, Operationsgruppe, Antal, Gns_ventetid`). Quarters `1K20` to `2K26`. Regions: Hele landet and the
-  five regions. Interval sheets (0-30/31-60/61-90/90+ dage) are not used in the MVP.
+  five regions.
+- Interval sheets, read since the funnel pass of 23.11.2026 (k): `Data - somatik, interval`
+  (`Aar, Kvartal, Region, antal_dage_interval, Antal`), `Data - psykiatri, interval`
+  (`Aar, Kvartal, Region, Aldersgruppe, antal_dage_interval, antal_ny`), `Data - kirurgi (kap), interal` (the publisher's
+  spelling; `interval` is accepted too) and `Data - kirurgi (grp), interval` (`Aar, Kvartal, REGION, <dimension>,
+  antal_dage_interval, Antal`). Intervals: `0-30 dage`, `31-60 dage`, `61-90 dage`, `90+ dage`. Only the `0-30 dage` count
+  is stored, as `within30` on each record, and only when the row's published interval counts add up to its course count
+  (the publisher leaves out an interval row with no courses: three `90+ dage` rows in the edition of 11.09.2026, e.g.
+  Menisk, Region Nordjylland, 2K26: 75 + 16 + 2 = 93 forløb). Checked on that edition: every one of the 1,452 rows with
+  a mean has interval counts that add up exactly to its »Antal«; 108 rows without a mean have none. A missing `0-30 dage`
+  cell stays `null`, never 0.
+- The pages print the share `within30 / courses` as a whole percent ("Højst 30 dages ventetid: 36 % af forløbene").
+  It is a processed figure, so every block that prints it says "Kilde: Egne beregninger baseret på tal fra
+  Sundhedsdatastyrelsen" (the terms: "viderebearbejdede tal skal markeres"), and `/metode` explains it. It is not the
+  30-day right of udvidet frit sygehusvalg, which is about each patient's own course.
 - Missing cells: in `Data - psykiatri`, 108 rows (mostly "Børn og unge" in 2020-2021) have no count and no mean. They are
   stored as `null` and shown as "Ikke offentliggjort". No zero is ever substituted.
 - Update frequency: quarterly. Release calendar (live, <https://sundhedsdatabank.dk/udgivelseskalender>):

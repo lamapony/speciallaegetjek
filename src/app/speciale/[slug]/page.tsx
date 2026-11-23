@@ -8,6 +8,7 @@ import { Rail } from "@/components/Rail";
 import { ShareButton } from "@/components/ShareButton";
 import { SourceLine } from "@/components/SourceLine";
 import { StaleFlag } from "@/components/StaleFlag";
+import { Within30Line, hasWithin30 } from "@/components/Within30";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, history, latestRecords, nationalRecord, yearBefore } from "@/lib/data";
 import { formatDays } from "@/lib/format";
@@ -63,7 +64,8 @@ export default async function GroupPage({ params }: Params) {
                 <AnswerFigure record={national} who="patienter i hele landet" />
                 <StaleFlag periodEnd={national.periodEnd} className="mt-2 inline-block" />
               </div>
-              <HistoryJump place="hele landet" yearAgo={yearBefore(g.slug, "hele-landet")} where="i hele landet" gap="mt-4" />
+              <Within30Line record={national} className="mt-4" />
+              <HistoryJump place="hele landet" yearAgo={yearBefore(g.slug, "hele-landet")} where="i hele landet" gap={hasWithin30(national) ? "mt-1" : "mt-4"} />
             </div>
             <div>
               <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>

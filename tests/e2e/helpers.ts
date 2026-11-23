@@ -6,7 +6,7 @@ export const readJson = (f: string) => JSON.parse(readFileSync(path.join(root, f
 
 export type Rec = {
   id: string; group: string; region: string; regionName: string; quarter: string; periodLabel: string;
-  waitDays: number | null; courses: number | null; published: string; url: string; placeType: string;
+  waitDays: number | null; courses: number | null; within30?: number | null; published: string; url: string; placeType: string;
 };
 export const waits: { latestQuarter: string; records: Rec[] } = readJson("data/waits.json");
 export const manifest = readJson("data/manifest.json");

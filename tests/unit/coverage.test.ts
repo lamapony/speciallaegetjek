@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildClientData } from "../../scripts/build-client-data.mjs";
 import { missingSlots, quarterRange } from "../../scripts/coverage.mjs";
 
-type R = { group: string; region: string; quarter: string; periodLabel: string; periodStart: string; periodEnd: string; waitDays: number | null; courses: number | null; published: string };
+type R = { group: string; region: string; quarter: string; periodLabel: string; periodStart: string; periodEnd: string; waitDays: number | null; courses: number | null; within30?: number | null; published: string };
 const Q = {
   "4K25": ["4. kvartal 2025", "2025-10-01", "2025-12-31"],
   "1K26": ["1. kvartal 2026", "2026-01-01", "2026-03-31"],
@@ -10,7 +10,7 @@ const Q = {
 } as const;
 const r = (region: string, quarter: keyof typeof Q, waitDays: number | null): R => ({
   group: "g", region, quarter, periodLabel: Q[quarter][0], periodStart: Q[quarter][1], periodEnd: Q[quarter][2],
-  waitDays, courses: waitDays === null ? null : 10, published: "2026-09-11",
+  waitDays, courses: waitDays === null ? null : 10, within30: waitDays === null ? null : 7, published: "2026-09-11",
 });
 const regions = [{ slug: "hele-landet", name: "Hele landet" }, { slug: "a", name: "Region A" }];
 const fixture = (records: R[]) => ({
@@ -28,9 +28,10 @@ describe("record grid coverage", () => {
   });
 
   it("a present row with a blank cell passes and stays null (Ikke offentliggjort)", () => {
-    const records = full().map((x) => (x.region === "a" && x.quarter === "1K26" ? { ...x, waitDays: null, courses: null } : x));
+    const records = full().map((x) => (x.region === "a" && x.quarter === "1K26" ? { ...x, waitDays: null, courses: null, within30: null } : x));
     const out = buildClientData(fixture(records));
-    expect((out.values as Record<string, Record<string, unknown>>).g.a).toEqual([[20, 10], [null, null], [20, 10]]);
+    // [waitDays, courses, within30]: the "0-30 dage" count is copied unchanged (funnel pass 23.11.2026 k).
+    expect((out.values as Record<string, Record<string, unknown>>).g.a).toEqual([[20, 10, 7], [null, null, null], [20, 10, 7]]);
   });
 
   it("an absent historical row fails the build instead of becoming Ikke offentliggjort", () => {

@@ -1286,3 +1286,48 @@ No page changes.
 Task check: T1 to T8 unchanged on the page. T2 and T5 keep working exits after 1 December, or the run says which
 address moved and how many pages carry it. Pins: `tests/unit/links.test.ts` (only external `<a href>`, config
 addresses, same-address rule, verdicts, retry rule, summary order).
+
+
+## Funnel pass: the answer says how many waited a month or less (23.11.2026 k, base `orch/sl-funnel-20261123j`)
+
+**Finding (no analytics, by decision; local build of the stack tip at 375, 768 and 1440, plus the source file):** the
+last three passes worked on home's link to the region's other treatments (#30), the next step's rights (#31) and the
+link check (#32). This one looks at the answer itself. Every page answers with one mean, and the next step (#25) puts a
+30-day right right under it, so T1's and T2's reader asks the question the mean cannot answer: will it likely be more
+than a month? A mean of 53 days fits most patients treated within a month and a few waiting a year, or nearly everyone
+waiting about two months. The publisher answers that in the same Excel the site already reads: four interval sheets
+split each row's courses into 0-30, 31-60, 61-90 and 90+ days (`docs/DATA.md` had them as "not used in the MVP").
+Pages showing anything about the spread inside a place: 0 of 61. Checked in the file of 11.09.2026 (sha256 as in the
+manifest): all 1,452 rows with a mean have interval counts that add up exactly to their »Antal«; the publisher leaves
+out three empty "90+ dage" rows. The spread is real and does not follow the mean: kunstig hofte, 2. kvartal 2026,
+Region Nordjylland 82 % (266 of 324 forløb), Region Syddanmark 36 % (274 of 761), hele landet 52 %; kunstigt knæ,
+Region Syddanmark 29 %, hele landet 42 %.
+
+**Change:** the fetcher reads the interval sheets and stores the "0-30 dage" count per record (`within30`, 1,452 of
+1,560 records; the other fields unchanged, re-parsed offline from the same file). Every answer prints one muted line
+under the national comparison, above "Et år før": "Højst 30 dages ventetid: 36 % af forløbene (hele landet 52 %)" on
+region answers, "Højst 30 dages ventetid: 52 % af forløbene" on national ones (`Within30Line`). The block's source line
+says "Kilde: Egne beregninger baseret på tal fra Sundhedsdatastyrelsen", as the terms ask for processed figures;
+`/metode` "Hvad tallet betyder" says what the share is and that it is not the 30-day right. No colour, no verdict, not
+in the ranked list, not read by the live region.
+
+| Measure | Before | After |
+|---|---|---|
+| Pages that say how many of the courses waited at most 30 days | 0 of 61 | 61 of 61 (home, 10 treatment, 50 region pages) |
+| Line top y, home with a region / treatment / region page (`kunstig-hofte`, `syddanmark`), 375 | none | 736 / 464 / 526 |
+| Same at 768 / 1440 | none | 570 / 396 / 458 and 570 / 412 / 474 (first screen everywhere) |
+| "Udvikling over tid" link y, treatment / region page, 375 | 516 / 578 | 544 / 630 (+28 / +52, the line wraps once on region pages) |
+| First list row y, home default / home with a region, 375 | 768 / 832 | 796 / 884 |
+| Page height at 375, home with a region / treatment / region page | 4158 / 4046 / 4162 | 4230 / 4074 / 4235 |
+| Lighthouse, `/` and `/speciale/kunstig-hofte/syddanmark` | 99 / 100 / 100 / 66 (#30) | 99 / 100 / 100 / 66 (SEO 66 is the intended `noindex`) |
+
+Task check: T1 and T2 now read, next to the mean, how many in the region waited a month or less and how that compares
+with the country (was: the mean alone, so "more than a month?" was a guess). T3 to T8 unchanged; all first-screen pins
+stay green. Cost: home's first list row moves 28 px (default) and 52 px (with a region) down at 375; the answer, the
+national line and the new line stay on the first screen. Pins: `tests/unit/within30.test.tsx` (fetcher rule incl. the
+omitted "90+ dage" row, a sum that does not match, a blank 0-30 cell, the "interal" sheet name, loud failures; committed
+data; rounding never to 0 % or 100 %; the line's words) and `tests/e2e/within30.spec.ts` (every treatment and region page
+prints the committed share and its block's source line says "Egne beregninger"; home follows both pickers; the line
+sits between the national line and "Et år før", on the first screen at 375, 768 and 1440, no sideways scroll).
+`tests/e2e/main.spec.ts` now expects the "Egne beregninger" source line on home. Shots: `.orchestra/shots/k/{before,after}/`
+(not committed).

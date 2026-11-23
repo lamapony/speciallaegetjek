@@ -416,3 +416,16 @@ Nothing dropped or moved out of its block. One sentence in the next step, before
 | "Hvis du selv vil vælge sygehus": frit sygehusvalg (`free-choice`) | New, under the heading, before the 30-day rule, wherever that rule is printed: home (side column at 1440, in the flow below 64rem), inside the next-step block on treatment and region pages below 64rem, and in the reading column under the result note from 64rem. "Når du er henvist, kan du som udgangspunkt vælge mellem regionernes sygehuse i hele landet, også i en anden region. Det hedder frit sygehusvalg. Bed din læge om at henvise dig til det sygehus, du vælger. Transporten betaler du som hovedregel selv." Muted inline "Kilde: Sundheds- og Kirkeministeriet og borger.dk" |
 | The 30-day rule, borger.dk link, Mit Sygehusvalg link, patient-guidance line | Unchanged text; they move down by the sentence's height (180 px at 375, 132 at 768, 180 on home at 1440) |
 | Result pages' side column at 1440 (Mit Sygehusvalg link, other treatments) | Unchanged, still on the first screen |
+
+### Funnel pass (23.11.2026 k, branch `orch/sl-funnel-20261123k`)
+
+Nothing dropped or moved out of its block. One line in each answer panel; one paragraph on `/metode`.
+
+| Item | Funnel pass 23.11 (k) |
+|---|---|
+| "Højst 30 dages ventetid: N % af forløbene (hele landet N %)" (`within30`), region page | New, in the answer panel between the national line and "Et år før i regionen", all widths; `data-figure="share"`, `data-record-id`; muted line, own share bold like the national line, the country's share in brackets. Left out when the publisher's "0-30 dage" count is not published (never "0 %") |
+| Same line, treatment page | New, between the figure's sentence and "Et år før i hele landet": "Højst 30 dages ventetid: N % af forløbene", no brackets |
+| Same line, home | New, after the answer (and after the national line when a region is chosen), changes with both pickers; not in the live region (only the figure is read on a change) |
+| Source line of those three blocks | "Kilde: Egne beregninger baseret på tal fra Sundhedsdatastyrelsen, ..." (region page and home were "Kilde: Sundhedsdatastyrelsen, ..."; the treatment page already said so for the median). Link, quarter, "Udgivet", next release unchanged |
+| `/metode` "Hvad tallet betyder" | New paragraph on the share (the publisher's »0-30 dage« count over the mean's courses, whole percent, not the 30-day right); the median paragraph now says the source line begins »Egne beregninger« for figures we calculated |
+| "Et år før", "Udvikling over tid", lists, next step | Unchanged; move down by the line's height (28 px, 52 px where it wraps at 375) |

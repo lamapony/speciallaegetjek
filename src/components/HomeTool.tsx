@@ -16,6 +16,7 @@ import { ShareButton } from "./ShareButton";
 import { SourceLine } from "./SourceLine";
 import { StaleFlag } from "./StaleFlag";
 import { TickLegend, WaitList } from "./WaitList";
+import { Within30Line, hasWithin30 } from "./Within30";
 
 const DEFAULT: ToolState = { group: "somatik", region: "hele-landet" };
 const GROUPS = DATA.groups.map((g) => g.slug);
@@ -234,6 +235,8 @@ export function HomeTool() {
           </div>
           {/* With a region chosen, the national comparison sits with the answer, as on the region page (round 2). */}
           {mine && <TickLegend national={national} plain />}
+          {/* The share within 30 days, after the national line, as on the result pages (funnel pass 23.11.2026 k). */}
+          <Within30Line record={answer} national={mine ? national : undefined} />
         </div>
         <div>
           <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
@@ -248,7 +251,7 @@ export function HomeTool() {
           />
           {links}
         </div>
-        <SourceLine source={DATA.source} />
+        <SourceLine source={DATA.source} derived={hasWithin30(answer)} />
       </section>
       <noscript>
         <div className="mt-4 text-base" data-testid="noscript-links">

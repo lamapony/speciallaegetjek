@@ -48,8 +48,11 @@ for (const src of manifest.sources) {
     else assert.ok(Number.isInteger(r.waitDays) && r.waitDays >= 0 && r.waitDays <= MAX_DAYS, `${at}: waitDays ${r.waitDays} in 0-${MAX_DAYS}`);
     if (r.courses !== null) assert.ok(Number.isInteger(r.courses) && r.courses > 0, `${at}: courses`);
     if (r.waitDays !== null) assert.ok(r.courses !== null, `${at}: a mean without a course count`);
+    // The "0-30 dage" count (funnel pass 23.11.2026 k): a published count within the row's courses, or null.
+    assert.ok(r.within30 === null || (Number.isInteger(r.within30) && r.within30 >= 0 && r.courses !== null && r.within30 <= r.courses), `${at}: within30 ${r.within30}`);
   }
   assert.equal(missing, src.rows.missing, `${src.id}: missing count matches manifest`);
+  assert.equal(recs.filter((r) => r.within30 !== null).length, src.rows.withWithin30, `${src.id}: 0-30 dage count matches manifest`);
 
   // Every group x region x quarter from the first to the latest quarter has a record. A blank cell is a record with
   // waitDays null; an absent record means a row was lost and must not turn into "Ikke offentliggjort".

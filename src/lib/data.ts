@@ -21,6 +21,7 @@ export function makeRecord(data: ClientData, group: string, region: string, qi: 
     periodEnd: q.end,
     waitDays: cell[0],
     courses: cell[1],
+    within30: cell[2] ?? null,
     unit: "dage",
     published: data.source.published,
     url: data.source.pageUrl,

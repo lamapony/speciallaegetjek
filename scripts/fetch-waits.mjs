@@ -4,8 +4,9 @@
 //           npm run data -- --offline (re-parse the last download in data/raw/, no network)
 //
 // Source: Sundhedsdatastyrelsen, Sundhedsdatabanken, "Ventetid til behandling på sygehus" (Excel).
-// Values are stored exactly as published (mean waiting time in whole days, number of courses).
-// Empty cells become null ("ikke offentliggjort"); nothing is computed, interpolated or estimated.
+// Values are stored exactly as published (mean waiting time in whole days, number of courses, and the number of courses
+// in the "0-30 dage" interval). Empty cells become null ("ikke offentliggjort"); nothing is computed, interpolated or
+// estimated.
 
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -38,6 +39,65 @@ const SHEETS = {
   "Data - kirurgi (kap)": { header: ["Aar", "Kvartal", "REGION", "Operationskapitel", "Antal", "Gns_ventetid"], dim: "Operationskapitel" },
   "Data - kirurgi (grp)": { header: ["Aar", "Kvartal", "REGION", "Operationsgruppe", "Antal", "Gns_ventetid"], dim: "Operationsgruppe" },
 };
+
+// Interval sheets of the same workbook (funnel pass 23.11.2026 k): the courses of each main row split into
+// "0-30 dage", "31-60 dage", "61-90 dage" and "90+ dage". Only the "0-30 dage" count is stored (`within30`). The
+// publisher's sheet name for kirurgi (kap) reads "interal"; the corrected spelling is accepted too.
+export const INTERVAL_SHEETS = {
+  "Data - somatik": { names: ["Data - somatik, interval"], header: ["Aar", "Kvartal", "Region", "antal_dage_interval", "Antal"] },
+  "Data - psykiatri": { names: ["Data - psykiatri, interval"], header: ["Aar", "Kvartal", "Region", "Aldersgruppe", "antal_dage_interval", "antal_ny"] },
+  "Data - kirurgi (kap)": { names: ["Data - kirurgi (kap), interal", "Data - kirurgi (kap), interval"], header: ["Aar", "Kvartal", "REGION", "Operationskapitel", "antal_dage_interval", "Antal"] },
+  "Data - kirurgi (grp)": { names: ["Data - kirurgi (grp), interval"], header: ["Aar", "Kvartal", "REGION", "Operationsgruppe", "antal_dage_interval", "Antal"] },
+};
+export const INTERVALS = ["0-30 dage", "31-60 dage", "61-90 dage", "90+ dage"];
+
+/** The interval sheet's name as the workbook spells it, or a loud failure (a renamed sheet must not drop the figure). */
+export function intervalSheetName(main, sheetNames) {
+  const found = INTERVAL_SHEETS[main].names.find((n) => sheetNames.some((s) => s.trim() === n));
+  if (!found) throw new Error(`${main}: interval sheet not found (looked for ${INTERVAL_SHEETS[main].names.join(" / ")})`);
+  return found;
+}
+
+/**
+ * Pure: interval sheet rows -> Map("quarter|region label|dimension label" -> { "0-30 dage": n, ... }). Blank cells are
+ * left out; an unknown interval label or a changed header fails loudly.
+ */
+export function readIntervals(main, rows) {
+  const layout = INTERVAL_SHEETS[main];
+  const [head, ...body] = rows;
+  const header = layout.header.map((_, i) => head?.[String.fromCharCode(65 + i)]?.trim());
+  if (header.join("|") !== layout.header.join("|")) {
+    throw new Error(`${main} interval: header changed. Expected ${layout.header.join(", ")}, got ${header.join(", ")}`);
+  }
+  const col = (i) => String.fromCharCode(65 + i);
+  const n = layout.header.length;
+  const out = new Map();
+  for (const row of body) {
+    if (!row.A) continue;
+    const label = String(row[col(n - 2)] ?? "").trim();
+    if (!INTERVALS.includes(label)) throw new Error(`${main} interval: unknown interval "${label}"`);
+    const dim = n === 6 ? String(row.D ?? "").trim() : "";
+    const key = `${String(row.B).trim()}|${String(row.C ?? "").trim()}|${dim}`;
+    const count = cellNumber(row[col(n - 1)]);
+    const cell = out.get(key) ?? {};
+    if (count !== null) cell[label] = count;
+    out.set(key, cell);
+  }
+  return out;
+}
+
+/**
+ * The published "0-30 dage" count for one main row, or null. Kept only when the published interval counts add up to the
+ * row's course count (the publisher leaves out an interval row with no courses, e.g. "90+ dage"), so the share a page
+ * prints is taken over the same courses as the mean next to it. A missing "0-30 dage" cell stays null, never 0.
+ */
+export function within30Of(cell, courses) {
+  if (!cell || courses === null || courses <= 0) return null;
+  const v = cell["0-30 dage"];
+  if (v === undefined) return null;
+  const sum = INTERVALS.reduce((t, k) => t + (cell[k] ?? 0), 0);
+  return sum === courses && v <= courses ? v : null;
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -90,6 +150,9 @@ export function normalise({ sheetRows, groups, published }) {
   const regionByLabel = new Map([...REGIONS, NATIONAL].map((r) => [r.label, r]));
   for (const [sheet, layout] of Object.entries(SHEETS)) {
     const [head, ...rows] = sheetRows[sheet];
+    // Unit fixtures may leave the interval sheet out (then within30 is null); main() always reads it or fails.
+    const ivName = INTERVAL_SHEETS[sheet].names.find((n) => sheetRows[n]);
+    const intervals = ivName ? readIntervals(sheet, sheetRows[ivName]) : new Map();
     const header = layout.header.map((_, i) => head[String.fromCharCode(65 + i)]?.trim());
     if (header.join("|") !== layout.header.join("|")) {
       throw new Error(`${sheet}: header changed. Expected ${layout.header.join(", ")}, got ${header.join(", ")}`);
@@ -110,6 +173,7 @@ export function normalise({ sheetRows, groups, published }) {
       if (!group) continue; // listed as unmapped below
       const waitDays = cellNumber(row[cMean]);
       const courses = cellNumber(row[cCount]);
+      const within30 = within30Of(intervals.get(`${q.code}|${regionLabel}|${label ?? ""}`), courses);
       records.push({
         id: `${group.slug}|${region.slug}|${q.code}`,
         group: group.slug,
@@ -127,6 +191,7 @@ export function normalise({ sheetRows, groups, published }) {
         unit: "dage",
         waitDays,
         courses,
+        within30,
         published,
         url: SRC.pageUrl,
       });
@@ -200,6 +265,10 @@ async function main() {
   const { groups } = JSON.parse(await readFile(path.join(DATA, "specialties.json"), "utf8"));
   const wb = readWorkbook(buffer);
   const sheetRows = Object.fromEntries(Object.keys(SHEETS).map((s) => [s, wb.rows(s)]));
+  for (const main of Object.keys(SHEETS)) {
+    const name = intervalSheetName(main, wb.sheetNames);
+    sheetRows[name] = wb.rows(name);
+  }
   const { records, unmappedLabels, missingGroups } = normalise({ sheetRows, groups, published });
   if (missingGroups.length) throw new Error(`Mapped groups not found in the source: ${missingGroups.join(", ")}`);
 
@@ -217,6 +286,7 @@ async function main() {
     "fetch-waits",
   );
   const withValue = records.filter((r) => r.waitDays !== null).length;
+  const withWithin30 = records.filter((r) => r.within30 !== null).length;
   const perSheet = Object.fromEntries(Object.keys(SHEETS).map((s) => [s, records.filter((r) => r.officialSheet === s).length]));
 
   const waits = {
@@ -249,7 +319,7 @@ async function main() {
         sha256: meta.sha256,
         period: { first: quarters[0].code, latest: latest.code, latestLabel: latest.label, latestEnd: latest.end },
         unit: "dage (gennemsnit, hele dage som offentliggjort)",
-        rows: { total: records.length, withValue, missing: records.length - withValue, perSheet },
+        rows: { total: records.length, withValue, missing: records.length - withValue, withWithin30, perSheet },
         file: "waits.json",
       },
     ],
@@ -263,7 +333,7 @@ async function main() {
   console.log(
     `ok ${SRC.id}: ${meta.edition}, published ${published}, ${quarters[0].code}-${latest.code}, ` +
       `${records.length} records (${withValue} with a value, ${records.length - withValue} ikke offentliggjort), ` +
-      `${unmappedLabels.length} unmapped labels.`,
+      `${withWithin30} with a 0-30 dage count, ${unmappedLabels.length} unmapped labels.`,
   );
 }
 

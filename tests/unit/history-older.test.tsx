@@ -8,7 +8,7 @@ import type { WaitRecord } from "@/lib/types";
 
 const rec = (i: number, waitDays: number | null): WaitRecord => ({
   id: `g|r|${i}`, group: "g", region: "r", regionName: "Region R", placeName: "Region R", placeType: "bopaelsregion",
-  quarter: `${i}`, periodLabel: `kvartal ${i}`, periodEnd: "2026-06-30", waitDays, courses: null, unit: "dage", published: "", url: "",
+  quarter: `${i}`, periodLabel: `kvartal ${i}`, periodEnd: "2026-06-30", waitDays, courses: null, within30: null, unit: "dage", published: "", url: "",
 });
 const rows = (days: (number | null)[]) => days.map((d, i) => rec(i, d));
 const all = DATA.quarters.length;

@@ -34,8 +34,11 @@ export type ClientData = {
   regions: Region[];
   groups: Group[];
   quarters: Quarter[];
-  /** values[group][region][quarterIndex] = [waitDays, courses]; null = not published. */
-  values: Record<string, Record<string, [number | null, number | null][]>>;
+  /**
+   * values[group][region][quarterIndex] = [waitDays, courses, within30]; null = not published. `within30` is the
+   * publisher's count of courses in the "0-30 dage" interval (absent in older test fixtures, read as null).
+   */
+  values: Record<string, Record<string, [number | null, number | null, (number | null)?][]>>;
 };
 
 /** One published figure: patients living in `region` who started treatment in `quarter`. */
@@ -51,6 +54,8 @@ export type WaitRecord = {
   periodEnd: string;
   waitDays: number | null;
   courses: number | null;
+  /** Courses with at most 30 days' wait ("0-30 dage" in the publisher's interval sheet); null = not published. */
+  within30: number | null;
   unit: "dage";
   published: string;
   url: string;

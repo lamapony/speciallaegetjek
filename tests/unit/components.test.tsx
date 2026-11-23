@@ -8,7 +8,7 @@ import type { WaitRecord } from "@/lib/types";
 const rec = (region: string, regionName: string, waitDays: number | null): WaitRecord => ({
   id: `g|${region}|2K26`, group: "g", region, regionName, placeName: `Patienter bosat i ${regionName}`, placeType: "bopaelsregion",
   quarter: "2K26", periodLabel: "2. kvartal 2026", periodEnd: "2026-06-30", waitDays, courses: waitDays === null ? null : 10,
-  unit: "dage", published: "2026-09-11", url: "https://sundhedsdatabank.dk/x",
+  within30: null, unit: "dage", published: "2026-09-11", url: "https://sundhedsdatabank.dk/x",
 });
 
 describe("SampleBanner", () => {
