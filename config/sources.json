@@ -24,6 +24,7 @@
     "fritSygehusvalg": "https://www.borger.dk/sundhed-og-sygdom/dine-rettigheder-som-patient/Frit-og-udvidet-frit-valg-af-sygehus",
     "referralOrder": "https://www.retsinformation.dk/eli/lta/2024/605",
     "sksOperationClassification": "https://cdn.sundhedsdatastyrelsen.dk/sundhedsdatastyrelsen/media/15851/Bogudgave%20Klassifikaiton%20operation.pdf",
-    "releaseCalendar": "https://sundhedsdatabank.dk/udgivelseskalender"
+    "releaseCalendar": "https://sundhedsdatabank.dk/udgivelseskalender",
+    "dstNuts": "https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/nuts"
   }
 }

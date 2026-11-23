@@ -66,6 +66,7 @@ test("method page prints the manifest in Danish", async ({ page }) => {
   await expect(m).toContainText("Sundhedsdatastyrelsen");
   await expect(m).toContainText("Ventetid til behandling på sygehus");
   await expect(m).toContainText("ikke offentliggjort");
-  await expect(page.getByTestId("constants").locator("li")).toHaveCount(3);
+  // Stale threshold, next release, referral rule, municipalities by region (funnel pass 23.11.2026).
+  await expect(page.getByTestId("constants").locator("li")).toHaveCount(4);
   await expect(page.getByTestId("mapping").locator("li")).toHaveCount(groups.length);
 });
