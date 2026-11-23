@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
-import { ExtendedChoiceRule, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
+import { ExtendedChoiceRule, FreeChoiceRule, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { Rail } from "@/components/Rail";
 import { ShareButton } from "@/components/ShareButton";
 import { SourceLine } from "@/components/SourceLine";
@@ -86,9 +86,10 @@ export default async function GroupPage({ params }: Params) {
           </section>
           {/* The plain gloss for "(somatik)" and the other group names, which home shows under the select (v2 r2). */}
           <ResultNote lead={<>{g.showNote && <>{g.note} </>}Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«. </>} />
-          {/* From 64rem the side column's next step leaves out the 30-day rule (it pushed T6's links below the first screen), so
-              it follows the note here; below 64rem it is in the next-step block (funnel pass 23.11.2026 c). */}
-          <ExtendedChoiceRule className="mt-4 hidden lg:block" />
+          {/* From 64rem the side column's next step leaves out the hospital-choice rules (they pushed T6's links below the first screen), so
+              they follow the note here; below 64rem they are in the next-step block (funnel pass 23.11.2026 c, i). */}
+          <FreeChoiceRule className="mt-4 hidden lg:block" />
+          <ExtendedChoiceRule className="mt-3 hidden lg:block" />
           {/* From 64rem the same block opens the side column (Rail), on the first screen. */}
           <RightsBox className="mt-12 lg:hidden" />
           {/* Funnel pass 22.11.2026 (f): the national history, as the region page has its region's. Below 64rem it follows

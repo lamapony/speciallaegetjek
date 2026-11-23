@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
-import { ExtendedChoiceRule, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
+import { ExtendedChoiceRule, FreeChoiceRule, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
 import { OTHER_TREATMENTS_ID, Rail } from "@/components/Rail";
 import { ShareButton } from "@/components/ShareButton";
@@ -90,9 +90,10 @@ export default async function RegionPage({ params }: Params) {
       </section>
 
       <ResultNote lead={g.showNote && <>{g.note} </>} />
-      {/* From 64rem the side column's next step leaves out the 30-day rule (it pushed T6's links below the first screen), so
-          it follows the note here; below 64rem it is in the next-step block (funnel pass 23.11.2026 c). */}
-      <ExtendedChoiceRule className="mt-4 hidden lg:block" />
+      {/* From 64rem the side column's next step leaves out the hospital-choice rules (they pushed T6's links below the first screen), so
+          they follow the note here; below 64rem they are in the next-step block (funnel pass 23.11.2026 c, i). */}
+      <FreeChoiceRule className="mt-4 hidden lg:block" />
+      <ExtendedChoiceRule className="mt-3 hidden lg:block" />
       {/* Below 64rem the side column's treatment links come after the history, about three screens down: one link here
           takes the reader to them, region kept (TASKS.md T6, v2 r2). It follows the qualifier, so the qualifier still
           reads as the result's note. From 64rem the links are in view beside the result. */}
