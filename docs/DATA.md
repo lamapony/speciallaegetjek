@@ -146,6 +146,23 @@ Use in the UI: one sentence in the next step, "Er du henvist, og kan din region 
 for 30 dage, ...", ending "Fristen gælder dit eget forløb, ikke regionens gennemsnit.", with the ministry as source.
 Recheck the page when the constant's date is more than a quarter old.
 
+## Frit sygehusvalg (next step, funnel pass 23.11.2026 i)
+
+Sources, read live on 23 Nov 2026 (both 200, neither shows a page date):
+[Sundheds- og Kirkeministeriet](https://www.skim.dk/sundhed/patientrettigheder/ret-til-hurtig-udredning-frit-sygehusvalg-og-udvidet-frit-sygehusvalg-):
+"Patienter i Danmark har ret til frit sygehusvalg, som betyder, at patienter frit kan vælge, hvilket offentligt
+sygehus patienten vil udredes eller behandles på, når de er henvist til udredning, diagnostisk undersøgelse eller
+behandling." [borger.dk](https://www.borger.dk/sundhed-og-sygdom/dine-rettigheder-som-patient/Frit-og-udvidet-frit-valg-af-sygehus):
+"du frit kan vælge mellem offentlige sygehuse og afdelinger i landet", "Det er din egen læge, der skal sende en
+henvisning til det offentlige sygehus, som du gerne vil henvises til.", "Du skal som hovedregel selv betale
+transporten, hvis du vælger et andet sygehus." borger.dk lists the exceptions (acute admission by ambulance, a
+diagnosis that needs a specialised place, a hospital with much longer waits than similar departments, and limits in
+psychiatric treatment "af hensyn til dig selv"); the UI covers them with "som udgangspunkt" and links the page.
+
+Use in the UI: one sentence before the 30-day rule, "Når du er henvist, kan du som udgangspunkt vælge mellem
+regionernes sygehuse i hele landet, også i en anden region. ...", with both sources. No number, so no constant.
+"Regionernes sygehuse" stands for the sources' "offentlige sygehuse", which the copy guard keeps out of rendered text.
+
 ## Referral labels (question 3)
 
 Source: [BEK nr 605 af 04/06/2024](https://www.retsinformation.dk/eli/lta/2024/605), marked "(Gældende)" on the print

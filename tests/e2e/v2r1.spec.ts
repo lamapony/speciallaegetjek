@@ -21,7 +21,7 @@ test("phone: the hospital-choice block follows the result on every result page, 
     const rights = visibleRights(page);
     await expect(rights).toHaveCount(1);
     await expect(rights.getByRole("link", { name: /Mit Sygehusvalg/ })).toBeVisible();
-    await expect(rights.getByRole("link", { name: /borger\.dk/ })).toBeVisible();
+    await expect(rights.getByRole("link", { name: /sygehusvalg på borger\.dk/ })).toBeVisible();
     const resultBottom = await page.getByTestId("result").first().evaluate((e) => e.getBoundingClientRect().bottom + window.scrollY);
     const rightsTop = await rights.evaluate((e) => e.getBoundingClientRect().top + window.scrollY);
     expect(rightsTop).toBeGreaterThan(resultBottom);
