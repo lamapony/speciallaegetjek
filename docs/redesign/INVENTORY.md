@@ -64,6 +64,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Note: official group name, bopælsregion, not a forecast, link to `/metode` | copy | |
 | "Udvikling i hele landet, seneste 8 kvartaler" table | figure | Funnel pass 22.11 f; stale flag keyed on newest row; caution note; source line |
 | "Ældre kvartaler: {first} til {last}" closed disclosure under the history table, older quarters as a second table | figure | Funnel pass 23.11 f; same columns; left out when the series has no older figure (børne- og ungdomspsykiatri) |
+| "Ingen ældre tal: Sundhedsdatastyrelsen har ikke offentliggjort tal for denne behandling før {kvartal}." under the history table | copy | Funnel pass 23.11 o; only where the oldest quarters have no figure in any column (børne- og ungdomspsykiatri, from 3. kvartal 2024); `seriesStart` in `History.tsx` |
 | Rail: "{gruppe} pr. region" (5 links), "Andre behandlinger" (9 links) | nav | Sticky at desktop |
 
 ## `/speciale/[slug]/[region]` (50 pages)
@@ -76,6 +77,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | National legend + source line | figure + source | |
 | "Udvikling, seneste 8 kvartaler" table: quarter, region, Hele landet | figure | Stale flag keyed on newest row; caution note; source line |
 | "Ældre kvartaler: {first} til {last}" closed disclosure under the history table: quarter, region, Hele landet | figure | Funnel pass 23.11 f; every older quarter with a figure; one 44 px line closed |
+| "Ingen ældre tal: ... før {kvartal}." under the history table | copy | Funnel pass 23.11 o; where neither column has a figure in the oldest quarters (børne- og ungdomspsykiatri's 5 region pages) |
 | "Alle regioner, kortest først" ranked list, this region marked | figure | Source line |
 | Note: bopælsregion, link to Mit Sygehusvalg | copy | |
 | Rail with current region marked (`aria-current`) | nav | |
@@ -85,7 +87,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Item | Kind | Notes |
 |---|---|---|
 | H1 + lead (one source, nothing estimated, "Ikke offentliggjort") | copy | |
-| "Kilde" table: publisher, dataset, edition, period, published, fetched, rows, file, terms, sample flag | manifest | |
+| "Kilde" table: publisher, dataset, edition, period, published, fetched, rows, file, terms, sample flag | manifest | Funnel pass 23.11 o: "Periode" adds a group whose figures start later ("Børne- og ungdomspsykiatri fra 3. kvartal 2024"); "Rækker" says where the "ikke offentliggjort" rows are ("alle for børne- og ungdomspsykiatri før 3. kvartal 2024"); `lateSeries` in `data.ts` |
 | "Hvad tallet betyder" (4 paragraphs incl. median is own calculation) | copy | |
 | "Behandlinger og officielle betegnelser" (10 groups with sheet + title), unmapped labels, KN note | mapping | |
 | "Hvad værktøjet ikke viser endnu" (hospitals, practising specialists) | copy | |

@@ -112,7 +112,9 @@ path** (what must stay one step away).
 - **Walk:** read "Ikke offentliggjort" or the "Ældre tal" flag where it sits, find the source line date.
 - **Time box:** the state is readable at the place of the figure, without opening `/metode`.
 - **Executive path:** "Ikke offentliggjort" in the figure slot, the row sorted last with no bar, the "Ældre tal" flag.
-- **Audit path:** "Hvad værktøjet ikke viser endnu" and the source table on `/metode`.
+- **Audit path:** "Hvad værktøjet ikke viser endnu" and the source table on `/metode`. A history that starts later than
+  the others (børne- og ungdomspsykiatri, from 3. kvartal 2024) says so under its table, and `/metode`'s period and
+  row count name it, so an empty source is not read as years the site left out (funnel pass 23.11.2026 o).
 
 ## T8. My treatment is not on the list (home, phone)
 

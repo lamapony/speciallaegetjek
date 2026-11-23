@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import manifestJson from "../../../data/manifest.json";
 import { CONSTANTS, LINKS, SITE_URL } from "@/lib/constants";
-import { DATA } from "@/lib/data";
+import { DATA, lateSeries } from "@/lib/data";
 import { formatDate, formatNumber, formatTimestamp } from "@/lib/format";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { KeepTogether } from "@/components/KeepTogether";
@@ -22,6 +22,17 @@ export const metadata: Metadata = {
 
 type Manifest = Omit<typeof manifestJson, "unmappedLabels"> & { unmappedLabels: { sheet: string; label: string | null }[] };
 const manifest = manifestJson as unknown as Manifest;
+
+/**
+ * Groups whose figures start after the period's first quarter (børne- og ungdomspsykiatri from 3. kvartal 2024): the
+ * "Periode" and "Rækker" rows say so, since a reader saw "1. kvartal 2020" here and a table on the group's pages that
+ * stops at 2024, and "108 ikke offentliggjort" with nothing saying where they are (funnel pass 23.11.2026 o).
+ */
+const late = lateSeries();
+const lateRows = late.reduce((n, l) => n + l.emptyRows, 0);
+const lateList = late.map((l) => (
+  <span key={l.group.slug}>{l.group.label.charAt(0).toLowerCase() + l.group.label.slice(1)} før <span className="keep">{l.first.label}</span></span>
+));
 
 // Below 40rem each label sits above its value, so long values (links, terms) get the full width instead of breaking.
 const SECTIONS = [
@@ -100,10 +111,10 @@ export default function Method() {
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgiver</th><td className={td}>{src.publisher} ({src.site})</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Datasæt</th><td className={td}><a href={src.pageUrl} rel="noopener noreferrer">{src.dataset}</a></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgave</th><td className={td}>»{src.edition}«</td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Periode</th><td className={td}><KeepTogether text={`${DATA.quarters[0].label} til ${src.period.latestLabel}`} /></td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Periode</th><td className={td}><KeepTogether text={`${DATA.quarters[0].label} til ${src.period.latestLabel}`} />{late.map((l) => <span key={l.group.slug}>. {l.group.label} fra <span className="keep">{l.first.label}</span></span>)}</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgivet</th><td className={td}><span className="keep">{formatDate(src.published)}</span></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Hentet</th><td className={td} data-testid="fetched-at"><KeepTogether text={formatTimestamp(src.fetchedAt)} /></td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Rækker</th><td className={td}>{formatNumber(src.rows.total)} i alt, {formatNumber(src.rows.withValue)} med tal, {formatNumber(src.rows.missing)} ikke offentliggjort</td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Rækker</th><td className={td}>{formatNumber(src.rows.total)} i alt, {formatNumber(src.rows.withValue)} med tal, {formatNumber(src.rows.missing)} ikke offentliggjort{late.length > 0 && <>{lateRows === src.rows.missing ? ", alle for " : `, heraf ${formatNumber(lateRows)} for `}{lateList.flatMap((el, i) => (i ? [" og ", el] : [el]))}</>}</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Fil</th><td className={td}><a href={src.fileUrl} rel="noopener noreferrer">Excel-fil hos Sundhedsdatastyrelsen</a></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Vilkår</th><td className={td}>{src.licence} <a href={src.termsUrls[0]} rel="noopener noreferrer">Anvendelsesvilkår</a>, <a href={src.termsUrls[1]} rel="noopener noreferrer">Om Sundhedsdatabanken</a>.</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Eksempeldata</th><td className={td} data-testid="sample-flag">{manifest.sample ? "Ja: tallene er eksempler, ikke rigtige tal" : "Nej: alle tal er hentet fra kilden"}</td></tr>
