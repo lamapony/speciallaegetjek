@@ -135,7 +135,7 @@ export function HomeTool() {
 
   const update = (next: ToolState) => {
     // The municipality list did its job once a region is chosen. Left open, it kept the answer 1,331 px down at 375
-    // (590 px closed), under 98 names, so the figure that changed was off screen. Closing it lifts the answer back
+    // (574 px closed), under 98 names, so the figure that changed was off screen. Closing it lifts the answer back
     // under the select; the select itself, above the list, does not move (funnel pass 23.11.2026 l).
     if (next.region !== state.region && regionHelp.current) regionHelp.current.open = false;
     shown.current = next;
