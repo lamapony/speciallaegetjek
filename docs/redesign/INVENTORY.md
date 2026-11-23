@@ -438,3 +438,15 @@ Nothing dropped or moved out of its block. One line in home's answer panel.
 |---|---|
 | Home: "Et år før i regionen: N dage ({kvartal})" / "Et år før i hele landet: ..." (`year-ago`) | New, in the answer panel under "Højst 30 dages ventetid", above "Alle regioner, kortest først", all widths; the same component and words as on result pages (`YearAgoLine` in `History.tsx`), `data-figure="wait"`, `data-record-id`; changes with both pickers; not in the live region. "Ikke offentliggjort" when not published; left out when the data does not reach a year back |
 | Home ranked list, links, source line, next step | Unchanged; move down by the line's height (28 px; 52 px at 375 with a region, where the line wraps) |
+
+### Funnel pass (23.11.2026 n, branch `orch/sl-funnel-20261123n`)
+
+Nothing dropped or moved out of its block. One muted line under one link on 30 of 60 result pages; one constant on `/metode`.
+
+| Item | Funnel pass 23.11 (n) |
+|---|---|
+| "Hvis du selv vil vælge sygehus": Mit Sygehusvalg search name (`msv-term`) | New on the treatment and region pages of kunstig hofte, kunstigt knæ, brok, galdesten and menisk, in both copies of the block (in the flow below 64rem, side column from 64rem): directly under the Mit Sygehusvalg link, same list item, muted text-sm, one line. "Søg der på »Kunstig hofte«." / »Kunstigt knæ« / »Galdesten« / »Meniskoperation«; brok: "Søg der på fx »Lyskebrok« eller »Navlebrok«." Not on the other five groups' pages, not on home |
+| `/metode` "Faste værdier, der ikke kommer fra datasættet" | One more item: "Søgeord i Mit Sygehusvalg for kunstig hofte, kunstigt knæ, brok, galdesten og menisk", source Mit Sygehusvalg on eSundhed, checked 23 November 2026 (6 items, was 5) |
+| Result pages' side column from 64rem | Nav follows the next step 24 px below (was 32 px), the nav's own section spacing; T6's other-treatment links stay on the 1440 × 900 first screen |
+| borger.dk link, Mit Sygehusvalg link and its words, patient-guidance line, the rules | Unchanged |
+

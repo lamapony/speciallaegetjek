@@ -43,7 +43,10 @@ path** (what must stay one step away).
   country's (funnel pass 23.11.2026 k), then the ranked list on one scale with his region marked, then a visible "where to look next" that
   states the 30-day rule for udvidet frit sygehusvalg and that it is about his own course, not the mean (funnel pass
   23.11.2026 c), and before it, that a referred patient may choose the regions' hospitals anywhere in the country,
-  in another region too, by asking his doctor for the referral (frit sygehusvalg, funnel pass 23.11.2026 i).
+  in another region too, by asking his doctor for the referral (frit sygehusvalg, funnel pass 23.11.2026 i). Under the
+  Mit Sygehusvalg link, the treatment's own pages name what to type in its search, in its words ("Søg der på fx
+  »Lyskebrok« eller »Navlebrok«."): Mit Sygehusvalg has no link per treatment, and our "Brokoperation" or
+  "Galdestensoperation" finds nothing there (funnel pass 23.11.2026 n).
 - **Audit path:** the rules' sources (Sundheds- og Kirkeministeriet, borger.dk) and `/metode` constants, the patient-guidance line,
   the caveat that regions register differently.
 

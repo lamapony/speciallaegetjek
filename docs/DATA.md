@@ -118,6 +118,17 @@ case exactly. It is the dataset that would make the tool what the memo describes
 incl. some specialists such as øjenlæger). A request for a documented export is drafted (not sent) in [`docs/DATA-REQUESTS.md`](DATA-REQUESTS.md).
 The UI links to Mit Sygehusvalg as the official place to compare hospitals.
 
+**Search names (funnel pass 23.11.2026 n).** Mit Sygehusvalg has no address per treatment: its step guide is one page
+(`#alfabetisk` is the only hash), so the link cannot open on a treatment. Its search box ("Søg fx grå stær") suggests up
+to five entries from its own list of 332 undersøgelser og behandlinger. Checked live in that box on 23.11.2026: "Kunstig
+hofte", "Kunstigt knæ" and "Meniskoperation" find themselves; "Galdestensoperation" and "Brokoperation", as this tool
+names the groups, find nothing; "galde" finds "Galdesten"; "brok" suggests "Brok - børn", "Brok i mellemgulvet" and three
+"Brok i skedevæg" entries, never "Lyskebrok", "Navlebrok", "Bugvægsbrok" or "Lårbrok", which each find themselves. So the
+treatment's own pages print the entry to search for under the link (`MSV_SEARCH_TERMS` in `constants.ts`, listed on
+`/metode`): one name where Mit Sygehusvalg has the treatment, "fx »Lyskebrok« eller »Navlebrok«" for brok, which it splits
+by type, and nothing for the groups that mix many treatments. The names were read in the browser like any reader would;
+no Mit Sygehusvalg data is fetched or stored, and the rule above stands.
+
 ## C. sundhed.dk Find behandler (not used)
 
 - <https://www.sundhed.dk/robots.txt> (live, HTTP 200, 87 bytes):
