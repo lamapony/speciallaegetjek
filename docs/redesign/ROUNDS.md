@@ -927,3 +927,44 @@ committed). Pins: `tests/unit/municipalities.test.ts` (five data regions, 98 nam
 municipalities, Danish order, source and date) and `tests/e2e/region-help.spec.ts` (closed, 44 px, between the select
 and the answer; opening moves no select; every name under its region; choosing still works; figure and national line
 on the first phone screen).
+
+
+## Funnel pass: a year before, next to the answer (23.11.2026 b, base `orch/sl-funnel-20261123a`)
+
+One small change, not a redesign round. Analytics: no data (the product has none by decision, PR #5).
+
+**Audit (local build of `orch/sl-funnel-20261123a`, 375, 768 and 1440):** home, treatment and region pages, plus every
+external link in `out/` (all 200 except the `speciallaegetjek.pages.dev` canonicals, which wait for a deploy). The last
+three passes worked on home's region picker (#23), the region page side list (#22) and the history table for screen
+readers (#21); this one looks at the answer block's second question.
+
+Weakest point found: T3's "has it gone up or down?". A reader from a search lands on the region page, reads 53 days
+against 41 for the country, and then has nothing next to the figure that says whether 53 is new. The answer took a tap
+(the table starts about 2.3 screens down at 375) to the history table and then reading eight rows and picking the comparable one.
+The previous quarter is the row right below, but it is a different season; the like-for-like row is the fifth.
+
+**Change:** on treatment and region pages, between the national comparison and "Udvikling over tid", one muted line:
+"Et år før i regionen: 44 dage (2. kvartal 2025)" ("Et år før i hele landet: 38 dage (2. kvartal 2025)" on treatment
+pages), figure in bold as on the national line. It is the same place's figure for the same quarter one year before
+the latest (`yearBefore` in `src/lib/data.ts`, the history table's fifth row). No verb, arrow, colour or percentage: the
+publisher's caution on comparing over time stays with the table the link opens. Not published reads "Ikke
+offentliggjort"; data shorter than a year leaves the line out. Every one of the 60 group and place pairs has a
+published year-before figure in the current data. No new source, no new number: the figure was already in the table.
+
+| Measure, `/speciale/kunstig-hofte/syddanmark` | Before | After |
+|---|---|---|
+| Steps from the figure to the like-for-like year-before figure | 1 tap or scroll to the table, then find row 5 of 8 | 0, on the first screen |
+| Year-before line bottom y, 375 / 768 / 1440 | none | 574 / 482 / 498 |
+| "Udvikling over tid" link bottom y, 375 / 768 / 1440 | 570 / 502 / 518 | 622 / 530 / 546 |
+| Treatment page `/speciale/kunstig-hofte` link bottom y, 375 / 768 / 1440 | 496 / 428 / 444 | 560 / 468 / 484 |
+| Page height region page, 375 / 768 / 1440 | 3670 / 3132 / 2229 | 3722 / 3160 / 2257 |
+
+Task check: T3 pass, the direction now readable next to the figure (was: one tap plus reading the table). T1, T2, T5,
+T6, T7, T8 unchanged (home untouched; on inner pages everything below the answer moves 28 to 64 px; the first-screen
+pins in `v2r1.spec.ts` and `funnel.spec.ts` stay green). T5: the line's record is a row in the history block, which
+has its source line. T7: a missing year-old figure reads "Ikke offentliggjort". axe clean on both page types (existing
+`a11y.spec.ts`); no sideways scroll at 375, 768 or 1440. Shots: `.orchestra/shots/y-{before,after}/` (not committed).
+Pins: `tests/unit/year-before.test.ts` (same quarter not previous, decade step, short data null, missing stays null,
+real data complete) and `tests/e2e/year-ago.spec.ts` (all 60 pages print the committed figure and quarter from
+`data/waits.json`, the same record is a history row, one line per page; between the national line and the link, on the
+first screen at 375, 768 and 1440).

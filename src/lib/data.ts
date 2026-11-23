@@ -47,3 +47,16 @@ export function history(group: string, region: string, n = 8, data: ClientData =
   return Array.from({ length: Math.min(n, last + 1) }, (_, i) => makeRecord(data, group, region, last - i));
 }
 
+/**
+ * The same quarter one year before the latest (2K26 -> 2K25) for one group and place, or null when the data does not
+ * reach that far back. The same quarter, not the previous one, so a quarter with the summer or Christmas holidays is
+ * compared with the same holidays, not with a quarter without them (funnel pass 23.11.2026 b).
+ */
+export function yearBefore(group: string, region: string, data: ClientData = DATA): WaitRecord | null {
+  const latest = data.quarters[latestIndex(data)];
+  const m = /^([1-4])K(\d{2})$/.exec(latest?.code ?? "");
+  if (!m) return null;
+  const code = `${m[1]}K${String(Number(m[2]) - 1).padStart(2, "0")}`;
+  const qi = data.quarters.findIndex((q) => q.code === code);
+  return qi < 0 ? null : makeRecord(data, group, region, qi);
+}

@@ -59,6 +59,11 @@ Hvad betyder tallet? ...
   at every width; home's links with the same words land on the same table (`#udvikling`), never on a page top. The
   table sat 1.5 screens down at 1440 and 2.2 at 375, behind the note and the next step, with nothing in the first
   screen to say it was there (T3).
+- **A year before, next to the answer** (funnel pass 23.11.2026 b): above that link, one muted line with the same
+  place's figure for the same quarter a year earlier, "Et år før i regionen: 44 dage (2. kvartal 2025)" ("i hele landet"
+  on treatment pages), figure in bold like the national line. The same quarter, never the previous one, so holiday
+  quarters meet holiday quarters. No verb, arrow, colour or percentage: the publisher asks for caution on comparing over
+  time, and that caution sits with the table the link opens. The figure is a row of that table.
 - **Not chosen, and why:** a full-width band with the answer left and the list right (variant B) showed all five
   rows on the first desktop screen but left an empty half beside the list on inner pages, squeezed the answer to
   about 290 px at 768, and pushed the next step and the treatment links two screens down (T2, T6).

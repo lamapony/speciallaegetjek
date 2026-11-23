@@ -8,7 +8,7 @@ import { Rail } from "@/components/Rail";
 import { SourceLine } from "@/components/SourceLine";
 import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
-import { DATA, findGroup, history, latestRecords, nationalRecord } from "@/lib/data";
+import { DATA, findGroup, history, latestRecords, nationalRecord, yearBefore } from "@/lib/data";
 import { formatDays } from "@/lib/format";
 import { rankRecords, spread } from "@/lib/rank";
 import { isStale } from "@/lib/stale";
@@ -65,7 +65,7 @@ export default async function GroupPage({ params }: Params) {
                 <AnswerFigure record={national} who="patienter i hele landet" />
                 <StaleFlag periodEnd={national.periodEnd} className="mt-2 inline-block" />
               </div>
-              <HistoryJump place="hele landet" />
+              <HistoryJump place="hele landet" yearAgo={yearBefore(g.slug, "hele-landet")} where="i hele landet" gap="mt-4" />
             </div>
             <div>
               <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
