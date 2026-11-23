@@ -78,6 +78,18 @@ export function olderRows(national: WaitRecord[], region?: WaitRecord[], recent 
   return { national: national.slice(recent, end), region: region?.slice(recent, end) };
 }
 
+/**
+ * The oldest quarter with a figure in either column, when the rows passed in run further back than that, else null.
+ * Funnel pass 23.11.2026 (o): `olderRows` drops those empty quarters, so børne- og ungdomspsykiatri's table ended at
+ * 3. kvartal 2024 with no "Ældre kvartaler" and no word why, while every other group's pages reach 1. kvartal 2020 and
+ * `/metode` names that as the source period. The reader could not tell an empty source from a page that left years out.
+ */
+export function seriesStart(national: WaitRecord[], region?: WaitRecord[]): WaitRecord | null {
+  let i = national.length - 1;
+  while (i >= 0 && national[i].waitDays === null && (region?.[i]?.waitDays ?? null) === null) i--;
+  return i >= 0 && i < national.length - 1 ? national[i] : null;
+}
+
 function HistoryTable({ national, region, caption, rowTestId, className }: { national: WaitRecord[]; region?: Place; caption: string; rowTestId: string; className: string }) {
   return (
     <table className={`tabular w-full text-left text-base [overflow-wrap:anywhere] ${className}`}>
@@ -133,6 +145,7 @@ export function HistoryBlock({ national, region, headingId, testId, className = 
   const recent = { national: national.slice(0, RECENT_QUARTERS), region: region && { ...region, rows: region.rows.slice(0, RECENT_QUARTERS) } };
   const older = olderRows(national, region?.rows);
   const olderRegion = region && older.region ? { ...region, rows: older.region } : undefined;
+  const start = seriesStart(national, region?.rows);
   const newest = (region?.rows ?? national)[0];
   const places = region ? `${region.name} og hele landet` : "hele landet";
   return (
@@ -159,6 +172,15 @@ export function HistoryBlock({ national, region, headingId, testId, className = 
               </summary>
               <HistoryTable national={older.national} region={olderRegion} caption={`Gennemsnitlig ventetid i dage for ${places}, ældre kvartaler`} rowTestId="history-row-older" className="mt-1" />
             </details>
+          )}
+          {start && (
+            // Where the disclosure would be: the publisher's file has rows for the earlier quarters, all empty, and gives
+            // no reason, so the line says only where the figures start. "Ikke offentliggjort", the site's word for a
+            // missing figure, never "0" and never a guess at why.
+            <p className="mt-3 max-w-measure text-sm text-muted" data-testid="history-start">
+              Ingen ældre tal: Sundhedsdatastyrelsen har ikke offentliggjort tal for denne behandling før{" "}
+              <span className="keep">{start.periodLabel}</span>.
+            </p>
           )}
           <p className="mt-3 max-w-measure text-sm text-muted">
             Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved sammenligning over tid, fordi registreringen stadig ensrettes.

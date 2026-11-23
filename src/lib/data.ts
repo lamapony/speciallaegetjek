@@ -61,3 +61,19 @@ export function yearBefore(group: string, region: string, data: ClientData = DAT
   const qi = data.quarters.findIndex((q) => q.code === code);
   return qi < 0 ? null : makeRecord(data, group, region, qi);
 }
+
+/**
+ * Groups whose published series starts after the source period's first quarter: the quarters before it have a row in
+ * the publisher's file for every place, but no figure in any of them. In the September 2026 edition that is
+ * børne- og ungdomspsykiatri, empty from 1. kvartal 2020 to 2. kvartal 2024 (18 quarters × 6 places = the 108 rows
+ * `/metode` counts as "ikke offentliggjort"). The file gives no reason, so the site states only where the figures
+ * start (funnel pass 23.11.2026 o).
+ */
+export function lateSeries(data: ClientData = DATA): { group: Group; first: ClientData["quarters"][number]; emptyRows: number }[] {
+  return data.groups.flatMap((group) => {
+    const places = Object.values(data.values[group.slug] ?? {});
+    const first = data.quarters.findIndex((_, qi) => places.some((cells) => (cells[qi]?.[0] ?? null) !== null));
+    if (first <= 0) return [];
+    return [{ group, first: data.quarters[first], emptyRows: first * places.length }];
+  });
+}
