@@ -1044,3 +1044,48 @@ her region; desktop "Forside" lands on treatment and region with "din region" ma
 errors; every treatment page and all five region pages of one treatment link home with their own choice; the header
 logo still links `/`; no request carries the choice), `tests/unit/home-href.test.ts`, and the updated breadcrumb
 test in `round1.spec.ts`. Shots: `.orchestra/shots/d/` (not committed).
+
+## Funnel pass: the 404 reads an almost-right address (23.11.2026 e, base `orch/sl-funnel-20261123d`)
+
+**Finding (no analytics, by decision; local build of the stack tip at 375, 768 and 1440):** the last three passes
+worked on the answer panel (#24), the next step (#25) and the breadcrumb (#26); this one walks the way in. T1 and T3
+readers arrive by a link (a relative's SMS or post) or a search. A link to a region page that is almost right landed on
+the generic 404, which threw away both the treatment and the region the address named:
+
+- `/speciale/kunstig-hofte/syddanmark.`: the full stop after a link in a sentence, which some message and post apps
+  keep in the link;
+- `/speciale/brok/Region-Sjælland`, `/speciale/Kunstig-Hofte/Syddanmark`: hand-typed, with "æ", capitals or "Region";
+- `/speciale/kunstig-hofte/aalborg`: the town instead of the region (the gap #23 closed on home's picker).
+
+To reach the page the address meant, the reader had to recognise the treatment in a list of ten, open it, and pick
+the region on the treatment page (2 taps), and for a town first learn its region somewhere else.
+
+**Change:** on the 404 only, for a `/speciale/...` path, `nearMiss` (`src/lib/near-miss.ts`) folds case, æ/ø/å, URL
+escapes, punctuation and spaces, drops a leading "region-", and matches the treatment by slug, label or short name and
+the region by slug or by one of the 98 municipalities (the `MUNICIPALITIES` constant home already uses). Exact matches
+only after folding: `/speciale/hofte/...` gets no suggestion, because "hofte" is not a treatment name. When it matches,
+a "Mente du:" block between the 404 line and "Gå til forsiden" links the page it meant, named by that page's title
+(`groupTitle` / `regionTitle`, now shared with the metadata), plus "Aalborg hører til Region Nordjylland. Kilde:
+Danmarks Statistik." for a town. No automatic redirect: the reader sees what the address was read as. The 404 is one
+static file, so the path is read in the browser; nothing is sent or stored. Inserting the block shifted the links
+below by a layout-shift score of 0.12 at 375 (0.05 at 768); an inline guard in the 404 (the same `data-pending` flag
+and CSS rule as home's shared-link guard) hides them until the path is read, at most 3 s and never without
+JavaScript, and the score is 0.000 at all three widths. Unknown paths outside `/speciale` are unchanged.
+
+| Measure | Before | After |
+|---|---|---|
+| Taps from an almost-right region link to the page it meant | 2 (treatment in the list, then region), after recognising both | 1 |
+| Same, with a town in the region slot (`/speciale/kunstig-hofte/aalborg`) | 2, plus finding the town's region elsewhere | 1, the region named with its source |
+| "Mente du" block bottom y, 375 / 768 / 1440 (town case) | none | 314 / 282 / 282 (first screen) |
+| Layout shift on the 404, 375 / 768 / 1440 | 0 | 0.000 / 0.000 / 0.000 (0.123 / 0.054 / 0.018 without the guard) |
+| Requests carrying the path beyond the page itself | 0 | 0 |
+| Plain 404 (`/findes-ikke`), result pages, home | unchanged | unchanged |
+
+Task check: T1 and T3 pass as before on a correct link; with an almost-right link they now pass in one tap (was:
+slow, two taps after recognising both choices in lists, or fail for a reader who knows only her town). T2, T4 to T8
+unchanged. axe clean on the 404 with the block; the source link is inline in running text (WCAG 2.5.8 exception); no
+sideways scroll at 375. Pins: `tests/unit/near-miss.test.ts` (folding, every municipality under its own region, label
+and short names, no guess, every real page reads back as itself) and `tests/e2e/near-miss.spec.ts` (HTTP 404 still,
+"Mente du" above "Gå til forsiden", the link opens the page with that title, the town case on the first screen at 375,
+no block for unreadable paths, nothing sent, no layout shift, links shown without JavaScript, axe). Shots:
+`.orchestra/shots/e/{before,after}/` (not committed).

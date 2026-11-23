@@ -93,6 +93,9 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 ## 404
 
 H1 "Siden findes ikke", one line, link "Gå til forsiden". Returns HTTP 404 from `serve-out.mjs` and Cloudflare Pages.
+On a `/speciale/...` path whose treatment can be read (funnel pass 23.11.2026 e): "Mente du:" block (`near-miss`)
+between the line and "Gå til forsiden", one link to the region or treatment page it meant, plus "{kommune} hører til
+{region}. Kilde: Danmarks Statistik." when the path named a municipality.
 
 ## Other outputs
 
@@ -368,3 +371,14 @@ Nothing dropped or moved out of its block. One sentence in the next step, one co
 | Breadcrumb "Forside" / phone "Til forsiden" on treatment pages | Same text and place; target `/#behandling={gruppe}` instead of `/`, so home opens on that treatment |
 | Breadcrumb "Forside" on region pages (768 and up) | Same text and place; target `/#behandling={gruppe}&region={region}` instead of `/` |
 | Header logo, 404 "Gå til forsiden", `/metode` breadcrumb | Unchanged: `/`, a fresh start |
+
+
+### Funnel pass (23.11.2026, branch `orch/sl-funnel-20261123e`)
+
+Nothing dropped or moved out of its block. One block on the 404, only for `/speciale/...` paths it can read.
+
+| Item | Funnel pass 23.11 (e) |
+|---|---|
+| 404 "Mente du:" (`near-miss`) | New, between "Adressen er forkert, eller siden er flyttet." and "Gå til forsiden": one bold link named by the target page's title ("Ventetid på kunstig hofte i Region Nordjylland" or "... i alle regioner"), left spruce rule like the marked region row |
+| 404 "{kommune} hører til {region}. Kilde: Danmarks Statistik." | New, under that link, only when the region slot held one of the 98 municipalities (`MUNICIPALITIES`, home's list) |
+| 404 "Gå til forsiden", treatment list, title, `noindex`, HTTP 404 | Unchanged; on `/speciale/...` paths hidden until the path is read (at most 3 s, never without JavaScript) |

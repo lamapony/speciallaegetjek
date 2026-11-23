@@ -173,6 +173,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
 - The way home from a result page keeps that page's choice: the breadcrumb's home link carries it in the hash
   (`homeHref`), and home reads the hash before paint, so no default figure flashes. Only the header logo, the 404 and
   `/metode` link a bare `/` (funnel pass 23.11.2026 d).
+- An almost-right result-page address is read, not thrown away: the 404 names the page a `/speciale/...` path meant
+  ("Mente du:" and the page's title as the link, `near-miss.ts`), after folding case, æ/ø/å, punctuation and the word
+  "Region", and a municipality in the region slot names its region with the Danmarks Statistik source. Exact matches
+  only, never a guess between two treatments; nothing redirects by itself. The links below wait for the path to be
+  read (the `data-pending` guard), so the suggestion moves nothing (funnel pass 23.11.2026 e).
 
 ## Do not
 
