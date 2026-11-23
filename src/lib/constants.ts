@@ -43,4 +43,25 @@ export const REFERRAL: Constant<{ withoutReferral: string[]; withReferral: strin
   verifiedOn: "2026-11-18",
 };
 
-export const CONSTANTS = [STALE_AFTER_DAYS, NEXT_RELEASE, REFERRAL] as const;
+/**
+ * Which region each municipality belongs to, so a reader who knows "Aalborg" but not "Region Nordjylland" can pick the
+ * region on home (funnel pass 23.11.2026). From Danmarks Statistik's NUTS nomenclature (level 1 region, level 3
+ * municipality; the CSV on the linked page). Christiansø is left out: DST lists it under Region Hovedstaden, but it is
+ * not a municipality. 98 municipalities, in Danish alphabetical order (Æ, Ø, Å and "Aa" last). These are the five
+ * regions of the publisher's figures, keyed by the region slugs in `data/`.
+ */
+export const MUNICIPALITIES: Constant<Record<"hovedstaden" | "midtjylland" | "nordjylland" | "sjaelland" | "syddanmark", string[]>> = {
+  value: {
+    hovedstaden: ["Albertslund", "Allerød", "Ballerup", "Bornholm", "Brøndby", "Dragør", "Egedal", "Fredensborg", "Frederiksberg", "Frederikssund", "Furesø", "Gentofte", "Gladsaxe", "Glostrup", "Gribskov", "Halsnæs", "Helsingør", "Herlev", "Hillerød", "Hvidovre", "Høje-Taastrup", "Hørsholm", "Ishøj", "København", "Lyngby-Taarbæk", "Rudersdal", "Rødovre", "Tårnby", "Vallensbæk"],
+    midtjylland: ["Favrskov", "Hedensted", "Herning", "Holstebro", "Horsens", "Ikast-Brande", "Lemvig", "Norddjurs", "Odder", "Randers", "Ringkøbing-Skjern", "Samsø", "Silkeborg", "Skanderborg", "Skive", "Struer", "Syddjurs", "Viborg", "Aarhus"],
+    nordjylland: ["Brønderslev", "Frederikshavn", "Hjørring", "Jammerbugt", "Læsø", "Mariagerfjord", "Morsø", "Rebild", "Thisted", "Vesthimmerlands", "Aalborg"],
+    sjaelland: ["Faxe", "Greve", "Guldborgsund", "Holbæk", "Kalundborg", "Køge", "Lejre", "Lolland", "Næstved", "Odsherred", "Ringsted", "Roskilde", "Slagelse", "Solrød", "Sorø", "Stevns", "Vordingborg"],
+    syddanmark: ["Assens", "Billund", "Esbjerg", "Fanø", "Fredericia", "Faaborg-Midtfyn", "Haderslev", "Kerteminde", "Kolding", "Langeland", "Middelfart", "Nordfyns", "Nyborg", "Odense", "Svendborg", "Sønderborg", "Tønder", "Varde", "Vejen", "Vejle", "Ærø", "Aabenraa"],
+  },
+  label: "Kommuner i hver region (forsidens hjælp til at vælge region)",
+  source: "Danmarks Statistik, NUTS-nomenklaturen (regioner og kommuner)",
+  sourceUrl: sources.links.dstNuts,
+  verifiedOn: "2026-11-23",
+};
+
+export const CONSTANTS = [STALE_AFTER_DAYS, NEXT_RELEASE, REFERRAL, MUNICIPALITIES] as const;
