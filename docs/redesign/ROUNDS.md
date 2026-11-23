@@ -1209,3 +1209,48 @@ per figure). T1 to T5, T7, T8 unchanged; all first-screen pins stay green. Pins:
 following both pickers for every treatment; it sits after the history link and before the share button with a 44 px
 target; one tap lands on the list in view at 375 and 1440, and the list holds every other treatment's committed figure
 for the region). Shots: `.orchestra/shots/h/{before,after}/` (not committed).
+
+
+## Funnel pass: the next step says you may go to another region's hospital (23.11.2026 i, base `orch/sl-funnel-20261123h`)
+
+**Finding (no analytics, by decision; local build of the stack tip at 375, 768 and 1440):** the last three passes
+worked on the history (#28), sharing (#29) and home's link to the region's other treatments (#30); this one walks T2
+from the answer to the decision. Every result page ranks five regions on one scale, and T2's reader (Peter, Næstved,
+knee) asks the question that list invites: would another region be shorter, and may I go there? The next step answered
+only half. It stated the private-hospital right after 30 days (#25) and linked borger.dk, but nothing on any page said
+that a referred patient may already choose the regions' hospitals anywhere in the country, another region's too, with
+no deadline, by asking his doctor to refer him there. Pages saying so: 0 of 61 (home, 10 treatment pages, 50 region
+pages). The rule is in the ministry's and borger.dk's words (`docs/DATA.md` "Frit sygehusvalg", both read live
+23.11.2026, both 200). Also checked and fine: every internal link and anchor in `out/` resolves (63 pages, 0 bad), all
+13 external links answer 200.
+
+**Change:** one sentence under "Hvis du selv vil vælge sygehus", directly above the 30-day rule and wherever that rule
+is printed: "Når du er henvist, kan du som udgangspunkt vælge mellem regionernes sygehuse i hele landet, også i en anden
+region. Det hedder frit sygehusvalg. Bed din læge om at henvise dig til det sygehus, du vælger. Transporten betaler du
+som hovedregel selv.", with a muted "Kilde: Sundheds- og Kirkeministeriet og borger.dk" (`FreeChoiceRule` in
+`InfoBlocks.tsx`). No number, and no nudge toward the shortest region: the figures are by home region, not hospital,
+and the Mit Sygehusvalg link right below has the hospitals' own waits. From 64rem on result pages it follows the
+result note in the reading column with the 30-day rule, so the side column (T2's Mit Sygehusvalg link, T6's figures)
+does not move.
+
+| Measure | Before | After |
+|---|---|---|
+| Pages that say a referred patient may choose another region's hospital | 0 of 61 | 61 of 61 |
+| Rule top y, home / treatment / region page (`kunstigt-knae`, `sjaelland`), 375 | none | 1551 / 1780 / 1757 |
+| Same at 768 / 1440 | none | 1372 / 1535 / 1527 and 295 / 1479 / 1419 |
+| Mit Sygehusvalg link y, home / treatment / region page, 375 | 1751 / 1980 / 1957 | 1931 / 2160 / 2137 (+180) |
+| Same at 768 | 1524 / 1687 / 1679 | 1656 / 1819 / 1811 (+132) |
+| Same at 1440 (home side column; result pages' side column) | 519; 361 / 361 | 699; 361 / 361 (first screen) |
+| Region page other treatments y, 1440 | 490 | 490 (first screen) |
+| Page height at 375, home / treatment / region page (900 px viewport) | 3853 / 3866 / 3982 | 4033 / 4046 / 4162 |
+| First screens at 375, 768, 1440 | unchanged | unchanged |
+| Lighthouse, `/` and `/speciale/kunstigt-knae/sjaelland` | 99 / 100 / 100 / 66 (#30) | 99 / 100 / 100 / 66 (SEO 66 is the intended `noindex`) |
+
+Task check: T2 pass, now with the answer to "may I go to another region" printed where the list ends and the next step
+starts (was: slow, the reader had to open borger.dk to learn that the ordinary choice needs no deadline). T1, T3 to T8
+unchanged; all first-screen pins stay green. Pins: `tests/unit/free-choice.test.tsx` (the four sentences, both source
+links, no digit, before the 30-day rule, absent from the side-column variant) and `tests/e2e/free-choice.spec.ts`
+(printed once at 375, 768 and 1440 on home, a treatment page and two region pages including psychiatry, directly above
+the 30-day rule, both source links, no sideways scroll; at 1440 the result page's side column keeps Mit Sygehusvalg on
+the first screen). `tests/e2e/v2r1.spec.ts` now names the borger.dk next-step link in full, since "borger.dk" is also
+the new source link. Shots: `.orchestra/shots/i/{before,after}/` (not committed).

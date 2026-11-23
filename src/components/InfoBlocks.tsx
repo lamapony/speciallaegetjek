@@ -51,6 +51,35 @@ export function ResultNote({ lead }: { lead?: React.ReactNode }) {
 }
 
 /**
+ * Frit sygehusvalg (the ordinary one) in plain words, with its sources. Funnel pass 23.11.2026 i: T2's reader compares
+ * five regions and asks whether another region would be shorter, but the page only named the private-hospital right
+ * after 30 days; nothing said that a referred patient may choose any of the regions' hospitals, in another region too,
+ * without waiting for a deadline. The sources' words are quoted in docs/DATA.md "Frit sygehusvalg"; the copy says
+ * "regionernes sygehuse", as the review-fixes guard keeps the data's own wording. "Som udgangspunkt" carries the
+ * exceptions (acute admission, highly specialised treatment, limits in psychiatry), which the borger.dk link spells out.
+ */
+export function FreeChoiceRule({ className = "mt-3" }: { className?: string }) {
+  return (
+    <p className={`${className} max-w-measure`} data-testid="free-choice">
+      Når du er henvist, kan du som udgangspunkt vælge mellem regionernes sygehuse i hele landet, også i en anden region.
+      Det hedder frit sygehusvalg. Bed din læge om at henvise dig til det sygehus, du vælger. Transporten betaler
+      du som hovedregel selv.{" "}
+      <span className="text-sm text-muted">
+        Kilde:{" "}
+        <a href={LINKS.extendedHospitalChoice} rel="noopener noreferrer">
+          Sundheds- og Kirkeministeriet
+        </a>{" "}
+        og{" "}
+        <a href={LINKS.fritSygehusvalg} rel="noopener noreferrer">
+          borger.dk
+        </a>
+        .
+      </span>
+    </p>
+  );
+}
+
+/**
  * Udvidet frit sygehusvalg in one sentence, in the ministry's words, with its own source line.
  * Funnel pass 23.11.2026 c: the next step only linked "Frit og udvidet frit sygehusvalg på borger.dk", so a reader
  * looking at 53 or 65 days (T2) could not tell from the page that a wait over 30 days for her own course gives a right
@@ -75,9 +104,10 @@ export function ExtendedChoiceRule({ className = "mt-3" }: { className?: string 
 }
 
 /**
- * Patient rights: the 30-day rule (`ExtendedChoiceRule`), then links to the official explanations.
- * `rule={false}` in the result pages' side column: at 1440 × 900 the sentence pushed the region page's other-treatment
- * links (T6) below the first screen, so from 64rem those pages print it in the reading column under the result note.
+ * Patient rights: free choice of public hospital (`FreeChoiceRule`), the 30-day rule (`ExtendedChoiceRule`), then links
+ * to the official explanations. `rule={false}` in the result pages' side column: at 1440 × 900 the sentences pushed the
+ * region page's other-treatment links (T6) below the first screen, so from 64rem those pages print them in the reading
+ * column under the result note.
  */
 export function RightsBox({
   className = "mt-12",
@@ -91,7 +121,12 @@ export function RightsBox({
   return (
     <section aria-labelledby={headingId} className={className} data-testid="rights">
       <h2 id={headingId} className="text-xl font-bold">Hvis du selv vil vælge sygehus</h2>
-      {rule && <ExtendedChoiceRule />}
+      {rule && (
+        <>
+          <FreeChoiceRule />
+          <ExtendedChoiceRule />
+        </>
+      )}
       <ul className={`${rule ? "mt-2" : "mt-3"} max-w-measure space-y-1`}>
         <li>
           <a href={LINKS.fritSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">

@@ -406,3 +406,13 @@ Nothing dropped or moved. One link added to home's answer block, only with a reg
 |---|---|
 | "Andre behandlinger i {region}" (`home-other-treatments`), home | New, only with a region: third line under "Ventetid på ..., alle regioner" and "Udvikling over tid i {region}", before "Send tallene til en anden"; links `/speciale/{gruppe}/{region}#andre-behandlinger`, the region page's side list with every other treatment's figure for the region and quarter. With "Hele landet": no link (unchanged home) |
 | Region page side list and phone jump | Unchanged; the anchor id is now the shared `OTHER_TREATMENTS_ID` (`src/components/Rail.tsx`) |
+
+### Funnel pass (23.11.2026 i, branch `orch/sl-funnel-20261123i`)
+
+Nothing dropped or moved out of its block. One sentence in the next step, before the 30-day rule.
+
+| Item | Funnel pass 23.11 (i) |
+|---|---|
+| "Hvis du selv vil vælge sygehus": frit sygehusvalg (`free-choice`) | New, under the heading, before the 30-day rule, wherever that rule is printed: home (side column at 1440, in the flow below 64rem), inside the next-step block on treatment and region pages below 64rem, and in the reading column under the result note from 64rem. "Når du er henvist, kan du som udgangspunkt vælge mellem regionernes sygehuse i hele landet, også i en anden region. Det hedder frit sygehusvalg. Bed din læge om at henvise dig til det sygehus, du vælger. Transporten betaler du som hovedregel selv." Muted inline "Kilde: Sundheds- og Kirkeministeriet og borger.dk" |
+| The 30-day rule, borger.dk link, Mit Sygehusvalg link, patient-guidance line | Unchanged text; they move down by the sentence's height (180 px at 375, 132 at 768, 180 on home at 1440) |
+| Result pages' side column at 1440 (Mit Sygehusvalg link, other treatments) | Unchanged, still on the first screen |

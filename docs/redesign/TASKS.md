@@ -38,8 +38,9 @@ path** (what must stay one step away).
 - **Time box:** 45 seconds from the answer to the right outside link, without reading the whole page.
 - **Executive path:** the ranked list on one scale with his region marked, then a visible "where to look next" that
   states the 30-day rule for udvidet frit sygehusvalg and that it is about his own course, not the mean (funnel pass
-  23.11.2026 c).
-- **Audit path:** the rule's source (Sundheds- og Kirkeministeriet) and `/metode` constants, the patient-guidance line,
+  23.11.2026 c), and before it, that a referred patient may choose the regions' hospitals anywhere in the country,
+  in another region too, by asking his doctor for the referral (frit sygehusvalg, funnel pass 23.11.2026 i).
+- **Audit path:** the rules' sources (Sundheds- og Kirkeministeriet, borger.dk) and `/metode` constants, the patient-guidance line,
   the caveat that regions register differently.
 
 ## T3. Is it getting longer here? (region page, landed from a search engine)

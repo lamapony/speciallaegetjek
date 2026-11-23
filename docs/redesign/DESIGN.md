@@ -142,7 +142,13 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   the ministry's words, and says it is about the reader's course, so a mean over 30 days never reads as an entitlement.
   On treatment and region pages from 64rem the side column's copy leaves the sentence out (at 1440 × 900 it pushed the
   region page's other-treatment links below the first screen, T6) and the reading column prints it under the result
-  note; home's side column keeps it.
+  note; home's side column keeps it. Before it, the right that needs no deadline (funnel pass 23.11.2026 i): "Når du
+  er henvist, kan du som udgangspunkt vælge mellem regionernes sygehuse i hele landet, også i en anden region. Det
+  hedder frit sygehusvalg. Bed din læge om at henvise dig til det sygehus, du vælger. Transporten betaler du som
+  hovedregel selv.", muted "Kilde: Sundheds- og Kirkeministeriet og borger.dk". Printed wherever the 30-day rule is,
+  directly above it. The page compares regions, so the next step says first that the reader may go to another
+  region; no number, and nothing that reads as "go to the shortest region": the figures are by home region, not by
+  hospital, and Mit Sygehusvalg has the hospitals' waits.
 - **Selects:** native `<select>`, label above, hint below; a hint whose text changes reserves two lines, so nothing
   under the finger moves. A short fixed hint sits on the label's line, outside the `<label>` (the control's name is
   the label alone). Disabled until the script has started; hover darkens the border to ink. The treatment select's
