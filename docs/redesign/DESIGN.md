@@ -134,6 +134,10 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   the label alone). Disabled until the script has started; hover darkens the border to ink. The treatment select's
   label line also carries "Mangler din behandling?", an in-page link to the block for treatments outside the ten
   groups; its 44 px target is an absolute `::after`, so the label line keeps its height (funnel pass 22.11.2026 g).
+  The region select is followed by a closed native disclosure, "Hvilken region hører min kommune til?" (one 44 px
+  line), that lists the 98 municipalities under their region from Danmarks Statistik: readers know their town, not
+  always their region. Help that answers the picker's own question sits at the picker, closed, never as a block
+  further down (funnel pass 23.11.2026).
 - **Breadcrumb** on inner pages; phones show only the parent link, worded as a way back.
 - **Side column / navigation lists:** the next-step block first (from 64rem), then "Regioner" and "Andre
   behandlinger"; on a region page "Andre behandlinger i {region}" comes first and its links keep the region.

@@ -18,7 +18,9 @@ path** (what must stay one step away).
 - **Who:** Hanne, 67, Aalborg. Her GP has referred her for a new hip. Her daughter sent her the link.
 - **Must decide:** whether the wait where she lives is roughly normal, or clearly longer than elsewhere, before she
   talks to the hospital or her GP.
-- **Walk:** open `/`, choose "Kunstig hofte" and "Region Nordjylland", read the figure and the national figure.
+- **Walk:** open `/`, choose "Kunstig hofte" and "Region Nordjylland", read the figure and the national figure. If
+  she knows only "Aalborg", "Hvilken region hører min kommune til?" under the region select names her region
+  without leaving the picker (funnel pass 23.11.2026).
 - **Time box:** 30 seconds, two choices, no more than one short scroll after the second choice.
 - **Executive path:** her region's figure, what it is (mean, patients living in the region, quarter), the national
   figure next to it.

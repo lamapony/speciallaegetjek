@@ -887,3 +887,43 @@ width; first-screen pins in `v2r1.spec.ts` stay green). T5: the list has its own
 each figure equals `data/waits.json` for that treatment, region and latest quarter, quarter line and source line in the
 block; 1440: figure right of its link on the same line; old quarter: one flag in the block).
 
+
+## Funnel pass: which region is my municipality in? (23.11.2026, base `orch/sl-funnel-20261122k`)
+
+One small change, not a redesign round. Analytics: no data (the product has none by decision, PR #5).
+
+**Audit (local build of `orch/sl-funnel-20261122k`, 375, 768 and 1440):** home, treatment and region pages. The last
+three passes worked on region pages (#22), the history table (#21) and print (#20); this one looks at the first
+decision on home. Lint, typecheck, 76 unit and 86 e2e tests green before the change.
+
+Weakest point found: T1's second choice. The home tool asks "Din region" and offers five region names, but a reader
+knows her town: Hanne in Aalborg may not know it is "Region Nordjylland", and border municipalities (Odsherred is
+Sjælland, Hedensted is Midtjylland, Mariagerfjord is Nordjylland, Bornholm is Hovedstaden) are a guess for anyone.
+Nothing on the site said which municipality belongs to which region, so a wrong or abandoned choice was possible
+right at the step that decides which figure she reads. Not covered by #1-#22.
+
+**Change:** under the region select, a closed native `<details>`, "Hvilken region hører min kommune til?" (text-sm,
+44 px). Open, it lists the 98 municipalities under their region, in Danish alphabetical order, each name kept whole,
+with a source line ("Kommunerne efter Danmarks Statistik", plus the reminder that the figures follow where the patient
+lives). The list is a constant (`MUNICIPALITIES` in `src/lib/constants.ts`) from Danmarks Statistik's NUTS
+nomenclature (region level 1, municipality level 3, CSV on
+https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/nuts, fetched 23.11.2026); Christiansø is left out (DST
+lists it under Region Hovedstaden; it is not a municipality). `/metode` lists it with the other constants. No new
+figure, no input, no request: the list is static HTML.
+
+| Measure, `/#behandling=kunstig-hofte&region=nordjylland` | Before | After |
+|---|---|---|
+| Municipality-to-region lookup on the site | none | one tap, at the picker |
+| Answer figure top y, 375 / 768 / 1440 | 526 / 453 / 453 | 574 / 456 / 456 |
+| Figure and national line on the first 375 × 740 screen | yes | yes (national line bottom about 718) |
+| Selects move when the disclosure opens | - | no |
+| Page height with the disclosure closed, 375 / 768 / 1440 | 3690 / 3052 / 2824 | 3738 / 3055 / 2827 |
+
+Task check: T1 pass, and now also for a reader who knows only her town (was: no help on the site). T2, T3, T5, T6, T7,
+T8 unchanged (the disclosure is on home only; nothing else moves at 768 and 1440 beyond 3 px). axe (WCAG 2.0-2.2 A/AA
+and best practice) clean with the disclosure open at 375 and 1440; no sideways scroll at 375, 768 or 1440. Lighthouse
+`/` 0.99 / 1 / 1, SEO 0.66 only because of the deliberate noindex. Shots: `.orchestra/shots/r-{before,after}/` (not
+committed). Pins: `tests/unit/municipalities.test.ts` (five data regions, 98 names once, DST counts per region, border
+municipalities, Danish order, source and date) and `tests/e2e/region-help.spec.ts` (closed, 44 px, between the select
+and the answer; opening moves no select; every name under its region; choosing still works; figure and national line
+on the first phone screen).
