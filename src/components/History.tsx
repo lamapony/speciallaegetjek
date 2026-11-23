@@ -20,14 +20,34 @@ export const HISTORY_ID = "udvikling";
  * ("Udvikling over tid i {region}" / "... i hele landet"). Funnel pass 22.11.2026 (h): the history sat 1.5 screens
  * down at 1440 and 2.2 at 375, behind the note and the next step, and nothing in the first screen said it was there;
  * a reader from a search ("is it getting longer here?", TASKS.md T3) had to scroll past everything to find out.
+ *
+ * Funnel pass 23.11.2026 (b): above the link, the same place's figure for the same quarter a year before, so T3's
+ * "up or down?" is answered next to the figure, not only by reading eight rows two screens down. A plain figure with its
+ * quarter, no verb and no arrow: the publisher asks for caution on comparing over time, and that caution sits with the
+ * table the link leads to. The figure is the table's fifth row, so the two never disagree. Left out when the data does
+ * not reach a year back; a year-old figure that was not published reads "Ikke offentliggjort", never 0. `gap`: on
+ * region pages the line sits under the national line as its pair; on treatment pages it follows the figure's sentence.
  */
-export function HistoryJump({ place }: { place: string }) {
+export function HistoryJump({ place, yearAgo, where, gap = "mt-1" }: { place: string; yearAgo?: WaitRecord | null; where?: string; gap?: string }) {
   return (
-    <p className="mt-1">
-      <a href={`#${HISTORY_ID}`} className="inline-flex min-h-11 items-center" data-testid="history-jump">
-        Udvikling over tid i {place}
-      </a>
-    </p>
+    <>
+      {yearAgo && where && (
+        <p className={`${gap} text-base text-muted`} data-testid="year-ago" data-record-id={yearAgo.id}>
+          Et år før {where}:{" "}
+          {yearAgo.waitDays !== null ? (
+            <span data-figure="wait" className="tabular keep font-bold text-ink">{formatDays(yearAgo.waitDays)}</span>
+          ) : (
+            "Ikke offentliggjort"
+          )}{" "}
+          (<span className="keep">{yearAgo.periodLabel}</span>)
+        </p>
+      )}
+      <p className="mt-1">
+        <a href={`#${HISTORY_ID}`} className="inline-flex min-h-11 items-center" data-testid="history-jump">
+          Udvikling over tid i {place}
+        </a>
+      </p>
+    </>
   );
 }
 

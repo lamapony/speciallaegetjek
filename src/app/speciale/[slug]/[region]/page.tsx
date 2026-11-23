@@ -8,7 +8,7 @@ import { SourceLine } from "@/components/SourceLine";
 import { Rail } from "@/components/Rail";
 import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
-import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions } from "@/lib/data";
+import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions, yearBefore } from "@/lib/data";
 import { rankRecords } from "@/lib/rank";
 import { isStale } from "@/lib/stale";
 import { OG_BASE, groupPath, regionMeta, regionPath } from "@/lib/seo";
@@ -77,7 +77,7 @@ export default async function RegionPage({ params }: Params) {
           <StaleFlag periodEnd={mine.record.periodEnd} className="mt-2 inline-block" />
         </div>
         <TickLegend national={national} plain />
-        <HistoryJump place={r.name} />
+        <HistoryJump place={r.name} yearAgo={yearBefore(g.slug, r.slug)} where="i regionen" />
 
         {/* Round 2: how the region compares comes before how it has changed. */}
         <div className="mt-8" data-testid="result">
