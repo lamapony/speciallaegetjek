@@ -31,23 +31,34 @@ export const HISTORY_ID = "udvikling";
 export function HistoryJump({ place, yearAgo, where, gap = "mt-1" }: { place: string; yearAgo?: WaitRecord | null; where?: string; gap?: string }) {
   return (
     <>
-      {yearAgo && where && (
-        <p className={`${gap} text-base text-muted`} data-testid="year-ago" data-record-id={yearAgo.id}>
-          Et år før {where}:{" "}
-          {yearAgo.waitDays !== null ? (
-            <span data-figure="wait" className="tabular keep font-bold text-ink">{formatDays(yearAgo.waitDays)}</span>
-          ) : (
-            "Ikke offentliggjort"
-          )}{" "}
-          (<span className="keep">{yearAgo.periodLabel}</span>)
-        </p>
-      )}
+      {where && <YearAgoLine record={yearAgo} where={where} className={gap} />}
       <p className="mt-1">
         <a href={`#${HISTORY_ID}`} className="inline-flex min-h-11 items-center" data-testid="history-jump">
           Udvikling over tid i {place}
         </a>
       </p>
     </>
+  );
+}
+
+/**
+ * "Et år før {where}: N dage ({kvartal})", the line `HistoryJump` prints on result pages. Home's answer prints it too,
+ * under the share within 30 days (funnel pass 23.11.2026 m): home is the page a reader is sent and the page the
+ * breadcrumb leads back to, and with a region chosen it answered "is it getting longer here?" only through a link to
+ * another page. Left out without a record; a year-old figure that was not published reads "Ikke offentliggjort".
+ */
+export function YearAgoLine({ record, where, className = "mt-1" }: { record?: WaitRecord | null; where: string; className?: string }) {
+  if (!record) return null;
+  return (
+    <p className={`${className} text-base text-muted`} data-testid="year-ago" data-record-id={record.id}>
+      Et år før {where}:{" "}
+      {record.waitDays !== null ? (
+        <span data-figure="wait" className="tabular keep font-bold text-ink">{formatDays(record.waitDays)}</span>
+      ) : (
+        "Ikke offentliggjort"
+      )}{" "}
+      (<span className="keep">{record.periodLabel}</span>)
+    </p>
   );
 }
 
