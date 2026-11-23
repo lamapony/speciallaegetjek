@@ -22,6 +22,8 @@ path** (what must stay one step away).
   she knows only "Aalborg", "Hvilken region hører min kommune til?" under the region select names her region
   without leaving the picker (funnel pass 23.11.2026). If the link her daughter pasted picked up the message's full
   stop (`.../nordjylland.`), the 404 says "Mente du:" and links the page she was sent (funnel pass 23.11.2026 e).
+  The daughter's side of the walk: after the answer she taps "Send tallene til en anden" and sends the region page,
+  whose message and preview carry the figure and the quarter (funnel pass 23.11.2026 g).
 - **Time box:** 30 seconds, two choices, no more than one short scroll after the second choice.
 - **Executive path:** her region's figure, what it is (mean, patients living in the region, quarter), the national
   figure next to it.

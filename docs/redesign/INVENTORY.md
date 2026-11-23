@@ -384,3 +384,17 @@ Nothing dropped or moved out of its block. One block on the 404, only for `/spec
 | 404 "Mente du:" (`near-miss`) | New, between "Adressen er forkert, eller siden er flyttet." and "Gå til forsiden": one bold link named by the target page's title ("Ventetid på kunstig hofte i Region Nordjylland" or "... i alle regioner"), left spruce rule like the marked region row |
 | 404 "{kommune} hører til {region}. Kilde: Danmarks Statistik." | New, under that link, only when the region slot held one of the 98 municipalities (`MUNICIPALITIES`, home's list) |
 | 404 "Gå til forsiden", treatment list, title, `noindex`, HTTP 404 | Unchanged; on `/speciale/...` paths hidden until the path is read (at most 3 s, never without JavaScript) |
+
+
+### Funnel pass (23.11.2026, branch `orch/sl-funnel-20261123g`)
+
+Nothing dropped or moved. One control added to each answer block, hidden without JavaScript.
+
+| Item | Funnel pass 23.11 (g) |
+|---|---|
+| "Send tallene til en anden" (`share`), home | New, third line under "Ventetid på ..., alle regioner" and "Udvikling over tid i ...", before the source line; sends the result page for the current choice (`/speciale/{gruppe}/{region}`, or `/speciale/{gruppe}` with "Hele landet"), never home's hash |
+| "Send tallene til en anden", treatment page | New, under the spread sentence, before the block's source line |
+| "Send tallene til en anden", region page | New, under "Alle regioner, kortest først", before the first block's source line |
+| Share states | Share sheet where the browser has one (closing it does nothing more); else the address is copied and the label reads "Linket er kopieret" for 4 s, announced once by a `role="status"` line; a browser that refuses both shows the address in a prompt. Hidden without JavaScript (`data-js-only`, `data-js` set before paint) |
+| Page meta descriptions, titles, canonicals | Unchanged text; now built by `pageMeta` (`src/lib/share.ts`), the same function the share text uses |
+

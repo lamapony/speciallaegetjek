@@ -208,6 +208,12 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   gennemsnit, hele landet N dage", treatment pages "hele landet N dage, regionerne fra N til N dage". "(ældre tal)"
   after the quarter when the static page already carries the flag. A missing figure is left out, never written as 0;
   with none at all the old wording stays. The OG image keeps no figures (funnel pass 22.11, d).
+- "Send tallene til en anden" sends a result page's own address with that page's description as text (`pageMeta`,
+  one function for both), so the message and its preview carry the figure and quarter. From home it sends the result
+  page for the current choice, never home's hash, whose preview is the generic front page. One quiet text button
+  after the list, before the source line; the system share sheet where there is one, else copy, with the outcome in
+  the button's own label so nothing moves; hidden without JavaScript. The site sends and counts nothing (funnel pass
+  23.11, g).
 
 ## Reject generated-design reflexes
 
