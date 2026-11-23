@@ -21,6 +21,7 @@ Status and verification log: [`docs/STATUS.md`](docs/STATUS.md).
 | `npm start` | Serve `out/` locally on port 3000 with the `_headers` rules |
 | `npm run lint` / `typecheck` / `test` | ESLint, `tsc --noEmit`, Vitest |
 | `npm run e2e` | Playwright against `out/` (port 3100, override with `E2E_PORT`) |
+| `npm run links` | Check every external link in `out/` and `config/sources.json` (network; weekly in CI) |
 | `node scripts/round-shots.mjs r2 before 3000` | Redesign screenshots of every key page at 375/768/1440 into `.orchestra/shots/` (serve `out/` first) |
 
 ## Configuration
@@ -46,6 +47,14 @@ settings matter:
 
 The manual "simulate" option is a dry run: it fakes a changed file hash, runs every check and prints the PR body in the
 run summary. It pushes nothing and opens no PR.
+
+## Weekly link check
+
+`npm run links` (after `npm run build`) requests every external link in `out/` and every address in
+`config/sources.json` once, and fails if one is broken, unreachable or now lands on another address. It prints a table
+with how many pages carry each address. `.github/workflows/links.yml` runs it on Mondays, on 2 December (the day after
+Sundhedsdatastyrelsen moves into Digital Sundhed Danmark) and by hand. Scheduled runs start once the workflow is on
+`main`. A failure changes nothing on the site: fix the address in `config/sources.json`.
 
 ## Rules for contributors
 

@@ -1,0 +1,29 @@
+name: External links
+
+# Weekly check that every external link a reader can click still answers where it did (scripts/check-links.mjs).
+# Every figure's source line links Sundhedsdatabanken and the next step links Mit Sygehusvalg; Sundhedsdatastyrelsen
+# moves into Digital Sundhed Danmark on 1 December 2026 with a new website (docs/DECISIONS.md #9). The extra run on
+# 2 December checks the day after the move. A failed run lists the addresses in its summary. It opens nothing,
+# comments nothing and changes nothing; fix the address in config/sources.json.
+on:
+  schedule:
+    - cron: "43 6 * * 1" # Mondays 06:43 UTC, after the data refresh
+    - cron: "43 7 2 12 *" # 2 December, the day after Sundhedsdatastyrelsen's move
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run links
