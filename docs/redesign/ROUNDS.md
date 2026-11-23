@@ -1354,3 +1354,35 @@ Task check: T1 passes again with the help used (was slow: the answer one and a h
 Pins: `tests/e2e/region-help.spec.ts` (open list pushes the answer below the screen; a treatment change keeps it open; the
 region choice closes it; the select does not move; figure and national line on the first screen; it reopens). Shots:
 `.orchestra/shots/l-{before,after}/home-after-choice-{375,768,1440}.png` (not committed).
+
+## Funnel pass: home's answer prints the year-before figure (23.11.2026 m, base `orch/sl-funnel-20261123l`)
+
+**Finding:** T1 and T3 on home. Treatment and region pages print "Et år før i regionen: 44 dage (2. kvartal 2025)" next
+to the figure (funnel pass b), but that pass left home untouched. Home is the page a reader is sent (T1: the daughter's
+link) and the page the breadcrumb leads back to (funnel pass d). There, with Region Syddanmark and kunstig hofte chosen,
+the answer said 53 days, 41 for the country and 36 % within 30 days, and "is it getting longer here?" took the link
+"Udvikling over tid i Region Syddanmark" to another page and reading the table there. Home answers printing the
+year-before figure: 0 of 60 treatment and place pairs (result pages: 60 of 60). Analytics: no data (none by decision).
+
+**Change:** the year-before line is now one component, `YearAgoLine` (`History.tsx`), used by `HistoryJump` on result
+pages and by `HomeTool` under `Within30Line`: same words, same record (`yearBefore`), "i regionen" with a region and "i
+hele landet" without. It follows both pickers and sits outside the live region, like the share. No new figure: every
+value is the history table's fifth row on the matching result page.
+
+| Measure (home, `kunstig-hofte`) | Before | After |
+|---|---|---|
+| Home answers that print the year-before figure | 0 of 60 | 60 of 60 |
+| Year-before line, with `syddanmark`, top / bottom y at 375 × 812 | none | 788 / 836 (the figure on the first screen; "(2. kvartal 2025)" wraps just below) |
+| Same at 768 / 1440 | none | 598 / 622 and 598 / 622 |
+| Same with "Hele landet", 375 / 768 / 1440 | none | 700 / 748, 558 / 582, 558 / 582 |
+| "Alle regioner, kortest først" top y, with a region, 375 / 768 / 1440 | 808 / 618 / 618 | 860 / 646 / 646 |
+| Page height at 375, with a region / "Hele landet" | 4230 / 4078 | 4282 / 4130 |
+| Lighthouse `/` | 99 / 100 / 100 / 66 (#33) | 98 / 100 / 100 / 66 (SEO 66 is the intended `noindex`) |
+
+Task check: T3 for a reader who goes home (or starts there) now reads the year-before figure next to the answer, as on
+the region page (was: a link to another page and a table). T1's executive path is unchanged and stays on the first
+screen; the ranked list moves 28 to 52 px down. T2, T4 to T8 unchanged. Pins: `tests/e2e/year-ago.spec.ts` (home prints
+the committed figure, quarter and record for all 60 pairs, and follows both pickers; the line sits under the share and
+above the ranked list, outside the live region, its figure on the first screen at 375, 768 and 1440, no sideways
+scroll). Both new tests fail on the old build. Shots: `.orchestra/shots/m-{before,after}/home-{region,land}-{375,768,1440}-fold.png`
+(not committed).

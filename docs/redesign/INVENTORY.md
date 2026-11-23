@@ -429,3 +429,12 @@ Nothing dropped or moved out of its block. One line in each answer panel; one pa
 | Source line of those three blocks | "Kilde: Egne beregninger baseret på tal fra Sundhedsdatastyrelsen, ..." (region page and home were "Kilde: Sundhedsdatastyrelsen, ..."; the treatment page already said so for the median). Link, quarter, "Udgivet", next release unchanged |
 | `/metode` "Hvad tallet betyder" | New paragraph on the share (the publisher's »0-30 dage« count over the mean's courses, whole percent, not the 30-day right); the median paragraph now says the source line begins »Egne beregninger« for figures we calculated |
 | "Et år før", "Udvikling over tid", lists, next step | Unchanged; move down by the line's height (28 px, 52 px where it wraps at 375) |
+
+### Funnel pass (23.11.2026 m, branch `orch/sl-funnel-20261123m`)
+
+Nothing dropped or moved out of its block. One line in home's answer panel.
+
+| Item | Funnel pass 23.11 (m) |
+|---|---|
+| Home: "Et år før i regionen: N dage ({kvartal})" / "Et år før i hele landet: ..." (`year-ago`) | New, in the answer panel under "Højst 30 dages ventetid", above "Alle regioner, kortest først", all widths; the same component and words as on result pages (`YearAgoLine` in `History.tsx`), `data-figure="wait"`, `data-record-id`; changes with both pickers; not in the live region. "Ikke offentliggjort" when not published; left out when the data does not reach a year back |
+| Home ranked list, links, source line, next step | Unchanged; move down by the line's height (28 px; 52 px at 375 with a region, where the line wraps) |
