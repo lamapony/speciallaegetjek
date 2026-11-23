@@ -132,8 +132,15 @@ export default function Method() {
           derfor foretages med ekstra varsomhed.
         </p>
         <p>
-          Medianen på siderne for hver behandling er vores egen beregning: den midterste af de fem regioners
-          gennemsnit. Alle andre tal er gengivet, som de er offentliggjort.
+          Andelen med højst <span className="keep">30 dages</span> ventetid er vores egen beregning: Sundhedsdatastyrelsens
+          antal forløb med <span className="keep">»0-30 dage«</span> ventetid delt med antallet af forløb, det samme antal
+          som gennemsnittet er beregnet ud fra, afrundet til hele procent. Den siger ikke, om fristen i det udvidede frie
+          sygehusvalg blev overholdt: den gælder hver patients eget forløb.
+        </p>
+        <p>
+          Medianen på siderne for hver behandling er også vores egen beregning: den midterste af de fem regioners
+          gennemsnit. Kildelinjen ved tal, vi har regnet på, begynder med <span className="keep">»Egne beregninger«</span>.
+          Alle andre tal er gengivet, som de er offentliggjort.
         </p>
       </section>
 

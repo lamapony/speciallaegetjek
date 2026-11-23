@@ -8,6 +8,7 @@ import { SourceLine } from "@/components/SourceLine";
 import { OTHER_TREATMENTS_ID, Rail } from "@/components/Rail";
 import { ShareButton } from "@/components/ShareButton";
 import { StaleFlag } from "@/components/StaleFlag";
+import { Within30Line, hasWithin30 } from "@/components/Within30";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions, yearBefore } from "@/lib/data";
 import { rankRecords } from "@/lib/rank";
@@ -76,6 +77,7 @@ export default async function RegionPage({ params }: Params) {
           <StaleFlag periodEnd={mine.record.periodEnd} className="mt-2 inline-block" />
         </div>
         <TickLegend national={national} plain />
+        <Within30Line record={mine.record} national={national} />
         <HistoryJump place={r.name} yearAgo={yearBefore(g.slug, r.slug)} where="i regionen" />
 
         {/* Round 2: how the region compares comes before how it has changed. */}
@@ -86,7 +88,8 @@ export default async function RegionPage({ params }: Params) {
           {/* Funnel pass 23.11.2026 g: after the answer and the list, before the source line that closes the block. */}
           <ShareButton meta={pageMeta(g.slug, r.slug)!} className="mt-4" />
         </div>
-        <SourceLine source={DATA.source} />
+        {/* The share of courses within 30 days is our calculation from the publisher's counts (funnel pass 23.11.2026 k). */}
+        <SourceLine source={DATA.source} derived={hasWithin30(mine.record)} />
       </section>
 
       <ResultNote lead={g.showNote && <>{g.note} </>} />

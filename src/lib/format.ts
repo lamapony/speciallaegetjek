@@ -55,3 +55,16 @@ export function formatTimestamp(iso: string): string {
   );
   return `${formatDate(`${parts.year}-${parts.month}-${parts.day}`)} kl. ${parts.hour}.${parts.minute}`;
 }
+
+/**
+ * Share of courses as a whole percent with a no-break space: 274 of 761 -> "36 %". Null when either count is missing
+ * or there are no courses (never "0 %" for a missing count). A share that is not 0 never rounds to "0 %" ("under 1 %"),
+ * and one that is not all never rounds to "100 %" ("over 99 %"), so the words never overstate the published counts.
+ */
+export function formatShare(part: number | null, whole: number | null): string | null {
+  if (part === null || whole === null || !Number.isFinite(part) || !Number.isFinite(whole) || whole <= 0 || part < 0 || part > whole) return null;
+  const pct = Math.round((part / whole) * 100);
+  if (part > 0 && pct === 0) return "under 1 %";
+  if (part < whole && pct === 100) return "over 99 %";
+  return `${pct} %`;
+}

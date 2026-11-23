@@ -47,8 +47,9 @@ test("main flow at 375 px: pick treatment and region, get a ranked list with dat
   await expect(page.getByLabel("Behandling", { exact: true })).toHaveValue("kunstig-hofte");
   await expect(page.getByLabel("Din region", { exact: true })).toHaveValue("syddanmark");
 
-  // Every figure block carries a source line.
-  await expect(page.getByTestId("result").getByTestId("source")).toContainText("Kilde: Sundhedsdatastyrelsen");
+  // Every figure block carries a source line. The block prints the share within 30 days, our calculation from the
+  // publisher's counts, so the line marks it as such (funnel pass 23.11.2026 k; the terms ask for processed figures to be marked).
+  await expect(page.getByTestId("result").getByTestId("source")).toContainText("Kilde: Egne beregninger baseret på tal fra Sundhedsdatastyrelsen");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
