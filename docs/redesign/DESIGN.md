@@ -170,6 +170,9 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   table and `/metode` cells); at default size they never do.
 - Every page sets its own title; no page inherits a canonical or `og:url` it does not own (the 404 has none).
 - In-page anchors never change tool state: only a hash with `behandling` or `region` does.
+- The way home from a result page keeps that page's choice: the breadcrumb's home link carries it in the hash
+  (`homeHref`), and home reads the hash before paint, so no default figure flashes. Only the header logo, the 404 and
+  `/metode` link a bare `/` (funnel pass 23.11.2026 d).
 
 ## Do not
 

@@ -35,8 +35,9 @@ test("breadcrumbs lead back up from treatment and region pages", async ({ page }
   // Phones show the parent alone, worded as a way back.
   await crumb.getByRole("link", { name: "Alle regioner for denne behandling" }).click();
   await expect(page).toHaveURL(/\/speciale\/brok$/);
+  // The way home keeps the treatment (funnel pass 23.11.2026 d; back-home.spec.ts covers the rest).
   await page.getByRole("navigation", { name: "Brødkrumme" }).getByRole("link", { name: "Forside" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/#behandling=brok&region=hele-landet$/);
 });
 
 test("treatment page leads with the national figure, from the data", async ({ page }) => {

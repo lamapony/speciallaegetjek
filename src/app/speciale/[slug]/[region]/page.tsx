@@ -12,6 +12,7 @@ import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, pl
 import { rankRecords } from "@/lib/rank";
 import { isStale } from "@/lib/stale";
 import { OG_BASE, groupPath, regionMeta, regionPath } from "@/lib/seo";
+import { homeHref } from "@/lib/url-state";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -53,7 +54,7 @@ export default async function RegionPage({ params }: Params) {
   return (
     <>
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
-        <Breadcrumb items={[{ label: "Forside", href: "/" }, { label: g.label, href: groupPath(g), phoneLabel: "Alle regioner for denne behandling" }, { label: r.name }]} />
+        <Breadcrumb items={[{ label: "Forside", href: homeHref({ group: g.slug, region: r.slug }) }, { label: g.label, href: groupPath(g), phoneLabel: "Alle regioner for denne behandling" }, { label: r.name }]} />
         {/* "i" never ends a line (a no-break space ties it to "Region"), but the region name may wrap: a nowrap span here
             made the page scroll sideways once text was enlarged (round 3, v2 r2). */}
         <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower} i{"\u00a0"}{r.name}</h1>
