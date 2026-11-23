@@ -36,6 +36,34 @@ test("home: a closed disclosure under 'Din region' lists every municipality unde
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test("home: choosing a region closes the municipality list, so the new figure is on the screen (T1, funnel pass 23.11.2026 l)", async ({ page }) => {
+  await page.goto("/#behandling=kunstig-hofte&region=hele-landet");
+  const regionSelect = page.locator("select").nth(1);
+  await expect(regionSelect).toBeEnabled();
+  const help = page.getByTestId("region-help");
+  await help.locator("summary").click();
+  await expect(help).toHaveAttribute("open", "");
+  const select = (await regionSelect.boundingBox())!;
+  // Open, the 98 names push the answer below the first screen.
+  const vh = page.viewportSize()!.height;
+  expect((await page.getByTestId("my-region").boundingBox())!.y).toBeGreaterThan(vh);
+  // A treatment change is not the region the list answers: it stays open.
+  await page.locator("select").first().selectOption("kunstigt-knae");
+  await expect(help).toHaveAttribute("open", "");
+  await regionSelect.selectOption("nordjylland");
+  await expect(help).not.toHaveAttribute("open", "");
+  await expect(page.getByTestId("my-region")).toContainText("Region Nordjylland");
+  // The select the reader just used does not move; the figure and the national line are back on the first screen.
+  expect((await regionSelect.boundingBox())!.y).toBe(select.y);
+  const fig = (await page.getByTestId("my-region").boundingBox())!;
+  expect(fig.y + fig.height).toBeLessThanOrEqual(vh);
+  const national = (await page.getByTestId("result").getByText("Hele landet:").first().boundingBox())!;
+  expect(national.y + national.height).toBeLessThanOrEqual(vh);
+  // It opens again on request.
+  await help.locator("summary").click();
+  await expect(help).toHaveAttribute("open", "");
+});
+
 test("home on a phone: with the disclosure closed, the figure and the national line stay on the first screen (T1)", async ({ page }) => {
   await page.goto("/#behandling=kunstig-hofte&region=nordjylland");
   await expect(page.locator("select").nth(1)).toBeEnabled();

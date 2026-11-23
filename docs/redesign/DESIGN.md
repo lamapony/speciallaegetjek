@@ -157,7 +157,8 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   The region select is followed by a closed native disclosure, "Hvilken region hører min kommune til?" (one 44 px
   line), that lists the 98 municipalities under their region from Danmarks Statistik: readers know their town, not
   always their region. Help that answers the picker's own question sits at the picker, closed, never as a block
-  further down (funnel pass 23.11.2026).
+  further down (funnel pass 23.11.2026). It closes again when a region is chosen: help that opens between a control
+  and the answer it changes must not stay open over that answer (funnel pass 23.11.2026 l).
 - **Breadcrumb** on inner pages; phones show only the parent link, worded as a way back.
 - **Side column / navigation lists:** the next-step block first (from 64rem), then "Regioner" and "Andre
   behandlinger"; on a region page "Andre behandlinger i {region}" comes first and its links keep the region.

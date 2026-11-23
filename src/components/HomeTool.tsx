@@ -66,11 +66,12 @@ export function groupHint(g: Group): string {
  * disclosure under the select lists the 98 municipalities under their region, from Danmarks Statistik (constants.ts),
  * so the reader finds her town and picks the region right above. Closed it costs one 44 px line; opening it is the
  * reader's own act, so nothing moves under the finger (funnel pass 23.11.2026).
+ * `ref` lets the tool close it once a region is chosen: open, it holds 98 names between the select and the answer.
  */
-export function RegionHelp() {
+export function RegionHelp({ ref }: { ref?: React.Ref<HTMLDetailsElement> }) {
   const regions = DATA.regions.filter((r): r is typeof r & { slug: keyof typeof MUNICIPALITIES.value } => r.slug in MUNICIPALITIES.value);
   return (
-    <details className="mt-1" data-testid="region-help">
+    <details ref={ref} className="mt-1" data-testid="region-help">
       <summary className="inline-flex min-h-11 cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden text-sm text-spruce underline underline-offset-[0.18em] hover:decoration-2">
         Hvilken region hører min kommune til?
       </summary>
@@ -102,6 +103,7 @@ export function HomeTool() {
   // The choice as last shown, and whether the address carried one: an in-page anchor then puts it back (v2 r2 critic:
   // after "#speciallaeger" a reload or a shared address showed the defaults).
   const shown = useRef<ToolState | null>(null);
+  const regionHelp = useRef<HTMLDetailsElement>(null);
 
   // Before paint: a result page's way home ("Forside", funnel pass 23.11.2026 d) is a client-side navigation, where
   // layout.tsx's pending guard does not run; with a plain effect the default figure showed for one frame first.
@@ -132,6 +134,10 @@ export function HomeTool() {
   }, [ready]);
 
   const update = (next: ToolState) => {
+    // The municipality list did its job once a region is chosen. Left open, it kept the answer 1,331 px down at 375
+    // (574 px closed), under 98 names, so the figure that changed was off screen. Closing it lifts the answer back
+    // under the select; the select itself, above the list, does not move (funnel pass 23.11.2026 l).
+    if (next.region !== state.region && regionHelp.current) regionHelp.current.open = false;
     shown.current = next;
     setState(next);
     window.history.replaceState(null, "", toHash(next));
@@ -209,7 +215,7 @@ export function HomeTool() {
               <option key={r.slug} value={r.slug}>{r.slug === "hele-landet" ? "Hele landet (alle regioner)" : r.name}</option>
             ))}
           </Select>
-          <RegionHelp />
+          <RegionHelp ref={regionHelp} />
         </div>
       </form>
 

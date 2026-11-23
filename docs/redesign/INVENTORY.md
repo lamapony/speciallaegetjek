@@ -30,7 +30,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Lead "Vælg behandling og region. Tal fra Sundhedsdatastyrelsen, {kvartal}." | copy + period | |
 | Select "Behandling" (10 groups) | control | Native select, 48 px; default `somatik` |
 | Select "Din region" (Hele landet + 5 regions) | control | Default `hele-landet` |
-| Disclosure "Hvilken region hører min kommune til?" under the region select | control + copy | Closed by default, 44 px summary; open: the 98 municipalities under their region (`MUNICIPALITIES` in `constants.ts`, Danmarks Statistik NUTS, Christiansø left out), source link; listed on `/metode` with the constants (funnel pass 23.11.2026) |
+| Disclosure "Hvilken region hører min kommune til?" under the region select | control + copy | Closed by default, 44 px summary; open: the 98 municipalities under their region (`MUNICIPALITIES` in `constants.ts`, Danmarks Statistik NUTS, Christiansø left out), source link; listed on `/metode` with the constants (funnel pass 23.11.2026). Closes when the region changes (a treatment change leaves it open), so the answer comes back under the select (funnel pass 23.11.2026 l) |
 | Group note under the selects | copy | Only when `showNote` |
 | URL hash `#behandling=..&region=..` | state | `replaceState`, read on load and `hashchange`; unknown values fall back to defaults |
 | Answer panel H2 "{gruppe}, {kvt.}" | copy | |
