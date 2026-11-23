@@ -1171,3 +1171,41 @@ follows both pickers, never a hash; the copy fallback changes the label in place
 sits between the list and the source line, 44 px, axe clean, no outside request; hidden without JavaScript). Shots:
 `.orchestra/shots/g/{before,after}/` (not committed).
 
+
+## Funnel pass: home reaches the other treatments in the reader's region (23.11.2026 h, base `orch/sl-funnel-20261123g`)
+
+**Finding (no analytics, by decision; local build of the stack tip at 375, 768 and 1440):** the last three passes
+worked on the 404 (#27), the history (#28) and sharing (#29); this one walks T6 from the other door. The region page's
+side list carries every other treatment's figure for the region and quarter (#22), but home, where most readers pick
+a region, showed one treatment at a time. A reader on home with Region Syddanmark chosen who wanted to compare a
+hip with a knee (T6, Mette helping both parents) had to change the treatment select once per figure and hold the
+earlier figure in her head: nine changes (18 taps: open, pick) to see all ten. Nothing on home said the region page
+had them side by side. Also checked and fine: every external link on the site answers 200 (sundhedsdatabank.dk,
+esundhed.dk, skim.dk, borger.dk, sundhed.dk, retsinformation.dk, dst.dk); the next release date, 11. december 2026,
+matches the publisher's calendar (sundhedsdatabank.dk/udgivelseskalender); no non-inline tap target under 24 px; lint,
+typecheck, 108 unit and 113 e2e tests green on the tip. A per-treatment deep link into Mit Sygehusvalg was looked at
+and dropped: its pages are a multi-step form with no stable address per treatment.
+
+**Change:** with a region chosen, home's link list under "Alle regioner, kortest først" gets a third line,
+"Andre behandlinger i {region}", between "Udvikling over tid i {region}" and "Send tallene til en anden". It opens the
+region page for the current treatment at `#andre-behandlinger` (the side list, `OTHER_TREATMENTS_ID` in `Rail.tsx`,
+now shared by the region page's own phone jump). Same words as that jump. With "Hele landet" there is no link and home
+is unchanged: the treatment page's list has no figures. No figure is added to home and none is computed; the list it
+lands on keeps its own quarter line, "Ældre tal" flag and source line.
+
+| Measure | Before | After |
+|---|---|---|
+| Taps from home (region chosen) to all ten treatment figures for that region | 18 (nine select changes, one figure at a time) | 1, the nine others side by side |
+| Link top y on home with a region, 375 / 768 / 1440 | none | 1352 / 1186 / 1186 |
+| List heading y after the tap, 375 / 768 / 1440 | none | 48 / 191 / 48 (in view) |
+| Home height with a region, 375 / 768 / 1440 (full-page shot) | 3934 / 3203 / 2871 | 3978 / 3247 / 2915 (+44, one line) |
+| Home with "Hele landet" (default), 375 / 1440 | 3853 / 2811 | 3853 / 2811 (unchanged) |
+| First screens | unchanged | unchanged (the link sits below the list) |
+| Lighthouse, `/` and `/speciale/kunstig-hofte/syddanmark` | 99 / 100 / 100 / 66 (#29) | 99 / 100 / 100 / 66 (SEO 66 is the intended `noindex`) |
+
+Task check: T6 pass as before from the region page, and from home it now takes one tap (was: slow, one select change
+per figure). T1 to T5, T7, T8 unchanged; all first-screen pins stay green. Pins: `tests/e2e/home-other-treatments.spec.ts`
+(no link with "Hele landet"; with each region the link names it and points at `/speciale/{gruppe}/{region}#andre-behandlinger`,
+following both pickers for every treatment; it sits after the history link and before the share button with a 44 px
+target; one tap lands on the list in view at 375 and 1440, and the list holds every other treatment's committed figure
+for the region). Shots: `.orchestra/shots/h/{before,after}/` (not committed).
