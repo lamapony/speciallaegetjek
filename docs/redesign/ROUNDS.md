@@ -1254,3 +1254,35 @@ links, no digit, before the 30-day rule, absent from the side-column variant) an
 the 30-day rule, both source links, no sideways scroll; at 1440 the result page's side column keeps Mit Sygehusvalg on
 the first screen). `tests/e2e/v2r1.spec.ts` now names the borger.dk next-step link in full, since "borger.dk" is also
 the new source link. Shots: `.orchestra/shots/i/{before,after}/` (not committed).
+
+
+## Funnel pass: the source links survive the publisher's move (23.11.2026 j, base `orch/sl-funnel-20261123i`)
+
+**Finding (no analytics, by decision; local build of the stack tip):** the last three passes worked on sharing (#29),
+home's link to the region's other treatments (#30) and the next step's rights (#31). This one looks at the exits every
+task ends on. T5's audit path is the source line, and T2's next step is Mit Sygehusvalg: the dataset link sits on 62 of
+63 built pages and Mit Sygehusvalg on 62, both Sundhedsdatastyrelsen addresses. Sundhedsdatastyrelsen moves into Digital
+Sundhed Danmark on 1 December 2026 with a new website (`config/sources.json`, `docs/DECISIONS.md` #9), eight days from
+this pass. The only guard was "re-check every URL after 1 Dec" by hand; the data fetcher notices a moved source page,
+not a moved link a reader clicks. Today all 14 addresses answer 200 in place (13 in the built pages, 1 more in
+`config/sources.json`). Also checked and fine: axe (WCAG 2.2 AA plus best practice) on all 63 pages at 375 and 1440,
+0 violations; lint, typecheck, 112 unit and 121 e2e tests green.
+
+**Change:** `npm run links` (`scripts/check-links.mjs`, rules in `scripts/links.mjs`) reads every external `<a href>` in
+`out/` plus `config/sources.json`, sends one GET per address (redirects followed, four at a time, one retry on no
+answer, 429 or 5xx) and fails on 4xx/5xx, no answer, or a redirect that lands on another address, since a moved site
+often sends old addresses to its new front page. GET, not HEAD: www.dst.dk answers HEAD with a 302 and GET with 200.
+`.github/workflows/links.yml` runs it on Mondays, on 2 December and by hand; read-only, it opens and comments nothing.
+No page changes.
+
+| Measure | Before | After |
+|---|---|---|
+| External addresses checked automatically | 0 of 14 | 14 of 14, weekly and on 2.12 |
+| Days from a broken source link to a red run | until someone re-checks by hand | at most 7 (1 on 2.12) |
+| Addresses that answer in place today | 14 of 14 | 14 of 14 |
+| Negative run: `mitsygehusvalg.dk/` (301), a 404 path, an `.invalid` host | not checked | moved, broken, unreachable; exit 1 |
+| Pages, first screens, Lighthouse | unchanged | unchanged (no UI change) |
+
+Task check: T1 to T8 unchanged on the page. T2 and T5 keep working exits after 1 December, or the run says which
+address moved and how many pages carry it. Pins: `tests/unit/links.test.ts` (only external `<a href>`, config
+addresses, same-address rule, verdicts, retry rule, summary order).

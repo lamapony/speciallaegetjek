@@ -18,6 +18,12 @@ decided here; they are listed at the end.
 | 8 | Weekly data-refresh PR | No code change. | The orchestrator confirmed on 20.11.2026 that "Allow GitHub Actions to create and approve pull requests" is now on for this repo, so the blocker listed in PR #4 is gone. |
 | 9 | Sources after 1 Dec 2026 (Sundhedsdatastyrelsen moves into Digital Sundhed Danmark) | Re-check every URL in `config/sources.json` after 1 Dec 2026. The fetcher already fails loudly if the page or file host changes. | It cannot be checked before the move. The host allow-list means a moved file stops the refresh rather than fetching from an unknown host. |
 
+## 23.11.2026: external links after the move (funnel pass j)
+
+| # | Question | Decision | Reason |
+|---|---|---|---|
+| 10 | How to re-check the URLs after 1 Dec 2026 (#9) | Automatically: `npm run links` GETs every external `<a href>` in the built site plus every address in `config/sources.json`, and fails on 4xx/5xx, no answer, or a redirect to another address. `.github/workflows/links.yml` runs it on Mondays and on 2 December. #9 stands; this is how it is done. | The dataset link is on 62 of 63 pages and Mit Sygehusvalg on 62; both are Sundhedsdatastyrelsen addresses. The fetcher only notices a move of the source page, not of the links readers click, and a manual re-check depends on someone remembering. A redirect counts as a failure because a moved site often sends old addresses to its new front page, which a status check alone calls fine. Not in PR CI: a site being down is not the code's fault. |
+
 ## Left for Dima
 
 - Send (or not) the two data requests, signed with his name and contact details.

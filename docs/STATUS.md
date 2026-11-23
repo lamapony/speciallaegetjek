@@ -115,4 +115,4 @@ _Last updated: 2026-11-21_
 - Share of courses within 30/60/90 days (interval sheets of the same Excel).
 - English version, share-card image generator, LinkedIn/Reddit drafts (out of scope for this track).
 - Dark mode. Lighthouse CI gate (the blueprint has one; not added here).
-- After 1 Dec 2026: re-check every URL in `config/sources.json` against Digital Sundhed Danmark's new site.
+- After 1 Dec 2026: re-check every URL in `config/sources.json` against Digital Sundhed Danmark's new site. Automated from 23.11.2026: `npm run links` and the weekly `links.yml` (also on 2 December) fail on any broken, unreachable or moved link (`docs/DECISIONS.md` #10).
