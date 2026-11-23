@@ -398,3 +398,11 @@ Nothing dropped or moved. One control added to each answer block, hidden without
 | Share states | Share sheet where the browser has one (closing it does nothing more); else the address is copied and the label reads "Linket er kopieret" for 4 s, announced once by a `role="status"` line; a browser that refuses both shows the address in a prompt. Hidden without JavaScript (`data-js-only`, `data-js` set before paint) |
 | Page meta descriptions, titles, canonicals | Unchanged text; now built by `pageMeta` (`src/lib/share.ts`), the same function the share text uses |
 
+### Funnel pass (23.11.2026 h, branch `orch/sl-funnel-20261123h`)
+
+Nothing dropped or moved. One link added to home's answer block, only with a region chosen.
+
+| Item | Funnel pass 23.11 (h) |
+|---|---|
+| "Andre behandlinger i {region}" (`home-other-treatments`), home | New, only with a region: third line under "Ventetid på ..., alle regioner" and "Udvikling over tid i {region}", before "Send tallene til en anden"; links `/speciale/{gruppe}/{region}#andre-behandlinger`, the region page's side list with every other treatment's figure for the region and quarter. With "Hele landet": no link (unchanged home) |
+| Region page side list and phone jump | Unchanged; the anchor id is now the shared `OTHER_TREATMENTS_ID` (`src/components/Rail.tsx`) |

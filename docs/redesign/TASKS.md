@@ -86,7 +86,9 @@ path** (what must stay one step away).
 - **Who:** Mette, 38, helps her parents in Region Sjælland; one needs a gallstone operation, the other a hernia operation.
 - **Must decide:** nothing urgent, she wants both figures for her region side by side in her head.
 - **Walk:** on the region page for one treatment, switch to the other treatment for the same region (rail or home tool),
-  read both figures.
+  read both figures. Starting on home with her region chosen, "Andre behandlinger i {region}" under the list lands on
+  the region page's list with every other treatment's figure, instead of one select change per figure (funnel pass
+  23.11.2026 h).
 - **Time box:** 30 seconds at 1440 for the second figure.
 - **Executive path:** the treatment links next to the result, the region kept, each with its figure for the region and
   quarter, so the second figure is read without a tap (funnel pass 22.11.2026 k).

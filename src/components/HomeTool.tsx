@@ -11,6 +11,7 @@ import { isToolHash, parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { AnswerFigure } from "./AnswerFigure";
 import { HISTORY_ID } from "./History";
 import { NOT_LISTED_ID } from "./InfoBlocks";
+import { OTHER_TREATMENTS_ID } from "./Rail";
 import { ShareButton } from "./ShareButton";
 import { SourceLine } from "./SourceLine";
 import { StaleFlag } from "./StaleFlag";
@@ -164,6 +165,17 @@ export function HomeTool() {
           </Link>
         )}
       </li>
+      {/* With a region, comparing treatments there took one select change per figure (nine for all ten). The region page's
+          side list holds every other treatment's figure for the region and quarter (funnel pass 22.11.2026 k); this lands
+          on it, in the region page's own words (funnel pass 23.11.2026 h). "Hele landet" has no such list: the treatment
+          page's links are navigation without figures. */}
+      {mine && (
+        <li>
+          <Link prefetch={false} href={`${regionPath(group, { slug: mine.region })}#${OTHER_TREATMENTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="home-other-treatments">
+            Andre behandlinger i {mine.regionName}
+          </Link>
+        </li>
+      )}
       {/* Sends the result page for this choice, not home's hash: its preview carries the figure (funnel pass 23.11.2026 g). */}
       <li>
         <ShareButton meta={pageMeta(state.group, state.region)!} />

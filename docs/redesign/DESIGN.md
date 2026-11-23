@@ -214,6 +214,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   after the list, before the source line; the system share sheet where there is one, else copy, with the outcome in
   the button's own label so nothing moves; hidden without JavaScript. The site sends and counts nothing (funnel pass
   23.11, g).
+- Home with a region chosen lists "Andre behandlinger i {region}" under "Udvikling over tid i {region}", linking the
+  region page's side list (`#andre-behandlinger`), which carries every other treatment's figure for that region and
+  quarter. Same words as the region page's own jump. With "Hele landet" there is no such link: the treatment page's
+  list is navigation without figures. A link, not a second list on home: the figures and their source line stay in
+  one place (funnel pass 23.11, h).
 
 ## Reject generated-design reflexes
 
