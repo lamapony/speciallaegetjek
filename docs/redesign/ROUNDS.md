@@ -1420,3 +1420,39 @@ date; the line's words for one and several names; nothing for mixed groups, an u
 `tests/e2e/msv-term.spec.ts` (all 60 result pages at 375 and 1440: the line under the visible Mit Sygehusvalg link where
 expected, none elsewhere; one line in the side column; T6's link on the first screen; none on home). The two page tests
 fail on the old build. Shots: `.orchestra/shots/n-{before,after}/` (not committed).
+
+## Funnel pass: a history that starts later says so (23.11.2026 o, base `orch/sl-funnel-20261123n`)
+
+**Finding:** T3, T5 and T7. Every group's history reaches 1. kvartal 2020 behind "Ældre kvartaler", and `/metode` names
+"1. kvartal 2020 til 2. kvartal 2026" as the source period, except børne- og ungdomspsykiatri: its table ends at
+3. kvartal 2024 with no disclosure and no word why (`olderRows` cuts the empty quarters, funnel pass f). The publisher's
+September 2026 file has a row for every place and quarter from 1K20 for "Børn og unge", with empty count and mean before
+3K24; its Dokumentation sheet gives no reason. Those 18 quarters × 6 places are exactly the 108 rows `/metode` counted
+as "ikke offentliggjort" without saying where they are. A journalist (T5) or a parent asking "is it getting longer?"
+(T3) could not tell an empty source from years the site left out. Analytics: no data (none by decision).
+
+**Change:** `seriesStart` (`History.tsx`) finds the oldest quarter with a figure in either column; when the rows passed
+in run further back, the history block prints one muted line where the disclosure would be: "Ingen ældre tal:
+Sundhedsdatastyrelsen har ikke offentliggjort tal for denne behandling før 3. kvartal 2024." `lateSeries` (`data.ts`)
+finds groups whose figures start after the first quarter; `/metode`'s "Periode" adds "Børne- og ungdomspsykiatri fra
+3. kvartal 2024" and "Rækker" reads "108 ikke offentliggjort, alle for børne- og ungdomspsykiatri før 3. kvartal 2024"
+("heraf N for ..." if other figures go missing in a later edition). Both come from the data, so a refresh that adds or
+removes such a series updates the words. No reason is given, because the file gives none.
+
+| Measure | Before | After |
+|---|---|---|
+| Pages whose history stops early with no word why | 6 of 60 (børne- og ungdomspsykiatri) | 0 |
+| `/metode` "ikke offentliggjort" rows placed by group and quarter | 0 of 108 | 108 of 108 |
+| Page height, `/speciale/boerne-og-ungdomspsykiatri/hovedstaden`, 375 | 4244 | 4317 (the line sits after the table, below the first screen) |
+| Page height, `/metode`, 375 | 5238 | 5286 |
+| Horizontal overflow at 375 / 768 / 1440 | 0 | 0 |
+| Lighthouse `/` and `/speciale/boerne-og-ungdomspsykiatri/hovedstaden` | - | 100 / 100 / 100 / 66 both (SEO 66 is the intended `noindex`) |
+
+Task check: T3 and T5 on børne- og ungdomspsykiatri go from "table stops, period on `/metode` disagrees" (slow, wrong
+reading likely) to the start quarter read under the table; T7's "no figure, not a guess" now covers a whole early
+period. T1, T2, T4, T6, T8 unchanged; nothing moves above the history table. Pins: `tests/unit/series-start.test.tsx`
+(`seriesStart` and `lateSeries` on made-up and committed data; the block prints the line for the group's treatment and
+region page, none for kunstig hofte) and `tests/e2e/series-start.spec.ts` (all 60 result pages print the line exactly
+where the committed data starts late, with the quarter; `/metode` names the group in both rows). Both e2e tests fail on
+the old build. Shots: `.orchestra/shots/o-{before,after}/speciale_boerne-og-ungdomspsykiatri*-block-{375,768,1440}.png`
+and `metode-block-*.png` (not committed).

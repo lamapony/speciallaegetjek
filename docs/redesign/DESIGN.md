@@ -182,7 +182,10 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   figure follows in a closed native disclosure under it, "Ældre kvartaler: 1. kvartal 2020 til 2. kvartal 2024", styled
   like home's "Hvilken region hører min kommune til?" (one 44 px line, link look, no marker). Never print a period on
   `/metode` that no page shows. Oldest quarters with no figure in any column are cut, so a series that starts later
-  gets no disclosure (funnel pass 23.11.2026 f).
+  gets no disclosure (funnel pass 23.11.2026 f). Where that cut happens, one muted line in the disclosure's place says
+  where the figures start, as a fact from the file and never with a reason the publisher does not give: "Ingen ældre
+  tal: Sundhedsdatastyrelsen har ikke offentliggjort tal for denne behandling før 3. kvartal 2024." `/metode`'s
+  "Periode" and "Rækker" rows name the same group and quarter (funnel pass 23.11.2026 o).
 - Keep links in the same tab; no icons or arrows on links.
 - Dates, quarters, figures with their unit and short quoted terms never split across lines: class `keep`, which is
   `nowrap` only from `20em` (an em media query, so the reader's own text size lets them wrap rather than scroll the
