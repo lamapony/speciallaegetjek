@@ -5,14 +5,15 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
 import { ExtendedChoiceRule, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { Rail } from "@/components/Rail";
+import { ShareButton } from "@/components/ShareButton";
 import { SourceLine } from "@/components/SourceLine";
 import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, history, latestRecords, nationalRecord, yearBefore } from "@/lib/data";
 import { formatDays } from "@/lib/format";
 import { rankRecords, spread } from "@/lib/rank";
-import { isStale } from "@/lib/stale";
-import { OG_BASE, groupMeta, groupPath, regionPath } from "@/lib/seo";
+import { OG_BASE, regionPath } from "@/lib/seo";
+import { pageMeta } from "@/lib/share";
 import { homeHref } from "@/lib/url-state";
 
 export const dynamicParams = false;
@@ -23,14 +24,10 @@ export function generateStaticParams() {
 type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const g = findGroup((await params).slug);
-  if (!g) return {};
-  const m = groupMeta(g, DATA.source.period.latestLabel, {
-    national: nationalRecord(g.slug),
-    regions: latestRecords(g.slug),
-    stale: isStale(DATA.source.period.latestEnd, new Date(DATA.source.fetchedAt)),
-  });
-  return { ...m, alternates: { canonical: groupPath(g) }, openGraph: { ...OG_BASE, ...m, url: groupPath(g) } };
+  const m = pageMeta((await params).slug);
+  if (!m) return {};
+  const { path, title, description } = m;
+  return { title, description, alternates: { canonical: path }, openGraph: { ...OG_BASE, title, description, url: path } };
 }
 
 export default async function GroupPage({ params }: Params) {
@@ -82,6 +79,8 @@ export default async function GroupPage({ params }: Params) {
               ) : (
                 <p className="mt-6 max-w-measure text-base" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>
               )}
+              {/* Funnel pass 23.11.2026 g: after the answer, the list and its summary, before the source line. */}
+              <ShareButton meta={pageMeta(g.slug)!} className="mt-4" />
             </div>
             <SourceLine source={DATA.source} derived />
           </section>
