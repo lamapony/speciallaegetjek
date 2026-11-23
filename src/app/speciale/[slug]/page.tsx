@@ -13,6 +13,7 @@ import { formatDays } from "@/lib/format";
 import { rankRecords, spread } from "@/lib/rank";
 import { isStale } from "@/lib/stale";
 import { OG_BASE, groupMeta, groupPath, regionPath } from "@/lib/seo";
+import { homeHref } from "@/lib/url-state";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -45,7 +46,7 @@ export default async function GroupPage({ params }: Params) {
   return (
     <>
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
-        <Breadcrumb items={[{ label: "Forside", href: "/", phoneLabel: "Til forsiden" }, { label: g.label }]} />
+        <Breadcrumb items={[{ label: "Forside", href: homeHref({ group: g.slug }), phoneLabel: "Til forsiden" }, { label: g.label }]} />
         <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower}</h1>
         {/* The quarter belongs to the context line above the figure; the lead does not print it a third time (round 2). */}
         <p className="mt-3 text-lg text-muted">

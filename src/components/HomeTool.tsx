@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Fragment, useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { MUNICIPALITIES } from "@/lib/constants";
 import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
 import type { Group } from "@/lib/types";
@@ -99,7 +99,9 @@ export function HomeTool() {
   // after "#speciallaeger" a reload or a shared address showed the defaults).
   const shown = useRef<ToolState | null>(null);
 
-  useEffect(() => {
+  // Before paint: a result page's way home ("Forside", funnel pass 23.11.2026 d) is a client-side navigation, where
+  // layout.tsx's pending guard does not run; with a plain effect the default figure showed for one frame first.
+  useLayoutEffect(() => {
     const read = () => {
       const hash = window.location.hash;
       // In-page anchors (#speciallaeger, the skip link's #indhold) are not choices: keep the reader's state (v2 r2).

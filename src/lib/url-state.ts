@@ -24,3 +24,14 @@ export function parseHash(hash: string, groups: string[], regions: string[], fal
 export function toHash({ group, region }: ToolState): string {
   return `#behandling=${encodeURIComponent(group)}&region=${encodeURIComponent(region)}`;
 }
+
+/**
+ * The way back to home from a result page, carrying that page's choice in the hash: home opens on the same treatment
+ * (and region), so the reader changes one picker instead of picking both again (funnel pass 23.11.2026 d). Without a
+ * region, home keeps its own default region. Like every tool hash it never reaches the server and is never stored.
+ */
+export function homeHref({ group, region }: { group: string; region?: string }): string {
+  const p = new URLSearchParams({ behandling: group });
+  if (region) p.set("region", region);
+  return `/#${p.toString()}`;
+}
