@@ -9,7 +9,7 @@ import { assertFullCoverage } from "./coverage.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const OUT = path.join(ROOT, "public", "data", "waits.json");
 
-/** Pure: committed data -> compact client JSON. values[group][region] = [[waitDays, courses] per quarter]. */
+/** Pure: committed data -> compact client JSON. values[group][region] = [[waitDays, courses, within30] per quarter]. */
 export function buildClientData({ manifest, waits, specialties }) {
   const src = manifest.sources[0];
   // Before compaction pre-fills slots with nulls: an absent record must fail here, not render as "Ikke offentliggjort".
@@ -29,9 +29,9 @@ export function buildClientData({ manifest, waits, specialties }) {
   const values = {};
   for (const g of specialties.groups) {
     values[g.slug] = {};
-    for (const reg of waits.regions) values[g.slug][reg.slug] = quarters.map(() => [null, null]);
+    for (const reg of waits.regions) values[g.slug][reg.slug] = quarters.map(() => [null, null, null]);
   }
-  for (const r of waits.records) values[r.group][r.region][qIndex.get(r.quarter)] = [r.waitDays, r.courses];
+  for (const r of waits.records) values[r.group][r.region][qIndex.get(r.quarter)] = [r.waitDays, r.courses, r.within30 ?? null];
   const published = [...new Set(waits.records.map((r) => r.published))];
   if (published.length !== 1) throw new Error(`Expected one publication date per edition, got ${published.join(", ")}`);
   return {

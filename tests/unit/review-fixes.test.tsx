@@ -101,7 +101,7 @@ describe("WaitList region links look like links", () => {
   it("use the base link style (spruce, underlined), not ink without underline", () => {
     const rec = (region: string, waitDays: number): WaitRecord => ({
       id: `g|${region}|2K26`, group: "g", region, regionName: `Region ${region}`, placeName: "x", placeType: "bopaelsregion",
-      quarter: "2K26", periodLabel: "2. kvartal 2026", periodEnd: "2026-06-30", waitDays, courses: 1, unit: "dage",
+      quarter: "2K26", periodLabel: "2. kvartal 2026", periodEnd: "2026-06-30", waitDays, courses: 1, within30: null, unit: "dage",
       published: "2026-09-11", url: "https://sundhedsdatabank.dk/x",
     });
     const out = renderToStaticMarkup(

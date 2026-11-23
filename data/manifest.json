@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T14:03:47.420Z",
+  "generatedAt": "2026-11-23T20:08:40.766Z",
   "sample": false,
   "sources": [
     {
@@ -33,6 +33,7 @@
         "total": 1560,
         "withValue": 1452,
         "missing": 108,
+        "withWithin30": 1452,
         "perSheet": {
           "Data - somatik": 156,
           "Data - psykiatri": 312,
