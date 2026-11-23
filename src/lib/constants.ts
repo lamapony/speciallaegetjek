@@ -80,4 +80,30 @@ export const EXTENDED_CHOICE_DAYS: Constant<number> = {
   verifiedOn: "2026-11-23",
 };
 
-export const CONSTANTS = [STALE_AFTER_DAYS, NEXT_RELEASE, REFERRAL, MUNICIPALITIES, EXTENDED_CHOICE_DAYS] as const;
+/**
+ * What to type in Mit Sygehusvalg's search for a treatment group, so the next step's link leads to the hospitals' waits
+ * for the same treatment (funnel pass 23.11.2026 n). Mit Sygehusvalg has no address per treatment (a jQuery step guide
+ * on one page), so the page can only name the entry. The names are its own, from the treatment list behind its search
+ * (eSundhed, 332 entries) and checked in its search box on the verified date: "Kunstig hofte", "Kunstigt knæ" and
+ * "Meniskoperation" find themselves; "Galdestensoperation" and "Brokoperation", as our list names them, find nothing;
+ * "brok" suggests only "Brok - børn", "Brok i mellemgulvet" and three "Brok i skedevæg", never the types below. Groups
+ * that are a mix of many treatments (somatik, psykiatri, alle operationer, knogler, muskler og led) have no entry.
+ * Several names = Mit Sygehusvalg splits the group by type, and the page says "fx": brok has "Lyskebrok", "Navlebrok",
+ * "Bugvægsbrok", "Lårbrok" and more there; two names keep the line to one line in the 20rem side column, where a second
+ * line pushed T6's "Galdestensoperation" below the 900 px fold on the brok region pages.
+ */
+export const MSV_SEARCH_TERMS: Constant<Record<string, string[]>> = {
+  value: {
+    "kunstig-hofte": ["Kunstig hofte"],
+    "kunstigt-knae": ["Kunstigt knæ"],
+    brok: ["Lyskebrok", "Navlebrok"],
+    galdesten: ["Galdesten"],
+    menisk: ["Meniskoperation"],
+  },
+  label: "Søgeord i Mit Sygehusvalg for kunstig hofte, kunstigt knæ, brok, galdesten og menisk",
+  source: "Sundhedsdatastyrelsen, Mit Sygehusvalg på eSundhed, listen over undersøgelser og behandlinger",
+  sourceUrl: sources.links.mitSygehusvalg,
+  verifiedOn: "2026-11-23",
+};
+
+export const CONSTANTS = [STALE_AFTER_DAYS, NEXT_RELEASE, REFERRAL, MUNICIPALITIES, EXTENDED_CHOICE_DAYS, MSV_SEARCH_TERMS] as const;

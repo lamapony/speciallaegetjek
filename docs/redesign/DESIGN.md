@@ -150,7 +150,13 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   hovedregel selv.", muted "Kilde: Sundheds- og Kirkeministeriet og borger.dk". Printed wherever the 30-day rule is,
   directly above it. The page compares regions, so the next step says first that the reader may go to another
   region; no number, and nothing that reads as "go to the shortest region": the figures are by home region, not by
-  hospital, and Mit Sygehusvalg has the hospitals' waits.
+  hospital, and Mit Sygehusvalg has the hospitals' waits. On a treatment's own pages (treatment and region pages, both
+  copies of the block) the Mit Sygehusvalg link is followed, in the same list item, by one muted text-sm line with the
+  entry to search for there: "Søg der på »Kunstig hofte«.", "Søg der på fx »Lyskebrok« eller »Navlebrok«." (funnel pass
+  23.11.2026 n). An outside tool without deep links gets the reader's next keystrokes, in its own words, not ours: our
+  "Galdestensoperation" and "Brokoperation" find nothing there. One line at most in the 20rem side column; no line for
+  groups that mix many treatments, and none on home, whose treatment changes with the picker. From 64rem the side
+  column's nav follows the next step at its own 24 px rhythm, so T6's links stay on the first screen.
 - **Selects:** native `<select>`, label above, hint below; a hint whose text changes reserves two lines, so nothing
   under the finger moves. A short fixed hint sits on the label's line, outside the `<label>` (the control's name is
   the label alone). Disabled until the script has started; hover darkens the border to ink. The treatment select's

@@ -93,7 +93,7 @@ export default async function GroupPage({ params }: Params) {
           <FreeChoiceRule className="mt-4 hidden lg:block" />
           <ExtendedChoiceRule className="mt-3 hidden lg:block" />
           {/* From 64rem the same block opens the side column (Rail), on the first screen. */}
-          <RightsBox className="mt-12 lg:hidden" />
+          <RightsBox className="mt-12 lg:hidden" group={g.slug} />
           {/* Funnel pass 22.11.2026 (f): the national history, as the region page has its region's. Below 64rem it follows
               the next step, as on the region page; from 64rem it follows the note, beside the side column. */}
           <HistoryBlock national={history(g.slug, "hele-landet", DATA.quarters.length)} headingId={HISTORY_ID} testId="national-history" />

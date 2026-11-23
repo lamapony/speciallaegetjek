@@ -1386,3 +1386,37 @@ the committed figure, quarter and record for all 60 pairs, and follows both pick
 above the ranked list, outside the live region, its figure on the first screen at 375, 768 and 1440, no sideways
 scroll). Both new tests fail on the old build. Shots: `.orchestra/shots/m-{before,after}/home-{region,land}-{375,768,1440}-fold.png`
 (not committed).
+
+## Funnel pass: the next step names what to search for in Mit Sygehusvalg (23.11.2026 n, base `orch/sl-funnel-20261123m`)
+
+**Finding:** T2's last step. The reader leaves for "Forventet ventetid på det enkelte sygehus: Mit Sygehusvalg" to find
+the hospitals' own waits for his treatment. Mit Sygehusvalg has no address per treatment (one jQuery step guide, no
+query or hash for a treatment), so he lands on its intro, taps "Start søgning" and types. Checked live in its search box
+on 23.11.2026, our group names as printed: "Kunstig hofte", "Kunstigt knæ" and "Meniskoperation" find their entry;
+"Galdestensoperation" and "Brokoperation" find nothing. "brok" suggests "Brok - børn", "Brok i mellemgulvet" and three
+"Brok i skedevæg", never "Lyskebrok" or "Navlebrok"; "galde" does find "Galdesten". The tool's own words led two of its
+five single-treatment groups to an empty search. Analytics: no data (none by decision).
+
+**Change:** `MSV_SEARCH_TERMS` (`constants.ts`, source and date, listed on `/metode`) holds Mit Sygehusvalg's own entry
+for kunstig hofte, kunstigt knæ, brok (fx »Lyskebrok« eller »Navlebrok«), galdesten and menisk. `RightsBox` takes the
+page's group, and `MsvSearchTerm` prints one muted line under the Mit Sygehusvalg link, in the same list item: "Søg der
+på »Galdesten«." Both copies of the block (flow below 64rem, side column from 64rem). Nothing for the five groups that
+mix many treatments, nothing on home (its treatment changes with the picker). From 64rem the side column's nav now
+follows the next step at 24 px, its own section spacing (was 32 px), to pay for the line.
+
+| Measure | Before | After |
+|---|---|---|
+| Result pages whose next step names the Mit Sygehusvalg entry | 0 of 60 | 30 of 60 (5 treatment pages, 25 region pages) |
+| Single-treatment groups whose printed name finds its entry in Mit Sygehusvalg | 3 of 5 | 5 of 5 (the name to type is printed) |
+| Mit Sygehusvalg link top y, `/speciale/brok/sjaelland`, 375 / 768 / 1440 | 2209 / 1859 / 361 | unchanged |
+| Page height, same page, 375 / 768 / 1440 | 4235 / 3519 / 2624 | 4255 / 3539 / 2624 |
+| T6 "Galdestensoperation" link top y on that page at 1440 × 900 | 882 | 895 (pin: under 900; the line was cut by the fold before too) |
+| Lighthouse `/` and `/speciale/brok/sjaelland` | - | 100 / 100 / 100 / 66 both (SEO 66 is the intended `noindex`) |
+
+Task check: T2's outside step goes from "type and guess" (fail for brok and galdesten: no result) to the entry in one
+read. T1, T3 to T8 unchanged; T6's desktop pin stays green. Pins: `tests/unit/msv-term.test.tsx` (the constant's keys
+are real slugs, holds Mit Sygehusvalg's names and not "Galdestensoperation"/"Brokoperation", is listed with source and
+date; the line's words for one and several names; nothing for mixed groups, an unknown slug or home) and
+`tests/e2e/msv-term.spec.ts` (all 60 result pages at 375 and 1440: the line under the visible Mit Sygehusvalg link where
+expected, none elsewhere; one line in the side column; T6's link on the first screen; none on home). The two page tests
+fail on the old build. Shots: `.orchestra/shots/n-{before,after}/` (not committed).

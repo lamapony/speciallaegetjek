@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EXTENDED_CHOICE_DAYS, LINKS, REFERRAL } from "@/lib/constants";
+import { EXTENDED_CHOICE_DAYS, LINKS, MSV_SEARCH_TERMS, REFERRAL } from "@/lib/constants";
 import { findGroup } from "@/lib/data";
 import { groupPath } from "@/lib/seo";
 import type { Source } from "@/lib/types";
@@ -103,20 +103,48 @@ export function ExtendedChoiceRule({ className = "mt-3" }: { className?: string 
   );
 }
 
+/** "»A«, »B«, »C« eller »D«": Danish list of quoted search terms, each kept on one line. */
+function quotedList(terms: string[]) {
+  return terms.map((t, i) => (
+    <span key={t}>
+      {i === 0 ? "" : i === terms.length - 1 ? " eller " : ", "}
+      <span className="keep">»{t}«</span>
+    </span>
+  ));
+}
+
+/**
+ * Under the Mit Sygehusvalg link on a treatment's own pages: the name to type in its search (funnel pass 23.11.2026 n).
+ * Mit Sygehusvalg has no address per treatment, and our names are not always its names: "Galdestensoperation" and
+ * "Brokoperation" find nothing there, and "brok" suggests five other kinds of hernia. `MSV_SEARCH_TERMS` holds its own
+ * names, with source and date. Nothing for the groups that mix many treatments, and nothing for an unknown slug.
+ */
+export function MsvSearchTerm({ group }: { group?: string }) {
+  const terms = group ? MSV_SEARCH_TERMS.value[group] : undefined;
+  if (!terms?.length) return null;
+  return (
+    <span className="block text-sm text-muted" data-testid="msv-term">
+      Søg der på {terms.length > 1 ? "fx " : ""}{quotedList(terms)}.
+    </span>
+  );
+}
+
 /**
  * Patient rights: free choice of public hospital (`FreeChoiceRule`), the 30-day rule (`ExtendedChoiceRule`), then links
  * to the official explanations. `rule={false}` in the result pages' side column: at 1440 × 900 the sentences pushed the
  * region page's other-treatment links (T6) below the first screen, so from 64rem those pages print them in the reading
- * column under the result note.
+ * column under the result note. `group` (treatment and region pages) adds the name to search for in Mit Sygehusvalg.
  */
 export function RightsBox({
   className = "mt-12",
   headingId = "rettigheder",
   rule = true,
+  group,
 }: {
   className?: string;
   headingId?: string;
   rule?: boolean;
+  group?: string;
 }) {
   return (
     <section aria-labelledby={headingId} className={className} data-testid="rights">
@@ -137,6 +165,7 @@ export function RightsBox({
           <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
             Forventet ventetid på det enkelte sygehus: Mit Sygehusvalg
           </a>
+          <MsvSearchTerm group={group} />
         </li>
       </ul>
       <p className="mt-2 max-w-measure text-sm text-muted">
