@@ -32,8 +32,10 @@ export const metadata: Metadata = {
 /**
  * Before the first paint: a shared link to a choice (`/#behandling=...`) hides the answer panel until the tool has
  * read the link, so the default figure never flashes first. Gives up after 3 s in case the script never starts.
+ * `data-js` shows controls that need the script (`data-js-only`, the share button, funnel pass 23.11.2026 g) from the
+ * first paint, so they never appear late and push the page down, and stay hidden where they could do nothing.
  */
-const PENDING = `(function(){try{if(location.pathname==="/"&&/(^#|&)(behandling|region)=/.test(location.hash)){var d=document.documentElement;d.setAttribute("data-pending","");setTimeout(function(){d.removeAttribute("data-pending")},3000)}}catch(e){}})();`;
+const PENDING = `(function(){try{document.documentElement.setAttribute("data-js","");if(location.pathname==="/"&&/(^#|&)(behandling|region)=/.test(location.hash)){var d=document.documentElement;d.setAttribute("data-pending","");setTimeout(function(){d.removeAttribute("data-pending")},3000)}}catch(e){}})();`;
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f2f5f4" };
 

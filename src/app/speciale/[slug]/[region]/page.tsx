@@ -6,12 +6,13 @@ import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
 import { ExtendedChoiceRule, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
 import { Rail } from "@/components/Rail";
+import { ShareButton } from "@/components/ShareButton";
 import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions, yearBefore } from "@/lib/data";
 import { rankRecords } from "@/lib/rank";
-import { isStale } from "@/lib/stale";
-import { OG_BASE, groupPath, regionMeta, regionPath } from "@/lib/seo";
+import { OG_BASE, groupPath, regionPath } from "@/lib/seo";
+import { pageMeta } from "@/lib/share";
 import { homeHref } from "@/lib/url-state";
 
 export const dynamicParams = false;
@@ -31,13 +32,10 @@ async function resolve(params: Params["params"]) {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const x = await resolve(params);
-  if (!x) return {};
-  const m = regionMeta(x.g, x.r, DATA.source.period.latestLabel, {
-    national: nationalRecord(x.g.slug),
-    mine: latestRecords(x.g.slug).find((rec) => rec.region === x.r.slug),
-    stale: isStale(DATA.source.period.latestEnd, new Date(DATA.source.fetchedAt)),
-  });
-  return { ...m, alternates: { canonical: regionPath(x.g, x.r) }, openGraph: { ...OG_BASE, ...m, url: regionPath(x.g, x.r) } };
+  const m = x && pageMeta(x.g.slug, x.r.slug);
+  if (!m) return {};
+  const { path, title, description } = m;
+  return { title, description, alternates: { canonical: path }, openGraph: { ...OG_BASE, title, description, url: path } };
 }
 
 export default async function RegionPage({ params }: Params) {
@@ -85,6 +83,8 @@ export default async function RegionPage({ params }: Params) {
           <h3 id="alle" className="text-base font-bold">Alle regioner, kortest først</h3>
           <TickLegend national={national} short />
           <WaitList ranked={ranked} national={national} sourcePublished={DATA.source.published} highlight={r.slug} markLabel="valgt region" current={r.slug} regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
+          {/* Funnel pass 23.11.2026 g: after the answer and the list, before the source line that closes the block. */}
+          <ShareButton meta={pageMeta(g.slug, r.slug)!} className="mt-4" />
         </div>
         <SourceLine source={DATA.source} />
       </section>

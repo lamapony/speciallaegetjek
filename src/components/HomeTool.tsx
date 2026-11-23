@@ -6,10 +6,12 @@ import { DATA, findGroup, latestRecords, nationalRecord } from "@/lib/data";
 import type { Group } from "@/lib/types";
 import { rankRecords } from "@/lib/rank";
 import { groupPath, regionPath } from "@/lib/seo";
+import { pageMeta } from "@/lib/share";
 import { isToolHash, parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { AnswerFigure } from "./AnswerFigure";
 import { HISTORY_ID } from "./History";
 import { NOT_LISTED_ID } from "./InfoBlocks";
+import { ShareButton } from "./ShareButton";
 import { SourceLine } from "./SourceLine";
 import { StaleFlag } from "./StaleFlag";
 import { TickLegend, WaitList } from "./WaitList";
@@ -161,6 +163,10 @@ export function HomeTool() {
             Udvikling over tid i hele landet
           </Link>
         )}
+      </li>
+      {/* Sends the result page for this choice, not home's hash: its preview carries the figure (funnel pass 23.11.2026 g). */}
+      <li>
+        <ShareButton meta={pageMeta(state.group, state.region)!} />
       </li>
     </ul>
   );

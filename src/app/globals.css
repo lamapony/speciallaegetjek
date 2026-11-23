@@ -77,6 +77,11 @@ html[data-pending] [data-pending-hide] {
   visibility: hidden;
 }
 
+/* Controls that need the script are hidden without it (the inline script in layout.tsx sets data-js before paint). */
+html:not([data-js]) [data-js-only] {
+  display: none;
+}
+
 /*
  * Dates, quarters, figures with their unit and short quoted terms stay on one line (taste rule, round 3) while the
  * screen has room for them in ems. Enlarged text (the browser's text size setting, which em media queries follow)

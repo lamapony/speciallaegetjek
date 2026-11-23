@@ -1129,3 +1129,45 @@ committed data, closed, summary names first and last quarter, no disclosure for 
 `tests/e2e/history-older.spec.ts` (every treatment and region page holds every committed older quarter with its
 committed figure per column; closed by default, 44 px summary, opening moves nothing above, no sideways scroll at
 375; axe clean open). Shots: `.orchestra/shots/f/{before,after}/` (not committed).
+
+## Funnel pass: the answer can be sent on (23.11.2026 g, base `orch/sl-funnel-20261123f`)
+
+**Finding (no analytics, by decision; local build of the stack tip at 375, 768 and 1440):** the last three passes
+worked on the breadcrumb (#26), the 404 (#27) and the history (#28); this one walks the step T1 starts from, "her
+daughter sent her the link". The site had no way to send an answer on. A reader who had picked a treatment and region
+on home could only use the browser's own share or copy, which sends `/#behandling=...&region=...`: link previews and
+search engines drop the hash, so the message previewed as the generic front page ("Hvor længe venter man på
+behandling?", no figure, for all 60 choices), and a recipient without JavaScript saw the default figure. The result
+pages already carry the answer in their description (#15), but nothing on the page offered their address.
+
+**Change:** one quiet text button, "Send tallene til en anden", at the end of each answer block (home, treatment and
+region pages), after the list and before the block's source line. It hands the browser the result page's own address
+(from home: the region page for the current choice, or the treatment page with "Hele landet"), the page title, and
+the page's meta description as text, so the SMS or mail reads "Ventetid på kunstig hofte for patienter bosat i
+Region Syddanmark, 2. kvartal 2026: 53 dage i gennemsnit, hele landet 41 dage. Kilde: Sundhedsdatastyrelsen." plus
+the link. The description now comes from `pageMeta` (`src/lib/share.ts`), which the pages' metadata also uses, so the
+text and the preview cannot drift apart. Phones and browsers with a share sheet open it (the reader picks SMS, mail
+or Messenger); others copy the address and the label reads "Linket er kopieret" for 4 s, in place, announced once to
+screen readers. Hidden without JavaScript, from the first paint (`data-js` in the existing inline head script), so it
+never appears late. The site sends, counts and stores nothing; no request leaves the page.
+
+| Measure | Before | After |
+|---|---|---|
+| Ways to send an answer from the page | 0 (browser menu only) | 1 tap in the answer block |
+| Link sent from home carries the figure in its preview (60 treatment × region choices) | 0 of 60 (hash link, front-page preview) | 60 of 60 (result page, its own description) |
+| Message text carries the figure and the quarter | no | yes, the page's description |
+| Button top y, home / treatment / region page, 375 | none | 1272 / 1192 / 1162 |
+| Same at 768 / 1440 | none | 1126 / 1052 / 1070 and 1126 / 1068 / 1086 |
+| Page height at 375, home / treatment / region page (full-page shot) | 3809 / 3806 / 3922 | 3853 / 3866 / 3982 |
+| Layout shift on tapping (copy fallback), 375 and 1440 | none | 0 |
+| First screens | unchanged | unchanged (the button sits below the list) |
+| Lighthouse, `/` and `/speciale/kunstig-hofte/syddanmark` | 99 / 100 / 100 / 66 (#28) | 99 / 100 / 100 / 66 (SEO 66 is the intended `noindex`) |
+
+Task check: T1 pass as before, and the daughter's step that starts it now takes one tap and sends a link whose preview
+names the figure. T2 to T8 unchanged; all first-screen pins stay green. Pins: `tests/unit/share.test.ts` (`pageMeta`
+equals each page's own metadata for every treatment and region, null for unknown slugs) and `tests/e2e/share.spec.ts`
+(result pages share their own path with their meta description; home shares the result page for its choice and
+follows both pickers, never a hash; the copy fallback changes the label in place with zero layout shift; the button
+sits between the list and the source line, 44 px, axe clean, no outside request; hidden without JavaScript). Shots:
+`.orchestra/shots/g/{before,after}/` (not committed).
+
