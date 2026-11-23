@@ -1331,3 +1331,26 @@ prints the committed share and its block's source line says "Egne beregninger"; 
 sits between the national line and "Et år før", on the first screen at 375, 768 and 1440, no sideways scroll).
 `tests/e2e/main.spec.ts` now expects the "Egne beregninger" source line on home. Shots: `.orchestra/shots/k/{before,after}/`
 (not committed).
+
+## Funnel pass: choosing a region closes the municipality list (23.11.2026 l, base `orch/sl-funnel-20261123k`)
+
+**Finding:** T1 on a phone. Hanne opens "Hvilken region hører min kommune til?", finds Aalborg under Region
+Nordjylland, goes back up to the select and picks the region. The list stayed open, so its 98 names sat between the
+select and the answer: the figure she had just changed was 1,331 px down at 375 (1,213 px at 768 and 1440), off the
+first screen, and the aria-live figure was the only sign that anything happened. T1's time box allows one short scroll
+after the second choice.
+
+**Change:** `HomeTool` closes the disclosure when the region changes (a ref on the `<details>`). A treatment change
+leaves it open: it does not answer the list's question. The select, above the list, does not move; the answer moves up
+into view. Opening it again is one tap. No new copy, no new control.
+
+| Measure (home, `kunstig-hofte`, list opened, then `Region Nordjylland` chosen) | Before | After |
+|---|---|---|
+| Answer figure top y, 375 × 812 | 1331 | 574 |
+| Same at 768 / 1440 | 1213 / 1213 | 456 / 456 |
+| Region select y after the choice | unchanged | unchanged |
+
+Task check: T1 passes again with the help used (was slow: the answer one and a half screens down). T2 to T8 unchanged.
+Pins: `tests/e2e/region-help.spec.ts` (open list pushes the answer below the screen; a treatment change keeps it open; the
+region choice closes it; the select does not move; figure and national line on the first screen; it reopens). Shots:
+`.orchestra/shots/l-{before,after}/home-after-choice-{375,768,1440}.png` (not committed).
