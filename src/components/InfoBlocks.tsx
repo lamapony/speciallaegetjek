@@ -247,9 +247,9 @@ export function PatientGuidanceLine({ className = "mt-2", children }: { classNam
 
 /**
  * Patient rights: free choice of public hospital (`FreeChoiceRule`), the deadline rule (`ExtendedChoiceRule`), then links
- * to the official explanations. `rule={false}` in the result pages' side column (rules and the patient guidance sentence left out): at 1440 × 900 the sentences pushed the
- * region page's other-treatment links (T6) below the first screen, so from 64rem those pages print them in the reading
- * column under the result note. `group` (treatment and region pages) adds the name to search for in Mit Sygehusvalg.
+ * to the official explanations. `rule={false}` in the result pages' side column leaves out the rules and the patient
+ * guidance sentence: at 1440 × 900 they pushed the region page's other-treatment links (T6) below the first screen, so
+ * from 64rem those pages print them in the reading column under the result note. `group` (treatment and region pages) adds the name to search for in Mit Sygehusvalg.
  * `searchTerm` replaces that line where the treatment is not the page's but the reader's choice: home passes
  * `HomeMsvSearchTerm`, which follows the picker (funnel pass 24.11.2026 l). `extendedRule` replaces the deadline rule the
  * same way: home passes `HomeExtendedChoiceRule` (funnel pass 24.11.2026 p). `region` names that region's patient
