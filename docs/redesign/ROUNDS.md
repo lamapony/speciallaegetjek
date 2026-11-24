@@ -1712,8 +1712,8 @@ new places. No figures added or changed.
 | Measure | Before | After |
 |---|---|---|
 | Result pages (of 60) whose HTML names the reader's municipality | 0 | 60 |
-| Taps from a region page to check "is my town in this region?" | leave for home, open the list | 1 (open the list) |
-| Taps from the wrong region page to the same treatment in your own region | 3+ (home, find town, pick treatment and region) | 2 (open, tap the region) |
+| Taps from a region page to check "is my town in this region?" | 2 ("Forside", open the list on home) | 1 (open the list) |
+| Taps from the wrong region page to the same treatment in your own region | 3 ("Forside", open the list, change the region) | 2 (open the list, tap the region) |
 | Figure top on the region page (375 / 768 / 1440) | 389 / 344 / 360 px | 389 / 344 / 360 px |
 | Region page height, list closed (375) | 4,351 px | 4,403 px |
 | Sideways scroll with the list open (375 / 768 / 1440) | - | none |
