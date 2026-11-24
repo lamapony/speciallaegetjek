@@ -119,6 +119,31 @@ export const MSV_SEARCH_TERMS: Constant<Record<string, string[]>> = {
   verifiedOn: "2026-11-23",
 };
 
+/**
+ * What "Operationer på knogler, muskler og led" (operationskapitel KN, "Operationer på bevægeapparatet") covers: its
+ * eight subchapters, in the classification's words (Klassifikation af operationer, kapitel N, KNA-KNH, read 24.11.2026).
+ * Home's "Hvis din behandling ikke står på listen" names this group first for an operation on bones, muscles or joints:
+ * it said "Alle operationer" was closest for every operation, so a reader with a shoulder or back operation was sent to
+ * the mean of all surgery while a narrower group on the list held hers (funnel pass 24.11.2026 s).
+ */
+const KN_SUBCHAPTERS = [
+  "ryg og hals",
+  "skulder og overarm",
+  "albue og underarm",
+  "håndled og hånd",
+  "bækken",
+  "hofte og lår",
+  "knæ og underben",
+  "ankel og fod",
+];
+export const MUSCULOSKELETAL_REGIONS: Constant<string[]> = {
+  value: KN_SUBCHAPTERS,
+  label: `Operationer på knogler, muskler og led (operationskapitel KN): operationer på ${KN_SUBCHAPTERS.slice(0, -1).join(", ")} samt ${KN_SUBCHAPTERS[KN_SUBCHAPTERS.length - 1]}`,
+  source: "Sundhedsdatastyrelsen, Klassifikation af operationer, kapitel N »Operationer på bevægeapparatet«",
+  sourceUrl: sources.links.sksOperationClassification,
+  verifiedOn: "2026-11-24",
+};
+
 /** One region's patient guidance office, as Styrelsen for Patientsikkerhed lists it. */
 export type PatientGuidance = {
   /** The office's own name, as the region's page calls it. */
@@ -181,4 +206,4 @@ export const PATIENT_GUIDANCE: Constant<Record<"hovedstaden" | "midtjylland" | "
   verifiedOn: "2026-11-24",
 };
 
-export const CONSTANTS = [STALE_AFTER_DAYS, REFERRAL, MUNICIPALITIES, EXTENDED_CHOICE_DAYS, CHILD_PSYCH_DEADLINES, MSV_SEARCH_TERMS, PATIENT_GUIDANCE] as const;
+export const CONSTANTS = [STALE_AFTER_DAYS, REFERRAL, MUNICIPALITIES, EXTENDED_CHOICE_DAYS, CHILD_PSYCH_DEADLINES, MSV_SEARCH_TERMS, PATIENT_GUIDANCE, MUSCULOSKELETAL_REGIONS] as const;

@@ -2106,3 +2106,34 @@ page (the note is below the list); T2's Mit Sygehusvalg link moves 48 to 72 px d
 T4, T6 to T8 unchanged. Pins: `tests/e2e/counted.spec.ts` (all 60 notes once, home before and after both pickers, the
 static HTML, 320 px; the first three fail on the base build) and `tests/unit/counted.test.tsx` (the manifest's two
 sentences, the copy, its place in both blocks).
+
+
+## Funnel pass: the closest group is the narrowest one on the list (24.11.2026 s, base `orch/sl-funnel-20261124r`)
+
+**Finding:** home's "Hvis din behandling ikke står på listen" (T8) said "Skal du opereres, kommer Alle operationer
+nærmest". The list has a narrower group for a large share of the operations readers ask about: "Operationer på knogler,
+muskler og led" is operationskapitel KN, "Operationer på bevægeapparatet", whose eight subchapters are "Operationer på
+ryg og hals", "skulder og overarm", "albue og underarm", "håndled og hånd", "bækken", "hofte og lår", "knæ og underben"
+and "ankel og fod" (Sundhedsdatastyrelsen, Klassifikation af operationer, kapitel N, KNA-KNH, the PDF `/metode` links,
+read 24.11.2026). A reader referred for a shoulder, back or foot operation was sent to the mean of all surgery past the
+group that holds hers. Local build, Chromium. Analytics: no data (none by decision).
+
+**Change:** `MUSCULOSKELETAL_REGIONS` in `constants.ts` (the eight subchapters, source and date, listed on `/metode`).
+`NotListedBox` names "Operationer på knogler, muskler og led" first, "for eksempel i ryg, skulder, hånd, hofte, knæ
+eller fod" (`NOT_LISTED_EXAMPLES`, each a word of a subchapter, held by a unit test), then "Alle operationer" for other
+operations, then somatik, and ends with "Kilde: Sundhedsdatastyrelsens klassifikation af operationer".
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Groups the block names as closest | 2 (alle operationer, somatik) | 3 (knogler-muskler-led first) |
+| Body parts the block names for the musculoskeletal group | 0 | 6, all inside KN's subchapters |
+| `/metode` constants | 7 | 8 (chapter KN's subchapters with source and date) |
+| Block height at 320 / 375 / 1440 | 483 / 459 / 308 px | 603 / 555 / 356 px |
+| Sideways scroll at 320, 375, 1440 and 320 with 200 % text | none | none |
+| Lighthouse `/` (local, preview `noindex`) | 0.99 / 1 / 1 / 0.66 (pass q) | 0.99 / 1 / 1 / 0.66 |
+
+Task check: T8's reader with a shoulder operation reads "Operationer på knogler, muskler og led" as the closest group
+and taps through to its page. Birgit (grå stær) still reads "Alle operationer" for her operation and Mit Sygehusvalg
+for the one treatment. The first screen, the pickers and every result page are unchanged. Pins:
+`tests/e2e/not-listed-closest.spec.ts` (order and words at 375 and 1440, the link opens the group page, static HTML,
+`/metode`, 200 % text; four fail on the base build) and `tests/unit/not-listed-closest.test.tsx`.

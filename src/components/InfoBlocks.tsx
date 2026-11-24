@@ -1,5 +1,13 @@
 import Link from "next/link";
-import { CHILD_PSYCH_DEADLINES, EXTENDED_CHOICE_DAYS, LINKS, MSV_SEARCH_TERMS, PATIENT_GUIDANCE, REFERRAL } from "@/lib/constants";
+import {
+  CHILD_PSYCH_DEADLINES,
+  EXTENDED_CHOICE_DAYS,
+  LINKS,
+  MSV_SEARCH_TERMS,
+  MUSCULOSKELETAL_REGIONS,
+  PATIENT_GUIDANCE,
+  REFERRAL,
+} from "@/lib/constants";
 import { findGroup, placeRegions } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { groupPath } from "@/lib/seo";
@@ -327,11 +335,21 @@ export function RightsBox({
 export const NOT_LISTED_ID = "ikke-paa-listen";
 
 /**
+ * Plain body parts for the musculoskeletal example, each one inside a KN subchapter's name (`MUSCULOSKELETAL_REGIONS`);
+ * the unit test holds them to it. Hip and knee stay: korsbånd or a hip arthroscopy is not "Kunstig hofte" or "Menisk".
+ */
+export const NOT_LISTED_EXAMPLES = ["ryg", "skulder", "hånd", "hofte", "knæ", "fod"];
+
+/**
  * For the reader whose treatment is not one of the ten groups (TASKS.md T8, funnel pass 22.11.2026 g). The groups are
  * every group the publisher's file has (`unmappedLabels` is empty in data/manifest.json), so the tool cannot add more;
  * it can say which group comes closest, that a mean over many kinds of courses is not the wait for one treatment, and
  * where the wait for the one treatment is: Mit Sygehusvalg, "for en given undersøgelse eller behandling (f.eks. grå
  * stær)", the hospitals' own expected waits in weeks (MSV4, `links.mitSygehusvalgMethod`).
+ * Funnel pass 24.11.2026 s: "Skal du opereres, kommer Alle operationer nærmest" sent a reader with a shoulder, back or
+ * foot operation to the mean of all surgery, although "Operationer på knogler, muskler og led" (chapter KN, whose eight
+ * subchapters are ryg og hals to ankel og fod, `MUSCULOSKELETAL_REGIONS`) is on the list and holds her operation. That
+ * group comes first now, "Alle operationer" for other operations, somatik for the rest.
  */
 export function NotListedBox() {
   return (
@@ -342,11 +360,20 @@ export function NotListedBox() {
           Sundhedsdatastyrelsen offentliggør ventetiden efter bopælsregion for de ti grupper på listen, ikke for hver
           enkelt behandling.
         </p>
-        <p className="mt-3">
-          Skal du opereres, kommer <Link href={groupPath(findGroup("alle-operationer")!)}>Alle operationer</Link>{" "}
-          nærmest. Ellers er det <Link href={groupPath(findGroup("somatik")!)}>Alle behandlinger på sygehus
-          (somatik)</Link>. Begge er gennemsnit for mange
-          slags forløb. De viser niveauet i regionerne, ikke ventetiden på netop din behandling.
+        <p className="mt-3" data-testid="not-listed-closest">
+          Skal du opereres i knogler, muskler eller led, for eksempel i {NOT_LISTED_EXAMPLES.slice(0, -1).join(", ")}{" "}
+          eller {NOT_LISTED_EXAMPLES[NOT_LISTED_EXAMPLES.length - 1]}, kommer{" "}
+          <Link href={groupPath(findGroup("knogler-muskler-led")!)}>Operationer på knogler, muskler og led</Link> nærmest.
+          Ved andre operationer er det <Link href={groupPath(findGroup("alle-operationer")!)}>Alle operationer</Link>, og
+          ellers <Link href={groupPath(findGroup("somatik")!)}>Alle behandlinger på sygehus (somatik)</Link>. Alle tre er
+          gennemsnit for mange slags forløb. De viser niveauet i regionerne, ikke ventetiden på netop din behandling.{" "}
+          <span className="text-sm text-muted">
+            Kilde:{" "}
+            <a href={MUSCULOSKELETAL_REGIONS.sourceUrl} rel="noopener noreferrer">
+              Sundhedsdatastyrelsens klassifikation af operationer
+            </a>
+            .
+          </span>
         </p>
         <p className="mt-3">
           Mit Sygehusvalg viser sygehusenes egne forventede ventetider i uger for den enkelte undersøgelse eller

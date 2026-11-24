@@ -613,3 +613,13 @@ Nothing dropped or moved. Two sentences added in two places.
 | Home "Hvad betyder tallet?" (`counted`) | The same two sentences as a new second paragraph (5 paragraphs, was 4) |
 | `/metode` "Hvad tallet betyder" | Unchanged: it already said it, with "730 dages" |
 
+### Funnel pass (24.11.2026 s, branch `orch/sl-funnel-20261124s`)
+
+Nothing dropped or moved. One group link added to a sentence, one constant listed.
+
+| Item | Change |
+|---|---|
+| Home "Hvis din behandling ikke står på listen" (`not-listed`), closest-group paragraph (`not-listed-closest`) | Was "Skal du opereres, kommer Alle operationer nærmest. Ellers er det Alle behandlinger på sygehus (somatik). Begge er ...". Now names "Operationer på knogler, muskler og led" (`/speciale/knogler-muskler-led`) first for operations on bones, muscles or joints, with six body-part examples, then "Alle operationer", then somatik, "Alle tre er ..."; ends with "Kilde: Sundhedsdatastyrelsens klassifikation af operationer" (muted, the PDF `/metode` already links). Block 555 px high at 375 (was 459), 356 at 1440 (was 308) |
+| `/metode` "Faste værdier" | New entry: "Operationer på knogler, muskler og led (operationskapitel KN): operationer på ryg og hals, ... samt ankel og fod", source the classification, checked 24. november 2026 (8 entries, was 7) |
+| Treatment and region pages | Unchanged |
+
