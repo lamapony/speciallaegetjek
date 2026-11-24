@@ -29,3 +29,31 @@ export function getHomeGroup(): string | null {
 export function getServerHomeGroup(): string | null {
   return null;
 }
+
+/**
+ * The region chosen on home, for the next step's patient guidance line (funnel pass 24.11.2026 q), published the same way
+ * as the treatment. `null` before the tool starts and in the static HTML, where the line links the overview of all five.
+ */
+let region: string | null = null;
+const regionListeners = new Set<() => void>();
+
+export function publishHomeRegion(next: string): void {
+  if (next === region) return;
+  region = next;
+  regionListeners.forEach((l) => l());
+}
+
+export function subscribeHomeRegion(listener: () => void): () => void {
+  regionListeners.add(listener);
+  return () => {
+    regionListeners.delete(listener);
+  };
+}
+
+export function getHomeRegion(): string | null {
+  return region;
+}
+
+export function getServerHomeRegion(): string | null {
+  return null;
+}

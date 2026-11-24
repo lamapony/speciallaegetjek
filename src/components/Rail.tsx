@@ -92,7 +92,7 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
   );
   return (
     <aside className="mt-12 lg:mt-0">
-      <RightsBox className="hidden lg:block" headingId="rettigheder-rail" rule={false} group={group.slug} />
+      <RightsBox className="hidden lg:block" headingId="rettigheder-rail" rule={false} group={group.slug} region={region?.slug} />
       {/* Between 48rem and 64rem the two lists sit side by side, so the page does not end in a long single file of links.
           From 64rem the nav follows the next step at the nav's own 24 px rhythm (was 32 px): the Mit Sygehusvalg search
           name (funnel pass 23.11.2026 n) took one line, and T6's links must stay on the 1440 × 900 first screen. */}

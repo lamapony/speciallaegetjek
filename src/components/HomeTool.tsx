@@ -4,7 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { DATA, findGroup, latestRecords, nationalRecord, yearBefore } from "@/lib/data";
 import type { Group } from "@/lib/types";
 import { rankRecords } from "@/lib/rank";
-import { publishHomeGroup } from "@/lib/home-choice";
+import { publishHomeGroup, publishHomeRegion } from "@/lib/home-choice";
 import { groupPath, regionPath } from "@/lib/seo";
 import { choiceTitle, pageMeta } from "@/lib/share";
 import { looseSlugs } from "@/lib/near-miss";
@@ -120,6 +120,10 @@ export function HomeTool() {
   useLayoutEffect(() => {
     publishHomeGroup(state.group);
   }, [state.group]);
+  // The next step's patient guidance names the chosen region's office (funnel pass 24.11.2026 q).
+  useLayoutEffect(() => {
+    publishHomeRegion(state.region);
+  }, [state.region]);
 
   const group = findGroup(state.group)!;
   const ranked = rankRecords(latestRecords(state.group));

@@ -28,6 +28,11 @@
     "childPsychRight": "https://www.retsinformation.dk/eli/lta/2025/1762",
     "sksOperationClassification": "https://cdn.sundhedsdatastyrelsen.dk/sundhedsdatastyrelsen/media/15851/Bogudgave%20Klassifikaiton%20operation.pdf",
     "releaseCalendar": "https://sundhedsdatabank.dk/udgivelseskalender",
-    "dstNuts": "https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/nuts"
+    "dstNuts": "https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/nuts",
+    "patientGuidanceOverview": "https://stps.dk/borger-og-patient/rettigheder-som-patient/oversigt-over-patientvejledere",
+    "patientGuidanceNordjylland": "https://rn.dk/Sundhed/Dine-rettigheder-som-patient",
+    "patientGuidanceMidtjylland": "https://www.sundhed.rm.dk/rettigheder/kontakt-patientkontoret/",
+    "patientGuidanceSjaelland": "https://www.regionsjaelland.dk/sundhed/patientrettigheder-og-vejledning/patientvejledningen",
+    "patientGuidanceSyddanmark": "https://regionsyddanmark.dk/patienter-og-parorende/patientrettigheder/patientkontoret-hjaelp-til-patienter"
   }
 }
