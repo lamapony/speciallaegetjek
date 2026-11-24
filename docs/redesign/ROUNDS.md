@@ -2072,3 +2072,37 @@ Sjælland, telefon 70 15 50 01" under the links and taps the number. T1, T3 to T
 with page and phone; treatment pages link the overview; home follows the picker and a sent link) and
 `tests/unit/patient-guidance.test.tsx` (the five offices and numbers, the sentences, the side column without it).
 
+
+## Funnel pass: the answer says which courses it counts (24.11.2026 r, base `orch/sl-funnel-20261124q`)
+
+**Finding:** Sundhedsdatastyrelsen counts only "et planlagt (ikke-akut) og offentligt finansieret behandlingsforløb",
+and leaves out "forløb over 730 kalenderdage (2 år)" (Excel, "Dokumentation", edition of 11.09.2026; in
+`data/manifest.json` as `definition.planned` and `definition.scope`). Only `/metode` said so. The result note on all
+60 treatment and region pages, the explanation a search lands next to, and home's "Hvad betyder tallet?" did not,
+although DESIGN.md's rule from funnel pass 24.11.2026 b said home gave "the 730-day cut, planned and publicly paid
+courses only". A reader whose relative had an acute operation, or paid for it privately, read "53 dage" as covering
+that course too; nothing said the longest waits are not in the mean. Local build, Chromium. Analytics: no data (none
+by decision).
+
+**Change:** `CountedCourses` in `InfoBlocks.tsx`, two sentences in the publisher's terms: "Tallet gælder planlagte, ikke
+akutte forløb, som det offentlige betaler. Forløb med mere end 2 års ventetid er ikke med." `ResultNote` prints them
+after "ikke en forventning til, hvor længe du skal vente"; `MeaningBox` as its second paragraph (`counted`). No
+gloss, no example, no new constant: `data:check` already stops a refresh whose definition loses these words.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Result pages whose note says planned, non-acute, publicly paid and the 2-year cut | 0 of 60 | 60 of 60 |
+| Home "Hvad betyder tallet?" says it | no | yes (static HTML too) |
+| Result note at 375, `/speciale/kunstig-hofte/syddanmark` / `/speciale/kunstig-hofte`: height, words | 312 / 336 px, 76 / 82 | 360 / 408 px, 96 / 102 |
+| Mit Sygehusvalg link bottom at 375 (same pages) | 2,405 / 2,384 px | 2,453 / 2,456 px |
+| Same at 1440 (side column, above the note) | 443 / 409 px | 443 / 409 px |
+| Home "Hvad betyder tallet?" height at 375 / 1440 | 580 / 412 px | 664 / 472 px |
+| Sideways scroll at 320, 375, 1440 and 200 % text | none | none |
+| Lighthouse `/` and `/speciale/kunstig-hofte/syddanmark` (local, preview `noindex`) | 0.99 / 1 / 1 / 0.66 (pass q's table, not re-run) | 1 / 1 / 1 / 0.66 (`/` 0.96 once, then 1 twice) |
+
+Task check: T1's Hanne reads in the note under her figure which courses it covers; T5's journalist finds the scope
+next to the figure, not only on `/metode`. The figure, the national line and the first screen are unchanged on every
+page (the note is below the list); T2's Mit Sygehusvalg link moves 48 to 72 px down on phones, unchanged at 1440. T3,
+T4, T6 to T8 unchanged. Pins: `tests/e2e/counted.spec.ts` (all 60 notes once, home before and after both pickers, the
+static HTML, 320 px; the first three fail on the base build) and `tests/unit/counted.test.tsx` (the manifest's two
+sentences, the copy, its place in both blocks).

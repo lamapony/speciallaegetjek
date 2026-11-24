@@ -5,6 +5,22 @@ import { formatDate } from "@/lib/format";
 import { groupPath } from "@/lib/seo";
 import type { Source } from "@/lib/types";
 
+/**
+ * Which courses the figure counts, in the publisher's terms (Excel, "Dokumentation": "et planlagt (ikke-akut) og
+ * offentligt finansieret behandlingsforløb", "ekskl. forløb over 730 kalenderdage (2 år)"; quoted in docs/DATA.md,
+ * `definition.planned` and `definition.scope` in data/manifest.json, both asserted by `data:check`). Funnel pass
+ * 24.11.2026 r: only /metode said it. A reader whose operation came acutely, or who paid for it privately, read "53 dage"
+ * as covering their own course too, and nothing said the longest waits (over two years) are left out of the mean.
+ */
+export function CountedCourses() {
+  return (
+    <>
+      Tallet gælder planlagte, ikke akutte forløb, som det offentlige betaler. Forløb med mere end{" "}
+      <span className="keep">2 års</span> ventetid er ikke med.
+    </>
+  );
+}
+
 /** What the number means, as defined by the publisher. */
 export function MeaningBox({ source }: { source: Source }) {
   return (
@@ -14,6 +30,9 @@ export function MeaningBox({ source }: { source: Source }) {
         <p>
           Tallet er den gennemsnitlige ventetid i dage for de patienter, der begyndte en behandling på sygehus i
           kvartalet. Det er afsluttet ventetid, ikke en forventning til, hvor længe du skal vente.
+        </p>
+        <p data-testid="counted">
+          <CountedCourses />
         </p>
         <p data-testid="measure">
           Ventetiden regnes fra, at patienten er færdigudredt på sygehuset, til behandlingen begynder. Tiden fra
@@ -46,13 +65,14 @@ export function MeaningBox({ source }: { source: Source }) {
  * Funnel pass 24.11.2026 b: it says what the clock leaves out. The publisher measures "fra patienten er endeligt udredt
  * på sygehus til behandling påbegyndes" (Excel, "Dokumentation"), so the time from the referral to the end of the
  * examinations is not in the figure; no page said so.
+ * Funnel pass 24.11.2026 r: it says which courses are counted (`CountedCourses`); only /metode did.
  */
 export function ResultNote({ lead }: { lead?: React.ReactNode }) {
   return (
     <p className="mt-6 max-w-measure text-base text-muted" data-testid="result-note">
       {lead}Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en forventning
-      til, hvor længe du skal vente. Ventetiden regnes fra, at patienten er færdigudredt, til behandlingen begynder, så
-      tiden fra henvisning til endt udredning er ikke med. Gennemsnittet omfatter også forløb med{" "}
+      til, hvor længe du skal vente. <CountedCourses /> Ventetiden regnes fra, at patienten er færdigudredt, til
+      behandlingen begynder, så tiden fra henvisning til endt udredning er ikke med. Gennemsnittet omfatter også forløb med{" "}
       <span className="keep">0 dages</span> ventetid, typisk patienter, der udredes og begynder behandling samme dag.
       Regionerne registrerer de forløb forskelligt, så Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved
       sammenligning mellem regioner. <Link href="/metode">Sådan er tallene opgjort</Link>.

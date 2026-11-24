@@ -316,6 +316,13 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   the publisher's own sentence quoted on `/metode`. The definition sentences are read with the data
   (`definition` in `data/manifest.json`, from the Excel file's "Dokumentation" text box) and `data:check` asserts
   their key words, so a reworded definition stops the refresh instead of leaving the copy behind (funnel pass 24.11, b).
+- Say which courses the figure counts wherever the figure is explained: the result note on every treatment and region
+  page and home's "Hvad betyder tallet?" both read "Tallet gælder planlagte, ikke akutte forløb, som det offentlige
+  betaler. Forløb med mere end 2 års ventetid er ikke med." (`CountedCourses`), right after "ikke en forventning til,
+  hvor længe du skal vente". The rule above promised home gave "the 730-day cut, planned and publicly paid courses
+  only"; until funnel pass 24.11 r only `/metode` did. The publisher's words, no gloss (no "sundhedsforsikring", no
+  example of an acute course): the two sentences rest on `definition.planned` and `definition.scope`, which `data:check`
+  asserts (funnel pass 24.11, r).
 - A figure the publisher itself names as wrong says so at the figure: in the history tables, the region cells of the
   quarters Sundhedsdatastyrelsen names after a new patient record system (Region Syddanmark 4. kvartal 2021 and 2022,
   Region Nordjylland 2.-4. kvartal 2022) carry "Påvirket af fejl" on a muted line under the figure, and the table is
