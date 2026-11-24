@@ -62,7 +62,9 @@ test("next release cue shows before the planned date and hides after it", async 
 
 test("method page carries a schema.org Dataset: the site's reproduction, based on the publisher's dataset", async ({ page }) => {
   await page.goto("/metode");
-  const scripts = page.locator('script[type="application/ld+json"]');
+  // Funnel pass 24.11.2026 j: the breadcrumb's BreadcrumbList sits next to it (breadcrumb-ld.spec.ts).
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
+  const scripts = page.locator('script[type="application/ld+json"]:not([data-testid="breadcrumb-ld"])');
   await expect(scripts).toHaveCount(1);
   const ld = JSON.parse((await scripts.textContent())!);
   expect(ld["@type"]).toBe("Dataset");
