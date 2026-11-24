@@ -49,9 +49,8 @@ function RegistrationNotes({ rows }: { rows?: WaitRecord[] }) {
  * The publisher's caveat for the older quarters, quoted as written (funnel pass 24.11.2026 d): Sundhedsdatastyrelsen
  * writes that the wait "i flere af kvartalerne kan være påvirket af sygehusenes prioritering af COVID-19". The older
  * quarters reach back to 1. kvartal 2020, and no page said it. The publisher names no quarters and no figure, so no cell
- * is marked and no figure is called high or low because of it; the sentence sits once
- * under the older table, where the covid years are; the eight newest quarters (from 3. kvartal 2024) do not carry it.
- * Nothing when the file has no such sentence.
+ * is marked and no figure is called high or low because of it. The sentence sits once under the older table, which holds
+ * 2020 to 2022; the eight newest quarters (from 3. kvartal 2024) do not carry it. Nothing when the file has none.
  */
 export function CovidNote({ note = DATA.source.covidNote }: { note?: string | null }) {
   if (!note) return null;
