@@ -123,6 +123,9 @@ path** (what must stay one step away).
 - **Executive path:** the treatment links next to the result, the region kept, each with its figure for the region and
   quarter, so the second figure is read without a tap (funnel pass 22.11.2026 k).
 - **Audit path:** the group's official name (hint under the select, note on treatment pages, `/metode`).
+- If she keeps both choices open in two tabs of home, or bookmarks them for her parents, each tab and bookmark is
+  named after its choice ("Ventetid på galdestensoperation i Region Sjælland | Speciallægetjek"), not twice
+  "Speciallægetjek: ventetid til behandling i din region" (funnel pass 24.11.2026 i).
 
 ## T7. A missing or old figure (any page)
 

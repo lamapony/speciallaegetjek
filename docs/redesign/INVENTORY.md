@@ -16,7 +16,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Header nav: "Metode og kilder" | `Site.tsx` | |
 | Footer: independence + not-a-forecast disclaimer | `Site.tsx` | |
 | Footer: privacy line + link to `/metode` | `Site.tsx` | "Valgene på forsiden bliver i din browser." |
-| `lang="da"`, title template "%s \| Speciallægetjek" | `layout.tsx` | |
+| `lang="da"`, title template "%s \| Speciallægetjek" | `layout.tsx`, `seo.ts` (`withSiteName`) | Home with a choice in its address carries that result page's full title (funnel 24.11, i) |
 | Meta description, canonical, OG + Twitter card, `og.png` | `layout.tsx`, `seo.ts`, `og.png/route.tsx`, `og/[slug]/route.tsx`, `og/[slug]/[region]/route.tsx`, `og-card.ts` | Generic OG image (no figures) on home, `/metode` and the 404; treatment and region descriptions carry the page's figure and quarter (funnel 22.11, d); treatment and region pages preview with their own card: figure, comparison, quarter, source (funnel 24.11, h) |
 | Favicons: `icon.svg`, 32, 64, apple-touch | `layout.tsx` | Approved files |
 | `noindex` unless `NEXT_PUBLIC_SITE_URL` is a real domain | `constants.ts`, `robots.ts`, `_headers` | |
@@ -504,3 +504,15 @@ by that group's own; one line on home; one constant on `/metode`.
 | `/metode` constant `MUNICIPALITIES` | Label now "Kommuner i hver region (hjælpen til at finde sin region, på forsiden og på hver behandlings sider)"; value, source and date unchanged |
 | Figures, list, note, next step, history, side column | Unchanged; the figure's position does not move (it sits above the new line) |
 
+
+### Funnel pass (24.11.2026 i, branch `orch/sl-funnel-20261124i`)
+
+Nothing dropped, moved or reworded on any page. Only home's document title changes, and only when the address carries
+a choice.
+
+| Item | Change |
+|---|---|
+| Home `<title>` with a choice in the hash (`/#behandling=...&region=...`, the breadcrumb's way home, a picker changed) | The result page's own full title for that choice: "Ventetid på {term} i {region} \| Speciallægetjek", or "... i alle regioner \| Speciallægetjek" for "Hele landet" (`choiceTitle`, `share.ts`); was always "Speciallægetjek: ventetid til behandling i din region" |
+| Home `<title>` at a bare `/`, before any choice | Unchanged: "Speciallægetjek: ventetid til behandling i din region" (served, and after the script starts) |
+| Title template | Unchanged text, now one constant (`withSiteName` in `seo.ts`) shared by `layout.tsx` and home |
+| Every other page's title, description, canonical, OG | Unchanged |

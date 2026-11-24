@@ -201,6 +201,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   page sideways). Data tables and long words may break as a last resort (`overflow-wrap: anywhere` on the history
   table and `/metode` cells); at default size they never do.
 - Every page sets its own title; no page inherits a canonical or `og:url` it does not own (the 404 has none).
+- Home with a choice in its address (a sent link, the breadcrumb's way home, a picker changed) carries the result
+  page's own full title for that choice ("Ventetid på kunstig hofte i Region Nordjylland | Speciallægetjek",
+  `choiceTitle` in `share.ts`), so the tab, a bookmark and the history entry say what is on the screen. A bare `/`
+  keeps the home title: that is the one a search engine reads. The title names the choice, never the figure, which
+  changes every quarter while a bookmark stays (funnel pass 24.11.2026 i).
 - In-page anchors never change tool state: only a hash with `behandling` or `region` does.
 - The way home from a result page keeps that page's choice: the breadcrumb's home link carries it in the hash
   (`homeHref`), and home reads the hash before paint, so no default figure flashes. Only the header logo, the 404 and

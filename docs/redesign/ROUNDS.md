@@ -1762,3 +1762,37 @@ Task check: T1 gains the figure in the receiver's preview; T2 to T8 unchanged. P
 `/metode` and the 404 keep `/og.png`; served as `image/png`); `pages.spec.ts`'s region page check now expects its card.
 Shots: `.orchestra/shots/before/og-generic.png`, `.orchestra/shots/after/og-{hofte-syd,somatik,knogler-syd}.png`
 and the forced-stale `og-{somatik,knogler-syd}-stale.png` (not committed).
+
+## Funnel pass: home names the tab after the reader's choice (24.11.2026 i, base `orch/sl-funnel-20261124h`)
+
+**Finding:** T1 and T6, after the answer. Home keeps the choice in its address (`/#behandling=kunstig-hofte&region=nordjylland`),
+so a bookmark, "Føj til hjemmeskærm", a reload or the breadcrumb's way home (23.11.2026 d) all reopen the right figure. But
+the document title never followed: every one of home's 60 choices was named "Speciallægetjek: ventetid til behandling
+i din region" in the tab, the bookmark, the home-screen icon and the browser history. Mette with gallstones and hernia
+open in two tabs, or Hanne's daughter saving Region Nordjylland's hip figure for later, saw two identical names. The
+result pages already had the right words ("Ventetid på kunstig hofte i Region Nordjylland"). Analytics: no data (none
+by decision). Area chosen because the last three passes were the OG card, the municipality list on result pages and
+`/metode`'s markup, and the audit found no other gap: lint, typecheck, 200 unit and 158 e2e tests green on the base
+(two axe tests failed once in a run that took 1.4 min under machine load, then passed in four full runs and a 6 × stress
+run), all 15 external links 200, Lighthouse on `/` 0.94 / 1 / 1 / 0.66 and on a region page 0.99 / 1 / 1 / 0.66 (the
+SEO score is the deliberate `noindex`).
+
+**Change:** `choiceTitle` (`src/lib/share.ts`) gives the result page's own title plus the site name (`withSiteName`,
+`seo.ts`, now also the layout's template). `HomeTool` applies it once the address carries a choice. Setting
+`document.title` once was undone by head hydration on a full load, so a layout effect re-applies it while `<head>`
+changes and the path is `/`, and disconnects synchronously when home unmounts. A bare `/` keeps the home title, the
+one a search engine reads. Nothing on any page moved or changed wording.
+
+| Measure | Before | After |
+|---|---|---|
+| Distinct tab titles across home's 60 choices (10 treatments × hele landet + 5 regions) | 1 | 60, each equal to its result page's served `<title>` |
+| Title at a bare `/` (served and after the script starts) | home title | home title (unchanged) |
+| Title after the breadcrumb's way home from `/speciale/brok/sjaelland` | home title | "Ventetid på brokoperation i Region Sjælland \| Speciallægetjek" |
+| Title after leaving home with a choice (`/metode`, a treatment page, Back) | own | own (unchanged) |
+| Figure top, page height, first screen on any page | unchanged | unchanged |
+
+Task check: T1 and T6 gain named tabs and bookmarks; T2 to T5, T7 and T8 unchanged. Pins: `tests/unit/choice-title.test.ts`
+(every treatment and place, unknown slugs give null, template suffix) and `tests/e2e/tab-title.spec.ts` (bare `/`, a sent
+link, the pickers, all 60 choices against the served result-page titles, the breadcrumb's way home with a wait, an in-page
+anchor, `/metode` and Back, a client link to a treatment page). Shots: `.orchestra/shots/before/*` and
+`.orchestra/shots/after/*` (375, 768, 1440; not committed).
