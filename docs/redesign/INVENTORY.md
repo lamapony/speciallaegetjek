@@ -141,7 +141,7 @@ state above is still present. What moved or changed shape (nothing was removed):
 | Region page | Latest figure and history table are one block with one source line (was two blocks with two identical source lines); the ranked list keeps its own source line; national line next to the figure has no tick |
 | History table column head | "Bosat i {region}" (phones: region name) |
 | Rail headings | "Regioner" and "Andre behandlinger" |
-| `/metode` | Section rail "På denne side" from 64rem; manifest table stacks below 40rem; JSON-LD `Dataset` |
+| `/metode` | Section rail "På denne side" from 64rem; manifest table stacks below 40rem; JSON-LD `Dataset` (creator and publisher Speciallægetjek, `isBasedOn` Sundhedsdatastyrelsen's dataset with page, file, date and terms; funnel pass 24.11 f) |
 | 404 | Left aligned; links to the front page, `/metode` and all 10 treatment pages |
 | Header "Metode og kilder" | `aria-current` and bold on its own page |
 | Source lines | Add "Næste udgivelse er planlagt til {dato}." while that date is ahead (constant in `constants.ts`; since funnel pass 24.11.2026 a read from the release calendar, `nextRelease` in `data/manifest.json`) |

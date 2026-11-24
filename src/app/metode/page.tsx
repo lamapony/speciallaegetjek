@@ -5,7 +5,7 @@ import { DATA, lateSeries } from "@/lib/data";
 import { formatDate, formatNumber, formatTimestamp } from "@/lib/format";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { KeepTogether } from "@/components/KeepTogether";
-import { OG_BASE } from "@/lib/seo";
+import { datasetLd, OG_BASE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Metode og kilder",
@@ -47,33 +47,13 @@ const SECTIONS = [
 const th = "block pt-3 pr-3 align-top text-sm font-normal text-muted sm:table-cell sm:py-2";
 const td = "block pb-1 align-top [overflow-wrap:anywhere] sm:table-cell sm:py-2";
 
-/** schema.org Dataset for search engines: only facts from the manifest and the client data, no figures. */
-function datasetLd(src: Manifest["sources"][number]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Dataset",
-    name: `${src.dataset} (${src.edition})`,
-    description:
-      "Gennemsnitlig ventetid i dage til behandling på sygehus, efter patientens bopælsregion og behandlingsgruppe, pr. kvartal. Gengivet fra Sundhedsdatastyrelsen.",
-    url: `${SITE_URL}/metode`,
-    isBasedOn: src.pageUrl,
-    creator: { "@type": "GovernmentOrganization", name: src.publisher },
-    publisher: { "@type": "GovernmentOrganization", name: src.publisher },
-    inLanguage: "da",
-    datePublished: src.published,
-    temporalCoverage: `${DATA.quarters[0].start}/${src.period.latestEnd}`,
-    spatialCoverage: { "@type": "Place", name: "Danmark" },
-    license: src.termsUrls[0],
-  };
-}
-
 export default function Method() {
   const src = manifest.sources[0];
   const next = DATA.source.nextRelease;
   return (
     <article className="pt-2">
       <Breadcrumb items={[{ label: "Forside", href: "/", phoneLabel: "Til forsiden" }, { label: "Metode og kilder" }]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetLd(src)).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetLd(src, DATA.quarters[0].start, SITE_URL)).replace(/</g, "\\u003c") }} />
       <h1 className="mt-2 text-2xl font-bold">Metode og kilder</h1>
       <p className="mt-3 max-w-[58ch] text-lg text-muted">
         Alle tal på siden kommer fra én officiel kilde. Intet er skønnet, afrundet eller udfyldt. Mangler et tal, står

@@ -123,13 +123,21 @@ them. Practising specialists are an explained "kommer senere" block with links t
   publications: "Du må gerne anvende og citere indhold fra hjemmesiden (esundhed.dk, mitsygehusvalg.dk, medstat.dk og
   ordiprax.dk) og publikationer m.m., hvis du udtrykkeligt angiver Sundhedsdatastyrelsen som kilde. Hvis du
   viderebearbejder vores tal, skal dette tydeligt fremgå. Det kan du fx gøre ved at skrive: "Kilde: Egne beregninger
-  baseret på tal fra Sundhedsdatastyrelsen"." Also: no use of the eSundhed / Sundhedsdatastyrelsen logo, and never so
-  that Sundhedsdatastyrelsen appears as author or sender.
+  baseret på tal fra Sundhedsdatastyrelsen"." Also: no use of the eSundhed / Sundhedsdatastyrelsen logo in commercial
+  contexts, and (re-read live on 24 Nov 2026) "Du må under ingen omstændigheder bruge vores logo på en sådan måde, at
+  Sundhedsdatastyrelsen fremstår som forfatter eller afsender af beskeder, publikationer, hjemmesider e.l." The clause
+  is about the logo; the site follows its intent in text and markup too.
 
 **Decision: allowed.** It is an official, documented download ("kan downloades og bearbejdes videre"), the host allows
 all paths in robots.txt, and the publisher's terms allow reuse with attribution. Obligations we follow: every figure
 block names Sundhedsdatastyrelsen as source; the one derived figure (the median of the five regional means on
-specialty pages) is labelled "egen beregning"; no logos are used. The fetcher makes 4 requests per run (robots.txt, page, file,
+specialty pages) is labelled "egen beregning"; no logos are used. Since funnel pass 24.11.2026 f the share within 30
+days is listed as a derived figure too (it was already labelled "Egne beregninger" on the pages). Machine-readable
+metadata follows the same rule: `/metode`'s schema.org `Dataset` (`datasetLd` in `src/lib/seo.ts`) names the site,
+"Speciallægetjek", as creator and publisher of the page, credits Sundhedsdatastyrelsen as creator and publisher of the
+dataset it `isBasedOn` (publication page, Excel file, published date, terms), and its description says which figures
+are "egne beregninger baseret på tal fra Sundhedsdatastyrelsen". Before, the page's own markup named the agency as
+creator and publisher, under the official dataset's name, and said only "Gengivet fra Sundhedsdatastyrelsen". The fetcher makes 4 requests per run (robots.txt, page, file,
 release calendar), sequentially, with the identifying user agent in `config/sources.json`.
 
 **What the data can and cannot say.** A row is "patients living in Region X who started hospital treatment in the

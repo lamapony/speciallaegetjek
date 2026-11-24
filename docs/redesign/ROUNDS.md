@@ -1657,3 +1657,38 @@ constant, the child rule and no 30 days, every other group's 30 days, home's lin
 passing the group) and `tests/e2e/child-psych-rule.spec.ts` (all six child pages at 375 and 1440, other groups, home
 at 375 and 1440, home's sticky column at 1440 × 768, `/metode`, axe). `pages.spec.ts` now counts 6 constants. Shots:
 `.orchestra/shots/24e/before-{child,childgroup,home}-{375,768,1440}.png` and `after-*` (not committed).
+
+## Funnel pass: `/metode`'s Dataset markup credits the publisher on the source, not on our page (24.11.2026 f, base `orch/sl-funnel-20261124e`)
+
+**Finding:** T5 and launch readiness, in the markup a search engine reads, not on the screen. `/metode` carried a
+schema.org `Dataset` whose `url` is our page, whose `name` was the official dataset's own ("Ventetid til behandling på
+sygehus (Ventetid til behandling 2 kvartal 2026)"), and whose `creator` and `publisher` were both Sundhedsdatastyrelsen.
+Its description said "Gengivet fra Sundhedsdatastyrelsen", while the pages it describes carry two figures of our own
+(the share with at most 30 days' wait and the median of the regions' means). Sundhedsdatastyrelsen's terms (read live
+24.11.2026): "Hvis du viderebearbejder vores tal, skal dette tydeligt fremgå", and the logo must never be used so that
+"Sundhedsdatastyrelsen fremstår som forfatter eller afsender af beskeder, publikationer, hjemmesider e.l." Once
+`NEXT_PUBLIC_SITE_URL` allows indexing, a dataset search result built from that markup would have shown the agency as
+the source of an independent site's page, a second copy under its own dataset's name, with no word about our
+calculations. Analytics: no data (none by decision). The visible page was already right; the markup was not.
+
+**Change:** `datasetLd` moves to `src/lib/seo.ts`. Creator and publisher of the page: Organization "Speciallægetjek"
+(the site URL). `isBasedOn` is now a `Dataset` with the official name, edition, publication page, Sundhedsdatastyrelsen
+as creator and publisher, published date, the terms as `license`, and the Excel file as `DataDownload`. The name says
+"gengivet af Speciallægetjek"; the description names the two own calculations with the terms' wording and says the
+site is independent; `variableMeasured` lists the share as "(egen beregning)". Still no figures in the markup, so it
+does not go stale between editions. No visible change.
+
+| Measure | Before | After |
+|---|---|---|
+| Who the markup names as creator and publisher of `/metode` | Sundhedsdatastyrelsen | Speciallægetjek |
+| Sundhedsdatastyrelsen credited on the source dataset (page, file, date, terms) | page URL only, as a bare string | all four, on `isBasedOn` |
+| Own calculations marked in the markup | 0 of 2 ("Gengivet") | 2 of 2 ("egne beregninger baseret på tal fra Sundhedsdatastyrelsen") |
+| Markup name identical to the official dataset's | yes | no |
+| Figures in the markup | 0 | 0 |
+| Visible pages changed | - | 0 of 63 |
+
+Task check: T5's audit path gains a machine-readable trail to the publisher's file. T1 to T4 and T6 to T8 unchanged:
+nothing on screen moved. Pins: `tests/unit/dataset-ld.test.ts` (site as creator and publisher and never the agency;
+the agency, page, edition, date, terms and file on `isBasedOn`; the terms' wording, the share and the median named;
+no figures; period, place, fetch date) and `tests/e2e/round1.spec.ts` (one `Dataset` script on the built page, with
+the site as publisher and the committed page and file on `isBasedOn`).
