@@ -34,6 +34,12 @@ export type Source = {
    * (funnel pass 24.11.2026 b); null for sample data. `data:check` asserts its key words.
    */
   measure: string | null;
+  /**
+   * The publisher's notes that one region's figures for the named quarters (codes like "4K21") are "påvirket af fejl og
+   * mangler i registrering og indberetning" after a new patient record system (EPJ), each with its sentence as written,
+   * from the Excel file's "Dokumentation" text box (funnel pass 24.11.2026 c). Empty for sample data.
+   */
+  registrationNotes: { region: string; quarters: string[]; text: string }[];
   rows: { total: number; withValue: number; missing: number; perSheet: Record<string, number> };
   licence: string;
   termsUrls: string[];

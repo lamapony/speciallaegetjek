@@ -248,6 +248,12 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   the publisher's own sentence quoted on `/metode`. The definition sentences are read with the data
   (`definition` in `data/manifest.json`, from the Excel file's "Dokumentation" text box) and `data:check` asserts
   their key words, so a reworded definition stops the refresh instead of leaving the copy behind (funnel pass 24.11, b).
+- A figure the publisher itself names as wrong says so at the figure: in the history tables, the region cells of the
+  quarters Sundhedsdatastyrelsen names after a new patient record system (Region Syddanmark 4. kvartal 2021 and 2022,
+  Region Nordjylland 2.-4. kvartal 2022) carry "Påvirket af fejl" on a muted line under the figure, and the table is
+  followed by "Påvirket af fejl:" and the publisher's sentence quoted. Words, never a symbol or a numbered marker; the
+  figure stays (it is published); the national column is not marked because the publisher does not mark it. The notes
+  are read with the data (`registrationNotes` in `data/manifest.json`), never a constant (funnel pass 24.11, c).
 
 ## Reject generated-design reflexes
 

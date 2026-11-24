@@ -291,6 +291,39 @@ export function findDefinition(text) {
   );
 }
 
+/**
+ * The publisher's warnings that one region's figures for named quarters are wrong (funnel pass 24.11.2026 c), read from
+ * the same "Dokumentation" text box: after a move to a new patient record system (EPJ), "Region Nordjyllands tal for
+ * særligt 2.-4. kvartal 2022" and "Region Syddanmarks tal for 4. kvartal 2021 og hele 2022" are "påvirket af fejl og
+ * mangler i registrering og indberetning". The history tables showed those figures with no word. Each note is the whole
+ * sentence as written, the one region it names and the quarters it names ("N. kvartal YYYY", "N.-M. kvartal YYYY",
+ * "hele YYYY"), as quarter codes. A sentence whose region or quarters cannot be read keeps `region: null` or
+ * `quarters: []`, and `data:check` stops the refresh, so a reworded note is re-read by a person, never dropped.
+ */
+export const REGISTRATION_NOTE_START = "Efter overgang til ny elektronisk patientjournal";
+
+export function noteQuarters(sentence) {
+  const out = [];
+  const add = (q, year) => out.push(`${q}K${String(year).slice(2)}`);
+  for (const m of sentence.matchAll(/(?:([1-4])\.(?:\s*-\s*([1-4])\.)?\s*kvartal\s+(\d{4}))|(?:hele\s+(\d{4}))/g)) {
+    if (m[4]) for (let q = 1; q <= 4; q++) add(q, m[4]);
+    else for (let q = Number(m[1]); q <= Number(m[2] ?? m[1]); q++) add(q, m[3]);
+  }
+  return [...new Set(out)];
+}
+
+export function findRegistrationNotes(text) {
+  const flat = text.replace(/\s+/g, " ");
+  const notes = [];
+  for (let i = flat.indexOf(REGISTRATION_NOTE_START); i >= 0; i = flat.indexOf(REGISTRATION_NOTE_START, i + 1)) {
+    const end = /\.(?=\s+[A-ZÆØÅ]|\s*$)/.exec(flat.slice(i));
+    const sentence = (end ? flat.slice(i, i + end.index + 1) : flat.slice(i)).trim();
+    const regions = REGIONS.filter((r) => sentence.includes(r.name)).map((r) => r.slug);
+    notes.push({ region: regions.length === 1 ? regions[0] : null, quarters: noteQuarters(sentence), text: sentence });
+  }
+  return notes;
+}
+
 async function main() {
   const offline = process.argv.includes("--offline");
   await mkdir(RAW, { recursive: true });
@@ -349,6 +382,7 @@ async function main() {
   const { groups } = JSON.parse(await readFile(path.join(DATA, "specialties.json"), "utf8"));
   const wb = readWorkbook(buffer);
   const definition = findDefinition(wb.drawingText());
+  const registrationNotes = findRegistrationNotes(wb.drawingText());
   const sheetRows = Object.fromEntries(Object.keys(SHEETS).map((s) => [s, wb.rows(s)]));
   for (const main of Object.keys(SHEETS)) {
     const name = intervalSheetName(main, wb.sheetNames);
@@ -405,6 +439,7 @@ async function main() {
         period: { first: quarters[0].code, latest: latest.code, latestLabel: latest.label, latestEnd: latest.end },
         nextRelease,
         definition,
+        registrationNotes,
         unit: "dage (gennemsnit, hele dage som offentliggjort)",
         rows: { total: records.length, withValue, missing: records.length - withValue, withWithin30, perSheet },
         file: "waits.json",
@@ -422,7 +457,8 @@ async function main() {
       `${records.length} records (${withValue} with a value, ${records.length - withValue} ikke offentliggjort), ` +
       `${withWithin30} with a 0-30 dage count, ${unmappedLabels.length} unmapped labels, ` +
       `next release ${nextRelease ? `${nextRelease.date} (${nextRelease.period})` : "not in the calendar"}, ` +
-      `definition sentences found: ${Object.values(definition).filter(Boolean).length} of ${Object.keys(definition).length}.`,
+      `definition sentences found: ${Object.values(definition).filter(Boolean).length} of ${Object.keys(definition).length}, ` +
+      `registration notes: ${registrationNotes.map((n) => `${n.region} ${n.quarters.join("/")}`).join("; ") || "none"}.`,
   );
 }
 

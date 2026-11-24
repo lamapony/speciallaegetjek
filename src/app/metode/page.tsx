@@ -165,6 +165,21 @@ export default function Method() {
           og begynder behandling samme dag, varierer mellem regionerne. Sammenligninger over tid og mellem regioner skal
           derfor foretages med ekstra varsomhed.
         </p>
+        {/* Funnel pass 24.11.2026 (c): the quarters the publisher names as wrong for one region after a new patient record
+            system. The history tables mark those cells "Påvirket af fejl" and quote the sentence; here it is said once for
+            the whole site, quoted from data/, so it cannot drift from the file. */}
+        {DATA.source.registrationNotes.length > 0 && (
+          <div className="space-y-3" data-testid="registration-notes">
+            <p>
+              Nogle regioners tal for enkelte kvartaler er påvirket af fejl, efter at regionen skiftede til en ny elektronisk
+              patientjournal. I udviklingen over tid står der <span className="keep">»Påvirket af fejl«</span> ved de tal.
+              Landstallene for de kvartaler er ikke markeret, for det gør Sundhedsdatastyrelsen ikke.
+            </p>
+            {DATA.source.registrationNotes.map((n) => (
+              <p key={n.text} className="text-sm text-muted">Sundhedsdatastyrelsen: »{n.text}«</p>
+            ))}
+          </div>
+        )}
         <p>
           Andelen med højst <span className="keep">30 dages</span> ventetid er vores egen beregning: Sundhedsdatastyrelsens
           antal forløb med <span className="keep">»0-30 dage«</span> ventetid delt med antallet af forløb, det samme antal

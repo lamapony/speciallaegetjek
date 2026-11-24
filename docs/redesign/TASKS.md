@@ -67,7 +67,10 @@ path** (what must stay one step away).
   home keeps it, funnel pass 23.11.2026 m), the history table's newest rows one tap away
   through "Udvikling over tid i {region}" under the national line (funnel pass 22.11.2026 h).
 - **Audit path:** the caution note on comparisons over time, one source line for the block, `/metode`, and the older
-  quarters back to 1. kvartal 2020 behind "Ældre kvartaler" under the table (funnel pass 23.11.2026 f).
+  quarters back to 1. kvartal 2020 behind "Ældre kvartaler" under the table (funnel pass 23.11.2026 f). There Region
+  Syddanmark's 4. kvartal 2021 and 2022 (100 days for a new hip in 3. kvartal 2022) carry "Påvirket af fejl" with the
+  publisher's sentence under the table, so Lise does not read a registration error as the worst year (funnel pass
+  24.11.2026 c).
 
 ## T4. Looking for an eye specialist's wait (home, phone)
 
@@ -121,7 +124,9 @@ path** (what must stay one step away).
 - **Executive path:** "Ikke offentliggjort" in the figure slot, the row sorted last with no bar, the "Ældre tal" flag.
 - **Audit path:** "Hvad værktøjet ikke viser endnu" and the source table on `/metode`. A history that starts later than
   the others (børne- og ungdomspsykiatri, from 3. kvartal 2024) says so under its table, and `/metode`'s period and
-  row count name it, so an empty source is not read as years the site left out (funnel pass 23.11.2026 o).
+  row count name it, so an empty source is not read as years the site left out (funnel pass 23.11.2026 o). A figure the
+  publisher names as wrong (after a new EPJ) keeps its place and says "Påvirket af fejl" under it, with the sentence
+  under the table and on `/metode` (funnel pass 24.11.2026 c).
 
 ## T8. My treatment is not on the list (home, phone)
 
