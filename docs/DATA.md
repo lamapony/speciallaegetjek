@@ -279,6 +279,27 @@ Use in the UI: one sentence before the 30-day rule, "Når du er henvist, kan du 
 regionernes sygehuse i hele landet, også i en anden region. ...", with both sources. No number, so no constant.
 "Regionernes sygehuse" stands for the sources' "offentlige sygehuse", which the copy guard keeps out of rendered text.
 
+## Regionernes patientvejledning (next step, funnel pass 24.11.2026 q)
+
+Source, read live on 24 Nov 2026 (200):
+[Styrelsen for Patientsikkerhed, Oversigt over patientvejledere](https://stps.dk/borger-og-patient/rettigheder-som-patient/oversigt-over-patientvejledere),
+"Kontakt din regions patientvejleder": Region Nordjylland "Tlf. 97 64 80 10"; Region Syddanmark "Tlf. 76 63 14 90";
+Region Midtjylland "For at kontakte patientkontoret skal du udfylde en kontaktformular på regionens hjemmeside. Hvis du
+er fritaget for digital post eller ikke har MitID kan du ringe på telefon 78 41 04 44."; Region Sjælland "Tlf. 70 15 50
+01"; Region Hovedstaden "Patientvejledere er placeret lokalt på hvert hospital." Each region links "Se mere på regionens
+hjemmeside". The four numbers were also found, the same day, on the region pages that overview links (rn.dk, the
+regionsyddanmark.dk page its short link `wm406195` redirects to, sundhed.rm.dk, regionsjaelland.dk), all 200.
+Region Hovedstaden's linked page (regionh.dk) answers automated requests with a robot check, so its content could not
+be read: the UI links the overview for that region, not regionh.dk.
+
+Use in the UI: the next step's last sentence, "Spørg din læge eller regionens patientvejledning, hvis du er i tvivl om
+dine muligheder.", names the office where the page or the picker has a region: "Spørg din læge eller patientkontoret i
+Region Syddanmark, telefon 76 63 14 90, hvis ...", the office linked to the region's page and the phone a `tel:` link.
+Region Midtjylland: the contact form first, the phone only with the source's condition. Region Hovedstaden: "en på
+hvert hospital" and the overview. Without a region the words "regionens patientvejledning" link the overview. Values in
+`PATIENT_GUIDANCE` (`constants.ts`, listed on `/metode`), URLs in `config/sources.json`, so the weekly link check reads
+them. No email addresses: a phone and a page are enough to reach the office, and the overview has the rest.
+
 ## Referral labels (question 3)
 
 Source: [BEK nr 605 af 04/06/2024](https://www.retsinformation.dk/eli/lta/2024/605), marked "(Gældende)" on the print

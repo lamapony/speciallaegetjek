@@ -119,4 +119,66 @@ export const MSV_SEARCH_TERMS: Constant<Record<string, string[]>> = {
   verifiedOn: "2026-11-23",
 };
 
-export const CONSTANTS = [STALE_AFTER_DAYS, REFERRAL, MUNICIPALITIES, EXTENDED_CHOICE_DAYS, CHILD_PSYCH_DEADLINES, MSV_SEARCH_TERMS] as const;
+/** One region's patient guidance office, as Styrelsen for Patientsikkerhed lists it. */
+export type PatientGuidance = {
+  /** The office's own name, as the region's page calls it. */
+  office: string;
+  /** Phone as printed by the source (groups of two digits); absent where the source gives none for everyone. */
+  phone?: string;
+  /** A phone that only some readers may use, with the condition in the source's words. */
+  phoneOnly?: { phone: string; when: string };
+  /** The region's own page for the office, or the overview where the region has one office per hospital. */
+  url: string;
+  /** The link's words where they are not the office's name (the overview link for Region Hovedstaden). */
+  linkText?: string;
+  /** Region Hovedstaden: no central office, a guide at each hospital. */
+  perHospital?: true;
+};
+
+/**
+ * The patient guidance office of each region (funnel pass 24.11.2026 q). The next step ended "Spørg din læge eller
+ * regionens patientvejledning, hvis du er i tvivl om dine muligheder" with no name, number or link, so the reader in
+ * doubt about the 30-day right had to search for whom to call. Styrelsen for Patientsikkerhed's "Oversigt over
+ * patientvejledere" (read 24.11.2026) lists each region's office with phone and page: Region Nordjylland 97 64 80 10,
+ * Region Syddanmark 76 63 14 90, Region Sjælland 70 15 50 01; Region Midtjylland asks for its contact form, and 78 41 04
+ * 44 "hvis du er fritaget for digital post eller ikke har MitID"; Region Hovedstaden "Patientvejledere er placeret
+ * lokalt på hvert hospital". Each number was also found on the region's own page on the same day. Hovedstaden's page
+ * (regionh.dk) answers automated requests with a robot check, so its content could not be read; it links the overview,
+ * which names it. Keyed by the region slugs in `data/`.
+ */
+export const PATIENT_GUIDANCE: Constant<Record<"hovedstaden" | "midtjylland" | "nordjylland" | "sjaelland" | "syddanmark", PatientGuidance>> = {
+  value: {
+    hovedstaden: {
+      office: "Patientvejledningen",
+      url: sources.links.patientGuidanceOverview,
+      linkText: "oversigt hos Styrelsen for Patientsikkerhed",
+      perHospital: true,
+    },
+    midtjylland: {
+      office: "Patientkontoret",
+      phoneOnly: { phone: "78 41 04 44", when: "Er du fritaget for digital post eller har du ikke MitID" },
+      url: sources.links.patientGuidanceMidtjylland,
+    },
+    nordjylland: {
+      office: "Patientkontoret",
+      phone: "97 64 80 10",
+      url: sources.links.patientGuidanceNordjylland,
+    },
+    sjaelland: {
+      office: "Patientvejledningen",
+      phone: "70 15 50 01",
+      url: sources.links.patientGuidanceSjaelland,
+    },
+    syddanmark: {
+      office: "Patientkontoret",
+      phone: "76 63 14 90",
+      url: sources.links.patientGuidanceSyddanmark,
+    },
+  },
+  label: "Regionernes patientvejledning: telefon og side for hver region",
+  source: "Styrelsen for Patientsikkerhed, Oversigt over patientvejledere",
+  sourceUrl: sources.links.patientGuidanceOverview,
+  verifiedOn: "2026-11-24",
+};
+
+export const CONSTANTS = [STALE_AFTER_DAYS, REFERRAL, MUNICIPALITIES, EXTENDED_CHOICE_DAYS, CHILD_PSYCH_DEADLINES, MSV_SEARCH_TERMS, PATIENT_GUIDANCE] as const;

@@ -2041,3 +2041,34 @@ with its law, as on that group's pages. T1, T3 to T8 unchanged. Pins: `tests/e2e
 home choices print one rule, the chosen group's; the rule follows the picker both ways; the static HTML has the 30 days
 and no child line; the link at 1440 × 900; the block fits 1440 × 768; the three home tests fail on the base build) and
 `tests/unit/child-psych-rule.test.tsx`.
+
+## Funnel pass: the next step names the region's patient guidance (24.11.2026 q, base `orch/sl-funnel-20261124p`)
+
+**Finding:** the next step ("Hvis du selv vil vælge sygehus") ended, on all 63 pages, with "Spørg din læge eller
+regionens patientvejledning, hvis du er i tvivl om dine muligheder." No office name, no number, no link. It is the line
+for the reader who has just read the 30-day right and does not know whether it applies to her: the step the site
+cannot take for her, and the only one it pointed at without a way to take it. Region pages know the region; home knows
+it once picked. Styrelsen for Patientsikkerhed lists each region's office with phone and page (read 24.11.2026; the
+four numbers also on the regions' own pages). Local build, Chromium. Analytics: no data (none by decision).
+
+**Change:** `PATIENT_GUIDANCE` (constants, with source and date, on `/metode`), `PatientGuidance` in `InfoBlocks.tsx`
+renders the same sentence with the region's office linked to its page and its phone as a `tel:` link; `RightsBox` takes
+`region` (region pages) or a `guidance` slot (home's `HomePatientGuidance`, which reads the region picker from
+`home-choice.ts`). The side column (`rule={false}`) leaves the line to the reading column from 64rem, under the rules.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Region pages whose next step names the region's office | 0 of 50 | 50 of 50 |
+| Region pages with a dialable phone (`tel:`) | 0 of 50 | 40 of 50 (Hovedstaden has one per hospital: overview link) |
+| Home region choices that name their office (the treatment does not change it) | 0 of 5 | 5 of 5 (follows the picker and a sent link) |
+| Pages linking the overview of all five offices (treatment pages, home with "Hele landet") | 0 | 10 treatment pages, home |
+| T6 at 1440 × 900, top of "Galdestensoperation" on `/speciale/brok/sjaelland` | 895 px | 846 px |
+| Home next-step block at 1440 × 768: default / child psychiatry, Sjælland / brok, Midtjylland | 540 / 684 / 560 px | 540 / 704 / 621 px (all under 744) |
+| Lighthouse `/` and `/speciale/kunstig-hofte/syddanmark` (local, preview `noindex`) | 0.99 / 1 / 1 / 0.66 | 0.99 / 1 / 1 / 0.66 |
+
+Task check: T2's Peter, on Region Sjælland's page or with Sjælland picked on home, reads "patientvejledningen i Region
+Sjælland, telefon 70 15 50 01" under the links and taps the number. T1, T3 to T8 unchanged; T6's links rise 49 px at
+1440. Pins: `tests/e2e/patient-guidance.spec.ts` (all 50 region pages at 375 and 1440 name their office once, visible,
+with page and phone; treatment pages link the overview; home follows the picker and a sent link) and
+`tests/unit/patient-guidance.test.tsx` (the five offices and numbers, the sentences, the side column without it).
+

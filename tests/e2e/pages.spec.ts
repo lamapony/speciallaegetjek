@@ -70,7 +70,8 @@ test("method page prints the manifest in Danish", async ({ page }) => {
   // Stale threshold, referral rule, municipalities by region (funnel pass 23.11.2026), the 30-day deadline for udvidet
   // frit sygehusvalg (funnel pass 23.11.2026 c), the Mit Sygehusvalg search names (funnel pass 23.11.2026 n). The next
   // release left this list for the source table: it is read from the calendar with the data (funnel pass 24.11.2026 a).
-  // The child and adolescent psychiatry deadlines from lov nr. 1762 joined it (funnel pass 24.11.2026 e).
-  await expect(page.getByTestId("constants").locator("li")).toHaveCount(6);
+  // The child and adolescent psychiatry deadlines from lov nr. 1762 joined it (funnel pass 24.11.2026 e), then the
+  // regions' patient guidance offices (funnel pass 24.11.2026 q).
+  await expect(page.getByTestId("constants").locator("li")).toHaveCount(7);
   await expect(page.getByTestId("mapping").locator("li")).toHaveCount(groups.length);
 });

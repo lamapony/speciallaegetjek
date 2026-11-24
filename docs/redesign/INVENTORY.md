@@ -591,3 +591,15 @@ the 30 days when børne- og ungdomspsykiatri is chosen, as on that group's six p
 | Home side column at 1440 × 900 | Mit Sygehusvalg link ends at 747 px (was 899) for the default and the nine general groups; 891 for child psychiatry. Block 540 px high (was 692) |
 | Treatment and region pages, `/metode` | Unchanged |
 
+### Funnel pass (24.11.2026 q, branch `orch/sl-funnel-20261124q`)
+
+Nothing dropped: the patient-guidance sentence keeps its words and place in the next step; it gains the region's office.
+
+| Item | Change |
+|---|---|
+| "Hvis du selv vil vælge sygehus", patient-guidance line (`patient-guidance`) | Region pages: "Spørg din læge eller patientkontoret i Region Syddanmark, telefon 76 63 14 90, hvis du er i tvivl om dine muligheder." (office linked to the region's page, phone a `tel:` link); Sjælland and Nordjylland the same shape; Midtjylland adds "Du kontakter det via en formular på regionens side. Er du fritaget for digital post eller har du ikke MitID, kan du ringe på 78 41 04 44."; Hovedstaden "Spørg din læge eller patientvejlederen på dit hospital, ... Region Hovedstaden har en på hvert hospital: oversigt hos Styrelsen for Patientsikkerhed." Treatment pages and home with "Hele landet": the old sentence with "regionens patientvejledning" linking Styrelsen for Patientsikkerhed's overview |
+| Home, same line | Follows the region picker (`HomePatientGuidance`, `publishHomeRegion` in `home-choice.ts`); the static HTML links the overview |
+| Treatment and region pages from 64rem | The line moves from the side column to the reading column, under the 30-day rule (as the rules did in 23.11.2026 c); T6's "Galdestensoperation" on `/speciale/brok/sjaelland` at 846 px (was 895) |
+| `/metode` "Faste værdier" | New entry: "Regionernes patientvejledning: telefon og side for hver region", source Styrelsen for Patientsikkerhed, checked 24. november 2026 (7 entries, was 6) |
+| `config/sources.json` | Five new links (overview plus four region pages), so the weekly link check reads them |
+

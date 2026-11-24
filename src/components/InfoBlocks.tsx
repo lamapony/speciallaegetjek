@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { CHILD_PSYCH_DEADLINES, EXTENDED_CHOICE_DAYS, LINKS, MSV_SEARCH_TERMS, REFERRAL } from "@/lib/constants";
-import { findGroup } from "@/lib/data";
+import { CHILD_PSYCH_DEADLINES, EXTENDED_CHOICE_DAYS, LINKS, MSV_SEARCH_TERMS, PATIENT_GUIDANCE, REFERRAL } from "@/lib/constants";
+import { findGroup, placeRegions } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { groupPath } from "@/lib/seo";
 import type { Source } from "@/lib/types";
@@ -175,14 +175,86 @@ export function MsvSearchTerm({ group }: { group?: string }) {
   );
 }
 
+/** "76 63 14 90" as a dialable `tel:` address with the Danish country code. */
+export function telHref(phone: string): string {
+  return `tel:+45${phone.replace(/\D/g, "")}`;
+}
+
+/**
+ * The next step's last line, "Spørg din læge eller regionens patientvejledning, hvis du er i tvivl om dine muligheder"
+ * (funnel pass 24.11.2026 q), now says whom to ask. It named no office, number or link, so a reader in doubt about the
+ * 30-day right had to search for it. With a region (region pages, home with a region chosen) the sentence names that
+ * region's office, linked to the region's page, and its phone as a `tel:` link, from `PATIENT_GUIDANCE` (Styrelsen for
+ * Patientsikkerhed's overview, with date; `/metode` lists it). Without one (treatment pages, home with "Hele landet")
+ * "regionens patientvejledning" links the overview of all five. One sentence, not a block: the side columns must keep
+ * T6's links and home's sticky next step on the first screen. A static page cannot know where the reader lives, so a
+ * region page names the page's region, as the list marks it "valgt region".
+ */
+export function PatientGuidance({ region }: { region?: string }) {
+  const r = region ? placeRegions().find((x) => x.slug === region) : undefined;
+  const g = r ? PATIENT_GUIDANCE.value[r.slug as keyof typeof PATIENT_GUIDANCE.value] : undefined;
+  const tail = ", hvis du er i tvivl om dine muligheder.";
+  const phone = (p: string) => (
+    <a href={telHref(p)} className="keep" data-testid="patient-guidance-phone">
+      {p}
+    </a>
+  );
+  if (!r || !g) {
+    return (
+      <span data-testid="patient-guidance" data-region="">
+        Spørg din læge eller{" "}
+        <a href={PATIENT_GUIDANCE.sourceUrl} rel="noopener noreferrer">
+          regionens patientvejledning
+        </a>
+        {tail}
+      </span>
+    );
+  }
+  if (g.perHospital) {
+    return (
+      <span data-testid="patient-guidance" data-region={r.slug}>
+        Spørg din læge eller patientvejlederen på dit hospital{tail} <span className="keep">{r.name}</span> har en på hvert
+        hospital:{" "}
+        <a href={g.url} rel="noopener noreferrer">
+          {g.linkText}
+        </a>
+        .
+      </span>
+    );
+  }
+  return (
+    <span data-testid="patient-guidance" data-region={r.slug}>
+      Spørg din læge eller{" "}
+      <a href={g.url} rel="noopener noreferrer">
+        {g.office.toLowerCase()} i <span className="keep">{r.name}</span>
+      </a>
+      {g.phone && <>, telefon {phone(g.phone)}</>}
+      {tail}
+      {g.phoneOnly && (
+        <>
+          {" "}
+          Du kontakter det via en formular på regionens side. {g.phoneOnly.when}, kan du ringe på {phone(g.phoneOnly.phone)}.
+        </>
+      )}
+    </span>
+  );
+}
+
+/** The patient guidance sentence in its muted small line, in the next step and, from 64rem, under the result note. */
+export function PatientGuidanceLine({ className = "mt-2", children }: { className?: string; children: React.ReactNode }) {
+  return <p className={`${className} max-w-measure text-sm text-muted`}>{children}</p>;
+}
+
 /**
  * Patient rights: free choice of public hospital (`FreeChoiceRule`), the deadline rule (`ExtendedChoiceRule`), then links
- * to the official explanations. `rule={false}` in the result pages' side column: at 1440 × 900 the sentences pushed the
- * region page's other-treatment links (T6) below the first screen, so from 64rem those pages print them in the reading
- * column under the result note. `group` (treatment and region pages) adds the name to search for in Mit Sygehusvalg.
+ * to the official explanations. `rule={false}` in the result pages' side column leaves out the rules and the patient
+ * guidance sentence: at 1440 × 900 they pushed the region page's other-treatment links (T6) below the first screen, so
+ * from 64rem those pages print them in the reading column under the result note. `group` (treatment and region pages) adds the name to search for in Mit Sygehusvalg.
  * `searchTerm` replaces that line where the treatment is not the page's but the reader's choice: home passes
  * `HomeMsvSearchTerm`, which follows the picker (funnel pass 24.11.2026 l). `extendedRule` replaces the deadline rule the
- * same way: home passes `HomeExtendedChoiceRule` (funnel pass 24.11.2026 p).
+ * same way: home passes `HomeExtendedChoiceRule` (funnel pass 24.11.2026 p). `region` names that region's patient
+ * guidance under the last line (region pages); `guidance` replaces it where the region is the reader's choice: home
+ * passes `HomePatientGuidance` (funnel pass 24.11.2026 q).
  */
 export function RightsBox({
   className = "mt-12",
@@ -191,6 +263,8 @@ export function RightsBox({
   group,
   searchTerm,
   extendedRule,
+  region,
+  guidance,
 }: {
   className?: string;
   headingId?: string;
@@ -198,6 +272,8 @@ export function RightsBox({
   group?: string;
   searchTerm?: React.ReactNode;
   extendedRule?: React.ReactNode;
+  region?: string;
+  guidance?: React.ReactNode;
 }) {
   return (
     <section aria-labelledby={headingId} className={className} data-testid="rights">
@@ -221,9 +297,9 @@ export function RightsBox({
           {searchTerm ?? <MsvSearchTerm group={group} />}
         </li>
       </ul>
-      <p className="mt-2 max-w-measure text-sm text-muted">
-        Spørg din læge eller regionens patientvejledning, hvis du er i tvivl om dine muligheder.
-      </p>
+      {/* The side column (rule={false}) leaves the sentence to the reading column, with the rules: there it named the
+          region's office and phone and pushed T6's links below the 1440 × 900 screen (funnel pass 24.11.2026 q). */}
+      {rule && <PatientGuidanceLine>{guidance ?? <PatientGuidance region={region} />}</PatientGuidanceLine>}
     </section>
   );
 }

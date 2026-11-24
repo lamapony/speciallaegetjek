@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
-import { ExtendedChoiceRule, FreeChoiceRule, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
+import { ExtendedChoiceRule, FreeChoiceRule, PatientGuidance, PatientGuidanceLine, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
 import { OTHER_TREATMENTS_ID, Rail } from "@/components/Rail";
 import { RegionHelp } from "@/components/RegionHelp";
@@ -101,6 +101,9 @@ export default async function RegionPage({ params }: Params) {
           they follow the note here; below 64rem they are in the next-step block (funnel pass 23.11.2026 c, i). */}
       <FreeChoiceRule className="mt-4 hidden lg:block" />
       <ExtendedChoiceRule className="mt-3 hidden lg:block" group={g.slug} />
+      <PatientGuidanceLine className="mt-2 hidden lg:block">
+        <PatientGuidance region={r.slug} />
+      </PatientGuidanceLine>
       {/* Below 64rem the side column's treatment links come after the history, about three screens down: one link here
           takes the reader to them, region kept (TASKS.md T6, v2 r2). It follows the qualifier, so the qualifier still
           reads as the result's note. From 64rem the links are in view beside the result. */}
@@ -110,7 +113,7 @@ export default async function RegionPage({ params }: Params) {
         </a>
       </p>
       {/* Below 64rem the next step follows the list, before the history (T2); from 64rem it opens the side column. */}
-      <RightsBox className="mt-12 lg:hidden" group={g.slug} />
+      <RightsBox className="mt-12 lg:hidden" group={g.slug} region={r.slug} />
 
       <HistoryBlock national={natHist} region={{ name: r.name, rows: hist }} headingId={HISTORY_ID} testId="region-history" />
       </div>
