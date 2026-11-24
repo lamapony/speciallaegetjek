@@ -1540,3 +1540,42 @@ with the quote from the manifest). Four older tests that pinned the old sentence
 `.orchestra/shots/q-{before,after}/{home-region,speciale,region,metode}-{375,768,1440}-fold.png`, `*-note-*.png`,
 `metode-definition-*.png` (not committed).
 
+## Funnel pass: a figure the publisher names as wrong says so (24.11.2026 c, base `orch/sl-funnel-20261124b`)
+
+**Finding:** T3, T5 and T7, the history behind "Ældre kvartaler". The Excel file of 11.09.2026, sheet "Dokumentation"
+(a text box, read 24.11.2026), says Region Nordjylland's figures for "særligt 2.-4. kvartal 2022" are "væsentligt
+påvirket af fejl og mangler i registrering og indberetning" after its new elektronisk patientjournal (ultimo marts
+2022), and Region Syddanmark's for "4. kvartal 2021 og hele 2022" (new EPJ primo oktober 2021). The site printed those
+72 cells (45 on 9 Syddanmark pages, 27 on 9 Nordjylland pages; børne- og ungdomspsykiatri has no rows that far back)
+like any other year, and no page or `/metode` named the errors. Region Syddanmark's new hip reads 84, 87, 100 and 79
+days in 2022 against 74 in 3. kvartal 2021 and 81 in 1. kvartal 2023; 100 days in 3. kvartal 2022 is the highest figure
+in its whole series, in a quarter the publisher says is wrong. The previous pass listed it as left. Analytics: no data (none by decision).
+
+**Change:** `npm run data` reads every sentence that starts "Efter overgang til ny elektronisk patientjournal" from the
+same text box (`findRegistrationNotes`, no extra request) into `registrationNotes` in `data/manifest.json`: the
+sentence, its one region and its quarters as codes ("N. kvartal YYYY", "N.-M. kvartal YYYY", "hele YYYY").
+`data:check` stops a refresh whose note names no single region, no quarter, or no longer says "fejl og mangler". In
+the region pages' history tables those cells keep their figure and add "Påvirket af fejl" on a muted line under it; the
+table is followed by "Påvirket af fejl: Sundhedsdatastyrelsen skriver: »...«" once. The national column is not marked
+(the publisher does not mark it). `/metode`'s "Hvad tallet betyder" says it once and quotes both sentences from
+`data/`. Live fetch 24.11.2026: "registration notes: nordjylland 2K22/3K22/4K22; syddanmark 4K21/1K22/2K22/3K22/4K22",
+`waits.json` unchanged.
+
+| Measure | Before | After |
+|---|---|---|
+| History cells the publisher names as wrong that say so | 0 of 72 | 72 of 72 |
+| Pages that quote the publisher's EPJ note | 0 | 18 region pages (inside "Ældre kvartaler") and `/metode` |
+| Cells marked that the publisher does not name (national, other regions, other quarters) | - | 0 |
+| A reworded or unreadable note in a new edition | - | `data:check` fails in the refresh run |
+| First screen, closed history, page height when closed | - | unchanged (everything new is inside the closed disclosure) |
+| Horizontal overflow at 375 / 768 / 1440 with the disclosure open | 0 | 0 |
+| axe on the open disclosure, 375 / 768 / 1440 | - | 0 violations |
+
+Task check: T3 and T5 go from "2022 read as the region's worst year" to the publisher's warning at the cell and its
+sentence under the table; T7 finds a figure that is published but wrong said at the figure, not only on `/metode`.
+T1, T2, T4, T6 and T8 unchanged: the latest quarter and the year-ago quarter are not named by any note. Pins:
+`tests/unit/registration-notes.test.tsx` (`noteQuarters` and `findRegistrationNotes` on the edition's paragraphs, not
+the corrected 3. kvartal 2023 note, region null for an unplaceable note; `registrationNote` on the committed data; the
+block's cells and quote) and `tests/e2e/registration-notes.spec.ts` (every region and treatment page, the open
+disclosure at 375, `/metode`). `history-older.spec.ts` now expects the flag in those cells. Shots:
+`.orchestra/shots/epj-syddanmark-{375,768,1440}.png`, `epj-metode-{375,1440}.png` (not committed).

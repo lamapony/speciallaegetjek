@@ -57,8 +57,16 @@ them. Practising specialists are an explained "kommer senere" block with links t
     ("endeligt udredt", "henvisning til behandling er modtaget på sygehus", "eget ønske", "730 kalenderdage", "planlagt
     (ikke-akut)"). The client data carries `measure`, quoted on `/metode`. The pages say it in plain Danish: "fra endt
     udredning til behandling" under the figure, "tiden fra henvisning til endt udredning er ikke med" in the result note.
-    The same sheet also notes registration errors after new EPJ systems (Region Syddanmark 4. kvartal 2021 and 2022,
-    Region Nordjylland 2.-4. kvartal 2022); not shown on the pages yet.
+    The same sheet notes registration errors after new EPJ systems: "Efter overgang til ny elektronisk patientjournal
+    (EPJ) i Region Nordjylland (ultimo marts 2022), er tallene for Region Nordjylland for særligt 2.-4. kvartal 2022
+    væsentligt påvirket af fejl og mangler i registrering og indberetning." and the same for Region Syddanmark (primo
+    oktober 2021), "4. kvartal 2021 og hele 2022". The fetcher reads every sentence that starts "Efter overgang til ny
+    elektronisk patientjournal" (`findRegistrationNotes`) into `registrationNotes` in `data/manifest.json`, with the
+    one region it names and the quarters it names as codes; `data:check` stops the refresh when a note names no single
+    region, no quarter, or no longer says "fejl og mangler". The region pages mark those cells "Påvirket af fejl" and
+    quote the sentence under the table; `/metode` quotes both (funnel pass 24.11.2026 c). The national figures for
+    those quarters are not marked: the publisher does not mark them. The note on Region Nordjylland's 3. kvartal 2023
+    describes an error corrected on 22.03.2024 and is not read.
   - The PDF's Q2 2026 figures match the Excel rows the fetcher reads (e.g. somatik, Hele landet: 154.417 forløb, 29 dage;
     psykiatri børn og unge, Hele landet: 3.823 forløb, 42 dage).
 - Sheets read: `Data - somatik` (`Aar, Kvartal, Region, ANTAL, Gns_ventetid`), `Data - psykiatri`
