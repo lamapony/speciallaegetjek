@@ -179,6 +179,9 @@ path** (what must stay one step away).
 - **Executive path:** the label-line link, the closest group, the Mit Sygehusvalg link. The closest group is the
   narrowest one on the list: a reader referred for a shoulder, back or foot operation reads "Operationer på knogler,
   muskler og led" first, not "Alle operationer", which was named for every operation until funnel pass 24.11.2026 s.
+  If a search sends her to a mixed group's own page (somatik, alle operationer, knogler, muskler og led, psychiatry),
+  the note under the result says the figure is a mean over many kinds of courses, not the wait for her treatment, and
+  on the somatic mixes links the five groups that have their own figures, for the same region (funnel pass 24.11.2026 t).
 - **Audit path:** `/metode` "Behandlinger og officielle betegnelser" (every group in the publisher's file is listed).
 
 Added in the funnel pass of 22.11.2026 (g).

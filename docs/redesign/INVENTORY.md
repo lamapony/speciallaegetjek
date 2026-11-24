@@ -623,3 +623,11 @@ Nothing dropped or moved. One group link added to a sentence, one constant liste
 | `/metode` "Faste værdier" | New entry: "Operationer på knogler, muskler og led (operationskapitel KN): operationer på ryg og hals, ... samt ankel og fod", source the classification, checked 24. november 2026 (8 entries, was 7) |
 | Treatment and region pages | Unchanged |
 
+### Funnel pass (24.11.2026 t, branch `orch/sl-funnel-20261124t`)
+
+Nothing dropped or moved. Two sentences (one on psychiatry) added at the start of one note on 30 pages.
+
+| Item | Change |
+|---|---|
+| Result note (`result-note`) on the 30 treatment and region pages of somatik, psykiatri voksne, børne- og ungdomspsykiatri, alle operationer, knogler-muskler-led | New span `group-mix` after the group gloss: "Tallet er et gennemsnit for mange slags forløb. Det viser niveauet, ikke ventetiden på netop din behandling." The 18 somatic-mix pages add "Disse behandlinger har deres egne tal: Kunstig hofte, Kunstigt knæ, Brokoperation, Galdestensoperation og Meniskoperation." (5 links, the region page's region kept). Note at 375: 528 px on alle operationer, Region Syddanmark (was 408), 456 on psykiatri voksne (was 408); at 1440: 336 (was 264) |
+| The other 30 result pages, home, `/metode`, the 404 | Unchanged |

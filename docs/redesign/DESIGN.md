@@ -330,6 +330,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   "Kilde: Sundhedsdatastyrelsens klassifikation af operationer". It said "Alle operationer" was closest for every
   operation, so a shoulder or back reader was sent to the mean of all surgery past a group on the list that holds hers
   (funnel pass 24.11, s).
+- A figure that is a mean over many kinds of courses says so where it is explained, on its own pages too: the result
+  note of the five mixed groups (any sheet but "Data - kirurgi (grp)") opens, after the group gloss, with "Tallet er et
+  gennemsnit for mange slags forløb. Det viser niveauet, ikke ventetiden på netop din behandling."; the three somatic
+  mixes then link the five groups with their own figures, in picker names and with the page's region. Inline links in
+  the muted note, no new block, no claim of which group holds which (funnel pass 24.11, t).
 - A figure the publisher itself names as wrong says so at the figure: in the history tables, the region cells of the
   quarters Sundhedsdatastyrelsen names after a new patient record system (Region Syddanmark 4. kvartal 2021 and 2022,
   Region Nordjylland 2.-4. kvartal 2022) carry "Påvirket af fejl" on a muted line under the figure, and the table is

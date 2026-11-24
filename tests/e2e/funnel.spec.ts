@@ -42,9 +42,11 @@ test("treatment and region pages carry the same note, the treatment page adds th
   await expect(treatment).toContainText("Tallene gælder Sundhedsdatastyrelsens gruppe »Kunstig hofte«.");
   await expect(treatment).toContainText(NOT_EXPECTED);
   await expect(treatment).toContainText(COMPARE);
-  // A group with a plain gloss keeps it first on both pages.
+  // A group with a plain gloss keeps it first on both pages; a mixed group says it is a mix right after (funnel pass 24.11.2026 t).
   await page.goto("/speciale/psykiatri-voksne/sjaelland");
-  await expect(page.getByTestId("result-note")).toContainText(/^Behandling i psykiatrien for voksne \(19 år og ældre\)\. Regionen er/);
+  await expect(page.getByTestId("result-note")).toContainText(
+    /^Behandling i psykiatrien for voksne \(19 år og ældre\)\. Tallet er et gennemsnit for mange slags forløb\. Det viser niveauet, ikke ventetiden på netop din behandling\. Regionen er/,
+  );
 });
 
 // Funnel pass 22.11.2026: the caution says what varies between regions. Sundhedsdatastyrelsen's table title reads "inkl.

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import {
   CHILD_PSYCH_DEADLINES,
   EXTENDED_CHOICE_DAYS,
@@ -8,10 +9,10 @@ import {
   PATIENT_GUIDANCE,
   REFERRAL,
 } from "@/lib/constants";
-import { findGroup, placeRegions } from "@/lib/data";
+import { DATA, findGroup, placeRegions } from "@/lib/data";
 import { formatDate } from "@/lib/format";
-import { groupPath } from "@/lib/seo";
-import type { Source } from "@/lib/types";
+import { groupPath, regionPath } from "@/lib/seo";
+import type { Group, Source } from "@/lib/types";
 
 /**
  * Which courses the figure counts, in the publisher's terms (Excel, "Dokumentation": "et planlagt (ikke-akut) og
@@ -26,6 +27,43 @@ export function CountedCourses() {
       Tallet gælder planlagte, ikke akutte forløb, som det offentlige betaler. Forløb med mere end{" "}
       <span className="keep">2 års</span> ventetid er ikke med.
     </>
+  );
+}
+
+/** The publisher's sheet for single operation groups (kunstig hofte to menisk); every other sheet is a mix of many kinds. */
+const SINGLE_GROUP_SHEET = "Data - kirurgi (grp)";
+
+/** A group whose figure is a mean over many kinds of courses: somatik, the two psychiatry groups, all surgery and chapter KN. */
+export const isMixedGroup = (g: Pick<Group, "official">) => g.official.sheet !== SINGLE_GROUP_SHEET;
+
+/**
+ * Funnel pass 24.11.2026 t: a mixed group's own pages say it is a mix. Home's "Hvis din behandling ikke står på listen"
+ * said "Alle tre er gennemsnit for mange slags forløb ... ikke ventetiden på netop din behandling", but the 30 treatment
+ * and region pages of the five mixed groups, where a search for "ventetid operation Region Syddanmark" lands, printed
+ * "39 dage" with nothing saying it is not the wait for the reader's operation. Somatic mixes then name the groups that
+ * have their own figures (read from the data, the publisher's operation-group sheet), linked with the page's region;
+ * the psychiatry groups have none narrower, so they get the first two sentences only. No claim of which group holds
+ * which, which the publisher's file does not state.
+ */
+export function GroupMix({ group, region }: { group: Group; region?: string }) {
+  if (!isMixedGroup(group)) return null;
+  const own = group.official.sheet === "Data - psykiatri" ? [] : DATA.groups.filter((g) => !isMixedGroup(g));
+  return (
+    <span data-testid="group-mix">
+      Tallet er et gennemsnit for mange slags forløb. Det viser niveauet, ikke ventetiden på netop din behandling.{" "}
+      {own.length > 0 && (
+        <>
+          Disse behandlinger har deres egne tal:{" "}
+          {own.map((g, i) => (
+            <Fragment key={g.slug}>
+              {i > 0 && (i === own.length - 1 ? " og " : ", ")}
+              <Link href={region ? regionPath(g, { slug: region }) : groupPath(g)}>{g.label}</Link>
+            </Fragment>
+          ))}
+          .{" "}
+        </>
+      )}
+    </span>
   );
 }
 
