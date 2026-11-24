@@ -172,6 +172,15 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   and found nothing (funnel pass 24.11.2026 l). It is not announced; nothing above it moves, and home's sticky side
   column still fits 1440 × 768 with the longest name. From 64rem the side column's nav follows the next step at its
   own 24 px rhythm, so T6's links stay on the first screen.
+  The block's last line, "Spørg din læge eller regionens patientvejledning, hvis du er i tvivl om dine muligheder."
+  (muted text-sm), names whom to ask wherever a region is known (funnel pass 24.11.2026 q): "Spørg din læge eller
+  patientkontoret i Region Syddanmark, telefon 76 63 14 90, hvis ...", office linked to the region's page, phone a
+  `tel:` link kept on one line, from `PATIENT_GUIDANCE`. A pointer to a person carries the number a reader dials, in the
+  same sentence, not a separate contact card. Region Midtjylland adds its contact form and its conditional phone;
+  Region Hovedstaden says "en på hvert hospital" and links Styrelsen for Patientsikkerhed's overview; with no region
+  (treatment pages, home with "Hele landet") the words link that overview. Home follows the region picker
+  (`HomePatientGuidance`). From 64rem treatment and region pages print the sentence in the reading column under the
+  rules and leave it out of the side column, like the rules, so T6's links stay on the 1440 × 900 screen.
 - **Selects:** native `<select>`, label above, hint below; a hint whose text changes reserves two lines, so nothing
   under the finger moves. A short fixed hint sits on the label's line, outside the `<label>` (the control's name is
   the label alone). Disabled until the script has started; hover darkens the border to ink. The treatment select's

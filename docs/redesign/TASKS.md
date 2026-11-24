@@ -66,6 +66,9 @@ path** (what must stay one step away).
   december 2025, funnel pass 24.11.2026 e). On home the rule follows the picker: the parent who chose børne- og
   ungdomspsykiatri reads that rule in place of the 30 days, and Peter, who chose "Brokoperation", reads only the 30 days,
   with the Mit Sygehusvalg link well inside a 1440 × 900 screen (funnel pass 24.11.2026 p).
+  If Peter is in doubt about his rights, the last line names Region Sjælland's patientvejledning with its phone,
+  "telefon 70 15 50 01", one tap on a phone, and links its page; on Region Midtjylland's pages the contact form and the
+  phone for readers without MitID; on home it follows his region picker (funnel pass 24.11.2026 q).
 - **Audit path:** the rules' sources (Sundheds- og Kirkeministeriet, borger.dk) and `/metode` constants, the patient-guidance line,
   the caveat that regions register differently.
 
