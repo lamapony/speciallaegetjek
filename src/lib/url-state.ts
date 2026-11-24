@@ -6,18 +6,38 @@ export type ToolState = { group: string; region: string };
  * must leave the reader's choices alone (v2 r2: they used to reset the tool to the defaults).
  */
 export function isToolHash(hash: string): boolean {
-  const p = new URLSearchParams(hash.replace(/^#/, ""));
+  const p = params(hash);
   return p.has("behandling") || p.has("region");
 }
 
-export function parseHash(hash: string, groups: string[], regions: string[], fallback: ToolState): ToolState {
-  const p = new URLSearchParams(hash.replace(/^#/, ""));
+/**
+ * The hash's fields. An email or a web page's source can hand on a copied `&` as `&amp;`, which split
+ * `&amp;region=nordjylland` into a field named "amp;region" and lost the region (funnel pass 24.11.2026 o).
+ */
+function params(hash: string): URLSearchParams {
+  return new URLSearchParams(hash.replace(/^#/, "").replace(/&amp;/gi, "&"));
+}
+
+/**
+ * Reads a value that is not a slug as the slug it most likely meant, or undefined. Home passes the 404's folding
+ * (`looseSlugs` in `near-miss.ts`): a full stop or bracket a message added, "æ", "Region", a label, a municipality.
+ */
+export type LooseSlugs = { group: (value: string) => string | undefined; region: (value: string) => string | undefined };
+
+export function parseHash(hash: string, groups: string[], regions: string[], fallback: ToolState, loose?: LooseSlugs): ToolState {
+  const p = params(hash);
   // Slugs are lower case; a hand-typed or shouted link still finds its treatment.
   const g = p.get("behandling")?.toLowerCase();
   const r = p.get("region")?.toLowerCase();
+  const pick = (v: string | undefined, known: string[], read: ((v: string) => string | undefined) | undefined, otherwise: string) => {
+    if (!v) return otherwise;
+    if (known.includes(v)) return v;
+    const meant = read?.(v);
+    return meant && known.includes(meant) ? meant : otherwise;
+  };
   return {
-    group: g && groups.includes(g) ? g : fallback.group,
-    region: r && regions.includes(r) ? r : fallback.region,
+    group: pick(g, groups, loose?.group, fallback.group),
+    region: pick(r, regions, loose?.region, fallback.region),
   };
 }
 
