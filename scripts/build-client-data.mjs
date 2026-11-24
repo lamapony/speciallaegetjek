@@ -54,6 +54,8 @@ export function buildClientData({ manifest, waits, specialties }) {
       measure: src.definition?.measure ?? null,
       // The publisher's notes that a region's figures for named quarters are wrong after a new EPJ (funnel pass 24.11.2026 c).
       registrationNotes: (src.registrationNotes ?? []).map(({ region, quarters, text }) => ({ region, quarters, text })),
+      // The publisher's caveat that several quarters may be affected by the hospitals' COVID-19 priorities, or null (funnel pass 24.11.2026 d).
+      covidNote: src.covidNote ?? null,
       rows: src.rows,
       licence: src.licence,
       termsUrls: src.termsUrls,

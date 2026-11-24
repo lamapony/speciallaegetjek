@@ -180,6 +180,18 @@ export default function Method() {
             ))}
           </div>
         )}
+        {/* Funnel pass 24.11.2026 (d): the publisher's COVID-19 caveat, quoted from data/. It names no quarters; the
+            history tables quote it under "Ældre kvartaler", where the quarters from 2020 are. */}
+        {DATA.source.covidNote && (
+          <div className="space-y-3" data-testid="covid-note-metode">
+            <p>
+              Sundhedsdatastyrelsen skriver også, at ventetiden i flere kvartaler kan være påvirket af, hvordan sygehusene
+              prioriterede under covid-19. Styrelsen siger ikke hvilke, så vi markerer ingen enkelte tal. Sætningen står under{" "}
+              <span className="keep">»Ældre kvartaler«</span> i udviklingen over tid.
+            </p>
+            <p className="text-sm text-muted">Sundhedsdatastyrelsen: »{DATA.source.covidNote}«</p>
+          </div>
+        )}
         <p>
           Andelen med højst <span className="keep">30 dages</span> ventetid er vores egen beregning: Sundhedsdatastyrelsens
           antal forløb med <span className="keep">»0-30 dage«</span> ventetid delt med antallet af forløb, det samme antal

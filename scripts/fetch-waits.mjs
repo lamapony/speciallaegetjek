@@ -324,6 +324,24 @@ export function findRegistrationNotes(text) {
   return notes;
 }
 
+/**
+ * The publisher's caveat that the wait "i flere af kvartalerne kan være påvirket af sygehusenes prioritering af
+ * COVID-19" (funnel pass 24.11.2026 d), read from the same "Dokumentation" text box, section "Forbehold ved fortolkning":
+ * the history reaches back to 1. kvartal 2020 behind "Ældre kvartaler", and no page or `/metode` said it. The publisher
+ * names no quarters, so the site names none either. The whole sentence as written (its paragraph's sentence that
+ * mentions COVID), or null when the file no longer has one: the pages then say nothing, as the file says nothing.
+ */
+export function findCovidNote(text) {
+  for (const paragraph of text.split("\n")) {
+    const flat = paragraph.replace(/\s+/g, " ").trim();
+    if (!/covid/i.test(flat)) continue;
+    // A sentence ends at a full stop before a capital letter, as in findDefinition.
+    const sentence = flat.split(/(?<=\.)\s+(?=[A-ZÆØÅ])/).find((x) => /covid/i.test(x));
+    if (sentence) return sentence.trim();
+  }
+  return null;
+}
+
 async function main() {
   const offline = process.argv.includes("--offline");
   await mkdir(RAW, { recursive: true });
@@ -383,6 +401,7 @@ async function main() {
   const wb = readWorkbook(buffer);
   const definition = findDefinition(wb.drawingText());
   const registrationNotes = findRegistrationNotes(wb.drawingText());
+  const covidNote = findCovidNote(wb.drawingText());
   const sheetRows = Object.fromEntries(Object.keys(SHEETS).map((s) => [s, wb.rows(s)]));
   for (const main of Object.keys(SHEETS)) {
     const name = intervalSheetName(main, wb.sheetNames);
@@ -440,6 +459,7 @@ async function main() {
         nextRelease,
         definition,
         registrationNotes,
+        covidNote,
         unit: "dage (gennemsnit, hele dage som offentliggjort)",
         rows: { total: records.length, withValue, missing: records.length - withValue, withWithin30, perSheet },
         file: "waits.json",
@@ -458,7 +478,8 @@ async function main() {
       `${withWithin30} with a 0-30 dage count, ${unmappedLabels.length} unmapped labels, ` +
       `next release ${nextRelease ? `${nextRelease.date} (${nextRelease.period})` : "not in the calendar"}, ` +
       `definition sentences found: ${Object.values(definition).filter(Boolean).length} of ${Object.keys(definition).length}, ` +
-      `registration notes: ${registrationNotes.map((n) => `${n.region} ${n.quarters.join("/")}`).join("; ") || "none"}.`,
+      `registration notes: ${registrationNotes.map((n) => `${n.region} ${n.quarters.join("/")}`).join("; ") || "none"}, ` +
+      `covid note: ${covidNote ? "found" : "none"}.`,
   );
 }
 

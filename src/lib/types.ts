@@ -40,6 +40,12 @@ export type Source = {
    * from the Excel file's "Dokumentation" text box (funnel pass 24.11.2026 c). Empty for sample data.
    */
   registrationNotes: { region: string; quarters: string[]; text: string }[];
+  /**
+   * The publisher's caveat, as written, that the wait "i flere af kvartalerne kan være påvirket af sygehusenes prioritering
+   * af COVID-19", from the Excel file's "Dokumentation" text box (funnel pass 24.11.2026 d). It names no quarters. Null
+   * when the file has no such sentence, and for sample data.
+   */
+  covidNote: string | null;
   rows: { total: number; withValue: number; missing: number; perSheet: Record<string, number> };
   licence: string;
   termsUrls: string[];
