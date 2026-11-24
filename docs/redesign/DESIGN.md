@@ -48,7 +48,11 @@ Hvad betyder tallet? ...
   explanations, then the navigation lists (two columns from 48rem). On region pages one link under the result panel,
   "Andre behandlinger i {region}", jumps to the region-keeping treatment list at the end (T6, v2 r2).
 - **`/metode`** follows the same grid: 44rem reading column on the left, its contents list as the 20rem side column on
-  the right (sticky), first in the DOM; below 64rem the contents list sits under the lead (v2 r2).
+  the right (sticky), first in the DOM; below 64rem the contents list sits under the lead (v2 r2). The lead says
+  which figures are reproduced as published (waits, course counts: nothing estimated, rounded or filled in) and which
+  are ours (the 30-day share and the median, whose source lines begin "Egne beregninger"), and that rules and other
+  fixed values carry their own source. Plain text, no links, so the contents list stays the first stop after the
+  breadcrumb (funnel pass 24.11.2026 m).
 - **Region page:** two figure blocks, each closing with its own source line: (1) figure, national line and all
   regions; (2) the history table with its caution note. The bopælsregion qualifier sits between them.
 - **Treatment page:** the same two-block shape for the country (funnel pass 22.11.2026 f): (1) national figure, all
@@ -338,6 +342,7 @@ Recurring critic complaints, now rules:
 | Self link | The current region or page is text with `aria-current`, not a link to itself | v2 round 2 |
 | Ring on the hit box | Padded hit areas draw their focus ring on the words (`group-focus-visible`), not around the box | v2 round 2 |
 | Page-only next step | A line that depends on the treatment follows home's picker too (via `lib/home-choice.ts`), instead of being left off home because "the treatment changes": home is where T1 and T2 start | funnel pass 24.11.2026 l |
+| Lead that the page contradicts | A summary sentence ("Alle tal ... fra én officiel kilde. Intet er ... afrundet") names its exceptions or is scoped to what it is true for; `/metode` said it above a 30-day share "afrundet til hele procent", a median of our own and fixed values from other sources | funnel pass 24.11.2026 m |
 | Unwrappable figure row | A name-and-figure row is `flex-wrap` (or stacks under `20em`); a `shrink-0` figure in a row that cannot wrap pushed all 50 region pages 147 px sideways at 200 % text | funnel pass 24.11.2026 k |
 
 ## How to check a change

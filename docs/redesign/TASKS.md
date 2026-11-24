@@ -110,7 +110,10 @@ path** (what must stay one step away).
 - **Walk:** from any figure, find its source line; open `/metode` and find the source table and "Hvad tallet betyder".
 - **Time box:** 15 seconds to the source line from any figure; one tap to `/metode`.
 - **Executive path:** context line (quarter) above the figure, source line under the block.
-- **Audit path:** `/metode` source table, the mapping to official group names, constants with their sources, and in
+- **Audit path:** `/metode`'s lead, which says before anything else which figures are reproduced as published (the
+  waits and course counts) and which are ours (the 30-day share, rounded to whole percent, and the median, both under
+  a source line that begins "Egne beregninger"), so the journalist does not read "intet er afrundet" above a rounded
+  share (funnel pass 24.11.2026 m); then the source table, the mapping to official group names, constants with their sources, and in
   "Hvad tallet betyder" the publisher's definition of when the wait starts and stops, quoted from the Excel file's
   "Dokumentation" (funnel pass 24.11.2026 b). The period
   the source table names (1. kvartal 2020 til 2. kvartal 2026) is on the result pages too: the older quarters sit
