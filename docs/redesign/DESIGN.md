@@ -220,7 +220,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
 - Own calculations (the median on treatment pages) are labelled "Egne beregninger baseret på tal fra ...".
 - No estimates, no "your expected wait", no hospital-level or practising-specialist figures until an allowed source
   exists (`docs/DATA.md`). Say where those figures live instead (sundhed.dk, Mit Sygehusvalg).
-- Constants not in the data live in `src/lib/constants.ts` with source URL and verified date.
+- Constants not in the data live in `src/lib/constants.ts` with source URL and verified date. A date the publisher
+  plans and publishes itself is read from the publisher with the data, not kept by hand: the next edition comes from
+  Sundhedsdatabankens udgivelseskalender (`nextRelease` in `data/manifest.json`), and `/metode`'s source table prints
+  it with the calendar link and the check time, or "Ingen planlagt dato fundet". A hand-kept date went stale with the
+  edition it named and silenced the source lines' cue on every page (funnel pass 24.11, a).
 - Treatment and region pages' meta and share descriptions carry the page's own answer from `data/`, dated by its
   quarter in the same sentence (a cached preview stays true after the next release): region pages "N dage i
   gennemsnit, hele landet N dage", treatment pages "hele landet N dage, regionerne fra N til N dage". "(ældre tal)"

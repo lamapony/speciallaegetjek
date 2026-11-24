@@ -109,7 +109,10 @@ path** (what must stay one step away).
   next release is overdue.
 - **Must understand:** that there is no figure (not zero, not a guess) or that the figure is old, and still see the
   rest of the comparison.
-- **Walk:** read "Ikke offentliggjort" or the "Ældre tal" flag where it sits, find the source line date.
+- **Walk:** read "Ikke offentliggjort" or the "Ældre tal" flag where it sits, find the source line date. The source
+  line's next-edition date is the publisher's own calendar, read with the data, so after the December edition it does
+  not fall silent until someone edits a constant; `/metode` names the calendar and when it was checked (funnel pass
+  24.11.2026 a).
 - **Time box:** the state is readable at the place of the figure, without opening `/metode`.
 - **Executive path:** "Ikke offentliggjort" in the figure slot, the row sorted last with no bar, the "Ældre tal" flag.
 - **Audit path:** "Hvad værktøjet ikke viser endnu" and the source table on `/metode`. A history that starts later than
