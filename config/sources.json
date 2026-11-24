@@ -9,6 +9,7 @@
       "dataset": "Ventetid til behandling på sygehus",
       "pageUrl": "https://sundhedsdatabank.dk/behandling-og-pleje/ventetid-menu/ventetid-til-behandling",
       "robotsUrl": "https://sundhedsdatabank.dk/robots.txt",
+      "calendarUrl": "https://sundhedsdatabank.dk/udgivelseskalender",
       "fileHostAllow": "https://cdn1.gopublic.dk/sundhedsdatastyrelsen/"
     }
   },

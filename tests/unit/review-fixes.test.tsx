@@ -69,8 +69,9 @@ describe("fetcher edition label", () => {
     expect(manifest.sources[0].edition).toMatch(/^Ventetid til behandling \d\.? kvartal \d{4}$/);
     expect(read("scripts/check-data.mjs")).toMatch(/edition label/);
   });
-  it("the header comment counts the same 3 requests as the code and README", () => {
-    expect(read("scripts/fetch-waits.mjs")).toContain("3 requests: robots.txt, page, file");
+  it("the header comment counts the same 4 requests as the code and README (the release calendar since funnel pass 24.11.2026 a)", () => {
+    expect(read("scripts/fetch-waits.mjs")).toContain("4 requests: robots.txt, page, file, release calendar");
+    expect(read("README.md")).toContain("4 sequential requests");
   });
 });
 

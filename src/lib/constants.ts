@@ -19,13 +19,8 @@ export const STALE_AFTER_DAYS: Constant<number> = {
   verifiedOn: "2026-11-18",
 };
 
-export const NEXT_RELEASE: Constant<string> = {
-  value: "2026-12-11",
-  label: "Næste planlagte udgivelse: Ventetid til behandling på sygehus, 3. kvartal 2026",
-  source: "Sundhedsdatabanken, udgivelseskalender",
-  sourceUrl: sources.links.releaseCalendar,
-  verifiedOn: "2026-11-18",
-};
+// The next planned edition is no longer a constant here: the fetcher reads it from the release calendar with the data
+// (data/manifest.json `nextRelease`, funnel pass 24.11.2026 a). /metode prints it in the source table.
 
 /**
  * BEK nr 605 af 04/06/2024 § 7 (gældende on the verified date). Sygesikringsgruppe 1 only.
@@ -106,4 +101,4 @@ export const MSV_SEARCH_TERMS: Constant<Record<string, string[]>> = {
   verifiedOn: "2026-11-23",
 };
 
-export const CONSTANTS = [STALE_AFTER_DAYS, NEXT_RELEASE, REFERRAL, MUNICIPALITIES, EXTENDED_CHOICE_DAYS, MSV_SEARCH_TERMS] as const;
+export const CONSTANTS = [STALE_AFTER_DAYS, REFERRAL, MUNICIPALITIES, EXTENDED_CHOICE_DAYS, MSV_SEARCH_TERMS] as const;

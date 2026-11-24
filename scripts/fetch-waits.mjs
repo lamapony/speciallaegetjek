@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Fetches the approved official source (see docs/DATA.md) and writes normalised JSON to data/.
-// Run with: npm run data            (live: 3 requests: robots.txt, page, file; sequential, identifying user agent)
+// Run with: npm run data            (live: 4 requests: robots.txt, page, file, release calendar; sequential,
+//                                    identifying user agent)
 //           npm run data -- --offline (re-parse the last download in data/raw/, no network)
 //
 // Source: Sundhedsdatastyrelsen, Sundhedsdatabanken, "Ventetid til behandling på sygehus" (Excel).
@@ -223,6 +224,44 @@ export function findEdition(html) {
   return edition;
 }
 
+/**
+ * Pure: Sundhedsdatabankens udgivelseskalender (HTML) -> the next planned edition of this dataset, or null when the
+ * calendar does not list one after `after` (the edition just fetched). A row is this dataset's when its link is the
+ * publication page or its "Opgørelse" is the dataset's name; cells are read by their `data-header`, not by position.
+ * Throws when the calendar table itself is not found, so a changed layout is not read as "nothing planned".
+ * Before (funnel pass 24.11.2026 a) the date was a hand-kept constant that went stale with the next edition: the source
+ * line's "Næste udgivelse" cue then fell silent on every page until someone looked the date up again.
+ */
+export function findNextRelease(html, { pageUrl, dataset, after }) {
+  if (!/data-header=['"]Udgivelsesdato['"]/.test(html)) throw new Error("Release calendar: no 'Udgivelsesdato' column: check the page layout.");
+  const text = (s) => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  const norm = (u) => u.replace(/^https?:\/\//, "").replace(/\/$/, "").toLowerCase();
+  const found = [];
+  for (const [, row] of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const cell = (name) => {
+      const m = new RegExp(`<td\\b[^>]*data-header=['"]${name}['"][^>]*>([\\s\\S]*?)<\\/td>`, "i").exec(row);
+      return m ? text(m[1]) : "";
+    };
+    const hrefs = [...row.matchAll(/href=["']([^"']+)["']/gi)].map((m) => norm(m[1].replace(/&amp;/g, "&")));
+    if (!hrefs.includes(norm(pageUrl)) && cell("Opgørelse") !== dataset) continue;
+    const d = /^(\d{2})-(\d{2})-(\d{4})$/.exec(cell("Udgivelsesdato"));
+    if (!d) continue;
+    const date = `${d[3]}-${d[2]}-${d[1]}`;
+    if (Number.isNaN(Date.parse(date)) || date <= after) continue;
+    found.push({ date, period: cell("Opdateret til og med") || null });
+  }
+  found.sort((a, b) => a.date.localeCompare(b.date));
+  return found[0] ?? null;
+}
+
+/**
+ * The calendar is a nice-to-have next to the data: when it cannot be read, the committed date is kept (with its old
+ * check time) as long as it is still after the fetched edition, and the fetch goes on. Never invents a date.
+ */
+export function keepNextRelease(previous, after) {
+  return previous && previous.date > after ? previous : null;
+}
+
 async function main() {
   const offline = process.argv.includes("--offline");
   await mkdir(RAW, { recursive: true });
@@ -261,6 +300,22 @@ async function main() {
   if (!meta.lastModified) throw new Error("No Last-Modified header: cannot date the edition.");
   if (!meta.edition) throw new Error("No edition label in the download metadata: run npm run data online again.");
   const published = new Date(meta.lastModified).toISOString().slice(0, 10);
+
+  // The next planned edition, from the publisher's calendar (same host, allowed by robots.txt above). Offline, or when
+  // the calendar cannot be read, the committed value is kept while it is still ahead of this edition.
+  const previous = await readFile(path.join(DATA, "manifest.json"), "utf8").then((t) => JSON.parse(t).sources?.[0]?.nextRelease ?? null, () => null);
+  let nextRelease = keepNextRelease(previous, published);
+  if (!offline) {
+    try {
+      await sleep(1000);
+      console.log(`GET ${SRC.calendarUrl}`);
+      const cal = await (await get(SRC.calendarUrl)).text();
+      const next = findNextRelease(cal, { pageUrl: SRC.pageUrl, dataset: SRC.dataset, after: published });
+      nextRelease = next && { ...next, checkedAt: new Date().toISOString(), calendarUrl: SRC.calendarUrl };
+    } catch (err) {
+      console.warn(`  WARNING: release calendar not read (${err.message}); keeping ${nextRelease ? nextRelease.date : "no date"}.`);
+    }
+  }
 
   const { groups } = JSON.parse(await readFile(path.join(DATA, "specialties.json"), "utf8"));
   const wb = readWorkbook(buffer);
@@ -318,6 +373,7 @@ async function main() {
         bytes: meta.bytes,
         sha256: meta.sha256,
         period: { first: quarters[0].code, latest: latest.code, latestLabel: latest.label, latestEnd: latest.end },
+        nextRelease,
         unit: "dage (gennemsnit, hele dage som offentliggjort)",
         rows: { total: records.length, withValue, missing: records.length - withValue, withWithin30, perSheet },
         file: "waits.json",
@@ -333,7 +389,8 @@ async function main() {
   console.log(
     `ok ${SRC.id}: ${meta.edition}, published ${published}, ${quarters[0].code}-${latest.code}, ` +
       `${records.length} records (${withValue} with a value, ${records.length - withValue} ikke offentliggjort), ` +
-      `${withWithin30} with a 0-30 dage count, ${unmappedLabels.length} unmapped labels.`,
+      `${withWithin30} with a 0-30 dage count, ${unmappedLabels.length} unmapped labels, ` +
+      `next release ${nextRelease ? `${nextRelease.date} (${nextRelease.period})` : "not in the calendar"}.`,
   );
 }
 

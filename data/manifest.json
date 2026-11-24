@@ -28,6 +28,12 @@
         "latestLabel": "2. kvartal 2026",
         "latestEnd": "2026-06-30"
       },
+      "nextRelease": {
+        "date": "2026-12-11",
+        "period": "3. kvartal 2026",
+        "checkedAt": "2026-11-23T23:52:52.000Z",
+        "calendarUrl": "https://sundhedsdatabank.dk/udgivelseskalender"
+      },
       "unit": "dage (gennemsnit, hele dage som offentliggjort)",
       "rows": {
         "total": 1560,

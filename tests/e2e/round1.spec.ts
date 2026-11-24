@@ -1,6 +1,5 @@
 // Pins the round 1 redesign additions (docs/redesign/ROUNDS.md, INVENTORY.md "Round checks").
 import { expect, test } from "@playwright/test";
-import { NEXT_RELEASE } from "../../src/lib/constants";
 import { groups, manifest } from "./helpers";
 
 test.describe("without JavaScript", () => {
@@ -48,7 +47,10 @@ test("treatment page leads with the national figure, from the data", async ({ pa
 });
 
 test("next release cue shows before the planned date and hides after it", async ({ page }) => {
-  const planned = Date.parse(`${NEXT_RELEASE.value}T00:00:00Z`);
+  // The date the fetcher read from the release calendar (funnel pass 24.11.2026 a); none listed, nothing to show.
+  const next = manifest.sources[0].nextRelease;
+  test.skip(!next, "the release calendar listed no next edition at the last fetch");
+  const planned = Date.parse(`${next!.date}T00:00:00Z`);
   await page.clock.setFixedTime(new Date(planned - 86_400_000));
   await page.goto("/");
   await expect(page.getByTestId("result").getByTestId("next-release")).toBeVisible();
