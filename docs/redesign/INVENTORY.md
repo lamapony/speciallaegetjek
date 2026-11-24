@@ -603,3 +603,13 @@ Nothing dropped: the patient-guidance sentence keeps its words and place in the 
 | `/metode` "Faste værdier" | New entry: "Regionernes patientvejledning: telefon og side for hver region", source Styrelsen for Patientsikkerhed, checked 24. november 2026 (7 entries, was 6) |
 | `config/sources.json` | Five new links (overview plus four region pages), so the weekly link check reads them |
 
+### Funnel pass (24.11.2026 r, branch `orch/sl-funnel-20261124r`)
+
+Nothing dropped or moved. Two sentences added in two places.
+
+| Item | Change |
+|---|---|
+| Treatment and region page note (`ResultNote`, `result-note`) | New after "ikke en forventning til, hvor længe du skal vente.": "Tallet gælder planlagte, ikke akutte forløb, som det offentlige betaler. Forløb med mere end 2 års ventetid er ikke med." (`CountedCourses`). Other sentences and the `/metode` link unchanged |
+| Home "Hvad betyder tallet?" (`counted`) | The same two sentences as a new second paragraph (5 paragraphs, was 4) |
+| `/metode` "Hvad tallet betyder" | Unchanged: it already said it, with "730 dages" |
+
