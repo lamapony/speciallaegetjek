@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
-import { ExtendedChoiceRule, FreeChoiceRule, PatientGuidance, PatientGuidanceLine, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
+import { ExtendedChoiceRule, FreeChoiceRule, GroupMix, PatientGuidance, PatientGuidanceLine, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
 import { OTHER_TREATMENTS_ID, Rail } from "@/components/Rail";
 import { RegionHelp } from "@/components/RegionHelp";
@@ -93,7 +93,7 @@ export default async function RegionPage({ params }: Params) {
         <SourceLine source={DATA.source} derived={hasWithin30(mine.record)} />
       </section>
 
-      <ResultNote lead={g.showNote && <>{g.note} </>} />
+      <ResultNote lead={<>{g.showNote && <>{g.note} </>}<GroupMix group={g} region={r.slug} /></>} />
       {/* The note says the region is where the patient lives; the list says which towns that is, with this region first
           and the others opening the same treatment's page for theirs (funnel pass 24.11.2026 g). */}
       <RegionHelp className="mt-2" current={r.slug} links={regionLinks(g, placeRegions())} />
