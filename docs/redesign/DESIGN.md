@@ -200,6 +200,12 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   `nowrap` only from `20em` (an em media query, so the reader's own text size lets them wrap rather than scroll the
   page sideways). Data tables and long words may break as a last resort (`overflow-wrap: anywhere` on the history
   table and `/metode` cells); at default size they never do.
+- A row that pairs a name with a figure (the ranked list, "Andre behandlinger i {region}") must wrap, never push the
+  page sideways: the browser's text size at 150 % or more makes one long Danish word ("Galdestensoperation") plus
+  "25 dage" wider than a phone. Under `20em` of screen (a phone with enlarged text) the side list stacks every row,
+  name then figure, with a 12 px gap before the next name, and the stacked name's tap target is 44 CSS px, not
+  `2.75rem`; from `20em` the row is as before and wraps only if the longest word and the figure cannot share a line
+  (funnel pass 24.11.2026 k).
 - Every page sets its own title; no page inherits a canonical or `og:url` it does not own (the 404 has none).
 - A page with a visible breadcrumb carries the same trail as schema.org `BreadcrumbList` (`Breadcrumb` with `path`),
   in the crumbs' own words, every step a canonical address: a search result then names the page "Forside › Kunstig
@@ -328,14 +334,17 @@ Recurring critic complaints, now rules:
 | Inherited canonical | Canonical and `og:url` are set per page; the layout sets neither | v2 round 2 |
 | Self link | The current region or page is text with `aria-current`, not a link to itself | v2 round 2 |
 | Ring on the hit box | Padded hit areas draw their focus ring on the words (`group-focus-visible`), not around the box | v2 round 2 |
+| Unwrappable figure row | A name-and-figure row is `flex-wrap` (or stacks under `20em`); a `shrink-0` figure in a row that cannot wrap pushed all 50 region pages 147 px sideways at 200 % text | funnel pass 24.11.2026 k |
 
 ## How to check a change
 
 1. Walk the affected `TASKS.md` tasks on shots at 375, 768 and 1440 (`node scripts/round-shots.mjs <round> <tag>
    <port>`, first viewport in `-fold.png`).
 2. No horizontal overflow, no tap target under 44 px, nothing moves when a select changes (`tests/e2e/round1.spec.ts`).
-   Also at 200 % browser text at 320 px (`Page.setFontSizes` over CDP, `tests/e2e/v2r2.spec.ts`), not a CSS override:
-   em media queries follow only the real setting.
+   Also at 150 % and 200 % browser text on every page at phone widths (`Page.setFontSizes` over CDP,
+   `tests/e2e/large-text.spec.ts`), not a CSS override: em media queries follow only the real setting. Measure
+   overflow as `scrollWidth - clientWidth`, never against `window.innerWidth`: on a phone (and in the mobile e2e
+   project) innerWidth grows with overflowing content, so that check can never fail.
 3. Lighthouse on `/` at 0.9 or higher in every category (SEO is 0.66 on preview hosts because of the deliberate
    `noindex`; measure with `NEXT_PUBLIC_SITE_URL` set).
 4. Lint, typecheck, unit tests, `data:check`, build, e2e.
