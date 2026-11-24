@@ -138,3 +138,23 @@ export function datasetLd(src: DatasetSource, firstQuarterStart: string, siteUrl
     },
   };
 }
+
+/** One step of the trail for the markup: the visible crumb's words and its canonical path (no hash). */
+export type LdCrumb = { name: string; path: string };
+
+/**
+ * schema.org BreadcrumbList for a page's visible trail (funnel pass 24.11.2026 j). A search result names the page by
+ * this trail where the engine shows one ("Forside › Kunstig hofte › Region Syddanmark"); without it, it shows the
+ * address, whose "speciale › kunstig-hofte" reads as a medical specialty and a slug. Same words as the breadcrumb on
+ * the page, every step a canonical address: the way home's `#behandling=` choice stays on the page, never in markup.
+ */
+export function breadcrumbLd(items: LdCrumb[], siteUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: `${siteUrl}${c.path}` })),
+  };
+}
+
+/** JSON for an inline `<script type="application/ld+json">`: a `<` in any value cannot close the script element. */
+export const ldJson = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");

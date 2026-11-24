@@ -17,7 +17,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Footer: independence + not-a-forecast disclaimer | `Site.tsx` | |
 | Footer: privacy line + link to `/metode` | `Site.tsx` | "Valgene på forsiden bliver i din browser." |
 | `lang="da"`, title template "%s \| Speciallægetjek" | `layout.tsx`, `seo.ts` (`withSiteName`) | Home with a choice in its address carries that result page's full title (funnel 24.11, i) |
-| Meta description, canonical, OG + Twitter card, `og.png` | `layout.tsx`, `seo.ts`, `og.png/route.tsx`, `og/[slug]/route.tsx`, `og/[slug]/[region]/route.tsx`, `og-card.ts` | Generic OG image (no figures) on home, `/metode` and the 404; treatment and region descriptions carry the page's figure and quarter (funnel 22.11, d); treatment and region pages preview with their own card: figure, comparison, quarter, source (funnel 24.11, h) |
+| Meta description, canonical, OG + Twitter card, `og.png` | `layout.tsx`, `seo.ts`, `og.png/route.tsx`, `og/[slug]/route.tsx`, `og/[slug]/[region]/route.tsx`, `og-card.ts` | Generic OG image (no figures) on home, `/metode` and the 404; treatment and region descriptions carry the page's figure and quarter (funnel 22.11, d); treatment and region pages preview with their own card: figure, comparison, quarter, source (funnel 24.11, h); treatment and region pages and `/metode` carry their breadcrumb as JSON-LD `BreadcrumbList` (funnel 24.11, j) |
 | Favicons: `icon.svg`, 32, 64, apple-touch | `layout.tsx` | Approved files |
 | `noindex` unless `NEXT_PUBLIC_SITE_URL` is a real domain | `constants.ts`, `robots.ts`, `_headers` | |
 | CSP `'self'` only, no cookies, storage or third-party requests | `public/_headers` | Pinned by `privacy.spec.ts` |
@@ -516,3 +516,15 @@ a choice.
 | Home `<title>` at a bare `/`, before any choice | Unchanged: "Speciallægetjek: ventetid til behandling i din region" (served, and after the script starts) |
 | Title template | Unchanged text, now one constant (`withSiteName` in `seo.ts`) shared by `layout.tsx` and home |
 | Every other page's title, description, canonical, OG | Unchanged |
+
+### Funnel pass (24.11.2026 j, branch `orch/sl-funnel-20261124j`)
+
+Nothing dropped, moved or reworded on any page. Only the HTML gains one invisible script per page with a breadcrumb.
+
+| Item | Change |
+|---|---|
+| Breadcrumb on the 10 treatment pages, 50 region pages and `/metode` | Same text, targets and place; now also emits a JSON-LD `BreadcrumbList` (`breadcrumbLd` in `seo.ts`): the crumbs' labels, positions from 1, canonical addresses (`/`, `/speciale/{gruppe}`, `/speciale/{gruppe}/{region}`, `/metode`), never the way home's hash |
+| `/metode` JSON-LD `Dataset` | Unchanged content; now serialised by the shared `ldJson` (same `<` escape) |
+| Home, the 404 | No trail, no new markup |
+| Titles, descriptions, canonicals, OG, page heights | Unchanged |
+

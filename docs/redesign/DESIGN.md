@@ -201,6 +201,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   page sideways). Data tables and long words may break as a last resort (`overflow-wrap: anywhere` on the history
   table and `/metode` cells); at default size they never do.
 - Every page sets its own title; no page inherits a canonical or `og:url` it does not own (the 404 has none).
+- A page with a visible breadcrumb carries the same trail as schema.org `BreadcrumbList` (`Breadcrumb` with `path`),
+  in the crumbs' own words, every step a canonical address: a search result then names the page "Forside › Kunstig
+  hofte › Region Syddanmark" where the engine shows a trail, not "speciale › kunstig-hofte". The way home's
+  `#behandling=` hash stays on the page and never goes into markup; home and the 404 have no trail (funnel pass
+  24.11.2026 j).
 - Home with a choice in its address (a sent link, the breadcrumb's way home, a picker changed) carries the result
   page's own full title for that choice ("Ventetid på kunstig hofte i Region Nordjylland | Speciallægetjek",
   `choiceTitle` in `share.ts`), so the tab, a bookmark and the history entry say what is on the screen. A bare `/`

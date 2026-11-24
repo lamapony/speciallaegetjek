@@ -1796,3 +1796,38 @@ Task check: T1 and T6 gain named tabs and bookmarks; T2 to T5, T7 and T8 unchang
 link, the pickers, all 60 choices against the served result-page titles, the breadcrumb's way home with a wait, an in-page
 anchor, `/metode` and Back, a client link to a treatment page). Shots: `.orchestra/shots/before/*` and
 `.orchestra/shots/after/*` (375, 768, 1440; not committed).
+
+## Funnel pass: result pages carry their breadcrumb as search markup (24.11.2026 j, base `orch/sl-funnel-20261124i`)
+
+**Finding:** T3's first step happens before the page: Lise searches "ventetid kunstig hofte Region Syddanmark" and picks
+a result. The 60 treatment and region pages are the site's search landings, and each already shows the right trail on
+screen ("Forside / Kunstig hofte / Region Syddanmark"), but none carried it as markup, so where a search engine shows a
+trail under the title it builds one from the address: "speciale › kunstig-hofte › syddanmark", where "speciale" reads
+as a medical specialty and the slugs are not the page's words. Only `/metode` had JSON-LD (the Dataset, 24.11.2026 f).
+Analytics: no data (none by decision). Area chosen because the last three passes were the tab title, the OG card and
+the municipality list, and the audit found no reader-facing gap left on the base: lint, typecheck, 204 unit and 165 e2e
+tests green; axe (WCAG 2.2 AA plus best practice) with every disclosure open on all 63 pages at 375 and 1440: 0
+violations; no control under 24 px outside running text (skip link and an `after:` hit area excepted); no-JS home, the
+overdue-release cue, the link check and Back on home already covered; Lighthouse on a region page 0.99 / 1 / 1 / 0.66
+(the SEO score is the deliberate `noindex`; this pass matters once indexing is switched on, which needs Dima).
+
+**Change:** `breadcrumbLd` (`seo.ts`) builds a schema.org `BreadcrumbList`; `Breadcrumb` emits it inside its `<nav>`
+when the page passes its canonical `path`. Names are the visible crumbs' labels, addresses are canonical: a linked
+crumb drops its hash, so the way home's `/#behandling=...&region=...` becomes `/` in markup and stays as it is on screen.
+Treatment pages, region pages and `/metode` pass `path`; home and the 404 have no breadcrumb and get nothing. `ldJson`
+is the shared serialiser with the `<` escape, now also used for `/metode`'s Dataset. Nothing visible changed.
+
+| Measure | Before | After |
+|---|---|---|
+| Pages with a `BreadcrumbList` (60 result pages + `/metode`) | 0 of 61 | 61 of 61, names equal to the visible trail, last step equal to the canonical |
+| Markup steps carrying a `#` hash | - | 0 |
+| Home, 404 with a trail | 0 | 0 |
+| Page height `/speciale/brok/syddanmark` 375 / 768 / 1440 | 4403 / 3697 / 2781 | unchanged |
+| H1 top, horizontal overflow, console errors on client navigation | 128 px, none, none | unchanged |
+
+Task check: T3 gains a readable trail in search results that show one; T1, T2, T4 to T8 unchanged. Pins:
+`tests/unit/breadcrumb-ld.test.ts` (type, positions, names and absolute addresses; `ldJson` cannot close the script) and
+`tests/e2e/breadcrumb-ld.spec.ts` (all 61 pages: one trail, canonical addresses, no hash, depth; the region page's markup
+equals the trail on screen at 1440 while the visible way home keeps its hash; none on home or the 404; the script takes
+no space). `round1.spec.ts`'s Dataset test now picks the Dataset among the two scripts. The 61-page test fails on the
+old build (no `BreadcrumbList` anywhere). Shots: `.orchestra/shots/j-{before,after}/` (375, 768, 1440; not committed).
