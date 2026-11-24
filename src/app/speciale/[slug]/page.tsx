@@ -15,7 +15,7 @@ import { DATA, findGroup, history, latestRecords, nationalRecord, placeRegions, 
 import { formatDays } from "@/lib/format";
 import { rankRecords, spread } from "@/lib/rank";
 import { OG_BASE, regionLinks, regionPath } from "@/lib/seo";
-import { pageMeta } from "@/lib/share";
+import { pageMeta, resultOgImages } from "@/lib/share";
 import { homeHref } from "@/lib/url-state";
 
 export const dynamicParams = false;
@@ -26,10 +26,11 @@ export function generateStaticParams() {
 type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const m = pageMeta((await params).slug);
+  const { slug } = await params;
+  const m = pageMeta(slug);
   if (!m) return {};
   const { path, title, description } = m;
-  return { title, description, alternates: { canonical: path }, openGraph: { ...OG_BASE, title, description, url: path } };
+  return { title, description, alternates: { canonical: path }, openGraph: { ...OG_BASE, images: resultOgImages(slug), title, description, url: path } };
 }
 
 export default async function GroupPage({ params }: Params) {

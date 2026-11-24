@@ -1,5 +1,6 @@
 import { DATA, findGroup, findRegion, latestRecords, nationalRecord } from "./data";
-import { groupMeta, groupPath, regionMeta, regionPath } from "./seo";
+import { OG_CARD_SIZE, ogCard } from "./og-card";
+import { OG_IMAGES, groupMeta, groupPath, regionMeta, regionPath } from "./seo";
 import { isStale } from "./stale";
 
 export type PageMeta = { path: string; title: string; description: string };
@@ -23,4 +24,13 @@ export function pageMeta(group: string, region?: string): PageMeta | null {
   if (!r) return null;
   const mine = latestRecords(g.slug).find((rec) => rec.region === r.slug);
   return { path: regionPath(g, r), ...regionMeta(g, r, period, { national, mine, stale }) };
+}
+
+/**
+ * A result page's Open Graph image: its own card with the figure (`/og/{treatment}.png`, `/og/{treatment}/{region}.png`,
+ * funnel pass 24.11.2026 h), or the generic `/og.png` when the page has no figure to print.
+ */
+export function resultOgImages(group: string, region?: string) {
+  const card = ogCard(group, region);
+  return card ? [{ url: card.path, ...OG_CARD_SIZE, alt: card.alt }] : OG_IMAGES;
 }
