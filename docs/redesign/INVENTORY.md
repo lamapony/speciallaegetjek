@@ -528,3 +528,12 @@ Nothing dropped, moved or reworded on any page. Only the HTML gains one invisibl
 | Home, the 404 | No trail, no new markup |
 | Titles, descriptions, canonicals, OG, page heights | Unchanged |
 
+### Funnel pass (24.11.2026 k, branch `orch/sl-funnel-20261124k`)
+
+Nothing dropped, moved or reworded on any page. At default text size every page looks as before.
+
+| Item | Change |
+|---|---|
+| Region page "Andre behandlinger i {region}" (`other-treatments`), 50 pages | Same heading, 9 links, targets, figures, flag and source line. With enlarged browser text on a phone (screen under `20em`) each row stacks: name, its figure under it, a 12 px gap; before, the row could not wrap and pushed the page up to 147 px sideways. From `20em` the row is as before |
+| Every other page and block | Unchanged; no page scrolls sideways at 150 % or 200 % text at 320 to 414 px, or at 200 % at 768 and 1440 |
+| Overflow guards in five e2e specs | Now compare with `clientWidth`, not `window.innerWidth`, which grows with the overflow on a phone |

@@ -77,6 +77,9 @@ test("320 px: the header stays one line", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Hovedmenu" }).getByRole("link")).toHaveAccessibleName("Metode og kilder");
 });
 
+// Measured against the layout width (`clientWidth`), not `window.innerWidth`: on a phone (and in this mobile project)
+// innerWidth grows with content that overflows, so the old check read 467 - 467 = 0 while every region page scrolled
+// sideways by 147 px (funnel pass 24.11.2026 k). All 63 pages: tests/e2e/large-text.spec.ts.
 test("text at 200 % (browser text size): no page scrolls sideways at 320 px", async ({ page, context }) => {
   await page.setViewportSize({ width: 320, height: 812 });
   const cdp = await context.newCDPSession(page);
@@ -84,7 +87,7 @@ test("text at 200 % (browser text size): no page scrolls sideways at 320 px", as
   await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32 } });
   for (const path of ["/", "/speciale/somatik", "/speciale/somatik/hovedstaden", "/metode", "/findes-ikke"]) {
     await page.goto(path);
-    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(over, path).toBeLessThanOrEqual(0);
   }
 });

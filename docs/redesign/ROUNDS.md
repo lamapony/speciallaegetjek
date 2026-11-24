@@ -1831,3 +1831,40 @@ Task check: T3 gains a readable trail in search results that show one; T1, T2, T
 equals the trail on screen at 1440 while the visible way home keeps its hash; none on home or the 404; the script takes
 no space). `round1.spec.ts`'s Dataset test now picks the Dataset among the two scripts. The 61-page test fails on the
 old build (no `BreadcrumbList` anywhere). Shots: `.orchestra/shots/j-{before,after}/` (375, 768, 1440; not committed).
+
+## Funnel pass: region pages read at the reader's own text size (24.11.2026 k, base `orch/sl-funnel-20261124j`)
+
+**Finding:** T3's Lise sends the region page to her father, 70, who reads with his phone browser's text set large
+(Firefox and Samsung Internet on Android scale the default font size; Chrome on desktop has the same setting). At 200 %
+every one of the 50 region pages scrolled sideways on a phone: 147 px at 320, 92 px at 375 and 53 px at 414; at 150 %, 45
+of them at 320. The cause is one list, "Andre behandlinger i {region}" in the side column: each row was a flex line
+that could not wrap, with a `shrink-0` figure, so a one-word name ("Galdestensoperation", "Meniskoperation",
+"ungdomspsykiatri") plus "25 dage" set a minimum width wider than the screen. A page that pans sideways makes a reader
+with large text scroll left and right on every line, or the phone zooms out and undoes the larger text (WCAG 1.4.4).
+The guard in `v2r2.spec.ts` covered `/speciale/somatik/hovedstaden` at 200 % and 320 px and passed: it compared
+`scrollWidth` with `window.innerWidth`, and in the mobile project (as on a phone) innerWidth grows with the overflow,
+467 - 467 = 0. Four more specs had the same blind check. Analytics: no data (none by decision). Area chosen because the
+last three passes were search markup, the tab title and the share card; the audit before it found no broken in-page
+link or page across all 63 pages, and Lighthouse on `/` 0.99 / 1 / 1 / 0.66 (the SEO score is the deliberate
+`noindex`).
+
+**Change:** in `Rail.tsx` each row of the region page's treatment list stacks under `20em` of screen (only a phone with
+text at 150 % or more; 320 px at default size is exactly 20em): name, its figure under it, a 12 px gap before the next
+name, and the name's tap target 44 CSS px instead of `2.75rem` (which grows with the text and left one-line names in an
+88 px box). From `20em` the row is as before and wraps only when the longest word and the figure cannot share a line
+(`flex-basis: min-content` on the name). Every overflow guard now measures `scrollWidth - clientWidth`.
+
+| Measure | Before | After |
+|---|---|---|
+| Pages that scroll sideways, 200 % text at 320 / 360 / 375 / 414 px (of 63) | 50 / 50 / 50 / 50 (147 / 107 / 92 / 53 px) | 0 / 0 / 0 / 0 |
+| Pages that scroll sideways, 150 % text at 320 / 375 px | 45 / 0 | 0 / 0 |
+| Pages that scroll sideways, default text at 320 / 375; 200 % at 768 / 1440 | 0 / 0; 0 / 0 | 0 / 0; 0 / 0 |
+| "Andre behandlinger" at default text, 375 / 768 / 1440 | name left, figure right on the name's line | unchanged |
+| Overflow checks against `window.innerWidth` (blind in the mobile project) | 6, in 5 specs | 0 |
+
+Task check: T3 (and T1 for a reader who opens the region page she was sent) gains a page that reads without sideways
+scrolling at large text; at default size no task changes. Pins: `tests/e2e/large-text.spec.ts` (all 63 pages with every
+disclosure open at 200 % on 320, 375 and 414 px and at 150 % on 320 px; at 150 % and 200 % every figure in the list sits
+under its own name, nearer it than the next name; at default size at 375 and 1440 every figure is on its name's line,
+right aligned). The 200 % tests and the `v2r2` guard fail on the old build. Shots: `.orchestra/shots/k-before/` and
+`.orchestra/shots/k-after/` (375, 768, 1440 at default text; 320 and 375 at 200 %; not committed).
