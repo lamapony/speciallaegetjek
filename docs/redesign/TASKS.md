@@ -26,6 +26,8 @@ path** (what must stay one step away).
   Aalborg is in it; a reader in Hedensted sent Region Syddanmark's page finds her town under Region Midtjylland and
   taps through to the same treatment there (funnel pass 24.11.2026 g). If the link her daughter pasted picked up the message's full
   stop (`.../nordjylland.`), the 404 says "Mente du:" and links the page she was sent (funnel pass 23.11.2026 e).
+  If what she pasted was home's address from her own bar (`/#behandling=kunstig-hofte&region=nordjylland.`), home
+  opens on kunstig hofte and Region Nordjylland, not silently on "Hele landet" (funnel pass 24.11.2026 o).
   The daughter's side of the walk: after the answer she taps "Send tallene til en anden" and sends the region page,
   whose message and preview carry the figure and the quarter (funnel pass 23.11.2026 g). In iMessage or WhatsApp, which
   show the link as its image and title, the image is that page's own card: "53 dage", Hele landet, the quarter and

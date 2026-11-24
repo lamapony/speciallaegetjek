@@ -242,6 +242,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   "Region", and a municipality in the region slot names its region with the Danmarks Statistik source. Exact matches
   only, never a guess between two treatments; nothing redirects by itself. The links below wait for the path to be
   read (the `data-pending` guard), so the suggestion moves nothing (funnel pass 23.11.2026 e).
+- Home's address is read with the same folding (`looseSlugs` into `parseHash`, funnel pass 24.11.2026 o): a choice in
+  `/#behandling=...&region=...` that a message ended with a full stop, bracket or comma, that an email turned into
+  `&amp;`, or that a hand names with "æ", "Region", a label or a municipality opens that choice, and the address bar is
+  rewritten to the clean slugs. A value that names nothing still falls back for that field only. Any new address a
+  reader can copy is read this loosely wherever it is read.
 
 ## Do not
 

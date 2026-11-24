@@ -120,7 +120,7 @@ read at build time).
 | No region with figures (spread) | Sentence "Ingen regioner har offentliggjorte tal for {kvartal}." |
 | Old figures | "Ældre tal: ..." flag on rows, big figures and history table, computed in the browser |
 | Sample data | Black banner on every page + "Ja" on `/metode` |
-| Unknown hash values | Silently fall back to the defaults |
+| Unknown hash values | A full stop, bracket or comma at the end, `&amp;`, "æ", "Region", a label or a municipality is read as the slug it meant and the address is rewritten clean; a value that names nothing falls back to the default for that field only (funnel 24.11, o) |
 | No JavaScript | Home renders the default (somatik, hele landet); the selects do nothing and the hash is ignored. Treatment and region pages are complete static HTML. (Round 1 adds a fallback, see below.) |
 | Unknown path | 404 page |
 | Printed (`@media print`) | Bars and the national tick print (`print-color-adjust: exact`); share, in-page jumps, header and breadcrumb navigation, home's links under the answer, "Mangler din behandling?", link-only rail lists and a closed municipality list are left out; rows never split across sheets (funnel 24.11, n) |
@@ -569,3 +569,12 @@ Nothing dropped, moved or reworded on screen. Print only.
 | Share button, "Udvikling over tid i ...", "Andre behandlinger i ..." jump, header nav, breadcrumb, home's links under the answer, "Mangler din behandling?", closed "Hvilken region hører min kommune til?", "Regioner" list, a treatment page's plain "Andre behandlinger" list | Left out on paper (`print:hidden`, or the closed-disclosure rule in `globals.css`); all unchanged on screen |
 | Region page's "Andre behandlinger i {region}" with figures and source line, an opened municipality list, every figure, note, next step and history | Print as before |
 
+
+### Funnel pass (24.11.2026 o, branch `orch/sl-funnel-20261124o`)
+
+Nothing dropped, moved or reworded on screen. Home's reading of its own address only.
+
+| Item | Change |
+|---|---|
+| Home's hash (`#behandling=...&region=...`) | A damaged value (trailing `.` `)` `,`, `&amp;`, "æ", "Region", a label, a municipality) opens the choice it meant and the address bar shows the clean slugs; before, the field fell back to its default without a word |
+| Home, treatment and region pages, `/metode`, the 404 | Unchanged |

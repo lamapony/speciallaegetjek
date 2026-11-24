@@ -1980,3 +1980,33 @@ and the closed municipality list are hidden, the legend and rows visible; the re
 figures and their source line and drops the jump and "Regioner"; a treatment page drops both link lists; an opened
 municipality list prints; home prints its answer and five rows and drops its links, share and "Mangler din
 behandling?"; on screen every one of those controls is still visible).
+
+## Funnel pass: home opens a damaged link on its choice (24.11.2026 o, base `orch/sl-funnel-20261124n`)
+
+**Finding:** home keeps the reader's choice in its address, `/#behandling=kunstig-hofte&region=nordjylland`, the
+address in her bar after two picks and the one a result page's "Forside" opens. That is the link a daughter copies and
+pastes into an SMS, a Messenger post or an email. A link at the end of a sentence can pick up its full stop or
+bracket, and an email or a web page's source can hand on `&` as `&amp;`. The 404 already reads such damage in a path
+(funnel pass 23.11.2026 e); home did not. `parseHash` compared each value with the slugs as they stand and fell back
+to the default for any other value, without a word: `region=nordjylland.` opened home on "Hele landet", so the
+daughter saw 20 days for a new hip in Region Nordjylland and her mother read 41 days, the country's figure, in the
+same big type. `&amp;region=` lost the region the same way, and `region=sjælland` or `behandling=Kunstig hofte` (a
+hand-typed link) lost the field. Local build, Chromium, 375 × 740. Analytics: no data (none by decision).
+
+**Change:** `parseHash` takes an optional loose reader and reads `&amp;` as `&`; home passes `looseSlugs(DATA)` from
+`near-miss.ts`, the 404's own folding (case, æ/ø/å, punctuation at the ends, "Region", label or short name, a
+municipality from home's list). Exact matches after folding only, so nothing is guessed between two treatments; a
+value that names nothing still falls back for that field only. Home already rewrote the address to what it shows, so
+the bar then holds the clean link. Nothing on screen changes.
+
+| Measure (local build, Chromium, 375 × 740) | Before | After |
+|---|---|---|
+| Damaged home links that open their own treatment and region (9 cases: `.` `)` `,` at the end, `&amp;`, `sj%C3%A6lland`, `Region-Sj%C3%A6lland`, `Kunstig%20hofte` with `Region%20Syddanmark`, `region=aalborg`, `behandling=menisk.`) | 0 of 9 | 9 of 9 |
+| Of those, the address bar afterwards holds the clean `#behandling=...&region=...` | 0 of 9 | 9 of 9 |
+| A value that names nothing (`behandling=hofte`, `region=jylland`) | falls back for that field | falls back for that field (unchanged) |
+| Home page script (`app/page-*.js`) | 22,434 B | 23,673 B (the municipality list was already in it) |
+
+Task check: T1's mother, opening the home link her daughter pasted with the message's full stop, reads Region
+Nordjylland's figure, the one her daughter saw. T2 to T8 unchanged. Pins: `tests/e2e/home-hash-near-miss.spec.ts`
+(the nine links open their choice and leave the clean address; a value that names nothing falls back field by field;
+fails on the base build, 10 of 10) and the folding cases in `tests/unit/near-miss.test.ts`.
