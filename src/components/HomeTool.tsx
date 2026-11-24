@@ -5,7 +5,7 @@ import { DATA, findGroup, latestRecords, nationalRecord, yearBefore } from "@/li
 import type { Group } from "@/lib/types";
 import { rankRecords } from "@/lib/rank";
 import { groupPath, regionPath } from "@/lib/seo";
-import { pageMeta } from "@/lib/share";
+import { choiceTitle, pageMeta } from "@/lib/share";
 import { isToolHash, parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { AnswerFigure } from "./AnswerFigure";
 import { HISTORY_ID, YearAgoLine } from "./History";
@@ -63,6 +63,8 @@ export function groupHint(g: Group): string {
 export function HomeTool() {
   const [state, setState] = useState<ToolState>(DEFAULT);
   const [ready, setReady] = useState(false);
+  // Whether the address carries a choice (a sent link, the breadcrumb's way home, or a picker the reader changed).
+  const [chosen, setChosen] = useState(false);
   // The choice as last shown, and whether the address carried one: an in-page anchor then puts it back (v2 r2 critic:
   // after "#speciallaeger" a reload or a shared address showed the defaults).
   const shown = useRef<ToolState | null>(null);
@@ -81,6 +83,7 @@ export function HomeTool() {
       const next = parseHash(hash, GROUPS, REGIONS, DEFAULT);
       shown.current = next;
       setState(next);
+      setChosen(true);
       // A bad or shouted value falls back field by field; the address bar then shows what the page shows.
       if (toHash(next) !== hash) window.history.replaceState(null, "", toHash(next));
     };
@@ -104,6 +107,7 @@ export function HomeTool() {
     shown.current = next;
     setState(next);
     window.history.replaceState(null, "", toHash(next));
+    setChosen(true);
   };
 
   const group = findGroup(state.group)!;
@@ -152,6 +156,23 @@ export function HomeTool() {
       </li>
     </ul>
   );
+
+  // The tab, a bookmark and the history entry name a choice the address carries, in the result page's own title
+  // (funnel pass 24.11.2026 i): every choice was "Speciallægetjek: ventetid til behandling i din region". A bare "/"
+  // keeps the home title, the one a search engine reads. Head hydration puts the layout's <title> back after this
+  // component has mounted, so the title is re-applied whenever <head> changes while home is the page on screen; the
+  // pathname check and the synchronous cleanup leave the next page's own title alone.
+  const tabTitle = chosen ? choiceTitle(state.group, state.region) : null;
+  useLayoutEffect(() => {
+    if (!tabTitle) return;
+    const apply = () => {
+      if (window.location.pathname === "/" && document.title !== tabTitle) document.title = tabTitle;
+    };
+    apply();
+    const watch = new MutationObserver(apply);
+    watch.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => watch.disconnect();
+  }, [tabTitle]);
 
   return (
     <>

@@ -4,7 +4,7 @@ import { SiteFooter, SiteHeader } from "@/components/Site";
 import { SampleBanner } from "@/components/SampleBanner";
 import { DATA } from "@/lib/data";
 import { INDEXABLE, SITE_URL } from "@/lib/constants";
-import { HOME_DESCRIPTION, HOME_OG } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_OG, withSiteName } from "@/lib/seo";
 import "./globals.css";
 
 // Self-hosted at build time by next/font: no request to Google at runtime. "swap" keeps text visible.
@@ -13,7 +13,7 @@ const brand = Atkinson_Hyperlegible_Next({ subsets: ["latin"], weight: ["400", "
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Speciallægetjek: ventetid til behandling i din region", template: "%s | Speciallægetjek" },
+  title: { default: "Speciallægetjek: ventetid til behandling i din region", template: withSiteName("%s") },
   description: HOME_DESCRIPTION,
   robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
   // Approved logo (direction A, three-bar queue). Files are copied unchanged from the approved pack into public/.
