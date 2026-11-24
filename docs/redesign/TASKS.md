@@ -29,7 +29,10 @@ path** (what must stay one step away).
   The daughter's side of the walk: after the answer she taps "Send tallene til en anden" and sends the region page,
   whose message and preview carry the figure and the quarter (funnel pass 23.11.2026 g). In iMessage or WhatsApp, which
   show the link as its image and title, the image is that page's own card: "53 dage", Hele landet, the quarter and
-  the source, not the site's generic question (funnel pass 24.11.2026 h).
+  the source, not the site's generic question (funnel pass 24.11.2026 h). If Hanne prints the page to take to her
+  GP, the paper keeps the bars with the national line through them, which the legend "Stregen på hver linje er hele
+  landet." refers to, and leaves out the share button, the jumps and the menus that do nothing on paper (funnel pass
+  24.11.2026 n).
 - **Time box:** 30 seconds, two choices, no more than one short scroll after the second choice.
 - **Executive path:** her region's figure, what it is (mean, patients living in the region, quarter, and that it runs
   "fra endt udredning til behandling", so the examinations after her referral come on top: funnel pass 24.11.2026 b),

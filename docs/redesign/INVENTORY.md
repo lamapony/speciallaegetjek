@@ -123,6 +123,7 @@ read at build time).
 | Unknown hash values | Silently fall back to the defaults |
 | No JavaScript | Home renders the default (somatik, hele landet); the selects do nothing and the hash is ignored. Treatment and region pages are complete static HTML. (Round 1 adds a fallback, see below.) |
 | Unknown path | 404 page |
+| Printed (`@media print`) | Bars and the national tick print (`print-color-adjust: exact`); share, in-page jumps, header and breadcrumb navigation, home's links under the answer, "Mangler din behandling?", link-only rail lists and a closed municipality list are left out; rows never split across sheets (funnel 24.11, n) |
 
 ## Round checks
 
@@ -557,3 +558,14 @@ Nothing dropped or moved. One block reworded.
 | `/metode` lead (`metode-lead`) | Was "Alle tal på siden kommer fra én officiel kilde. Intet er skønnet, afrundet eller udfyldt. Mangler et tal, står der »Ikke offentliggjort«." Now: "Ventetiderne og antallet af forløb er gengivet, som Sundhedsdatastyrelsen har offentliggjort dem: intet er skønnet, afrundet eller udfyldt. Mangler et tal, står der »Ikke offentliggjort«. Andelen med højst 30 dages ventetid og medianen regner vi selv ud fra dem; deres kildelinje begynder med »Egne beregninger«. Frister og andre faste værdier står med deres egen kilde." Every fact of the old lead is kept; no links, so the contents list is still the first stop after the breadcrumb |
 | `/metode` contents, sections, tables, constants | Unchanged; at 375 × 812 the whole contents list is still on the first screen (last link ends at 759 px) |
 | Home, treatment and region pages, the 404 | Unchanged |
+
+### Funnel pass (24.11.2026 n, branch `orch/sl-funnel-20261124n`)
+
+Nothing dropped, moved or reworded on screen. Print only.
+
+| Item | Change |
+|---|---|
+| Ranked list bars, the solid own-region bar, the national tick (list and legend) | Print with their colours (`print-color-adjust: exact`); before, a default print showed none of them under "Stregen på hver linje er hele landet." |
+| Share button, "Udvikling over tid i ...", "Andre behandlinger i ..." jump, header nav, breadcrumb, home's links under the answer, "Mangler din behandling?", closed "Hvilken region hører min kommune til?", "Regioner" list, a treatment page's plain "Andre behandlinger" list | Left out on paper (`print:hidden`, or the closed-disclosure rule in `globals.css`); all unchanged on screen |
+| Region page's "Andre behandlinger i {region}" with figures and source line, an opened municipality list, every figure, note, next step and history | Print as before |
+
