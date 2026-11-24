@@ -29,6 +29,11 @@ export type Source = {
    * null when the calendar listed none after this edition. `checkedAt` is when the calendar was read.
    */
   nextRelease: { date: string; period: string | null; checkedAt: string } | null;
+  /**
+   * The publisher's sentence for when the wait is measured from and to, from the Excel file's "Dokumentation" text box
+   * (funnel pass 24.11.2026 b); null for sample data. `data:check` asserts its key words.
+   */
+  measure: string | null;
   rows: { total: number; withValue: number; missing: number; perSheet: Record<string, number> };
   licence: string;
   termsUrls: string[];

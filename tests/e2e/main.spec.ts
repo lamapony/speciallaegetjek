@@ -20,7 +20,7 @@ test("main flow at 375 px: pick treatment and region, get a ranked list with dat
 
   const mine = byId.get(`kunstig-hofte|syddanmark|${waits.latestQuarter}`)!;
   await expect(page.getByTestId("my-region")).toHaveAttribute("data-record-id", mine.id);
-  await expect(page.getByTestId("my-region")).toContainText(`${daDays(mine.waitDays!)}gennemsnitlig ventetid for patienter bosat i Region Syddanmark`);
+  await expect(page.getByTestId("my-region")).toContainText(`${daDays(mine.waitDays!)}gennemsnitlig ventetid fra endt udredning til behandling for patienter bosat i Region Syddanmark`);
 
   // Sorted ascending by published days; every row has a figure or the missing text, the date and an official link.
   const days: number[] = [];

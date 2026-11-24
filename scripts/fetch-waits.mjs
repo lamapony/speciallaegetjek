@@ -262,6 +262,35 @@ export function keepNextRelease(previous, after) {
   return previous && previous.date > after ? previous : null;
 }
 
+/**
+ * The sentences of the publisher's definition that the pages paraphrase (funnel pass 24.11.2026 b), read from the
+ * "Dokumentation" text box of the same Excel file: when the clock starts and stops, the start when the patient was not
+ * assessed at a hospital, the periods taken out, and which courses are counted (closed in the quarter, up to 730 days,
+ * planned and publicly paid). Each is the whole sentence as written,
+ * or null when no sentence starts that way. The pages say "fra endt udredning til behandling"; `data:check` asserts the
+ * key words are still there, so a reworded definition stops the refresh instead of leaving the pages describing an old one.
+ */
+export const DEFINITION_STARTS = {
+  measure: "Ventetiden måles fra",
+  referral: "Såfremt patientens udredning ikke er foregået på sygehus",
+  paused: "Der fratrækkes perioder",
+  scope: "Indikatorerne omfatter",
+  planned: "Desuden skal der være tale om",
+};
+
+export function findDefinition(text) {
+  const flat = text.replace(/\s+/g, " ");
+  return Object.fromEntries(
+    Object.entries(DEFINITION_STARTS).map(([key, start]) => {
+      const i = flat.indexOf(start);
+      if (i < 0) return [key, null];
+      // A sentence ends at a full stop before a capital letter: "ekskl. forløb" and "f.eks. pga. ferie" do not end one.
+      const end = /\.(?=\s+[A-ZÆØÅ]|\s*$)/.exec(flat.slice(i));
+      return [key, (end ? flat.slice(i, i + end.index + 1) : flat.slice(i)).trim()];
+    }),
+  );
+}
+
 async function main() {
   const offline = process.argv.includes("--offline");
   await mkdir(RAW, { recursive: true });
@@ -319,6 +348,7 @@ async function main() {
 
   const { groups } = JSON.parse(await readFile(path.join(DATA, "specialties.json"), "utf8"));
   const wb = readWorkbook(buffer);
+  const definition = findDefinition(wb.drawingText());
   const sheetRows = Object.fromEntries(Object.keys(SHEETS).map((s) => [s, wb.rows(s)]));
   for (const main of Object.keys(SHEETS)) {
     const name = intervalSheetName(main, wb.sheetNames);
@@ -374,6 +404,7 @@ async function main() {
         sha256: meta.sha256,
         period: { first: quarters[0].code, latest: latest.code, latestLabel: latest.label, latestEnd: latest.end },
         nextRelease,
+        definition,
         unit: "dage (gennemsnit, hele dage som offentliggjort)",
         rows: { total: records.length, withValue, missing: records.length - withValue, withWithin30, perSheet },
         file: "waits.json",
@@ -390,7 +421,8 @@ async function main() {
     `ok ${SRC.id}: ${meta.edition}, published ${published}, ${quarters[0].code}-${latest.code}, ` +
       `${records.length} records (${withValue} with a value, ${records.length - withValue} ikke offentliggjort), ` +
       `${withWithin30} with a 0-30 dage count, ${unmappedLabels.length} unmapped labels, ` +
-      `next release ${nextRelease ? `${nextRelease.date} (${nextRelease.period})` : "not in the calendar"}.`,
+      `next release ${nextRelease ? `${nextRelease.date} (${nextRelease.period})` : "not in the calendar"}, ` +
+      `definition sentences found: ${Object.values(definition).filter(Boolean).length} of ${Object.keys(definition).length}.`,
   );
 }
 

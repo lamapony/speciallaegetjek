@@ -14,6 +14,11 @@ export function MeaningBox({ source }: { source: Source }) {
           Tallet er den gennemsnitlige ventetid i dage for de patienter, der begyndte en behandling på sygehus i
           kvartalet. Det er afsluttet ventetid, ikke en forventning til, hvor længe du skal vente.
         </p>
+        <p data-testid="measure">
+          Ventetiden regnes fra, at patienten er færdigudredt på sygehuset, til behandlingen begynder. Tiden fra
+          henvisning til endt udredning er altså ikke med. Er patienten udredt et andet sted end på sygehus, regnes den
+          fra, at sygehuset har modtaget henvisningen.
+        </p>
         <p>
           Regionen er den region, patienten boede i, da behandlingen begyndte. Den siger ikke, hvilket sygehus
           patienten blev behandlet på.
@@ -37,12 +42,16 @@ export function MeaningBox({ source }: { source: Source }) {
  * Funnel pass 22.11.2026: the caution now says what varies. The publisher's own table title reads "inkl. forløb med 0
  * dages ventetid", and its note names exactly those courses ("typisk patienter som udredes og påbegynder behandling
  * samme dag") as the registration that differs between regions; until then only /metode said so.
+ * Funnel pass 24.11.2026 b: it says what the clock leaves out. The publisher measures "fra patienten er endeligt udredt
+ * på sygehus til behandling påbegyndes" (Excel, "Dokumentation"), so the time from the referral to the end of the
+ * examinations is not in the figure; no page said so.
  */
 export function ResultNote({ lead }: { lead?: React.ReactNode }) {
   return (
     <p className="mt-6 max-w-measure text-base text-muted" data-testid="result-note">
       {lead}Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en forventning
-      til, hvor længe du skal vente. Gennemsnittet omfatter også forløb med{" "}
+      til, hvor længe du skal vente. Ventetiden regnes fra, at patienten er færdigudredt, til behandlingen begynder, så
+      tiden fra henvisning til endt udredning er ikke med. Gennemsnittet omfatter også forløb med{" "}
       <span className="keep">0 dages</span> ventetid, typisk patienter, der udredes og begynder behandling samme dag.
       Regionerne registrerer de forløb forskelligt, så Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved
       sammenligning mellem regioner. <Link href="/metode">Sådan er tallene opgjort</Link>.

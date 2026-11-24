@@ -61,5 +61,17 @@ export function readWorkbook(buffer) {
     return out;
   }
 
-  return { sheetNames: sheets.map((s) => s.name), rows };
+  /**
+   * The text in the workbook's drawings (text boxes), one paragraph per line. Sundhedsdatastyrelsen writes the
+   * "Dokumentation" and "Vejledning" sheets as text boxes, not cells, so this is where the definitions are.
+   */
+  function drawingText() {
+    return Object.keys(files)
+      .filter((p) => /^xl\/drawings\/drawing\d+\.xml$/.test(p))
+      .sort((a, b) => Number(/(\d+)\.xml$/.exec(a)[1]) - Number(/(\d+)\.xml$/.exec(b)[1]))
+      .flatMap((p) => [...read(p).matchAll(/<a:p>([\s\S]*?)<\/a:p>/g)].map((m) => decode([...m[1].matchAll(/<a:t>([\s\S]*?)<\/a:t>/g)].map((t) => t[1]).join(""))))
+      .join("\n");
+  }
+
+  return { sheetNames: sheets.map((s) => s.name), rows, drawingText };
 }

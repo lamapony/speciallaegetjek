@@ -33,6 +33,21 @@ for (const src of manifest.sources) {
     assert.ok(src.nextRelease.date > src.published, `${src.id}: nextRelease ${src.nextRelease.date} is after the edition (${src.published})`);
     assert.ok(Date.parse(src.nextRelease.checkedAt), `${src.id}: nextRelease.checkedAt parses`);
   }
+  // The publisher's definition that the pages paraphrase ("fra endt udredning til behandling", funnel pass 24.11.2026 b).
+  // A reworded definition fails here, so the weekly refresh stops for a person to re-read it and the copy.
+  if (!src.sample) {
+    const def = src.definition ?? {};
+    const words = {
+      measure: ["endeligt udredt", "til behandling påbegyndes"],
+      referral: ["henvisning til behandling er modtaget på sygehus"],
+      paused: ["ikke-ventende", "eget ønske", "kliniske forhold"],
+      scope: ["afsluttet i det pågældende kvartal", "730 kalenderdage"],
+      planned: ["planlagt (ikke-akut)", "offentligt finansieret"],
+    };
+    for (const [key, list] of Object.entries(words)) {
+      for (const w of list) assert.ok(def[key]?.includes(w), `${src.id}: definition.${key} no longer says "${w}" (Excel "Dokumentation"): re-read it and the copy in ResultNote, MeaningBox and /metode`);
+    }
+  }
   if (src.sample) assert.equal(manifest.sample, true, "a sample source sets manifest.sample");
 
   const data = await read(src.file);
