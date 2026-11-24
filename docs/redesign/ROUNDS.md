@@ -2137,3 +2137,32 @@ and taps through to its page. Birgit (grå stær) still reads "Alle operationer"
 for the one treatment. The first screen, the pickers and every result page are unchanged. Pins:
 `tests/e2e/not-listed-closest.spec.ts` (order and words at 375 and 1440, the link opens the group page, static HTML,
 `/metode`, 200 % text; four fail on the base build) and `tests/unit/not-listed-closest.test.tsx`.
+
+
+## Funnel pass: a mixed group's pages say it is a mix (24.11.2026 t, base `orch/sl-funnel-20261124s`)
+
+**Finding:** home's "Hvis din behandling ikke står på listen" says of somatik, alle operationer and knogler, muskler og
+led: "Alle tre er gennemsnit for mange slags forløb. De viser niveauet i regionerne, ikke ventetiden på netop din
+behandling." None of the 30 treatment and region pages of the five mixed groups said it (counted in the static HTML of
+the base build: 0 of 30). Those are the pages a search for "ventetid operation Region Syddanmark" or "ventetid
+psykiatri Nordjylland" lands on, and there "39 dage" read as the wait for the reader's own operation. Local build,
+Chromium. Analytics: no data (none by decision).
+
+**Change:** `GroupMix` and `isMixedGroup` in `InfoBlocks.tsx`. Mixed = any sheet but the publisher's "Data - kirurgi
+(grp)", read from `data/`. The result note opens, after the group gloss, with the two sentences; somatik, alle
+operationer and knogler-muskler-led add "Disse behandlinger har deres egne tal:" with the five operation groups linked
+(region kept on region pages). The psychiatry groups have nothing narrower and get the two sentences only.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Result pages that say a mixed group's figure is a mix | 0 of 30 | 30 of 30 |
+| Single-group result pages that carry it | 0 | 0 |
+| Links from a somatic mix's note to a group with its own figure | 0 | 5 on each of 18 pages |
+| Result note height at 375, alle operationer, Region Syddanmark | 408 px | 528 px |
+| T2's Mit Sygehusvalg link at 375 on those 18 pages | 2,487 px | 2,607 px (+120; psychiatry +48) |
+| Same at 1440 | 395 px | 395 px (side column, unchanged) |
+| Sideways scroll at 375 and 1440 | 0 | 0 |
+
+T8 gains on result pages; T1, T3 to T7 unchanged; T2 is 120 px longer on phones on the 18 somatic-mix pages. Pins:
+`tests/e2e/group-mix.spec.ts` (60 pages' static HTML, 375 and 1440, a link click, psychiatry) and
+`tests/unit/group-mix.test.tsx` (the five mixed groups from the sheets, copy, links, place in the note).
