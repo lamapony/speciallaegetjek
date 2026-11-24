@@ -113,9 +113,11 @@ function ChildPsychSource() {
  * last clause says the deadline is about her course, not the mean, so the figure is never read as an entitlement.
  * Funnel pass 24.11.2026 e: the 30 days are not the rule in børne- og ungdomspsykiatri. Since 1 January 2026 a child
  * referred there has 1 month until the examinations begin and 2 months until treatment begins, both from the referral
- * (`CHILD_PSYCH_DEADLINES`, lov nr. 1762 af 29. december 2025). That group's pages print its rule instead of the 30 days;
- * home, where any treatment may be chosen, prints the 30 days and then the child rule in one line. `group` is the page's
- * treatment, undefined on home.
+ * (`CHILD_PSYCH_DEADLINES`, lov nr. 1762 af 29. december 2025). That group's pages print its rule instead of the 30 days.
+ * Funnel pass 24.11.2026 p: home printed the 30 days and then the child rule for every choice, so a hernia reader read a
+ * rule that is not hers and a parent read the 30 days first. Home now passes the picker's treatment
+ * (`HomeExtendedChoiceRule`), so every page prints one rule, the chosen treatment's. `group` undefined (home's static
+ * HTML, whose default is somatik) prints the 30 days.
  */
 export function ExtendedChoiceRule({ className = "mt-3", group }: { className?: string; group?: string }) {
   const child = CHILD_PSYCH_DEADLINES.value;
@@ -132,28 +134,18 @@ export function ExtendedChoiceRule({ className = "mt-3", group }: { className?: 
     );
   }
   return (
-    <>
-      <p className={`${className} max-w-measure`} data-testid="extended-choice" data-rule="general">
-        Er du henvist, og kan din region ikke udrede eller behandle dig inden for{" "}
-        <span className="keep">{EXTENDED_CHOICE_DAYS.value} dage</span>, kan du vælge et privathospital, som regionerne har
-        aftale med. Det hedder udvidet frit sygehusvalg. Fristen gælder dit eget forløb, ikke regionens gennemsnit.{" "}
-        <span className="text-sm text-muted">
-          Kilde:{" "}
-          <a href={EXTENDED_CHOICE_DAYS.sourceUrl} rel="noopener noreferrer">
-            Sundheds- og Kirkeministeriet
-          </a>
-          .
-        </span>
-      </p>
-      {group === undefined && (
-        <p className="mt-2 max-w-measure" data-testid="child-psych-rule">
-          I børne- og ungdomspsykiatrien er fristerne andre: udredningen skal begynde inden for{" "}
-          <span className="keep">{months(child.startMonths)}</span> og behandlingen inden for{" "}
-          <span className="keep">{months(child.treatMonths)}</span> efter henvisningen (henvisninger fra{" "}
-          <span className="keep">{formatDate(child.referredFrom)}</span>). <ChildPsychSource />
-        </p>
-      )}
-    </>
+    <p className={`${className} max-w-measure`} data-testid="extended-choice" data-rule="general">
+      Er du henvist, og kan din region ikke udrede eller behandle dig inden for{" "}
+      <span className="keep">{EXTENDED_CHOICE_DAYS.value} dage</span>, kan du vælge et privathospital, som regionerne har
+      aftale med. Det hedder udvidet frit sygehusvalg. Fristen gælder dit eget forløb, ikke regionens gennemsnit.{" "}
+      <span className="text-sm text-muted">
+        Kilde:{" "}
+        <a href={EXTENDED_CHOICE_DAYS.sourceUrl} rel="noopener noreferrer">
+          Sundheds- og Kirkeministeriet
+        </a>
+        .
+      </span>
+    </p>
   );
 }
 
@@ -189,7 +181,8 @@ export function MsvSearchTerm({ group }: { group?: string }) {
  * region page's other-treatment links (T6) below the first screen, so from 64rem those pages print them in the reading
  * column under the result note. `group` (treatment and region pages) adds the name to search for in Mit Sygehusvalg.
  * `searchTerm` replaces that line where the treatment is not the page's but the reader's choice: home passes
- * `HomeMsvSearchTerm`, which follows the picker (funnel pass 24.11.2026 l).
+ * `HomeMsvSearchTerm`, which follows the picker (funnel pass 24.11.2026 l). `extendedRule` replaces the deadline rule the
+ * same way: home passes `HomeExtendedChoiceRule` (funnel pass 24.11.2026 p).
  */
 export function RightsBox({
   className = "mt-12",
@@ -197,12 +190,14 @@ export function RightsBox({
   rule = true,
   group,
   searchTerm,
+  extendedRule,
 }: {
   className?: string;
   headingId?: string;
   rule?: boolean;
   group?: string;
   searchTerm?: React.ReactNode;
+  extendedRule?: React.ReactNode;
 }) {
   return (
     <section aria-labelledby={headingId} className={className} data-testid="rights">
@@ -210,7 +205,7 @@ export function RightsBox({
       {rule && (
         <>
           <FreeChoiceRule />
-          <ExtendedChoiceRule group={group} />
+          {extendedRule ?? <ExtendedChoiceRule group={group} />}
         </>
       )}
       <ul className={`${rule ? "mt-2" : "mt-3"} max-w-measure space-y-1`}>

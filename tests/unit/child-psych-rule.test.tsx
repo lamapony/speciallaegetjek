@@ -2,6 +2,7 @@
 // 29. december 2025, sundhedsloven § 82 b, stk. 3, and § 87, stk. 6). Its pages print that rule, not the 30 days.
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { HomeExtendedChoiceRule } from "@/components/HomeExtendedChoiceRule";
 import { ExtendedChoiceRule, RightsBox } from "@/components/InfoBlocks";
 import { CHILD_PSYCH_DEADLINES, CONSTANTS, EXTENDED_CHOICE_DAYS, LINKS } from "@/lib/constants";
 import { DATA } from "@/lib/data";
@@ -48,13 +49,13 @@ describe("ExtendedChoiceRule by treatment", () => {
     }
   });
 
-  it("home (no treatment): the 30 days, then the child rule in one line with its source", () => {
+  it("no treatment (home's static HTML, default somatik): the 30 days only, no child line", () => {
     const html = renderToStaticMarkup(<ExtendedChoiceRule />);
-    const t = text(html);
-    expect(t).toContain(`inden for ${EXTENDED_CHOICE_DAYS.value} dage, kan du vælge et privathospital`);
-    expect(t).toContain("I børne- og ungdomspsykiatrien er fristerne andre: udredningen skal begynde inden for 1 måned og behandlingen inden for 2 måneder efter henvisningen (henvisninger fra 1. januar 2026).");
-    expect(html.indexOf('data-testid="extended-choice"')).toBeLessThan(html.indexOf('data-testid="child-psych-rule"'));
-    expect(html).toContain(`href="${LINKS.childPsychRight}"`);
+    expect(text(html)).toContain(`inden for ${EXTENDED_CHOICE_DAYS.value} dage, kan du vælge et privathospital`);
+    expect(html).toContain('data-rule="general"');
+    expect(html).not.toContain("børne- og ungdomspsykiatrien");
+    expect(html).not.toContain(LINKS.childPsychRight);
+    expect(html.match(/data-testid="extended-choice"/g)).toHaveLength(1);
   });
 
   it("RightsBox passes its treatment on: the child page's next step has the child rule only", () => {
@@ -63,5 +64,23 @@ describe("ExtendedChoiceRule by treatment", () => {
     expect(child).not.toContain(`${EXTENDED_CHOICE_DAYS.value} dage`);
     const knee = text(renderToStaticMarkup(<RightsBox group="kunstigt-knae" />));
     expect(knee).not.toContain("børne- og ungdomspsykiatrien");
+  });
+});
+
+// Funnel pass 24.11.2026 (p): home printed the 30 days and the child line for every choice. Its next step now takes the
+// picker's treatment, so it prints one rule, the chosen treatment's.
+describe("home's next step follows the treatment picker", () => {
+  it("RightsBox takes an extendedRule in place of its own", () => {
+    const html = renderToStaticMarkup(<RightsBox extendedRule={<p data-testid="slot" />} />);
+    expect(html).toContain('data-testid="slot"');
+    expect(html).not.toContain('data-testid="extended-choice"');
+    expect(html.indexOf('data-testid="free-choice"')).toBeLessThan(html.indexOf('data-testid="slot"'));
+  });
+
+  it("home's static HTML (before the picker has a choice) prints the 30 days and nothing about child psychiatry", () => {
+    const html = renderToStaticMarkup(<RightsBox extendedRule={<HomeExtendedChoiceRule />} />);
+    expect(html.match(/data-testid="extended-choice"/g)).toHaveLength(1);
+    expect(html).toContain('data-rule="general"');
+    expect(html).not.toContain("børne- og ungdomspsykiatrien");
   });
 });

@@ -1,3 +1,4 @@
+import { HomeExtendedChoiceRule } from "@/components/HomeExtendedChoiceRule";
 import { HomeMsvSearchTerm } from "@/components/HomeMsvSearchTerm";
 import { HomeTool } from "@/components/HomeTool";
 import { MeaningBox, NotListedBox, RightsBox, ScopeLine, SpecialistsLater } from "@/components/InfoBlocks";
@@ -30,8 +31,9 @@ export default function Home() {
           <HomeTool />
         </div>
         <aside aria-label="Næste skridt" className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          {/* The name to search for in Mit Sygehusvalg follows the treatment picker (funnel pass 24.11.2026 l). */}
-          <RightsBox className="mt-12 lg:sticky lg:top-6 lg:mt-0" searchTerm={<HomeMsvSearchTerm />} />
+          {/* The name to search for in Mit Sygehusvalg (funnel pass 24.11.2026 l) and the deadline rule (funnel pass 24.11.2026 p)
+              follow the treatment picker. */}
+          <RightsBox className="mt-12 lg:sticky lg:top-6 lg:mt-0" searchTerm={<HomeMsvSearchTerm />} extendedRule={<HomeExtendedChoiceRule />} />
         </aside>
         <div className="lg:col-start-1 lg:row-start-2">
           <MeaningBox source={DATA.source} />

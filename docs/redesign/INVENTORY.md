@@ -578,3 +578,16 @@ Nothing dropped, moved or reworded on screen. Home's reading of its own address 
 |---|---|
 | Home's hash (`#behandling=...&region=...`) | A damaged value (trailing `.` `)` `,`, `&amp;`, "æ", "Region", a label, a municipality) opens the choice it meant and the address bar shows the clean slugs; before, the field fell back to its default without a word |
 | Home, treatment and region pages, `/metode`, the 404 | Unchanged |
+
+### Funnel pass (24.11.2026 p, branch `orch/sl-funnel-20261124p`)
+
+Nothing dropped: the child rule moves from a line under the 30 days on every home choice to the full rule in place of
+the 30 days when børne- og ungdomspsykiatri is chosen, as on that group's six pages.
+
+| Item | Change |
+|---|---|
+| Home "Hvis du selv vil vælge sygehus", deadline rule (`extended-choice`) | Follows the treatment picker (`HomeExtendedChoiceRule`): the 30-day sentence (`data-rule="general"`) for nine groups and the static HTML; the full child rule (`data-rule="child-psych"`, "Er dit barn henvist til børne- og ungdomspsykiatrien, gælder andre frister. ...", source lov nr. 1762) for børne- og ungdomspsykiatri |
+| Home line "I børne- og ungdomspsykiatrien er fristerne andre: ..." (`child-psych-rule`) | Removed; its content is the child rule above, shown when that group is chosen |
+| Home side column at 1440 × 900 | Mit Sygehusvalg link ends at 747 px (was 899) for the default and the nine general groups; 891 for child psychiatry. Block 540 px high (was 692) |
+| Treatment and region pages, `/metode` | Unchanged |
+
