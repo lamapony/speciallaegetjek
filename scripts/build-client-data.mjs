@@ -50,6 +50,8 @@ export function buildClientData({ manifest, waits, specialties }) {
       period: src.period,
       // The next planned edition as the publisher's calendar listed it at the last fetch, or null (funnel pass 24.11.2026 a).
       nextRelease: src.nextRelease ? { date: src.nextRelease.date, period: src.nextRelease.period ?? null, checkedAt: src.nextRelease.checkedAt } : null,
+      // The publisher's sentence for when the wait starts and stops, quoted on /metode (funnel pass 24.11.2026 b).
+      measure: src.definition?.measure ?? null,
       rows: src.rows,
       licence: src.licence,
       termsUrls: src.termsUrls,

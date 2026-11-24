@@ -80,7 +80,7 @@ test("the count of courses reads as the basis of the mean on home, treatment and
   await expect(page.getByTestId("region-latest")).toContainText(/regionen, beregnet ud fra [\d.]+ forløb\./);
   await expect(page.getByTestId("national-row").first()).toContainText(/Hele landet: [\d.]+ dage \(ud fra [\d.]+ forløb\)/);
   await page.goto("/speciale/kunstig-hofte");
-  await expect(page.getByText(/^gennemsnitlig ventetid for patienter i hele landet, beregnet ud fra [\d.]+ forløb\.$/)).toBeVisible();
+  await expect(page.getByText(/^gennemsnitlig ventetid fra endt udredning til behandling for patienter i hele landet, beregnet ud fra [\d.]+ forløb\.$/)).toBeVisible();
   await page.goto("/#behandling=kunstig-hofte&region=nordjylland");
   await expect(page.getByTestId("my-region")).toContainText(/patienter bosat i Region Nordjylland, beregnet ud fra [\d.]+ forløb\./);
   await page.goto("/metode");

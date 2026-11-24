@@ -41,6 +41,24 @@ them. Practising specialists are an explained "kommer senere" block with links t
     registreringspraksis påvirker de opgjorte ventetider, og sammenligning af ventetider over tid såvel som regionale
     sammenligninger skal derfor foretages med ekstra varsomhed." (full sentence re-read in the live PDF
     `ventetid_beh_2k26.pdf` on 22 Nov 2026; the result notes quote "typisk patienter som udredes ...")
+  - The PDF has no definition of when the wait starts. The Excel file's "Dokumentation" sheet does, as a text box (not
+    cells), re-read in the edition of 11.09.2026 on 24 Nov 2026 (funnel pass 24.11.2026 b):
+    - "Ventetiden måles fra patienten er endeligt udredt på sygehus til behandling påbegyndes. NB: Dette kan potentielt
+      omfatte patientens betænkningstid [...]"
+    - "Såfremt patientens udredning ikke er foregået på sygehus, løber ventetiden fra, at patientens henvisning til
+      behandling er modtaget på sygehus, til behandling påbegyndes."
+    - "Der fratrækkes perioder, hvor patienten er ikke-ventende grundet patientens eget ønske (f.eks. pga. ferie) eller
+      kliniske forhold."
+    - "Indikatorerne omfatter antal venteforløb afsluttet i det pågældende kvartal, dog ekskl. forløb over 730
+      kalenderdage (2 år)." and "Desuden skal der være tale om et planlagt (ikke-akut) og offentligt finansieret
+      behandlingsforløb."
+    The fetcher reads these five sentences from the drawings (`drawingText` in `scripts/xlsx.mjs`, `findDefinition` in
+    `scripts/fetch-waits.mjs`) into `definition` in `data/manifest.json`; `data:check` asserts their key words
+    ("endeligt udredt", "henvisning til behandling er modtaget på sygehus", "eget ønske", "730 kalenderdage", "planlagt
+    (ikke-akut)"). The client data carries `measure`, quoted on `/metode`. The pages say it in plain Danish: "fra endt
+    udredning til behandling" under the figure, "tiden fra henvisning til endt udredning er ikke med" in the result note.
+    The same sheet also notes registration errors after new EPJ systems (Region Syddanmark 4. kvartal 2021 and 2022,
+    Region Nordjylland 2.-4. kvartal 2022); not shown on the pages yet.
   - The PDF's Q2 2026 figures match the Excel rows the fetcher reads (e.g. somatik, Hele landet: 154.417 forløb, 29 dage;
     psykiatri børn og unge, Hele landet: 3.823 forløb, 42 dage).
 - Sheets read: `Data - somatik` (`Aar, Kvartal, Region, ANTAL, Gns_ventetid`), `Data - psykiatri`

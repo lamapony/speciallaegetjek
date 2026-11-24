@@ -14,7 +14,7 @@ describe("the count of courses says the mean is taken over them", () => {
   it("answer figure: 'beregnet ud fra N forløb'", () => {
     const rec = latestRecords("kunstig-hofte").find((r) => r.region === "syddanmark")!;
     const t = text(renderToStaticMarkup(<AnswerFigure record={rec} who="patienter bosat i regionen" />));
-    expect(t).toContain(`gennemsnitlig ventetid for patienter bosat i regionen, beregnet ud fra ${formatNumber(rec.courses!)} forløb.`);
+    expect(t).toContain(`gennemsnitlig ventetid fra endt udredning til behandling for patienter bosat i regionen, beregnet ud fra ${formatNumber(rec.courses!)} forløb.`);
   });
   it("national line: '(ud fra N forløb)'", () => {
     const nat = nationalRecord("kunstig-hofte");

@@ -7,6 +7,9 @@ import { formatDays, formatNumber } from "@/lib/format";
  * instead of describing a number that is not there (v2 r2).
  * Funnel pass 22.11.2026 (m): the count says what it is, "beregnet ud fra N forløb". A bare "761 forløb" after a wait
  * could be read as 761 people waiting; it is the publisher's "Antal forløb i alt", the courses the mean is taken over.
+ * Funnel pass 24.11.2026 b: the sentence says when the clock runs, "fra endt udredning til behandling". The publisher
+ * measures from the day the patient is "endeligt udredt på sygehus" to the start of treatment, so "53 dage" read after a
+ * referral looked like the whole way from the GP to the operation; the examinations before it are not in the figure.
  */
 export function AnswerFigure({ record, who }: { record: WaitRecord; who: string }) {
   const missing = record.waitDays === null;
@@ -20,7 +23,7 @@ export function AnswerFigure({ record, who }: { record: WaitRecord; who: string 
           <>Sundhedsdatastyrelsen har ikke offentliggjort en gennemsnitlig ventetid for {who} i kvartalet.</>
         ) : (
           <>
-            gennemsnitlig ventetid for {who}
+            gennemsnitlig ventetid fra endt udredning til behandling for {who}
             {record.courses !== null && <>, beregnet ud fra <span className="keep"><span data-figure="courses">{formatNumber(record.courses)}</span> forløb</span></>}.
           </>
         )}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T20:08:40.766Z",
+  "generatedAt": "2026-11-24T00:20:16.060Z",
   "sample": false,
   "sources": [
     {
@@ -17,7 +17,7 @@
         "https://sundhedsdatabank.dk/om-databanken"
       ],
       "robots": "User-agent: *\nAllow: /\n\nSitemap: https://sundhedsdatabank.dk/sitemap.xml",
-      "fetchedAt": "2026-11-18T14:03:33.931Z",
+      "fetchedAt": "2026-11-24T00:20:14.853Z",
       "published": "2026-09-11",
       "lastModified": "Fri, 11 Sep 2026 07:57:18 GMT",
       "bytes": 377693,
@@ -31,8 +31,15 @@
       "nextRelease": {
         "date": "2026-12-11",
         "period": "3. kvartal 2026",
-        "checkedAt": "2026-11-23T23:52:52.000Z",
+        "checkedAt": "2026-11-24T00:20:15.984Z",
         "calendarUrl": "https://sundhedsdatabank.dk/udgivelseskalender"
+      },
+      "definition": {
+        "measure": "Ventetiden måles fra patienten er endeligt udredt på sygehus til behandling påbegyndes.",
+        "referral": "Såfremt patientens udredning ikke er foregået på sygehus, løber ventetiden fra, at patientens henvisning til behandling er modtaget på sygehus, til behandling påbegyndes.",
+        "paused": "Der fratrækkes perioder, hvor patienten er ikke-ventende grundet patientens eget ønske (f.eks. pga. ferie) eller kliniske forhold.",
+        "scope": "Indikatorerne omfatter antal venteforløb afsluttet i det pågældende kvartal, dog ekskl. forløb over 730 kalenderdage (2 år).",
+        "planned": "Desuden skal der være tale om et planlagt (ikke-akut) og offentligt finansieret behandlingsforløb."
       },
       "unit": "dage (gennemsnit, hele dage som offentliggjort)",
       "rows": {

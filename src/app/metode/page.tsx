@@ -132,6 +132,26 @@ export default function Method() {
           Gennemsnitlig ventetid til behandling i hele dage, for forløb hvor behandlingen begyndte i kvartalet, inklusive
           forløb med <span className="keep">0 dages</span> ventetid. Kilden er Landspatientregisteret og CPR.
         </p>
+        <div className="space-y-3" data-testid="measure-definition">
+          <p>
+            Ventetiden regnes fra, at patienten er færdigudredt på sygehuset, til behandlingen begynder. Tiden fra
+            henvisning til endt udredning er altså ikke med. Er patienten udredt et andet sted end på sygehus, regnes
+            den fra, at sygehuset har modtaget henvisningen til behandling. Perioder, hvor patienten ikke venter, fordi
+            patienten selv har ønsket det, fx på grund af ferie, eller af kliniske grunde, er trukket fra. Tid til at
+            overveje, om man vil sige ja til den tilbudte behandling, kan være med.
+          </p>
+          <p>
+            Tallene omfatter planlagte, ikke akutte forløb, som det offentlige betaler, og hvor ventetiden sluttede i kvartalet.
+            Forløb med mere end <span className="keep">730 dages</span> ventetid (2 år) er ikke med.
+          </p>
+          {DATA.source.measure && (
+            <p className="text-sm text-muted">
+              Sundhedsdatastyrelsens definition: »{DATA.source.measure}« Kilde: fanen{" "}
+              <span className="keep">»Dokumentation«</span> i{" "}
+              {src.fileUrl ? <a href={src.fileUrl} rel="noopener noreferrer">Excel-filen</a> : "Excel-filen"}.
+            </p>
+          )}
+        </div>
         <p>
           Antallet af forløb ved hvert tal er Sundhedsdatastyrelsens <span className="keep">»Antal forløb i alt«</span>:
           de forløb, gennemsnittet er beregnet ud fra. Det er ikke antallet af patienter på venteliste.

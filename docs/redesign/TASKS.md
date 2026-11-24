@@ -26,7 +26,9 @@ path** (what must stay one step away).
   The daughter's side of the walk: after the answer she taps "Send tallene til en anden" and sends the region page,
   whose message and preview carry the figure and the quarter (funnel pass 23.11.2026 g).
 - **Time box:** 30 seconds, two choices, no more than one short scroll after the second choice.
-- **Executive path:** her region's figure, what it is (mean, patients living in the region, quarter), the national
+- **Executive path:** her region's figure, what it is (mean, patients living in the region, quarter, and that it runs
+  "fra endt udredning til behandling", so the examinations after her referral come on top: funnel pass 24.11.2026 b),
+  the national
   figure next to it, and how many of the region's courses waited at most 30 days, with the country's share in brackets
   ("Højst 30 dages ventetid: 36 % af forløbene (hele landet 52 %)", funnel pass 23.11.2026 k): a mean of 53 days does
   not say whether most waited a month or a few waited a year.
@@ -86,7 +88,9 @@ path** (what must stay one step away).
 - **Walk:** from any figure, find its source line; open `/metode` and find the source table and "Hvad tallet betyder".
 - **Time box:** 15 seconds to the source line from any figure; one tap to `/metode`.
 - **Executive path:** context line (quarter) above the figure, source line under the block.
-- **Audit path:** `/metode` source table, the mapping to official group names, constants with their sources. The period
+- **Audit path:** `/metode` source table, the mapping to official group names, constants with their sources, and in
+  "Hvad tallet betyder" the publisher's definition of when the wait starts and stops, quoted from the Excel file's
+  "Dokumentation" (funnel pass 24.11.2026 b). The period
   the source table names (1. kvartal 2020 til 2. kvartal 2026) is on the result pages too: the older quarters sit
   behind "Ældre kvartaler" under each history table (funnel pass 23.11.2026 f).
 

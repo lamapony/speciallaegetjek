@@ -1496,3 +1496,47 @@ the refresh diff; the committed manifest and client data agree; the constant is 
 (`/metode`'s row names the date, quarter and calendar; three result pages print the calendar's date a week before it).
 The `/metode` test fails on the old build. Shots: `.orchestra/shots/p-{before,after}/metode-{source,constants}-{375,768,1440}.png`
 (not committed).
+
+## Funnel pass: the answer says when the clock runs (24.11.2026 b, base `orch/sl-funnel-20261124a`)
+
+**Finding:** T1 and T3, the meaning of the one figure every page leads with. Sundhedsdatastyrelsen measures the wait
+"fra patienten er endeligt udredt på sygehus til behandling påbegyndes" (Excel file of 11.09.2026, sheet
+"Dokumentation", a text box, read 24.11.2026); for a patient assessed outside a hospital, from when the hospital
+received the referral. No page said so: 0 of 61 answer figures (home, 10 treatment pages, 50 region pages), 0 notes,
+and neither home's "Hvad betyder tallet?" nor `/metode` named a start or an end. Hanne, just referred for a hip, read
+"53 dage" as the way from her GP to the operation; the examinations before it are not in the figure. The same sheet
+says periods the patient chose not to wait (ferie) are taken out, consideration time may count, courses over 730 days
+and acute or privately paid courses are not in it; none of that was on the site either. Analytics: no data (none by
+decision).
+
+**Change:** the figure's sentence on every answer reads "gennemsnitlig ventetid fra endt udredning til behandling for
+...". The shared result note adds "Ventetiden regnes fra, at patienten er færdigudredt, til behandlingen begynder, så
+tiden fra henvisning til endt udredning er ikke med." Home's "Hvad betyder tallet?" gets a paragraph with the start and
+its exception; `/metode`'s "Hvad tallet betyder" gets the whole definition in plain Danish and the publisher's sentence,
+quoted from the data with the Excel file linked. `npm run data` reads the five definition sentences from the workbook's
+drawings into `definition` in `data/manifest.json` (no extra request: same file), and `data:check` asserts their key
+words, so a reworded definition stops the weekly refresh for a person instead of leaving the copy describing an old one.
+Live fetch 24.11.2026: "definition sentences found: 5 of 5", `waits.json` unchanged, `data-changes` exit 3.
+
+| Measure | Before | After |
+|---|---|---|
+| Answer figures that say when the wait starts and stops | 0 of 61 | 61 of 61 |
+| Result notes that say the time to the end of udredning is not in the figure | 0 of 60 | 60 of 60 |
+| `/metode` names the start, the exception, the paused periods, the 730-day cut | no | yes, with the publisher's sentence quoted from `data/` |
+| A reworded definition in a new edition | passes unnoticed | `data:check` fails in the refresh run |
+| Figure sentence bottom, `/speciale/kunstig-hofte/syddanmark`, 375 / 768 / 1440 | 482 / 414 / 430 px | 506 / 438 / 454 px (one more line); the 30-day share ends at 598 px, inside the 812 px first screen |
+| Figure sentence bottom, home with Region Syddanmark, 375 | 692 px | 692 px (the longer sentence wraps into the same three lines) |
+| Page height at 375, home with a region / region page / `/metode` | 4282 / 4255 / 5317 | 4438 / 4351 / 5794 |
+| Horizontal overflow at 375 / 768 / 1440 | 0 | 0 |
+| Lighthouse `/`, `/speciale/kunstig-hofte/syddanmark`, `/metode` | - | 99 / 100 / 100 / 66 each (SEO 66 is the intended `noindex`) |
+
+Task check: T1 and T3 go from "figure read as the whole wait from referral" (wrong reading likely) to the span named in
+the figure's own sentence, on the first screen; T5 finds the publisher's definition and where it is written on
+`/metode`. T2, T4, T6 to T8 unchanged; the next step, list and history do not move within their blocks. Pins:
+`tests/unit/measure.test.tsx` (`findDefinition` on the edition's paragraphs, past "ekskl." and "f.eks. pga.", null for
+a sentence that is gone; `drawingText` on a built workbook; the committed manifest and client data; the figure, note
+and home paragraph) and `tests/e2e/measure.spec.ts` (all 60 result pages, home for the country and a region, `/metode`
+with the quote from the manifest). Four older tests that pinned the old sentence now pin the new one. Shots:
+`.orchestra/shots/q-{before,after}/{home-region,speciale,region,metode}-{375,768,1440}-fold.png`, `*-note-*.png`,
+`metode-definition-*.png` (not committed).
+
