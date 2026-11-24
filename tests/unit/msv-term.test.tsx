@@ -2,7 +2,9 @@
 // Mit Sygehusvalg has no address per treatment, and "Galdestensoperation" and "Brokoperation" find nothing in its search.
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { HomeMsvSearchTerm } from "@/components/HomeMsvSearchTerm";
 import { MsvSearchTerm, RightsBox } from "@/components/InfoBlocks";
+import { getHomeGroup, getServerHomeGroup, publishHomeGroup, subscribeHomeGroup } from "@/lib/home-choice";
 import { CONSTANTS, LINKS, MSV_SEARCH_TERMS } from "@/lib/constants";
 import specialties from "../../data/specialties.json";
 
@@ -61,7 +63,38 @@ describe("RightsBox with a group", () => {
     expect(text(renderToStaticMarkup(<RightsBox group="menisk" rule={false} />))).toContain("Søg der på »Meniskoperation«.");
   });
 
-  it("home's box (no group) is unchanged", () => {
+  it("a box with no group and no search term names nothing", () => {
     expect(renderToStaticMarkup(<RightsBox />)).not.toContain("msv-term");
+  });
+});
+
+// Funnel pass 24.11.2026 (l): home passes a search term that follows the treatment picker.
+describe("RightsBox searchTerm (home)", () => {
+  it("takes the place of the group's line, right after the Mit Sygehusvalg link", () => {
+    const html = renderToStaticMarkup(<RightsBox group="menisk" searchTerm={<i data-testid="slot">x</i>} />);
+    expect(html).not.toContain("msv-term");
+    const link = html.indexOf(`href="${LINKS.mitSygehusvalg}"`);
+    const slot = html.indexOf('data-testid="slot"');
+    expect(slot).toBeGreaterThan(link);
+    expect(html.slice(link, slot)).not.toContain("<li");
+  });
+
+  it("home's static HTML names nothing: the default treatment mixes many", () => {
+    expect(renderToStaticMarkup(<RightsBox searchTerm={<HomeMsvSearchTerm />} />)).not.toContain("msv-term");
+  });
+});
+
+describe("home choice store", () => {
+  it("passes the picker's treatment to subscribers, once per change", () => {
+    const seen: (string | null)[] = [];
+    const off = subscribeHomeGroup(() => seen.push(getHomeGroup()));
+    publishHomeGroup("galdesten");
+    publishHomeGroup("galdesten");
+    publishHomeGroup("somatik");
+    off();
+    publishHomeGroup("brok");
+    expect(seen).toEqual(["galdesten", "somatik"]);
+    expect(getHomeGroup()).toBe("brok");
+    expect(getServerHomeGroup()).toBeNull();
   });
 });

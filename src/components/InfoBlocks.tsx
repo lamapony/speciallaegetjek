@@ -188,17 +188,21 @@ export function MsvSearchTerm({ group }: { group?: string }) {
  * to the official explanations. `rule={false}` in the result pages' side column: at 1440 × 900 the sentences pushed the
  * region page's other-treatment links (T6) below the first screen, so from 64rem those pages print them in the reading
  * column under the result note. `group` (treatment and region pages) adds the name to search for in Mit Sygehusvalg.
+ * `searchTerm` replaces that line where the treatment is not the page's but the reader's choice: home passes
+ * `HomeMsvSearchTerm`, which follows the picker (funnel pass 24.11.2026 l).
  */
 export function RightsBox({
   className = "mt-12",
   headingId = "rettigheder",
   rule = true,
   group,
+  searchTerm,
 }: {
   className?: string;
   headingId?: string;
   rule?: boolean;
   group?: string;
+  searchTerm?: React.ReactNode;
 }) {
   return (
     <section aria-labelledby={headingId} className={className} data-testid="rights">
@@ -219,7 +223,7 @@ export function RightsBox({
           <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
             Forventet ventetid på det enkelte sygehus: Mit Sygehusvalg
           </a>
-          <MsvSearchTerm group={group} />
+          {searchTerm ?? <MsvSearchTerm group={group} />}
         </li>
       </ul>
       <p className="mt-2 max-w-measure text-sm text-muted">

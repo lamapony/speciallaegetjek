@@ -4,6 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { DATA, findGroup, latestRecords, nationalRecord, yearBefore } from "@/lib/data";
 import type { Group } from "@/lib/types";
 import { rankRecords } from "@/lib/rank";
+import { publishHomeGroup } from "@/lib/home-choice";
 import { groupPath, regionPath } from "@/lib/seo";
 import { choiceTitle, pageMeta } from "@/lib/share";
 import { isToolHash, parseHash, toHash, type ToolState } from "@/lib/url-state";
@@ -109,6 +110,12 @@ export function HomeTool() {
     window.history.replaceState(null, "", toHash(next));
     setChosen(true);
   };
+
+  // Blocks outside the tool that follow the treatment (the next step's Mit Sygehusvalg search name, funnel pass
+  // 24.11.2026 l) read it from here. Before paint, so a sent link never shows another treatment's name for a frame.
+  useLayoutEffect(() => {
+    publishHomeGroup(state.group);
+  }, [state.group]);
 
   const group = findGroup(state.group)!;
   const ranked = rankRecords(latestRecords(state.group));

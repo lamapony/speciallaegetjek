@@ -160,8 +160,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   entry to search for there: "Søg der på »Kunstig hofte«.", "Søg der på fx »Lyskebrok« eller »Navlebrok«." (funnel pass
   23.11.2026 n). An outside tool without deep links gets the reader's next keystrokes, in its own words, not ours: our
   "Galdestensoperation" and "Brokoperation" find nothing there. One line at most in the 20rem side column; no line for
-  groups that mix many treatments, and none on home, whose treatment changes with the picker. From 64rem the side
-  column's nav follows the next step at its own 24 px rhythm, so T6's links stay on the first screen.
+  groups that mix many treatments. On home the line follows the treatment picker (`HomeMsvSearchTerm`, which reads the
+  tool's choice from `lib/home-choice.ts`): a reader who chose "Galdestensoperation" on home otherwise typed our name
+  and found nothing (funnel pass 24.11.2026 l). It is not announced; nothing above it moves, and home's sticky side
+  column still fits 1440 × 768 with the longest name. From 64rem the side column's nav follows the next step at its
+  own 24 px rhythm, so T6's links stay on the first screen.
 - **Selects:** native `<select>`, label above, hint below; a hint whose text changes reserves two lines, so nothing
   under the finger moves. A short fixed hint sits on the label's line, outside the `<label>` (the control's name is
   the label alone). Disabled until the script has started; hover darkens the border to ink. The treatment select's
@@ -334,6 +337,7 @@ Recurring critic complaints, now rules:
 | Inherited canonical | Canonical and `og:url` are set per page; the layout sets neither | v2 round 2 |
 | Self link | The current region or page is text with `aria-current`, not a link to itself | v2 round 2 |
 | Ring on the hit box | Padded hit areas draw their focus ring on the words (`group-focus-visible`), not around the box | v2 round 2 |
+| Page-only next step | A line that depends on the treatment follows home's picker too (via `lib/home-choice.ts`), instead of being left off home because "the treatment changes": home is where T1 and T2 start | funnel pass 24.11.2026 l |
 | Unwrappable figure row | A name-and-figure row is `flex-wrap` (or stacks under `20em`); a `shrink-0` figure in a row that cannot wrap pushed all 50 region pages 147 px sideways at 200 % text | funnel pass 24.11.2026 k |
 
 ## How to check a change

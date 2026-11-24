@@ -537,3 +537,14 @@ Nothing dropped, moved or reworded on any page. At default text size every page 
 | Region page "Andre behandlinger i {region}" (`other-treatments`), 50 pages | Same heading, 9 links, targets, figures, flag and source line. With enlarged browser text on a phone (screen under `20em`) each row stacks: name, its figure under it, a 12 px gap; before, the row could not wrap and pushed the page up to 147 px sideways. From `20em` the row is as before |
 | Every other page and block | Unchanged; no page scrolls sideways at 150 % or 200 % text at 320 to 414 px, or at 200 % at 768 and 1440 |
 | Overflow guards in five e2e specs | Now compare with `clientWidth`, not `window.innerWidth`, which grows with the overflow on a phone |
+
+### Funnel pass (24.11.2026 l, branch `orch/sl-funnel-20261124l`)
+
+Nothing dropped, moved or reworded on any page.
+
+| Item | Change |
+|---|---|
+| Home "Hvis du selv vil vælge sygehus": Mit Sygehusvalg search name (`msv-term`) | New on home, in the same place and words as on the result pages (under the Mit Sygehusvalg link, same list item, muted text-sm, one line) for the treatment chosen in the picker: kunstig hofte, kunstigt knæ, brok, galdesten, menisk. Follows every picker change, a sent link and the breadcrumb's way home; none for the five mixed groups, so the default (somatik) and the static HTML print nothing. Not in the live region |
+| Home's pickers, answer, list, rules and links | Unchanged; the pickers do not move when the line appears, and home's sticky side column is 712 px with the longest name (692 before), under 768 at 1440 × 768 |
+| Treatment and region pages, `/metode`, the 404 | Unchanged |
+
