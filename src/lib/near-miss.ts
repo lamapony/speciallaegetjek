@@ -65,3 +65,15 @@ export function nearMiss(pathname: string, data: ClientData): NearMiss | null {
   if (!region || region.slug === "hele-landet") return { group };
   return { group, region, municipality };
 }
+
+/**
+ * The same folding for home's address (funnel pass 24.11.2026 o): `/#behandling=kunstig-hofte&region=nordjylland.`, as a
+ * message can hand it on, used to open home on "Hele landet" without a word. A value that names nothing stays
+ * unread, so home falls back for that field only, as before.
+ */
+export function looseSlugs(data: ClientData) {
+  return {
+    group: (value: string) => findGroupLoose(value, data)?.slug,
+    region: (value: string) => findRegionLoose(value, data).region?.slug,
+  };
+}

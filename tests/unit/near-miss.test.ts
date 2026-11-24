@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DATA } from "../../src/lib/data";
-import { nearMiss, normalise } from "../../src/lib/near-miss";
+import { looseSlugs, nearMiss, normalise } from "../../src/lib/near-miss";
+import { isToolHash, parseHash } from "../../src/lib/url-state";
 import { MUNICIPALITIES } from "../../src/lib/constants";
 
 const pick = (path: string) => {
@@ -64,5 +65,39 @@ describe("nearMiss", () => {
       expect(pick(`/speciale/${g.slug}`)).toMatchObject({ group: g.slug, region: undefined });
       for (const r of DATA.regions.filter((x) => x.slug !== "hele-landet")) expect(pick(`/speciale/${g.slug}/${r.slug}`)).toMatchObject({ group: g.slug, region: r.slug });
     }
+  });
+});
+
+describe("home's address read with the same folding (funnel pass 24.11.2026 o)", () => {
+  const GROUPS = DATA.groups.map((g) => g.slug);
+  const REGIONS = DATA.regions.map((r) => r.slug);
+  const DEFAULT = { group: "somatik", region: "hele-landet" };
+  const read = (hash: string) => parseHash(hash, GROUPS, REGIONS, DEFAULT, looseSlugs(DATA));
+
+  it("keeps the choice when a message added a full stop, a bracket or a comma", () => {
+    for (const end of [".", ")", ",", "!", "»"]) {
+      expect(read(`#behandling=kunstig-hofte&region=nordjylland${end}`), end).toEqual({ group: "kunstig-hofte", region: "nordjylland" });
+    }
+    expect(read("#behandling=menisk.")).toEqual({ group: "menisk", region: "hele-landet" });
+  });
+
+  it("reads '&amp;' as the '&' it was", () => {
+    expect(read("#behandling=kunstig-hofte&amp;region=nordjylland")).toEqual({ group: "kunstig-hofte", region: "nordjylland" });
+    expect(isToolHash("#behandling=brok&amp;region=sjaelland")).toBe(true);
+  });
+
+  it("reads æ, 'Region', labels and a municipality as on the 404", () => {
+    expect(read("#behandling=brok&region=sj%C3%A6lland")).toEqual({ group: "brok", region: "sjaelland" });
+    expect(read("#behandling=Kunstig%20hofte&region=Region%20Syddanmark")).toEqual({ group: "kunstig-hofte", region: "syddanmark" });
+    expect(read("#behandling=Galdestensoperation&region=aalborg")).toEqual({ group: "galdesten", region: "nordjylland" });
+    expect(read("#behandling=kunstig-hofte&region=Hele%20landet")).toEqual({ group: "kunstig-hofte", region: "hele-landet" });
+  });
+
+  it("still falls back field by field for a value that names nothing, and leaves clean slugs alone", () => {
+    expect(read("#behandling=hofte&region=jylland")).toEqual(DEFAULT);
+    expect(read("#behandling=hofte&region=sjaelland")).toEqual({ group: "somatik", region: "sjaelland" });
+    expect(read("#behandling=brok&region=syddanmark")).toEqual({ group: "brok", region: "syddanmark" });
+    // Without the folding (as any other caller), a damaged value is still dropped.
+    expect(parseHash("#behandling=brok&region=syddanmark.", GROUPS, REGIONS, DEFAULT)).toEqual({ group: "brok", region: "hele-landet" });
   });
 });

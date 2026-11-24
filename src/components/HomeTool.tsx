@@ -7,6 +7,7 @@ import { rankRecords } from "@/lib/rank";
 import { publishHomeGroup } from "@/lib/home-choice";
 import { groupPath, regionPath } from "@/lib/seo";
 import { choiceTitle, pageMeta } from "@/lib/share";
+import { looseSlugs } from "@/lib/near-miss";
 import { isToolHash, parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { AnswerFigure } from "./AnswerFigure";
 import { HISTORY_ID, YearAgoLine } from "./History";
@@ -22,6 +23,8 @@ import { Within30Line, hasWithin30 } from "./Within30";
 const DEFAULT: ToolState = { group: "somatik", region: "hele-landet" };
 const GROUPS = DATA.groups.map((g) => g.slug);
 const REGIONS = DATA.regions.map((r) => r.slug);
+// A full stop, "&amp;", "æ" or a label in a sent link still opens its choice, as on the 404 (funnel pass 24.11.2026 o).
+const LOOSE = looseSlugs(DATA);
 
 /**
  * Label, native select, then its hint. `reserve` keeps two lines for a hint whose text changes with the choice, so the
@@ -81,11 +84,12 @@ export function HomeTool() {
         if (shown.current) window.history.replaceState(null, "", toHash(shown.current));
         return;
       }
-      const next = parseHash(hash, GROUPS, REGIONS, DEFAULT);
+      const next = parseHash(hash, GROUPS, REGIONS, DEFAULT, LOOSE);
       shown.current = next;
       setState(next);
       setChosen(true);
-      // A bad or shouted value falls back field by field; the address bar then shows what the page shows.
+      // A damaged value is read as the slug it meant, else falls back field by field; the address bar then shows what
+      // the page shows, so a link copied from it again is clean.
       if (toHash(next) !== hash) window.history.replaceState(null, "", toHash(next));
     };
     read();
