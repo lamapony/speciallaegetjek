@@ -211,6 +211,49 @@ Use in the UI: one sentence in the next step, "Er du henvist, og kan din region 
 for 30 dage, ...", ending "Fristen gælder dit eget forløb, ikke regionens gennemsnit.", with the ministry as source.
 Recheck the page when the constant's date is more than a quarter old.
 
+## Børne- og ungdomspsykiatri: its own deadlines (next step, funnel pass 24.11.2026 e)
+
+Source: [Lov nr. 1762 af 29. december 2025 om ændring af sundhedsloven (Samlet patientrettighed for børn og unge, der
+er henvist til udredning i psykiatrien, og forøgelse af statslige færdigbehandlingstakster for psykiatriske
+patienter)](https://www.retsinformation.dk/eli/lta/2025/1762), Lovtidende A, udgivet 30. december 2025, PDF read on
+24 Nov 2026 (200). Quoted:
+
+- § 1, nr. 1: in § 82 b, stk. 1 (the general udredningsret) is inserted "dog ikke til personer, der er henvist til
+  udredning på børne- og ungdomspsykiatrisk sygehusafdeling, jf. stk. 3".
+- § 1, nr. 2, new § 82 b, stk. 3: "Hvad angår personer, der er henvist til udredning på en børne- og
+  ungdomspsykiatrisk sygehusafdeling, jf. § 79, påbegynder regionsrådet i bopælsregionen udredning inden for 1 måned
+  efter henvisningen og yder endelig udredning og påbegynder behandling inden for 2 måneder efter henvisningen ved sit
+  sygehusvæsen, andre regioners sygehuse eller private sygehuse og klinikker, som regionen har indgået aftale med, jf.
+  § 75, stk. 2, hvis det er fagligt muligt."
+- § 1, nr. 5, new § 87, stk. 6: "En person, som er omfattet af § 82 b, stk. 3, kan vælge at blive udredt og behandlet
+  på et af de sygehuse eller en af de klinikker m.v., som regionsrådene har indgået aftale med efter stk. 4
+  (aftalesygehus), hvis regionsrådet i bopælsregionen ikke inden for 1 måned kan påbegynde udredning, eller hvis
+  regionsrådet ikke inden for 2 måneder kan tilbyde personen endelig udredning og påbegynde behandling ved egne sygehuse
+  eller et af de i § 79 nævnte sygehuse, som regionsrådet samarbejder med eller sædvanligvis benytter."
+- § 2, stk. 1: "Loven træder i kraft den 1. januar 2026." Stk. 2: § 1, nr. 1-6, "finder ikke anvendelse for personer,
+  der har modtaget en henvisning til en børne- og ungdomspsykiatrisk sygehusafdeling inden lovens ikrafttræden."
+
+The law gives no age limit beyond the department. In plain words the ministry's release of 21 Nov 2025 (skim.dk,
+"Børn og unge får ret til et sammenhængende udrednings- og behandlingsforløb i psykiatrien") says "30 dage" and "60
+dage" from the referral, and Region Sjælland (8 Apr 2026) writes "Fra 1. januar 2026 har børn og unge i psykiatrien
+fået én samlet patientrettighed til et sammenhængende forløb på i alt 60 dage". The page uses the law's months.
+
+Why it matters here: the next step said "inden for 30 dage" on every page, børne- og ungdomspsykiatri's six pages
+included, so a parent read a 30-day right that this group no longer has, counted from the end of the examinations
+like the figure. The skim.dk page behind `EXTENDED_CHOICE_DAYS` frames its 30 days for "somatisk behandling" and
+says nothing about psychiatry; no source read on 24 Nov 2026 gives adult psychiatry another deadline, so
+psykiatri, voksne keeps the general sentence.
+
+Use in the UI: on børne- og ungdomspsykiatri's treatment and region pages the next step's rule is "Er dit barn
+henvist til børne- og ungdomspsykiatrien, gælder andre frister. Kan regionen ikke begynde udredningen inden for 1
+måned, eller ikke udrede færdigt og begynde behandlingen inden for 2 måneder efter henvisningen, kan I vælge et
+privathospital, som regionerne har aftale med. Det hedder udvidet frit sygehusvalg. Fristerne regnes fra henvisningen
+og gælder dit barns eget forløb, ikke regionens gennemsnit. De gælder for henvisninger fra 1. januar 2026.", with
+"Kilde: lov nr. 1762 af 29. december 2025". Home, where any treatment may be chosen, prints the 30-day sentence and
+then one line: "I børne- og ungdomspsykiatrien er fristerne andre: udredningen skal begynde inden for 1 måned og
+behandlingen inden for 2 måneder efter henvisningen (henvisninger fra 1. januar 2026)." A constant
+(`CHILD_PSYCH_DEADLINES`, listed on `/metode`), nothing fetched; `npm run links` checks the address weekly.
+
 ## Frit sygehusvalg (next step, funnel pass 23.11.2026 i)
 
 Sources, read live on 23 Nov 2026 (both 200, neither shows a page date):

@@ -477,3 +477,16 @@ paragraph on home, two paragraphs and a quote on `/metode`.
 | Home "Hvad betyder tallet?" (`measure`) | New second paragraph: the start after udredning, "Tiden fra henvisning til endt udredning er altså ikke med", and the start at the referral for a patient assessed elsewhere (4 paragraphs, was 3) |
 | `/metode` "Hvad tallet betyder" (`measure-definition`) | New after the first paragraph: the start and its exception, periods taken out (ferie, clinical), consideration time may count; planned, non-acute, publicly paid courses whose wait ended in the quarter, none over 730 days; then the publisher's sentence quoted from the data with "Kilde: fanen »Dokumentation« i Excel-filen" (linked) |
 | `data/manifest.json` | New `definition` (five sentences from the Excel "Dokumentation" text box); `data:check` asserts their key words |
+
+### Funnel pass (24.11.2026 e, branch `orch/sl-funnel-20261124e`)
+
+Nothing dropped or moved out of its block. On børne- og ungdomspsykiatri's six pages the deadline sentence is replaced
+by that group's own; one line on home; one constant on `/metode`.
+
+| Item | Funnel pass 24.11 (e) |
+|---|---|
+| Next step's rule (`extended-choice`) on børne- og ungdomspsykiatri's treatment page and five region pages, both copies (in the block below 64rem, under the result note from 64rem) | "Er dit barn henvist til børne- og ungdomspsykiatrien, gælder andre frister. Kan regionen ikke begynde udredningen inden for 1 måned, eller ikke udrede færdigt og begynde behandlingen inden for 2 måneder efter henvisningen, kan I vælge et privathospital, som regionerne har aftale med. Det hedder udvidet frit sygehusvalg. Fristerne regnes fra henvisningen og gælder dit barns eget forløb, ikke regionens gennemsnit. De gælder for henvisninger fra 1. januar 2026." with "Kilde: lov nr. 1762 af 29. december 2025" (retsinformation). `data-rule="child-psych"`; was the 30-day sentence |
+| Next step's rule on every other treatment's pages | Unchanged 30-day sentence (`data-rule="general"`) |
+| Home "Hvis du selv vil vælge sygehus" | New line under the 30-day sentence (`child-psych-rule`): "I børne- og ungdomspsykiatrien er fristerne andre: udredningen skal begynde inden for 1 måned og behandlingen inden for 2 måneder efter henvisningen (henvisninger fra 1. januar 2026)." with the same source. Side column at 1440 is 692 px high, still under a 768 px screen |
+| `/metode` "Faste værdier, der ikke kommer fra datasættet" | New constant `CHILD_PSYCH_DEADLINES` ("Børne- og ungdomspsykiatri: udredningen begynder inden for 1 måned, endelig udredning og behandling inden for 2 måneder efter henvisningen", "Kontrolleret 24. november 2026"); 6 items, was 5 |
+| `config/sources.json` | New link `childPsychRight`, checked by `npm run links` |
