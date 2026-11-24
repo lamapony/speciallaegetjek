@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { MUNICIPALITIES } from "@/lib/constants";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { DATA, findGroup, latestRecords, nationalRecord, yearBefore } from "@/lib/data";
 import type { Group } from "@/lib/types";
 import { rankRecords } from "@/lib/rank";
@@ -10,6 +9,7 @@ import { pageMeta } from "@/lib/share";
 import { isToolHash, parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { AnswerFigure } from "./AnswerFigure";
 import { HISTORY_ID, YearAgoLine } from "./History";
+import { RegionHelp } from "./RegionHelp";
 import { NOT_LISTED_ID } from "./InfoBlocks";
 import { OTHER_TREATMENTS_ID } from "./Rail";
 import { ShareButton } from "./ShareButton";
@@ -58,43 +58,6 @@ function Select({ label, hint, inlineHint, aside, reserve = false, disabled = fa
 /** What the chosen group covers: the note where it adds something, otherwise the publisher's own group name. */
 export function groupHint(g: Group): string {
   return g.showNote ? g.note : `Sundhedsdatastyrelsens gruppe: ${g.official.title}.`;
-}
-
-/**
- * "Din region" asks for a region, but a reader knows her town: Hanne in Aalborg (TASKS.md T1) may not know it is Region
- * Nordjylland, and a border municipality (Odsherred, Hedensted, Mariagerfjord) is a guess for anyone. A closed native
- * disclosure under the select lists the 98 municipalities under their region, from Danmarks Statistik (constants.ts),
- * so the reader finds her town and picks the region right above. Closed it costs one 44 px line; opening it is the
- * reader's own act, so nothing moves under the finger (funnel pass 23.11.2026).
- * `ref` lets the tool close it once a region is chosen: open, it holds 98 names between the select and the answer.
- */
-export function RegionHelp({ ref }: { ref?: React.Ref<HTMLDetailsElement> }) {
-  const regions = DATA.regions.filter((r): r is typeof r & { slug: keyof typeof MUNICIPALITIES.value } => r.slug in MUNICIPALITIES.value);
-  return (
-    <details ref={ref} className="mt-1" data-testid="region-help">
-      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden text-sm text-spruce underline underline-offset-[0.18em] hover:decoration-2">
-        Hvilken region hører min kommune til?
-      </summary>
-      <div className="mt-1 max-w-measure space-y-2 text-base">
-        {regions.map((r) => (
-          <p key={r.slug} data-region={r.slug}>
-            <span className="font-bold">{r.name}:</span>{" "}
-            {/* A name never splits at its hyphen (Ringkøbing-Skjern), as dates and quarters do not (round 3). */}
-            {MUNICIPALITIES.value[r.slug].map((m, i, all) => (
-              <Fragment key={m}>
-                <span className="keep">{m}</span>
-                {i < all.length - 1 ? ", " : "."}
-              </Fragment>
-            ))}
-          </p>
-        ))}
-        <p className="text-sm text-muted">
-          Kommunerne efter <a href={MUNICIPALITIES.sourceUrl} rel="noopener noreferrer">Danmarks Statistik</a>. Tallene
-          gælder den region, patienten bor i.
-        </p>
-      </div>
-    </details>
-  );
 }
 
 export function HomeTool() {

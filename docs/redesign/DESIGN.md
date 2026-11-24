@@ -171,7 +171,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   line), that lists the 98 municipalities under their region from Danmarks Statistik: readers know their town, not
   always their region. Help that answers the picker's own question sits at the picker, closed, never as a block
   further down (funnel pass 23.11.2026). It closes again when a region is chosen: help that opens between a control
-  and the answer it changes must not stay open over that answer (funnel pass 23.11.2026 l).
+  and the answer it changes must not stay open over that answer (funnel pass 23.11.2026 l). Treatment and region
+  pages carry the same disclosure right under the result note, closed, because a search or a shared link lands there,
+  not on home: there each region name links to the same treatment's page for that region, and a region page lists its
+  own region first, bold, without a link. Help a reader needs to check that a page is hers goes on every page that
+  answers, not only on the page with the pickers (funnel pass 24.11.2026 g).
 - **Breadcrumb** on inner pages; phones show only the parent link, worded as a way back.
 - **Side column / navigation lists:** the next-step block first (from 64rem), then "Regioner" and "Andre
   behandlinger"; on a region page "Andre behandlinger i {region}" comes first and its links keep the region.

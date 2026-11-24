@@ -21,7 +21,10 @@ path** (what must stay one step away).
 - **Walk:** open `/`, choose "Kunstig hofte" and "Region Nordjylland", read the figure and the national figure. If
   she knows only "Aalborg", "Hvilken region hører min kommune til?" under the region select names her region
   without leaving the picker (funnel pass 23.11.2026); when she then picks it, the list closes and the new figure is
-  on the screen, not 1,331 px down under 98 names (funnel pass 23.11.2026 l). If the link her daughter pasted picked up the message's full
+  on the screen, not 1,331 px down under 98 names (funnel pass 23.11.2026 l). If her daughter sent the region page
+  itself, the same list sits under the result note there, with Region Nordjylland first, so she can check that
+  Aalborg is in it; a reader in Hedensted sent Region Syddanmark's page finds her town under Region Midtjylland and
+  taps through to the same treatment there (funnel pass 24.11.2026 g). If the link her daughter pasted picked up the message's full
   stop (`.../nordjylland.`), the 404 says "Mente du:" and links the page she was sent (funnel pass 23.11.2026 e).
   The daughter's side of the walk: after the answer she taps "Send tallene til en anden" and sends the region page,
   whose message and preview carry the figure and the quarter (funnel pass 23.11.2026 g).
@@ -63,7 +66,9 @@ path** (what must stay one step away).
   the last two years.
 - **Walk:** read the figure in the first viewport, then find the history table. If she then goes to home to look at
   something else, the breadcrumb's way home keeps kunstig hofte (and, from the full trail, Region Syddanmark) chosen,
-  so she changes one picker, not two (funnel pass 23.11.2026 d).
+  so she changes one picker, not two (funnel pass 23.11.2026 d). Had she searched with her father's town
+  ("ventetid kunstig hofte Odense"), the page now holds that word: the municipality list under the result note names
+  all 98 municipalities, Odense under Region Syddanmark first (funnel pass 24.11.2026 g).
 - **Time box:** figure and national figure in the first viewport; history in one scroll at 1440, two at 375.
 - **Executive path:** H1 that repeats her search, the figure, the national line, the region's figure for the same
   quarter a year before ("Et år før i regionen", funnel pass 23.11.2026 b; on home's answer too, so a reader who goes

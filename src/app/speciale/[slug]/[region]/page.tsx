@@ -6,13 +6,14 @@ import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
 import { ExtendedChoiceRule, FreeChoiceRule, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
 import { OTHER_TREATMENTS_ID, Rail } from "@/components/Rail";
+import { RegionHelp } from "@/components/RegionHelp";
 import { ShareButton } from "@/components/ShareButton";
 import { StaleFlag } from "@/components/StaleFlag";
 import { Within30Line, hasWithin30 } from "@/components/Within30";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions, yearBefore } from "@/lib/data";
 import { rankRecords } from "@/lib/rank";
-import { OG_BASE, groupPath, regionPath } from "@/lib/seo";
+import { OG_BASE, groupPath, regionLinks, regionPath } from "@/lib/seo";
 import { pageMeta } from "@/lib/share";
 import { homeHref } from "@/lib/url-state";
 
@@ -93,6 +94,9 @@ export default async function RegionPage({ params }: Params) {
       </section>
 
       <ResultNote lead={g.showNote && <>{g.note} </>} />
+      {/* The note says the region is where the patient lives; the list says which towns that is, with this region first
+          and the others opening the same treatment's page for theirs (funnel pass 24.11.2026 g). */}
+      <RegionHelp className="mt-2" current={r.slug} links={regionLinks(g, placeRegions())} />
       {/* From 64rem the side column's next step leaves out the hospital-choice rules (they pushed T6's links below the first screen), so
           they follow the note here; below 64rem they are in the next-step block (funnel pass 23.11.2026 c, i). */}
       <FreeChoiceRule className="mt-4 hidden lg:block" />

@@ -62,6 +62,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Ranked list (region names link to region pages) | figure | Same row content as home |
 | Source line "Egne beregninger baseret på tal fra ..." | source | Derived because of the median |
 | Note: official group name, bopælsregion, not a forecast, link to `/metode` | copy | |
+| Disclosure "Hvilken region hører min kommune til?" under the note | control + copy | Funnel pass 24.11 g; home's list (`RegionHelp`), closed, 44 px; open: the 98 municipalities, each region name a link to this treatment's region page, source link |
 | "Udvikling i hele landet, seneste 8 kvartaler" table | figure | Funnel pass 22.11 f; stale flag keyed on newest row; caution note; source line |
 | "Ældre kvartaler: {first} til {last}" closed disclosure under the history table, older quarters as a second table | figure | Funnel pass 23.11 f; same columns; left out when the series has no older figure (børne- og ungdomspsykiatri); funnel pass 24.11 d: the publisher's COVID-19 sentence quoted inside, after the table |
 | "Ingen ældre tal: Sundhedsdatastyrelsen har ikke offentliggjort tal for denne behandling før {kvartal}." under the history table | copy | Funnel pass 23.11 o; only where the oldest quarters have no figure in any column (børne- og ungdomspsykiatri, from 3. kvartal 2024); `seriesStart` in `History.tsx` |
@@ -82,6 +83,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | "Covid-19: Sundhedsdatastyrelsen skriver: »...«" inside "Ældre kvartaler", after the older table | copy | Funnel pass 24.11 d; the publisher's COVID-19 caveat (`covidNote` in `data/`), on every page with "Ældre kvartaler" (54: 9 treatment pages and their 45 region pages; not børne- og ungdomspsykiatri); no cell marked |
 | "Alle regioner, kortest først" ranked list, this region marked | figure | Source line |
 | Note: bopælsregion, link to Mit Sygehusvalg | copy | |
+| Disclosure "Hvilken region hører min kommune til?" under the note | control + copy | Funnel pass 24.11 g; home's list (`RegionHelp`), closed, 44 px; open: this region first in bold without a link, then the other four, each a link to the same treatment's page for that region; the 98 municipalities; source link |
 | Rail with current region marked (`aria-current`) | nav | |
 
 ## `/metode`
@@ -490,3 +492,14 @@ by that group's own; one line on home; one constant on `/metode`.
 | Home "Hvis du selv vil vælge sygehus" | New line under the 30-day sentence (`child-psych-rule`): "I børne- og ungdomspsykiatrien er fristerne andre: udredningen skal begynde inden for 1 måned og behandlingen inden for 2 måneder efter henvisningen (henvisninger fra 1. januar 2026)." with the same source. Side column at 1440 is 692 px high, still under a 768 px screen |
 | `/metode` "Faste værdier, der ikke kommer fra datasættet" | New constant `CHILD_PSYCH_DEADLINES` ("Børne- og ungdomspsykiatri: udredningen begynder inden for 1 måned, endelig udredning og behandling inden for 2 måneder efter henvisningen", "Kontrolleret 24. november 2026"); 6 items, was 5 |
 | `config/sources.json` | New link `childPsychRight`, checked by `npm run links` |
+
+### Funnel pass (24.11.2026 g, branch `orch/sl-funnel-20261124g`)
+
+| Item | Change |
+|---|---|
+| Treatment pages (10): "Hvilken region hører min kommune til?" (`region-help`) | New, right under the result note: home's closed disclosure, same summary, same 98 names, same source line; each region name links to `/speciale/{gruppe}/{region}` |
+| Region pages (50): the same disclosure | New, right under the result note: the page's own region first, bold, `data-current`, no link; the other four link to the same treatment's page for their region |
+| Home's disclosure | Unchanged (same markup, now `src/components/RegionHelp.tsx`, still closed when a region is chosen) |
+| `/metode` constant `MUNICIPALITIES` | Label now "Kommuner i hver region (hjælpen til at finde sin region, på forsiden og på hver behandlings sider)"; value, source and date unchanged |
+| Figures, list, note, next step, history, side column | Unchanged; the figure's position does not move (it sits above the new line) |
+
