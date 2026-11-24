@@ -72,3 +72,61 @@ export function regionMeta(g: Group, r: Region, periodLabel: string, figures?: M
 export const HOME_DESCRIPTION =
   "Se den gennemsnitlige ventetid til behandling på sygehus i din region, sammenlignet med resten af landet. Officielle tal fra Sundhedsdatastyrelsen, med dato og kilde.";
 export const HOME_OG = { ...OG_BASE, title: "Hvor længe venter man på behandling?", description: HOME_DESCRIPTION };
+
+/** The source fields the Dataset description needs, as `data/manifest.json` stores them. */
+export type DatasetSource = {
+  publisher: string;
+  dataset: string;
+  edition: string;
+  pageUrl: string;
+  fileUrl: string;
+  termsUrls: string[];
+  published: string;
+  fetchedAt: string;
+  period: { latestLabel: string; latestEnd: string };
+};
+
+/**
+ * schema.org Dataset for `/metode`: facts from the manifest, no figures. The page is this site's reproduction, so the
+ * site is its creator and publisher, and Sundhedsdatastyrelsen is credited where it belongs: as creator and publisher of
+ * the dataset it is based on, with that dataset's page, file, date and terms. Before funnel pass 24.11.2026 f the page
+ * itself named Sundhedsdatastyrelsen as creator and publisher, under the official dataset's own name, and called it
+ * "gengivet" while it also carries two figures of our own (the 30-day share and the median). The publisher's terms ask
+ * that processed figures say so ("Kilde: Egne beregninger baseret på tal fra Sundhedsdatastyrelsen"), and a search
+ * result built from this markup would have shown the agency as the source of an independent site's page.
+ */
+export function datasetLd(src: DatasetSource, firstQuarterStart: string, siteUrl: string) {
+  const agency = { "@type": "GovernmentOrganization", name: src.publisher };
+  const site = { "@type": "Organization", name: "Speciallægetjek", url: `${siteUrl}/` };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: `${src.dataset} efter bopælsregion, gengivet af Speciallægetjek`,
+    description:
+      `Gennemsnitlig ventetid i dage til behandling på sygehus, efter patientens bopælsregion og behandlingsgruppe, pr. kvartal, med antal forløb. Tallene er gengivet fra ${src.publisher}. Andelen af forløb med højst 30 dages ventetid og medianen af regionernes gennemsnit er egne beregninger baseret på tal fra ${src.publisher}. Speciallægetjek er et uafhængigt værktøj og ikke en del af sundhedsvæsenet.`,
+    url: `${siteUrl}/metode`,
+    version: src.edition,
+    creator: site,
+    publisher: site,
+    inLanguage: "da",
+    dateModified: src.fetchedAt.slice(0, 10),
+    temporalCoverage: `${firstQuarterStart}/${src.period.latestEnd}`,
+    spatialCoverage: { "@type": "Place", name: "Danmark" },
+    variableMeasured: [
+      "Gennemsnitlig ventetid til behandling i dage",
+      "Antal forløb",
+      "Andel af forløbene med højst 30 dages ventetid (egen beregning)",
+    ],
+    isBasedOn: {
+      "@type": "Dataset",
+      name: src.dataset,
+      version: src.edition,
+      url: src.pageUrl,
+      creator: agency,
+      publisher: agency,
+      datePublished: src.published,
+      license: src.termsUrls[0],
+      distribution: { "@type": "DataDownload", encodingFormat: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", contentUrl: src.fileUrl },
+    },
+  };
+}

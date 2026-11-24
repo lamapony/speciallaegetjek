@@ -60,12 +60,19 @@ test("next release cue shows before the planned date and hides after it", async 
   await expect(page.getByTestId("next-release")).toHaveCount(0);
 });
 
-test("method page carries a schema.org Dataset with the publisher and period", async ({ page }) => {
+test("method page carries a schema.org Dataset: the site's reproduction, based on the publisher's dataset", async ({ page }) => {
   await page.goto("/metode");
-  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  const scripts = page.locator('script[type="application/ld+json"]');
+  await expect(scripts).toHaveCount(1);
+  const ld = JSON.parse((await scripts.textContent())!);
   expect(ld["@type"]).toBe("Dataset");
-  expect(ld.creator.name).toBe("Sundhedsdatastyrelsen");
-  expect(ld.isBasedOn).toBe(manifest.sources[0].pageUrl);
+  // Funnel pass 24.11.2026 f: the agency is credited on the source, not named as this page's creator or publisher.
+  expect(ld.creator.name).toBe("Speciallægetjek");
+  expect(ld.publisher.name).toBe("Speciallægetjek");
+  expect(ld.isBasedOn.url).toBe(manifest.sources[0].pageUrl);
+  expect(ld.isBasedOn.creator.name).toBe("Sundhedsdatastyrelsen");
+  expect(ld.isBasedOn.distribution.contentUrl).toBe(manifest.sources[0].fileUrl);
+  expect(ld.description).toContain("egne beregninger baseret på tal fra Sundhedsdatastyrelsen");
   expect(ld.temporalCoverage).toMatch(new RegExp(`/${manifest.sources[0].period.latestEnd}$`));
 });
 
