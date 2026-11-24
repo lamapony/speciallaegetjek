@@ -27,7 +27,9 @@ path** (what must stay one step away).
   taps through to the same treatment there (funnel pass 24.11.2026 g). If the link her daughter pasted picked up the message's full
   stop (`.../nordjylland.`), the 404 says "Mente du:" and links the page she was sent (funnel pass 23.11.2026 e).
   The daughter's side of the walk: after the answer she taps "Send tallene til en anden" and sends the region page,
-  whose message and preview carry the figure and the quarter (funnel pass 23.11.2026 g).
+  whose message and preview carry the figure and the quarter (funnel pass 23.11.2026 g). In iMessage or WhatsApp, which
+  show the link as its image and title, the image is that page's own card: "53 dage", Hele landet, the quarter and
+  the source, not the site's generic question (funnel pass 24.11.2026 h).
 - **Time box:** 30 seconds, two choices, no more than one short scroll after the second choice.
 - **Executive path:** her region's figure, what it is (mean, patients living in the region, quarter, and that it runs
   "fra endt udredning til behandling", so the examinations after her referral come on top: funnel pass 24.11.2026 b),

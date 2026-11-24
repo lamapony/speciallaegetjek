@@ -17,7 +17,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Footer: independence + not-a-forecast disclaimer | `Site.tsx` | |
 | Footer: privacy line + link to `/metode` | `Site.tsx` | "Valgene på forsiden bliver i din browser." |
 | `lang="da"`, title template "%s \| Speciallægetjek" | `layout.tsx` | |
-| Meta description, canonical, OG + Twitter card, `og.png` | `layout.tsx`, `seo.ts`, `og.png/route.tsx` | One OG image for all pages (no figures, never stale); treatment and region descriptions carry the page's figure and quarter (funnel 22.11, d) |
+| Meta description, canonical, OG + Twitter card, `og.png` | `layout.tsx`, `seo.ts`, `og.png/route.tsx`, `og/[slug]/route.tsx`, `og/[slug]/[region]/route.tsx`, `og-card.ts` | Generic OG image (no figures) on home, `/metode` and the 404; treatment and region descriptions carry the page's figure and quarter (funnel 22.11, d); treatment and region pages preview with their own card: figure, comparison, quarter, source (funnel 24.11, h) |
 | Favicons: `icon.svg`, 32, 64, apple-touch | `layout.tsx` | Approved files |
 | `noindex` unless `NEXT_PUBLIC_SITE_URL` is a real domain | `constants.ts`, `robots.ts`, `_headers` | |
 | CSP `'self'` only, no cookies, storage or third-party requests | `public/_headers` | Pinned by `privacy.spec.ts` |
@@ -107,7 +107,8 @@ between the line and "Gå til forsiden", one link to the region or treatment pag
 
 ## Other outputs
 
-`/sitemap.xml` (62 URLs, `lastmod` = published), `/robots.txt`, `/og.png`, `/data/waits.json` (client data, also
+`/sitemap.xml` (62 URLs, `lastmod` = published), `/robots.txt`, `/og.png`, 60 preview cards under `/og/` (one per
+treatment and region page with a figure, funnel pass 24.11.2026 h), `/data/waits.json` (client data, also
 read at build time).
 
 ## States
