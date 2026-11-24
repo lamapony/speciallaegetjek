@@ -1616,3 +1616,44 @@ the older table on region and treatment pages, not on børne- og ungdomspsykiatr
 `tests/e2e/covid-note.spec.ts` (all 60 treatment and region pages, 54 with the note; hidden until the disclosure opens
 at 375, no sideways scroll, axe clean; `/metode`). Shots: `.orchestra/shots/24d/` (before) and
 `.orchestra/shots/24d-after/{region,group}-{375,768,1440}-covid.png`, `metode-{375,768,1440}-covid.png` (not committed).
+
+## Funnel pass: børne- og ungdomspsykiatri's next step states that group's deadlines (24.11.2026 e, base `orch/sl-funnel-20261124d`)
+
+**Finding:** T2, on børne- og ungdomspsykiatri's six pages and on home with that group. The next step said "Er du
+henvist, og kan din region ikke udrede eller behandle dig inden for 30 dage, kan du vælge et privathospital" for every
+treatment. Since 1 January 2026 that is not the rule for a child referred to børne- og ungdomspsykiatri: lov nr. 1762
+af 29. december 2025 (Lovtidende A, read 24.11.2026) takes these referrals out of the general udredningsret and gives
+them § 82 b, stk. 3 (udredning begun "inden for 1 måned efter henvisningen", endelig udredning and treatment begun
+"inden for 2 måneder efter henvisningen") and § 87, stk. 6 (aftalesygehus when the region cannot meet either), for
+referrals from 1 January 2026. The skim.dk page behind the 30 days frames them for "somatisk behandling" and says
+nothing about psychiatry. A parent who read 52 days for Syddanmark next to "inden for 30 dage" took a right the child
+does not have, and missed that the clock runs from the referral. Analytics: no data (none by decision).
+
+**Change:** new constant `CHILD_PSYCH_DEADLINES` (1 and 2 months, referrals from 1 January 2026, source the law on
+retsinformation, listed on `/metode`). `ExtendedChoiceRule` takes the page's treatment: on børne- og
+ungdomspsykiatri's pages it prints "Er dit barn henvist til børne- og ungdomspsykiatrien, gælder andre frister. Kan
+regionen ikke begynde udredningen inden for 1 måned, eller ikke udrede færdigt og begynde behandlingen inden for 2
+måneder efter henvisningen, kan I vælge et privathospital, som regionerne har aftale med. Det hedder udvidet frit
+sygehusvalg. Fristerne regnes fra henvisningen og gælder dit barns eget forløb, ikke regionens gennemsnit. De gælder
+for henvisninger fra 1. januar 2026." with "Kilde: lov nr. 1762 af 29. december 2025". Home, whose treatment is the
+reader's choice, keeps the 30 days and adds one line under it for the child rule. Every other treatment, adult
+psychiatry included, is unchanged: no source read gives adults another deadline.
+
+| Measure | Before | After |
+|---|---|---|
+| Pages that state børne- og ungdomspsykiatri's deadline (6 pages, and home) | 0 of 7 (all said 30 days) | 7 of 7 |
+| Child pages that still print "inden for 30 dage" in the rule | 6 of 6 | 0 of 6 |
+| Other treatments' pages whose rule changed | - | 0 of 54 (heights at 375 / 768 / 1440 for kunstigt knæ, Syddanmark: 4351 / 3645 / 2729, unchanged) |
+| Page height, børne- og ungdomspsykiatri, Sjælland, 375 / 768 / 1440 | 4413 / 3629 / 2734 | 4557 / 3725 / 2830 |
+| Page height, home with børne- og ungdomspsykiatri, 375 / 768 / 1440 | 4442 / 3587 / 3123 | 4594 / 3691 / 3123 |
+| Home's sticky side column at 1440 | fits | 692 px, fits a 768 px screen |
+| Horizontal overflow at 375 / 768 / 1440 | 0 | 0 |
+| axe on a child region page at 375; Lighthouse on that page and `/` | - | 0 violations; 0.99 / 1 / 1 / 0.66 (SEO is the deliberate noindex on pages.dev) |
+
+Task check: T2 on the child pages goes from a wrong 30-day right to the law's two deadlines from the referral; T5's
+audit path lists the constant on `/metode` with the law. T1, T3, T4, T6, T7 and T8 unchanged: the first screen,
+figures, history and other treatments' pages are untouched. Pins: `tests/unit/child-psych-rule.test.tsx` (the
+constant, the child rule and no 30 days, every other group's 30 days, home's line under the 30 days, `RightsBox`
+passing the group) and `tests/e2e/child-psych-rule.spec.ts` (all six child pages at 375 and 1440, other groups, home
+at 375 and 1440, home's sticky column at 1440 × 768, `/metode`, axe). `pages.spec.ts` now counts 6 constants. Shots:
+`.orchestra/shots/24e/before-{child,childgroup,home}-{375,768,1440}.png` and `after-*` (not committed).

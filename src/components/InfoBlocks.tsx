@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { EXTENDED_CHOICE_DAYS, LINKS, MSV_SEARCH_TERMS, REFERRAL } from "@/lib/constants";
+import { CHILD_PSYCH_DEADLINES, EXTENDED_CHOICE_DAYS, LINKS, MSV_SEARCH_TERMS, REFERRAL } from "@/lib/constants";
 import { findGroup } from "@/lib/data";
+import { formatDate } from "@/lib/format";
 import { groupPath } from "@/lib/seo";
 import type { Source } from "@/lib/types";
 
@@ -88,27 +89,71 @@ export function FreeChoiceRule({ className = "mt-3" }: { className?: string }) {
   );
 }
 
+/** "1 måned", "2 måneder". */
+const months = (n: number) => `${n} ${n === 1 ? "måned" : "måneder"}`;
+
+/** "Kilde: lov nr. 1762 af 29. december 2025." for the child and adolescent psychiatry deadlines. */
+function ChildPsychSource() {
+  return (
+    <span className="text-sm text-muted">
+      Kilde:{" "}
+      <a href={CHILD_PSYCH_DEADLINES.sourceUrl} rel="noopener noreferrer">
+        lov nr. 1762 af 29. december 2025
+      </a>
+      .
+    </span>
+  );
+}
+
 /**
  * Udvidet frit sygehusvalg in one sentence, in the ministry's words, with its own source line.
  * Funnel pass 23.11.2026 c: the next step only linked "Frit og udvidet frit sygehusvalg på borger.dk", so a reader
  * looking at 53 or 65 days (T2) could not tell from the page that a wait over 30 days for her own course gives a right
  * to a private hospital; she had to open borger.dk, which still describes the 2-month period that ended 31.12.2024. The
  * last clause says the deadline is about her course, not the mean, so the figure is never read as an entitlement.
+ * Funnel pass 24.11.2026 e: the 30 days are not the rule in børne- og ungdomspsykiatri. Since 1 January 2026 a child
+ * referred there has 1 month until the examinations begin and 2 months until treatment begins, both from the referral
+ * (`CHILD_PSYCH_DEADLINES`, lov nr. 1762 af 29. december 2025). That group's pages print its rule instead of the 30 days;
+ * home, where any treatment may be chosen, prints the 30 days and then the child rule in one line. `group` is the page's
+ * treatment, undefined on home.
  */
-export function ExtendedChoiceRule({ className = "mt-3" }: { className?: string }) {
+export function ExtendedChoiceRule({ className = "mt-3", group }: { className?: string; group?: string }) {
+  const child = CHILD_PSYCH_DEADLINES.value;
+  if (group === child.group) {
+    return (
+      <p className={`${className} max-w-measure`} data-testid="extended-choice" data-rule="child-psych">
+        Er dit barn henvist til børne- og ungdomspsykiatrien, gælder andre frister. Kan regionen ikke begynde udredningen
+        inden for <span className="keep">{months(child.startMonths)}</span>, eller ikke udrede færdigt og begynde
+        behandlingen inden for <span className="keep">{months(child.treatMonths)}</span> efter henvisningen, kan I vælge
+        et privathospital, som regionerne har aftale med. Det hedder udvidet frit sygehusvalg. Fristerne regnes fra
+        henvisningen og gælder dit barns eget forløb, ikke regionens gennemsnit. De gælder for henvisninger fra{" "}
+        <span className="keep">{formatDate(child.referredFrom)}</span>. <ChildPsychSource />
+      </p>
+    );
+  }
   return (
-    <p className={`${className} max-w-measure`} data-testid="extended-choice">
-      Er du henvist, og kan din region ikke udrede eller behandle dig inden for{" "}
-      <span className="keep">{EXTENDED_CHOICE_DAYS.value} dage</span>, kan du vælge et privathospital, som regionerne har
-      aftale med. Det hedder udvidet frit sygehusvalg. Fristen gælder dit eget forløb, ikke regionens gennemsnit.{" "}
-      <span className="text-sm text-muted">
-        Kilde:{" "}
-        <a href={EXTENDED_CHOICE_DAYS.sourceUrl} rel="noopener noreferrer">
-          Sundheds- og Kirkeministeriet
-        </a>
-        .
-      </span>
-    </p>
+    <>
+      <p className={`${className} max-w-measure`} data-testid="extended-choice" data-rule="general">
+        Er du henvist, og kan din region ikke udrede eller behandle dig inden for{" "}
+        <span className="keep">{EXTENDED_CHOICE_DAYS.value} dage</span>, kan du vælge et privathospital, som regionerne har
+        aftale med. Det hedder udvidet frit sygehusvalg. Fristen gælder dit eget forløb, ikke regionens gennemsnit.{" "}
+        <span className="text-sm text-muted">
+          Kilde:{" "}
+          <a href={EXTENDED_CHOICE_DAYS.sourceUrl} rel="noopener noreferrer">
+            Sundheds- og Kirkeministeriet
+          </a>
+          .
+        </span>
+      </p>
+      {group === undefined && (
+        <p className="mt-2 max-w-measure" data-testid="child-psych-rule">
+          I børne- og ungdomspsykiatrien er fristerne andre: udredningen skal begynde inden for{" "}
+          <span className="keep">{months(child.startMonths)}</span> og behandlingen inden for{" "}
+          <span className="keep">{months(child.treatMonths)}</span> efter henvisningen (henvisninger fra{" "}
+          <span className="keep">{formatDate(child.referredFrom)}</span>). <ChildPsychSource />
+        </p>
+      )}
+    </>
   );
 }
 
@@ -139,7 +184,7 @@ export function MsvSearchTerm({ group }: { group?: string }) {
 }
 
 /**
- * Patient rights: free choice of public hospital (`FreeChoiceRule`), the 30-day rule (`ExtendedChoiceRule`), then links
+ * Patient rights: free choice of public hospital (`FreeChoiceRule`), the deadline rule (`ExtendedChoiceRule`), then links
  * to the official explanations. `rule={false}` in the result pages' side column: at 1440 × 900 the sentences pushed the
  * region page's other-treatment links (T6) below the first screen, so from 64rem those pages print them in the reading
  * column under the result note. `group` (treatment and region pages) adds the name to search for in Mit Sygehusvalg.
@@ -161,7 +206,7 @@ export function RightsBox({
       {rule && (
         <>
           <FreeChoiceRule />
-          <ExtendedChoiceRule />
+          <ExtendedChoiceRule group={group} />
         </>
       )}
       <ul className={`${rule ? "mt-2" : "mt-3"} max-w-measure space-y-1`}>

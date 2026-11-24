@@ -142,6 +142,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   gennemsnit." in body size, with a muted inline "Kilde: Sundheds- og Kirkeministeriet". The days come from
   `EXTENDED_CHOICE_DAYS` (constants, listed on `/metode`). A rule printed on the page carries its own source line, in
   the ministry's words, and says it is about the reader's course, so a mean over 30 days never reads as an entitlement.
+  A rule that differs by treatment is printed per treatment (funnel pass 24.11.2026 e): børne- og ungdomspsykiatri's
+  pages print its own deadlines instead of the 30 days ("Er dit barn henvist til børne- og ungdomspsykiatrien, gælder
+  andre frister. ... inden for 1 måned ... inden for 2 måneder efter henvisningen ..."), from `CHILD_PSYCH_DEADLINES`
+  with "Kilde: lov nr. 1762 af 29. december 2025"; home, whose treatment is the reader's choice, prints the 30 days
+  and one line for the child rule right under it, never a rule that is wrong for the chosen group alone.
   On treatment and region pages from 64rem the side column's copy leaves the sentence out (at 1440 × 900 it pushed the
   region page's other-treatment links below the first screen, T6) and the reading column prints it under the result
   note; home's side column keeps it. Before it, the right that needs no deadline (funnel pass 23.11.2026 i): "Når du
