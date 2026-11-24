@@ -53,8 +53,18 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
         {others.map((o) => {
           const rec = makeRecord(DATA, o.slug, region.slug, latestIndex());
           return (
-            <li key={o.slug} className="flex items-center justify-between gap-4">
-              <Link href={regionPath(o, region)} className="inline-flex min-h-11 items-center">{o.label}</Link>
+            // Enlarged text (the browser's text size setting): a one-word name like "Galdestensoperation" plus its
+            // figure no longer fit one phone line, and the row pushed every region page sideways (funnel pass
+            // 24.11.2026 k). Where the screen is under 20em wide (a phone with text at 150 % or more; 320 px at
+            // default size is 20em), every row stacks: the name, its figure under it, then a gap before the next
+            // name, so a figure is never nearer the next name than its own. From 20em the row is as before, and still
+            // wraps if a long word and the figure cannot share a line: the name's flex basis is its longest word. The
+            // name may shrink to the line, so a word wider than the line breaks (body's overflow-wrap). Stacked, the
+            // name's tap target is 44 CSS px, not 2.75rem, which grows with the text: one-line names sat in 88 px.
+            <li key={o.slug} className="flex flex-col items-start pb-3 min-[20em]:flex-row min-[20em]:flex-wrap min-[20em]:items-center min-[20em]:justify-between min-[20em]:gap-x-4 min-[20em]:pb-0">
+              <Link href={regionPath(o, region)} className="inline-flex min-h-[44px] min-w-0 max-w-full items-center min-[20em]:min-h-11 min-[20em]:grow min-[20em]:basis-[min-content]">
+                <span className="min-w-0">{o.label}</span>
+              </Link>
               {rec.waitDays === null ? (
                 <span className="shrink-0 text-sm text-muted" data-testid="other-treatment-figure">Ikke offentliggjort</span>
               ) : (

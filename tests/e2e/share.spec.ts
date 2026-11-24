@@ -97,7 +97,7 @@ test("the button sits after the list and before the block's source line, with a 
     expect(b.y, path).toBeGreaterThanOrEqual(lastRow.y + lastRow.height);
     expect(b.y + b.height, path).toBeLessThanOrEqual(source.y);
     await button.click();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), path).toBe(true);
     const axe = await new AxeBuilder({ page }).include(`[data-testid="${block}"]`).analyze();
     expect(axe.violations, path).toEqual([]);
   }

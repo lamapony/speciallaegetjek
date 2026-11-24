@@ -78,7 +78,7 @@ test("the share sits under the national comparison and above the year-before lin
         const yearAgo = (await block.getByTestId("year-ago").boundingBox())!;
         expect(box.y + box.height, `${url} ${w}`).toBeLessThanOrEqual(yearAgo.y);
       }
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${url} ${w}`).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${url} ${w}`).toBe(true);
     }
   }
 });

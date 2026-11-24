@@ -33,7 +33,7 @@ test("home: a closed disclosure under 'Din region' lists every municipality unde
   await page.locator("select").nth(1).selectOption("nordjylland");
   await expect(page).toHaveURL(/region=nordjylland/);
   await expect(page.getByTestId("my-region")).toContainText("Region Nordjylland");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
 test("home: choosing a region closes the municipality list, so the new figure is on the screen (T1, funnel pass 23.11.2026 l)", async ({ page }) => {

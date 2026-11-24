@@ -47,7 +47,7 @@ test("the year-before line sits between the national comparison and the history 
         const nat = (await block.getByTestId("national-row").first().boundingBox())!;
         expect(lineBox.y, `${url} ${w}`).toBeGreaterThanOrEqual(nat.y + nat.height);
       }
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${url} ${w}`).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${url} ${w}`).toBe(true);
     }
   }
 });
@@ -94,7 +94,7 @@ test("on home the line sits under the share within 30 days, above the ranked lis
       expect(lineBox.y, `${r} ${w}`).toBeGreaterThanOrEqual(share.y + share.height);
       expect(lineBox.y + lineBox.height, `${r} ${w}`).toBeLessThanOrEqual(list.y);
       expect(await line.evaluate((el) => el.closest("[aria-live]") === null), `${r} ${w}`).toBe(true);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${r} ${w}`).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${r} ${w}`).toBe(true);
     }
   }
 });
