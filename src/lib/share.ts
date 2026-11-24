@@ -1,6 +1,6 @@
 import { DATA, findGroup, findRegion, latestRecords, nationalRecord } from "./data";
 import { OG_CARD_SIZE, ogCard } from "./og-card";
-import { OG_IMAGES, groupMeta, groupPath, regionMeta, regionPath } from "./seo";
+import { OG_IMAGES, groupMeta, groupPath, regionMeta, regionPath, withSiteName } from "./seo";
 import { isStale } from "./stale";
 
 export type PageMeta = { path: string; title: string; description: string };
@@ -33,4 +33,16 @@ export function pageMeta(group: string, region?: string): PageMeta | null {
 export function resultOgImages(group: string, region?: string) {
   const card = ogCard(group, region);
   return card ? [{ url: card.path, ...OG_CARD_SIZE, alt: card.alt }] : OG_IMAGES;
+}
+
+/**
+ * Home's document title for a choice the address carries (a link someone sent, the breadcrumb's way home, or a picker
+ * the reader changed): the result page's own full title, "Ventetid på kunstig hofte i Region Nordjylland |
+ * Speciallægetjek". The tab, a bookmark, "Føj til hjemmeskærm" and the browser history named every choice
+ * "Speciallægetjek: ventetid til behandling i din region", so a reader with two treatments in two tabs, or one saved
+ * for later, could not tell them apart (funnel pass 24.11.2026 i). Null for an unknown treatment or region.
+ */
+export function choiceTitle(group: string, region: string): string | null {
+  const meta = pageMeta(group, region);
+  return meta ? withSiteName(meta.title) : null;
 }
