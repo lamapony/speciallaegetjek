@@ -238,13 +238,23 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   quarter in the same sentence (a cached preview stays true after the next release): region pages "N dage i
   gennemsnit, hele landet N dage", treatment pages "hele landet N dage, regionerne fra N til N dage". "(ældre tal)"
   after the quarter when the static page already carries the flag. A missing figure is left out, never written as 0;
-  with none at all the old wording stays. The OG image keeps no figures (funnel pass 22.11, d).
+  with none at all the old wording stays (funnel pass 22.11, d). The generic `/og.png` (home, `/metode`, the 404) keeps
+  no figures; result pages have their own card since funnel pass 24.11 h, below.
 - "Send tallene til en anden" sends a result page's own address with that page's description as text (`pageMeta`,
   one function for both), so the message and its preview carry the figure and quarter. From home it sends the result
   page for the current choice, never home's hash, whose preview is the generic front page. One quiet text button
   after the list, before the source line; the system share sheet where there is one, else copy, with the outcome in
   the button's own label so nothing moves; hidden without JavaScript. The site sends and counts nothing (funnel pass
   23.11, g).
+- Every treatment and region page with a figure has its own preview image, `/og/{behandling}.png` and
+  `/og/{behandling}/{region}.png` (`og-card.ts`, built at export): the generic card's frame, then treatment, place and
+  quarter in one muted line (the quarter never splits), the figure at 120 px, the answer block's sentence ("gennemsnitlig
+  ventetid fra endt udredning til behandling for patienter bosat i regionen"), "Hele landet: N dage" (treatment cards
+  "Regionerne: fra N til N dage"), "Ældre tal: ..." when the static page carries the flag, and "Kilde:
+  Sundhedsdatastyrelsen". iMessage and WhatsApp show a shared link as image and title, mostly without the description,
+  so the figure the description carried never reached the person it was sent to. Dated by its quarter like the
+  description, so a cached preview stays true. Ink only, no bars, no colour for long waits; the alt text is the card as
+  one sentence. A page without a figure keeps `/og.png`, never a 0 (funnel pass 24.11, h).
 - Home with a region chosen lists "Andre behandlinger i {region}" under "Udvikling over tid i {region}", linking the
   region page's side list (`#andre-behandlinger`), which carries every other treatment's figure for that region and
   quarter. Same words as the region page's own jump. With "Hele landet" there is no such link: the treatment page's

@@ -14,7 +14,7 @@ import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions, yearBefore } from "@/lib/data";
 import { rankRecords } from "@/lib/rank";
 import { OG_BASE, groupPath, regionLinks, regionPath } from "@/lib/seo";
-import { pageMeta } from "@/lib/share";
+import { pageMeta, resultOgImages } from "@/lib/share";
 import { homeHref } from "@/lib/url-state";
 
 export const dynamicParams = false;
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const m = x && pageMeta(x.g.slug, x.r.slug);
   if (!m) return {};
   const { path, title, description } = m;
-  return { title, description, alternates: { canonical: path }, openGraph: { ...OG_BASE, title, description, url: path } };
+  return { title, description, alternates: { canonical: path }, openGraph: { ...OG_BASE, images: resultOgImages(x.g.slug, x.r.slug), title, description, url: path } };
 }
 
 export default async function RegionPage({ params }: Params) {

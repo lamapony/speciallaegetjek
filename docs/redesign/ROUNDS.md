@@ -1726,3 +1726,39 @@ same treatment, no sideways scroll, axe on the open list, treatment page links).
 `history-older.spec.ts` now look for the `</details>` and `<summary>` after the history's disclosure, not the first
 on the page. Shots: `.orchestra/shots/24g/before-*` and `after-*`, `after-region-help-open-{375,768,1440}.png` (not
 committed).
+
+## Funnel pass: a shared result page previews with its own figure (24.11.2026 h, base `orch/sl-funnel-20261124g`)
+
+**Finding:** T1, the daughter's side. "Send tallene til en anden" (23.11.2026 g) sends the region page, and its meta
+description carries the figure (22.11.2026 d). But iMessage shows a shared link as its image and title only, and
+WhatsApp shows the image large with the description cut or left out, so what Hanne saw in the message was "Ventetid på
+kunstig hofte i Region Syddanmark" over the generic card's question, "Hvor længe venter man på behandling?". All 60
+result pages used that one `/og.png`; none put a number where the person receiving the link looks first. Analytics: no
+data (none by decision). Area chosen because the last three passes were the municipality list, `/metode`'s markup and
+psychiatry deadlines, and a full audit found no quality gap: axe (WCAG 2.2 AA and best practice) clean on all 62
+built pages at 375 and 1440 with every disclosure open, Lighthouse on `/` and a region page 0.99 / 1 / 1 / 0.66 (the
+SEO score is the deliberate `noindex`), all 15 external links 200, no-JS home falls back to links.
+
+**Change:** `src/lib/og-card.ts` builds each page's card text from the committed data (treatment, place and quarter;
+the figure; the answer block's sentence; "Hele landet: N dage" or "Regionerne: fra N til N dage"; "Ældre tal: ..."
+when the static page has the flag), and two static route handlers render it at export as `/og/{behandling}.png` and
+`/og/{behandling}/{region}.png` (`src/components/OgCardImage.tsx`, the generic card's frame, colours and default
+font). Treatment and region pages point `og:image` at their card with the card as alt text (`resultOgImages` in
+`share.ts`); a page without a figure, home, `/metode` and the 404 keep `/og.png`. DESIGN.md's "The OG image keeps no
+figures" (22.11 d) is superseded for result pages only: like the description, the card dates its figure by quarter,
+so a cached preview stays a true statement. Nothing on any page moved.
+
+| Measure | Before | After |
+|---|---|---|
+| Result pages (of 60) whose preview image carries their figure and quarter | 0 | 60 |
+| What the receiver of a shared region page sees in an image-and-title preview | title + "Hvor længe venter man på behandling?" | title + "53 dage", "Hele landet: 41 dage", quarter, source |
+| Added to `out/` | - | 60 PNG, 1200 × 630, 51.6 to 57.9 KB each, 3.3 MB |
+| Longest card (knogler, muskler og led, Region Syddanmark, with "Ældre tal") | - | fits inside the 56 px margin, nothing cut |
+| Figure top, page height, first screen on any page | unchanged | unchanged |
+
+Task check: T1 gains the figure in the receiver's preview; T2 to T8 unchanged. Pins: `tests/unit/og-card.test.ts`
+(every card's figure, comparison, context and alt from the data, nbsp quarter, null and generic fallback) and
+`tests/e2e/og-card.spec.ts` (all 60 pages point at their own 1200 × 630 PNG whose alt names the figure; home,
+`/metode` and the 404 keep `/og.png`; served as `image/png`); `pages.spec.ts`'s region page check now expects its card.
+Shots: `.orchestra/shots/before/og-generic.png`, `.orchestra/shots/after/og-{hofte-syd,somatik,knogler-syd}.png`
+and the forced-stale `og-{somatik,knogler-syd}-stale.png` (not committed).

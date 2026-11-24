@@ -49,7 +49,8 @@ test("region pages have unique Danish titles and descriptions", async ({ page })
   await expect(page).toHaveTitle("Ventetid på brokoperation i Region Hovedstaden | Speciallægetjek");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Region Hovedstaden/);
   await expect(page.locator("html")).toHaveAttribute("lang", "da");
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/og\.png$/);
+  // Its own preview card with the figure (funnel pass 24.11.2026 h; og-card.spec.ts checks every page).
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/og\/brok\/hovedstaden\.png$/);
 });
 
 test("default build is noindex and the 404 page is Danish", async ({ page }) => {
