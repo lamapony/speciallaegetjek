@@ -176,7 +176,9 @@ path** (what must stay one step away).
 - **Walk:** open `/`, open the treatment picker, find "Mangler din behandling?" on its label line, read the block it
   lands on, keep her region choice.
 - **Time box:** the link is in the first viewport next to the picker; the block and the Mit Sygehusvalg link in one tap.
-- **Executive path:** the label-line link, the closest group, the Mit Sygehusvalg link.
+- **Executive path:** the label-line link, the closest group, the Mit Sygehusvalg link. The closest group is the
+  narrowest one on the list: a reader referred for a shoulder, back or foot operation reads "Operationer på knogler,
+  muskler og led" first, not "Alle operationer", which was named for every operation until funnel pass 24.11.2026 s.
 - **Audit path:** `/metode` "Behandlinger og officielle betegnelser" (every group in the publisher's file is listed).
 
 Added in the funnel pass of 22.11.2026 (g).

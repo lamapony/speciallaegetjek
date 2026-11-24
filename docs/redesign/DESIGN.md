@@ -323,6 +323,13 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   only"; until funnel pass 24.11 r only `/metode` did. The publisher's words, no gloss (no "sundhedsforsikring", no
   example of an acute course): the two sentences rest on `definition.planned` and `definition.scope`, which `data:check`
   asserts (funnel pass 24.11, r).
+- "Closest group" advice names the narrowest group on the list that holds the reader's treatment, never a wider one:
+  "Hvis din behandling ikke står på listen" names "Operationer på knogler, muskler og led" first for an operation on
+  bones, muscles or joints ("for eksempel i ryg, skulder, hånd, hofte, knæ eller fod", each a word from one of chapter
+  KN's eight subchapters, `MUSCULOSKELETAL_REGIONS`), then "Alle operationer" for other operations, then somatik, with
+  "Kilde: Sundhedsdatastyrelsens klassifikation af operationer". It said "Alle operationer" was closest for every
+  operation, so a shoulder or back reader was sent to the mean of all surgery past a group on the list that holds hers
+  (funnel pass 24.11, s).
 - A figure the publisher itself names as wrong says so at the figure: in the history tables, the region cells of the
   quarters Sundhedsdatastyrelsen names after a new patient record system (Region Syddanmark 4. kvartal 2021 and 2022,
   Region Nordjylland 2.-4. kvartal 2022) carry "Påvirket af fejl" on a muted line under the figure, and the table is
