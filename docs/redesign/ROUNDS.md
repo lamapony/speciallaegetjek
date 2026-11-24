@@ -1904,3 +1904,39 @@ treatment through the picker at 375 and 1440, the line directly under the visibl
 it; a sent link, and the breadcrumb's way home from a mixed and from a named treatment's region page; the pickers do
 not move; the sticky column fits 1440 × 768). The four new home tests fail on the old build. Shots:
 `.orchestra/shots/l-before/` and `.orchestra/shots/l-after/` (not committed).
+
+## Funnel pass: /metode's lead says which figures are ours (24.11.2026 m, base `orch/sl-funnel-20261124l`)
+
+**Finding:** T5's first sentence. A journalist or volunteer checking a figure opens `/metode`, and its lead said "Alle
+tal på siden kommer fra én officiel kilde. Intet er skønnet, afrundet eller udfyldt." Further down the same page says
+the share with at most 30 days' wait is "vores egen beregning ... afrundet til hele procent" (since funnel pass
+23.11.2026 k), that the median on treatment pages is "også vores egen beregning", and lists fixed values that do not
+come from the dataset (30 dage, 1 and 2 months, 200 dage). Two of the lead's three sentences were contradicted by the
+page they introduce, while every answer block's source line already said "Egne beregninger" next to the share. The
+waits and course counts themselves are integers in `data/` and the pipeline does not round them (`cellNumber`), so the
+claim is true for them. Analytics: no data (none by decision).
+
+**Change:** the lead (`metode-lead`) is scoped to what it is true for and names the exceptions in the source lines'
+own words: "Ventetiderne og antallet af forløb er gengivet, som Sundhedsdatastyrelsen har offentliggjort dem: intet er
+skønnet, afrundet eller udfyldt. Mangler et tal, står der »Ikke offentliggjort«. Andelen med højst 30 dages ventetid og
+medianen regner vi selv ud fra dem; deres kildelinje begynder med »Egne beregninger«. Frister og andre faste værdier
+står med deres egen kilde." No links: a first try linked the two sections and broke round 3's rule that the contents
+list is the first stop after the breadcrumb (`round3.spec.ts`), and the contents list right under the lead names both.
+
+| Measure | Before | After |
+|---|---|---|
+| Sentences in `/metode`'s lead that the same page contradicts | 2 of 3 | 0 of 4 |
+| Own calculations named in the lead | 0 of 2 | 2 of 2 (share, median) |
+| Lead length, 375 / 768 / 1440 | 4 / no data / 2 lines (shots) | 10 / 5 / 5 lines |
+| Whole contents list on the first screen at 375 × 812 | yes | yes (last link ends at 759 px) |
+| First stop after the breadcrumb at 1440 | contents list | contents list |
+| Horizontal overflow at 320 / 375 / 768 / 1440 | 0 | 0 |
+| Lighthouse `/metode` and `/` | - | 1 / 1 / 1 / 0.66 both (SEO is the deliberate `noindex`) |
+
+Task check: T5 goes from a lead that a careful reader finds false two sections later to one that says which figures
+are ours before the source table. T1 to T4 and T6 to T8 unchanged: no other page changes. Pins:
+`tests/e2e/metode-lead.spec.ts` (the exact lead and no "Alle tal på siden"; the page below still calls the share our
+calculation "afrundet til hele procent" and the median ours, and lists 30 dage under the constants; no link in the
+lead; a treatment page's source line uses the same "Egne beregninger" words; no sideways scroll at 320 and 375 with
+the contents list visible). The lead test fails on the old build. Shots: `.orchestra/shots/m-audit/_metode-*`
+(before) and `.orchestra/shots/m-after/metode-{375,768,1440}-fold.png` (not committed).

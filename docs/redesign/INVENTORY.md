@@ -90,7 +90,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 
 | Item | Kind | Notes |
 |---|---|---|
-| H1 + lead (one source, nothing estimated, "Ikke offentliggjort") | copy | |
+| H1 + lead (one source, nothing estimated, "Ikke offentliggjort") | copy | Funnel pass 24.11 m: the lead is scoped to the waits and course counts (reproduced as published, nothing estimated, rounded or filled in), names the 30-day share and the median as ours with their "Egne beregninger" source lines, and says rules and fixed values carry their own source (`metode-lead`) |
 | "Kilde" table: publisher, dataset, edition, period, published, fetched, rows, file, terms, sample flag | manifest | Funnel pass 23.11 o: "Periode" adds a group whose figures start later ("Børne- og ungdomspsykiatri fra 3. kvartal 2024"); "Rækker" says where the "ikke offentliggjort" rows are ("alle for børne- og ungdomspsykiatri før 3. kvartal 2024"); `lateSeries` in `data.ts` |
 | "Hvad tallet betyder" (4 paragraphs incl. median is own calculation) | copy | Funnel pass 24.11 c: one paragraph on the quarters marked "Påvirket af fejl" and why the national figures are not marked, then each EPJ note quoted from `data/` (`registration-notes`). Funnel pass 24.11 d: one paragraph on the COVID-19 caveat (no quarters named, so no figure marked; the sentence sits under "Ældre kvartaler"), then the sentence quoted from `data/` (`covid-note-metode`) |
 | "Behandlinger og officielle betegnelser" (10 groups with sheet + title), unmapped labels, KN note | mapping | |
@@ -548,3 +548,12 @@ Nothing dropped, moved or reworded on any page.
 | Home's pickers, answer, list, rules and links | Unchanged; the pickers do not move when the line appears, and home's sticky side column is 712 px with the longest name (692 before), under 768 at 1440 × 768 |
 | Treatment and region pages, `/metode`, the 404 | Unchanged |
 
+### Funnel pass (24.11.2026 m, branch `orch/sl-funnel-20261124m`)
+
+Nothing dropped or moved. One block reworded.
+
+| Item | Change |
+|---|---|
+| `/metode` lead (`metode-lead`) | Was "Alle tal på siden kommer fra én officiel kilde. Intet er skønnet, afrundet eller udfyldt. Mangler et tal, står der »Ikke offentliggjort«." Now: "Ventetiderne og antallet af forløb er gengivet, som Sundhedsdatastyrelsen har offentliggjort dem: intet er skønnet, afrundet eller udfyldt. Mangler et tal, står der »Ikke offentliggjort«. Andelen med højst 30 dages ventetid og medianen regner vi selv ud fra dem; deres kildelinje begynder med »Egne beregninger«. Frister og andre faste værdier står med deres egen kilde." Every fact of the old lead is kept; no links, so the contents list is still the first stop after the breadcrumb |
+| `/metode` contents, sections, tables, constants | Unchanged; at 375 × 812 the whole contents list is still on the first screen (last link ends at 759 px) |
+| Home, treatment and region pages, the 404 | Unchanged |
