@@ -1868,3 +1868,39 @@ disclosure open at 200 % on 320, 375 and 414 px and at 150 % on 320 px; at 150 %
 under its own name, nearer it than the next name; at default size at 375 and 1440 every figure is on its name's line,
 right aligned). The 200 % tests and the `v2r2` guard fail on the old build. Shots: `.orchestra/shots/k-before/` and
 `.orchestra/shots/k-after/` (375, 768, 1440 at default text; 320 and 375 at 200 %; not committed).
+
+## Funnel pass: home's next step names what to search for in Mit Sygehusvalg (24.11.2026 l, base `orch/sl-funnel-20261124k`)
+
+**Finding:** T2's last step, on home. Funnel pass 23.11.2026 n printed the entry to type in Mit Sygehusvalg's search
+("Søg der på »Galdesten«.", "Søg der på fx »Lyskebrok« eller »Navlebrok«.") under the Mit Sygehusvalg link on the 30
+result pages of the five single-treatment groups, and left home out "because its treatment changes with the picker".
+Home is where T1 and T2 start and where a sent link opens, and its answer already follows the picker in every other
+line (figure, share, year before, tab title). A reader who chose "Galdestensoperation" or "Brokoperation" on home and
+took the next step's link still typed our name and found nothing there (checked in that pass, 23.11.2026). Analytics:
+no data (none by decision).
+
+**Change:** `lib/home-choice.ts`, a tiny in-page store (no storage, no request): `HomeTool` publishes its treatment
+before paint on every change; `HomeMsvSearchTerm` (client) reads it with `useSyncExternalStore` and renders the same
+`MsvSearchTerm` line. `RightsBox` takes an optional `searchTerm` that replaces its group line; home passes
+`<HomeMsvSearchTerm />`. The server snapshot is `null`, the default treatment (somatik) mixes many, so the static HTML
+and the first render agree and print nothing. Not live (read where it sits, like the share and year-before lines).
+
+| Measure | Before | After |
+|---|---|---|
+| Home choices whose next step names the Mit Sygehusvalg entry (5 single-treatment groups × 6 places) | 0 of 30 | 30 of 30 |
+| Home choices for mixed groups with a line | 0 of 30 | 0 of 30 |
+| Result pages with the line | 30 of 60 | 30 of 60 (unchanged) |
+| Home's next-step box with a named treatment, 375 / 768 / 1440 | 668 / 520 / 692 px | 688 / 540 / 712 px (one 20 px line) |
+| Home's sticky side column at 1440 × 768, longest name (brok) | - | 24 + 712 = 736 px, fits |
+| Pickers' position when the line appears, 375 and 1440 | - | unchanged (pinned) |
+| Horizontal overflow at 375 / 768 / 1440 | 0 | 0 |
+| Lighthouse `/` | - | 0.99 / 1 / 1 / 0.66 (SEO is the deliberate `noindex`) |
+
+Task check: T2 on home goes from "type our name and guess" (no result for brok and galdesten) to Mit Sygehusvalg's own
+entry under the link, as on the result pages. T1, T3 to T8 unchanged: nothing above the next step moves, no figure or
+link changes. Pins: `tests/unit/msv-term.test.tsx` (the `searchTerm` slot replaces the group line in the same list
+item; home's static HTML names nothing; the store notifies once per change) and `tests/e2e/msv-term.spec.ts` (every
+treatment through the picker at 375 and 1440, the line directly under the visible link or none; a region change keeps
+it; a sent link, and the breadcrumb's way home from a mixed and from a named treatment's region page; the pickers do
+not move; the sticky column fits 1440 × 768). The four new home tests fail on the old build. Shots:
+`.orchestra/shots/l-before/` and `.orchestra/shots/l-after/` (not committed).

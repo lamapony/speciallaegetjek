@@ -53,7 +53,9 @@ path** (what must stay one step away).
   in another region too, by asking his doctor for the referral (frit sygehusvalg, funnel pass 23.11.2026 i). Under the
   Mit Sygehusvalg link, the treatment's own pages name what to type in its search, in its words ("Søg der på fx
   »Lyskebrok« eller »Navlebrok«."): Mit Sygehusvalg has no link per treatment, and our "Brokoperation" or
-  "Galdestensoperation" finds nothing there (funnel pass 23.11.2026 n). A parent on børne- og ungdomspsykiatri's
+  "Galdestensoperation" finds nothing there (funnel pass 23.11.2026 n). On home the same line follows the treatment
+  picker, so Peter, who chose "Brokoperation" there, reads "Søg der på fx »Lyskebrok« eller »Navlebrok«." under the
+  link too (funnel pass 24.11.2026 l). A parent on børne- og ungdomspsykiatri's
   pages reads that group's own rule, not the 30 days: since 1 January 2026 the examinations must begin within 1 month
   and treatment within 2 months of the referral, else the family may choose a private hospital (lov nr. 1762 af 29.
   december 2025; home prints it in one line under the 30 days, funnel pass 24.11.2026 e).
