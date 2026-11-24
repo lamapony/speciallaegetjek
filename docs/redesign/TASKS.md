@@ -71,6 +71,8 @@ path** (what must stay one step away).
   so she changes one picker, not two (funnel pass 23.11.2026 d). Had she searched with her father's town
   ("ventetid kunstig hofte Odense"), the page now holds that word: the municipality list under the result note names
   all 98 municipalities, Odense under Region Syddanmark first (funnel pass 24.11.2026 g).
+  In a search result that shows a trail, the page reads "Forside › Kunstig hofte › Region Syddanmark" before she taps,
+  from the page's own breadcrumb, not the address's "speciale › kunstig-hofte" (funnel pass 24.11.2026 j).
 - **Time box:** figure and national figure in the first viewport; history in one scroll at 1440, two at 375.
 - **Executive path:** H1 that repeats her search, the figure, the national line, the region's figure for the same
   quarter a year before ("Et år før i regionen", funnel pass 23.11.2026 b; on home's answer too, so a reader who goes
