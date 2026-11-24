@@ -37,29 +37,61 @@ test("other treatments' pages keep the 30-day rule and say nothing about child p
   }
 });
 
-test("home: the 30 days, then the child rule right under it, in the next-step block, at 375 and 1440", async ({ page }) => {
-  for (const width of [375, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/#behandling=boerne-og-ungdomspsykiatri&region=sjaelland");
-    const rights = page.locator('[data-testid="rights"]:visible');
-    const general = rights.getByTestId("extended-choice");
-    const child = rights.getByTestId("child-psych-rule");
-    await expect(general).toHaveAttribute("data-rule", "general");
-    await expect(child).toContainText("I børne- og ungdomspsykiatrien er fristerne andre");
-    await expect(child.getByRole("link", { name: "lov nr. 1762 af 29. december 2025" })).toHaveAttribute("href", LAW);
-    const g = (await general.boundingBox())!;
-    const c = (await child.boundingBox())!;
-    expect(c.y).toBeGreaterThanOrEqual(g.y + g.height);
-    expect(c.y - (g.y + g.height)).toBeLessThan(24);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+// Funnel pass 24.11.2026 (p): home's next step prints the chosen treatment's rule only, as the result pages do.
+const GROUPS = ["somatik", "psykiatri-voksne", "boerne-og-ungdomspsykiatri", "alle-operationer", "knogler-muskler-led", "kunstig-hofte", "kunstigt-knae", "brok", "galdesten", "menisk"];
+const PLACES = ["hele-landet", ...REGIONS];
+
+test("home: every one of the 60 choices prints one rule in the next step, the chosen treatment's", async ({ page }) => {
+  for (const g of GROUPS) {
+    for (const r of PLACES) {
+      await page.goto(`/#behandling=${g}&region=${r}`);
+      await expect(page.getByLabel("Behandling", { exact: true })).toHaveValue(g);
+      const rights = page.locator('[data-testid="rights"]:visible');
+      const rule = rights.getByTestId("extended-choice");
+      await expect(rule, `${g} ${r}`).toHaveCount(1);
+      await expect(rule, `${g} ${r}`).toHaveAttribute("data-rule", g === "boerne-og-ungdomspsykiatri" ? "child-psych" : "general");
+      await expect(rights.getByTestId("child-psych-rule"), `${g} ${r}`).toHaveCount(0);
+      if (g !== "boerne-og-ungdomspsykiatri") await expect(rights, `${g} ${r}`).not.toContainText("børne- og ungdomspsykiatrien");
+    }
   }
 });
 
-test("1440 × 768: home's sticky next-step column still fits the screen with the added line", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 768 });
+test("home: the rule changes with the picker, both ways, and the static HTML has the 30 days", async ({ page }) => {
   await page.goto("/");
-  const box = (await page.locator('[data-testid="rights"]:visible').boundingBox())!;
-  expect(box.height + 24).toBeLessThanOrEqual(768);
+  const rights = page.locator('[data-testid="rights"]:visible');
+  const rule = rights.getByTestId("extended-choice");
+  await expect(rule).toHaveAttribute("data-rule", "general");
+  await page.getByLabel("Behandling", { exact: true }).selectOption("boerne-og-ungdomspsykiatri");
+  await expect(rule).toHaveAttribute("data-rule", "child-psych");
+  await expect(rule).toContainText("inden for 1 måned");
+  await expect(rule).not.toContainText("30 dage");
+  await expect(rule.getByRole("link", { name: "lov nr. 1762 af 29. december 2025" })).toHaveAttribute("href", LAW);
+  await page.getByLabel("Behandling", { exact: true }).selectOption("brok");
+  await expect(rule).toHaveAttribute("data-rule", "general");
+  await expect(rights).not.toContainText("børne- og ungdomspsykiatrien");
+  const html = await (await page.request.get("/")).text();
+  expect(html.match(/data-testid="extended-choice"/g)).toHaveLength(1);
+  expect(html).not.toContain('data-testid="child-psych-rule"');
+});
+
+// Base: the link's box ended at 899 px of 900 for every choice. Now 747 for the default and brokoperation; child
+// psychiatry's longer rule keeps it on the screen (891), as on that group's own pages.
+test("1440 × 900: home's Mit Sygehusvalg link is on the first screen with room to spare, and still on it for child psychiatry", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const [hash, max] of [["", 800], ["#behandling=brok&region=sjaelland", 800], ["#behandling=boerne-og-ungdomspsykiatri&region=sjaelland", 900]] as const) {
+    await page.goto(`/${hash}`);
+    const link = (await page.locator('[data-testid="rights"]:visible').getByRole("link", { name: /Mit Sygehusvalg/ }).boundingBox())!;
+    expect(link.y + link.height, hash || "/").toBeLessThanOrEqual(max);
+  }
+});
+
+test("1440 × 768: home's sticky next-step column still fits the screen", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 768 });
+  for (const hash of ["", "#behandling=boerne-og-ungdomspsykiatri&region=sjaelland"]) {
+    await page.goto(`/${hash}`);
+    const box = (await page.locator('[data-testid="rights"]:visible').boundingBox())!;
+    expect(box.height + 24, hash || "/").toBeLessThanOrEqual(768);
+  }
 });
 
 test("/metode lists the child deadlines with the law as source", async ({ page }) => {
