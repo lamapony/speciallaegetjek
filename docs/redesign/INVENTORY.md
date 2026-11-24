@@ -35,7 +35,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | URL hash `#behandling=..&region=..` | state | `replaceState`, read on load and `hashchange`; unknown values fall back to defaults |
 | Answer panel H2 "{gruppe}, {kvt.}" | copy | |
 | Big answer figure (`my-region`, `data-figure="wait"`) | figure | Chosen region, or national when "Hele landet"; "Ikke offentliggjort" when null; only `aria-live` node |
-| One-line explanation under the figure | copy | "gennemsnitlig ventetid for patienter bosat i ..." / national variant |
+| One-line explanation under the figure | copy | "gennemsnitlig ventetid fra endt udredning til behandling for patienter bosat i ..." / national variant (funnel pass 24.11 b) |
 | Stale flag on the big figure | state | Client-side, > 200 days after quarter end |
 | H3 "Efter bopælsregion, kortest først" | copy | |
 | National legend: tick + "Hele landet: N dage (N forløb)" | figure | `data-figure="wait"`, `"courses"` |
@@ -463,3 +463,15 @@ Nothing dropped. The next-release date moves from a constant to the data; one ro
 | `/metode` "Faste værdier, der ikke kommer fra datasættet" | "Næste planlagte udgivelse" leaves the list (5 items, was 6): it is no longer a hand-kept value |
 | Weekly data refresh PR | Also opens when only the calendar's date for the next edition is announced, moved or dropped; its table gains "næste udgivelse {dato}" |
 
+### Funnel pass (24.11.2026 b, branch `orch/sl-funnel-20261124b`)
+
+Nothing dropped or moved out of its block. Four words in the figure sentence, one sentence in the result note, one
+paragraph on home, two paragraphs and a quote on `/metode`.
+
+| Item | Funnel pass 24.11 (b) |
+|---|---|
+| One-line explanation under the figure (`AnswerFigure`, home, treatment and region pages) | "gennemsnitlig ventetid fra endt udredning til behandling for patienter bosat i ... / i hele landet, beregnet ud fra N forløb." (adds "fra endt udredning til behandling"). The missing-figure sentence is unchanged |
+| Treatment and region page note (`ResultNote`) | New second sentence: "Ventetiden regnes fra, at patienten er færdigudredt, til behandlingen begynder, så tiden fra henvisning til endt udredning er ikke med." Other sentences and the `/metode` link unchanged |
+| Home "Hvad betyder tallet?" (`measure`) | New second paragraph: the start after udredning, "Tiden fra henvisning til endt udredning er altså ikke med", and the start at the referral for a patient assessed elsewhere (4 paragraphs, was 3) |
+| `/metode` "Hvad tallet betyder" (`measure-definition`) | New after the first paragraph: the start and its exception, periods taken out (ferie, clinical), consideration time may count; planned, non-acute, publicly paid courses whose wait ended in the quarter, none over 730 days; then the publisher's sentence quoted from the data with "Kilde: fanen »Dokumentation« i Excel-filen" (linked) |
+| `data/manifest.json` | New `definition` (five sentences from the Excel "Dokumentation" text box); `data:check` asserts their key words |

@@ -241,6 +241,13 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   quarter. Same words as the region page's own jump. With "Hele landet" there is no such link: the treatment page's
   list is navigation without figures. A link, not a second list on home: the figures and their source line stay in
   one place (funnel pass 23.11, h).
+- Say what the clock measures in the publisher's definition, at the figure: the sentence under every answer figure
+  reads "gennemsnitlig ventetid fra endt udredning til behandling for ...", the result note says "tiden fra henvisning
+  til endt udredning er ikke med", and home's "Hvad betyder tallet?" and `/metode` give the rest (the start for a
+  patient assessed elsewhere, the periods taken out, the 730-day cut, planned and publicly paid courses only), with
+  the publisher's own sentence quoted on `/metode`. The definition sentences are read with the data
+  (`definition` in `data/manifest.json`, from the Excel file's "Dokumentation" text box) and `data:check` asserts
+  their key words, so a reworded definition stops the refresh instead of leaving the copy behind (funnel pass 24.11, b).
 
 ## Reject generated-design reflexes
 
