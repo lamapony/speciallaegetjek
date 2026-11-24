@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T00:58:31.035Z",
+  "generatedAt": "2026-11-24T01:14:31.827Z",
   "sample": false,
   "sources": [
     {
@@ -17,7 +17,7 @@
         "https://sundhedsdatabank.dk/om-databanken"
       ],
       "robots": "User-agent: *\nAllow: /\n\nSitemap: https://sundhedsdatabank.dk/sitemap.xml",
-      "fetchedAt": "2026-11-24T00:58:29.644Z",
+      "fetchedAt": "2026-11-24T01:14:30.653Z",
       "published": "2026-09-11",
       "lastModified": "Fri, 11 Sep 2026 07:57:18 GMT",
       "bytes": 377693,
@@ -31,7 +31,7 @@
       "nextRelease": {
         "date": "2026-12-11",
         "period": "3. kvartal 2026",
-        "checkedAt": "2026-11-24T00:58:30.982Z",
+        "checkedAt": "2026-11-24T01:14:31.747Z",
         "calendarUrl": "https://sundhedsdatabank.dk/udgivelseskalender"
       },
       "definition": {
@@ -63,6 +63,7 @@
           "text": "Efter overgang til ny elektronisk patientjournal (EPJ) i Region Syddanmark (primo oktober 2021), er Region Syddanmarks tal for 4. kvartal 2021 og hele 2022 påvirket af fejl og mangler i registrering og indberetning."
         }
       ],
+      "covidNote": "Der gøres desuden opmærksom på, ventetiden i flere af kvartalerne kan være påvirket af sygehusenes prioritering af COVID-19.",
       "unit": "dage (gennemsnit, hele dage som offentliggjort)",
       "rows": {
         "total": 1560,

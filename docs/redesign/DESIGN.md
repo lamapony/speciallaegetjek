@@ -254,6 +254,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   followed by "Påvirket af fejl:" and the publisher's sentence quoted. Words, never a symbol or a numbered marker; the
   figure stays (it is published); the national column is not marked because the publisher does not mark it. The notes
   are read with the data (`registrationNotes` in `data/manifest.json`), never a constant (funnel pass 24.11, c).
+- A caveat the publisher gives for unnamed quarters is quoted once where those quarters are, and marks no cell: the
+  COVID-19 sentence ("ventetiden i flere af kvartalerne kan være påvirket af sygehusenes prioritering af COVID-19")
+  follows the older table inside "Ældre kvartaler", led by bold "Covid-19:", like "Påvirket af fejl:". The eight newest
+  quarters (from 3. kvartal 2024) do not carry it, the closed page does not grow, and no figure is called high or low
+  because of it. Read with the data (`covidNote`), never a constant (funnel pass 24.11, d).
 
 ## Reject generated-design reflexes
 

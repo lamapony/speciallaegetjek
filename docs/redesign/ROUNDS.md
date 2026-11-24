@@ -1579,3 +1579,40 @@ the corrected 3. kvartal 2023 note, region null for an unplaceable note; `regist
 block's cells and quote) and `tests/e2e/registration-notes.spec.ts` (every region and treatment page, the open
 disclosure at 375, `/metode`). `history-older.spec.ts` now expects the flag in those cells. Shots:
 `.orchestra/shots/epj-syddanmark-{375,768,1440}.png`, `epj-metode-{375,1440}.png` (not committed).
+
+## Funnel pass: the older quarters carry the publisher's COVID-19 caveat (24.11.2026 d, base `orch/sl-funnel-20261124c`)
+
+**Finding:** T3, T5 and T7, the history behind "Ældre kvartaler". The Excel file of 11.09.2026, sheet "Dokumentation",
+section "4. Forbehold ved fortolkning" (a text box, read 24.11.2026), says: "Der gøres desuden opmærksom på, ventetiden i
+flere af kvartalerne kan være påvirket af sygehusenes prioritering af COVID-19." Since funnel pass 23.11.2026 f every
+history reaches back to 1. kvartal 2020, but no page and not `/metode` said it (`grep -ri covid src` found nothing). A
+reader or journalist comparing 2020 to 2022 with today read those years as ordinary ones. The other caveats in that
+section were already on the site (0-day registration, comparison over time, the EPJ errors of pass c). Analytics: no
+data (none by decision).
+
+**Change:** `npm run data` reads the sentence that mentions COVID from the same text box (`findCovidNote`, no extra
+request) into `covidNote` in `data/manifest.json`, null when the file has none. `data:check` stops a note that no
+longer names COVID-19 and the quarters. Inside "Ældre kvartaler", after the older table and any "Påvirket af fejl"
+note, the history prints "Covid-19: Sundhedsdatastyrelsen skriver: »...«" once. The publisher names no quarters, so no
+cell is marked and no figure is called high or low. `/metode`'s "Hvad tallet betyder" says it in plain Danish, says
+that no figure is marked and why, and quotes the sentence from `data/`. Live fetch 24.11.2026: "covid note: found",
+`waits.json` unchanged.
+
+| Measure | Before | After |
+|---|---|---|
+| Pages with 2020 quarters that carry the publisher's COVID-19 caveat | 0 of 54 | 54 of 54 (9 treatment pages, 45 region pages) |
+| `/metode` names the caveat | no | yes, quoted from `data/` |
+| Cells marked for a quarter the publisher does not name | - | 0 |
+| Pages without older quarters (børne- og ungdomspsykiatri, 6) that print it | - | 0 |
+| Page height with "Ældre kvartaler" closed, kunstig hofte, Syddanmark, 375 / 768 / 1440 | 4351 / 3645 / 2729 | 4351 / 3645 / 2729 |
+| Horizontal overflow at 375 / 768 / 1440 with the disclosure open | 0 | 0 |
+| axe on the open disclosure at 375 | - | 0 violations |
+
+Task check: T3 and T5 go from 2020 to 2022 read as ordinary years to the publisher's caveat under those quarters and on
+`/metode`; T7's audit path names it. T1, T2, T4, T6 and T8 unchanged: the first screen, the eight newest quarters and
+the closed page are untouched. Pins: `tests/unit/covid-note.test.tsx` (`findCovidNote` on the edition's paragraphs, one
+sentence out of a longer paragraph, null without one; the committed sentence; quoted once inside the disclosure after
+the older table on region and treatment pages, not on børne- og ungdomspsykiatri, no cell marked) and
+`tests/e2e/covid-note.spec.ts` (all 60 treatment and region pages, 54 with the note; hidden until the disclosure opens
+at 375, no sideways scroll, axe clean; `/metode`). Shots: `.orchestra/shots/24d/` (before) and
+`.orchestra/shots/24d-after/{region,group}-{375,768,1440}-covid.png`, `metode-{375,768,1440}-covid.png` (not committed).

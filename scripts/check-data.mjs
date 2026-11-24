@@ -58,6 +58,12 @@ for (const src of manifest.sources) {
     for (const q of n.quarters) assert.ok(/^[1-4]K\d{2}$/.test(q), `${at}: bad quarter ${q}`);
     assert.ok(/fejl og mangler/.test(n.text), `${at} no longer says "fejl og mangler": re-read it and the copy in History and /metode`);
   }
+  // The publisher's COVID-19 caveat (funnel pass 24.11.2026 d): quoted under "Ældre kvartaler" and on /metode. Absent is
+  // allowed (the pages then say nothing); present, it must still be about the quarters and COVID-19, or a person re-reads it.
+  if (src.covidNote != null) {
+    const at = `${src.id}: covid note "${src.covidNote}"`;
+    assert.ok(/COVID-19/i.test(src.covidNote) && /kvartal/.test(src.covidNote), `${at} no longer names COVID-19 and the quarters (Excel "Dokumentation"): re-read it and the copy in History and /metode`);
+  }
   if (src.sample) assert.equal(manifest.sample, true, "a sample source sets manifest.sample");
 
   const data = await read(src.file);

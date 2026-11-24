@@ -70,7 +70,9 @@ path** (what must stay one step away).
   quarters back to 1. kvartal 2020 behind "Ældre kvartaler" under the table (funnel pass 23.11.2026 f). There Region
   Syddanmark's 4. kvartal 2021 and 2022 (100 days for a new hip in 3. kvartal 2022) carry "Påvirket af fejl" with the
   publisher's sentence under the table, so Lise does not read a registration error as the worst year (funnel pass
-  24.11.2026 c).
+  24.11.2026 c). Under the same older table the publisher's caveat that "ventetiden i flere af kvartalerne kan være
+  påvirket af sygehusenes prioritering af COVID-19" is quoted once, so the 2020 to 2022 quarters are not read as
+  ordinary years; no cell is marked, because the publisher names no quarters (funnel pass 24.11.2026 d).
 
 ## T4. Looking for an eye specialist's wait (home, phone)
 
@@ -95,7 +97,9 @@ path** (what must stay one step away).
   "Hvad tallet betyder" the publisher's definition of when the wait starts and stops, quoted from the Excel file's
   "Dokumentation" (funnel pass 24.11.2026 b). The period
   the source table names (1. kvartal 2020 til 2. kvartal 2026) is on the result pages too: the older quarters sit
-  behind "Ældre kvartaler" under each history table (funnel pass 23.11.2026 f).
+  behind "Ældre kvartaler" under each history table (funnel pass 23.11.2026 f). Before quoting a 2020 to 2022 figure,
+  the journalist finds the publisher's COVID-19 caveat inside "Ældre kvartaler" and in "Hvad tallet betyder" on
+  `/metode` (funnel pass 24.11.2026 d).
 
 ## T6. Compare treatments in my region (desktop, a relative or a GP's secretary)
 
