@@ -91,7 +91,7 @@ export default async function GroupPage({ params }: Params) {
           {/* From 64rem the side column's next step leaves out the hospital-choice rules (they pushed T6's links below the first screen), so
               they follow the note here; below 64rem they are in the next-step block (funnel pass 23.11.2026 c, i). */}
           <FreeChoiceRule className="mt-4 hidden lg:block" />
-          <ExtendedChoiceRule className="mt-3 hidden lg:block" />
+          <ExtendedChoiceRule className="mt-3 hidden lg:block" group={g.slug} />
           {/* From 64rem the same block opens the side column (Rail), on the first screen. */}
           <RightsBox className="mt-12 lg:hidden" group={g.slug} />
           {/* Funnel pass 22.11.2026 (f): the national history, as the region page has its region's. Below 64rem it follows

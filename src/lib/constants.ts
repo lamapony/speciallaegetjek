@@ -76,6 +76,24 @@ export const EXTENDED_CHOICE_DAYS: Constant<number> = {
 };
 
 /**
+ * Børne- og ungdomspsykiatri has its own deadlines since 1 January 2026. Lov nr. 1762 af 29. december 2025 (Lovtidende A,
+ * "Samlet patientrettighed for børn og unge, der er henvist til udredning i psykiatrien", read 24.11.2026) takes these
+ * referrals out of the general udredningsret (§ 82 b, stk. 1) and adds § 82 b, stk. 3: the region "påbegynder ...
+ * udredning inden for 1 måned efter henvisningen og yder endelig udredning og påbegynder behandling inden for 2 måneder
+ * efter henvisningen", and § 87, stk. 6: the person may choose an aftalesygehus "hvis regionsrådet i bopælsregionen ikke
+ * inden for 1 måned kan påbegynde udredning, eller hvis regionsrådet ikke inden for 2 måneder kan tilbyde personen
+ * endelig udredning og påbegynde behandling". § 2: in force 1 January 2026, not for referrals received before. So the
+ * 30-day sentence of `EXTENDED_CHOICE_DAYS` is wrong for this group (funnel pass 24.11.2026 e). See docs/DATA.md.
+ */
+export const CHILD_PSYCH_DEADLINES: Constant<{ group: string; startMonths: number; treatMonths: number; referredFrom: string }> = {
+  value: { group: "boerne-og-ungdomspsykiatri", startMonths: 1, treatMonths: 2, referredFrom: "2026-01-01" },
+  label: "Børne- og ungdomspsykiatri: udredningen begynder inden for 1 måned, endelig udredning og behandling inden for 2 måneder efter henvisningen",
+  source: "Lov nr. 1762 af 29. december 2025 om ændring af sundhedsloven, § 82 b, stk. 3, og § 87, stk. 6",
+  sourceUrl: sources.links.childPsychRight,
+  verifiedOn: "2026-11-24",
+};
+
+/**
  * What to type in Mit Sygehusvalg's search for a treatment group, so the next step's link leads to the hospitals' waits
  * for the same treatment (funnel pass 23.11.2026 n). Mit Sygehusvalg has no address per treatment (a jQuery step guide
  * on one page), so the page can only name the entry. The names are its own, from the treatment list behind its search
@@ -101,4 +119,4 @@ export const MSV_SEARCH_TERMS: Constant<Record<string, string[]>> = {
   verifiedOn: "2026-11-23",
 };
 
-export const CONSTANTS = [STALE_AFTER_DAYS, REFERRAL, MUNICIPALITIES, EXTENDED_CHOICE_DAYS, MSV_SEARCH_TERMS] as const;
+export const CONSTANTS = [STALE_AFTER_DAYS, REFERRAL, MUNICIPALITIES, EXTENDED_CHOICE_DAYS, CHILD_PSYCH_DEADLINES, MSV_SEARCH_TERMS] as const;
