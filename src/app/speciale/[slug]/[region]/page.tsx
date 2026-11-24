@@ -104,7 +104,7 @@ export default async function RegionPage({ params }: Params) {
       {/* Below 64rem the side column's treatment links come after the history, about three screens down: one link here
           takes the reader to them, region kept (TASKS.md T6, v2 r2). It follows the qualifier, so the qualifier still
           reads as the result's note. From 64rem the links are in view beside the result. */}
-      <p className="mt-2 lg:hidden">
+      <p className="mt-2 lg:hidden print:hidden">
         <a href={`#${OTHER_TREATMENTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="other-treatments-jump">
           Andre behandlinger i {r.name}
         </a>

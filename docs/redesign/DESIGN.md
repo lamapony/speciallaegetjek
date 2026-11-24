@@ -203,6 +203,15 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   tal: Sundhedsdatastyrelsen har ikke offentliggjort tal for denne behandling før 3. kvartal 2024." `/metode`'s
   "Periode" and "Rækker" rows name the same group and quarter (funnel pass 23.11.2026 o).
 - Keep links in the same tab; no icons or arrows on links.
+- A printed page keeps its picture and drops what does nothing on paper (funnel pass 24.11.2026 n). Browsers print
+  without backgrounds by default, so the bars and the national tick (`.bar-fill`, `.tick`) carry
+  `print-color-adjust: exact`; panels and the page tint stay off. The share button, in-page jumps ("Udvikling over tid
+  i ...", "Andre behandlinger i ..."), the header and breadcrumb navigation, home's links under the answer, "Mangler din
+  behandling?", link-only lists ("Regioner", a treatment page's "Andre behandlinger") and a closed municipality list
+  carry `print:hidden`. Figures, their source lines, notes, the next step and the history always print, and so do the
+  region page's other-treatment figures and an opened disclosure. A list row, a table row or an other-treatment row
+  never splits across two sheets; a heading stays with what follows. A new control that does nothing on paper gets
+  `print:hidden`; a new mark drawn as a background gets `print-color-adjust: exact`.
 - Dates, quarters, figures with their unit and short quoted terms never split across lines: class `keep`, which is
   `nowrap` only from `20em` (an em media query, so the reader's own text size lets them wrap rather than scroll the
   page sideways). Data tables and long words may break as a last resort (`overflow-wrap: anywhere` on the history

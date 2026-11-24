@@ -1940,3 +1940,43 @@ calculation "afrundet til hele procent" and the median ours, and lists 30 dage u
 lead; a treatment page's source line uses the same "Egne beregninger" words; no sideways scroll at 320 and 375 with
 the contents list visible). The lead test fails on the old build. Shots: `.orchestra/shots/m-audit/_metode-*`
 (before) and `.orchestra/shots/m-after/metode-{375,768,1440}-fold.png` (not committed).
+
+## Funnel pass: a printed result page keeps its bars and drops the screen controls (24.11.2026 n, base `orch/sl-funnel-20261124m`)
+
+**Finding:** T1 ends with Hanne talking to her GP or the hospital, and a reader of 67 with a referral prints the page
+to take along. The site had no print rules. Printed from Chromium at A4 with the browser's default (backgrounds off),
+the region page `/speciale/kunstig-hofte/syddanmark` lost every bar, the solid bar of the chosen region and the
+national tick, because all of them are CSS backgrounds; the legend "Stregen på hver linje er hele landet." stayed
+above five rows with no line to refer to, so the list's one picture was gone on paper. The same sheets printed
+controls that do nothing there: "Send tallene til en anden", "Udvikling over tid i Region Syddanmark", "Andre
+behandlinger i Region Syddanmark" (a jump), the closed "Hvilken region hører min kommune til?" as a lone question, the
+header menu, the breadcrumb and the "Regioner" link list. A list row could split across two sheets. Shots:
+`.orchestra/print/region-{1..4}.png` (before) and `.orchestra/print-after/region-{1..4}.png` (not committed).
+Analytics: no data (none by decision).
+
+**Change:** one `@media print` block in `globals.css` and `print:hidden` on the screen-only controls. The bars and
+ticks carry `print-color-adjust: exact` (only those marks: panels and the page tint stay off, so ink is small). Left
+out on paper: the share button, the history jump, the region page's "Andre behandlinger i ..." jump, the header nav,
+the breadcrumb, home's links under the answer, "Mangler din behandling?", a closed municipality list, the "Regioner"
+list and a treatment page's plain "Andre behandlinger" list. An opened municipality list prints. The region page's
+"Andre behandlinger i {region}" with figures prints with its source line. List rows, table rows and other-treatment
+rows never split across sheets; headings stay with what follows. Nothing on screen changes.
+
+| Measure (Chromium, A4, 15 mm margins, backgrounds off) | Before | After |
+|---|---|---|
+| Result pages whose printed list shows its bars and national tick | 0 of 60 | 60 of 60 |
+| Printed legend "Stregen på hver linje er hele landet." with a line to refer to | 0 of 60 | 60 of 60 |
+| Screen-only controls printed, home with kunstig hofte and Syddanmark (share, history jump, other-treatments link, "Mangler din behandling?", municipality question) | all printed | none |
+| Labels "Send tallene", "Mangler din", "Udvikling over tid", "Hvilken region hører" in the printed home | 4 | 0 |
+| Sheets: region page / treatment page (brok) / home / `/metode` | 4 / 4 / 4 / 6 | 4 / 3 / 4 / 6 |
+| Region page list rows split across two sheets | 1 (Hovedstaden's row: name and figure on sheet 1, its source link on sheet 2) | 0 |
+| Screen at 375 / 768 / 1440 | - | unchanged (no screen rule touched; full e2e suite green) |
+
+Task check: T1's paper now carries the figure, the national comparison, the share within 30 days, the year before,
+the ranked list with its bars and the national line, the source line, the note, the next step and the history, and
+nothing that asks to be tapped. T2 to T8 unchanged on screen. Pins: `tests/e2e/print.spec.ts` (all 60 result pages
+in print media: every bar and tick computes `print-color-adjust: exact`, share, history jump, breadcrumb, header nav
+and the closed municipality list are hidden, the legend and rows visible; the region page keeps the other-treatment
+figures and their source line and drops the jump and "Regioner"; a treatment page drops both link lists; an opened
+municipality list prints; home prints its answer and five rows and drops its links, share and "Mangler din
+behandling?"; on screen every one of those controls is still visible).
