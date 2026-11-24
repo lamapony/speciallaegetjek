@@ -5,15 +5,16 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
 import { ExtendedChoiceRule, FreeChoiceRule, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { Rail } from "@/components/Rail";
+import { RegionHelp } from "@/components/RegionHelp";
 import { ShareButton } from "@/components/ShareButton";
 import { SourceLine } from "@/components/SourceLine";
 import { StaleFlag } from "@/components/StaleFlag";
 import { Within30Line, hasWithin30 } from "@/components/Within30";
 import { TickLegend, WaitList } from "@/components/WaitList";
-import { DATA, findGroup, history, latestRecords, nationalRecord, yearBefore } from "@/lib/data";
+import { DATA, findGroup, history, latestRecords, nationalRecord, placeRegions, yearBefore } from "@/lib/data";
 import { formatDays } from "@/lib/format";
 import { rankRecords, spread } from "@/lib/rank";
-import { OG_BASE, regionPath } from "@/lib/seo";
+import { OG_BASE, regionLinks, regionPath } from "@/lib/seo";
 import { pageMeta } from "@/lib/share";
 import { homeHref } from "@/lib/url-state";
 
@@ -88,6 +89,8 @@ export default async function GroupPage({ params }: Params) {
           </section>
           {/* The plain gloss for "(somatik)" and the other group names, which home shows under the select (v2 r2). */}
           <ResultNote lead={<>{g.showNote && <>{g.note} </>}Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«. </>} />
+          {/* Which region a town belongs to, each region opening its page for this treatment (funnel pass 24.11.2026 g). */}
+          <RegionHelp className="mt-2" links={regionLinks(g, placeRegions())} />
           {/* From 64rem the side column's next step leaves out the hospital-choice rules (they pushed T6's links below the first screen), so
               they follow the note here; below 64rem they are in the next-step block (funnel pass 23.11.2026 c, i). */}
           <FreeChoiceRule className="mt-4 hidden lg:block" />

@@ -11,6 +11,9 @@ export const OG_BASE = { type: "website" as const, locale: "da_DK", siteName: "S
 
 export const groupPath = (g: Pick<Group, "slug">) => `/speciale/${g.slug}`;
 export const regionPath = (g: Pick<Group, "slug">, r: Pick<Region, "slug">) => `/speciale/${g.slug}/${r.slug}`;
+/** Every region's page for one treatment, keyed by region slug: the municipality list's links (funnel pass 24.11.2026 g). */
+export const regionLinks = (g: Pick<Group, "slug">, regions: Pick<Region, "slug">[]) =>
+  Object.fromEntries(regions.map((r) => [r.slug, regionPath(g, r)]));
 /** Page titles, shared with the 404's "Mente du" link (funnel pass 23.11.2026 e), so it names the page it opens. */
 export const groupTitle = (g: Pick<Group, "seoTerm">) => `Ventetid på ${g.seoTerm} i alle regioner`;
 export const regionTitle = (g: Pick<Group, "seoTerm">, r: Pick<Region, "name">) => `Ventetid på ${g.seoTerm} i ${r.name}`;

@@ -53,7 +53,7 @@ export const MUNICIPALITIES: Constant<Record<"hovedstaden" | "midtjylland" | "no
     sjaelland: ["Faxe", "Greve", "Guldborgsund", "Holbæk", "Kalundborg", "Køge", "Lejre", "Lolland", "Næstved", "Odsherred", "Ringsted", "Roskilde", "Slagelse", "Solrød", "Sorø", "Stevns", "Vordingborg"],
     syddanmark: ["Assens", "Billund", "Esbjerg", "Fanø", "Fredericia", "Faaborg-Midtfyn", "Haderslev", "Kerteminde", "Kolding", "Langeland", "Middelfart", "Nordfyns", "Nyborg", "Odense", "Svendborg", "Sønderborg", "Tønder", "Varde", "Vejen", "Vejle", "Ærø", "Aabenraa"],
   },
-  label: "Kommuner i hver region (forsidens hjælp til at vælge region)",
+  label: "Kommuner i hver region (hjælpen til at finde sin region, på forsiden og på hver behandlings sider)",
   source: "Danmarks Statistik, NUTS-nomenklaturen (regioner og kommuner)",
   sourceUrl: sources.links.dstNuts,
   verifiedOn: "2026-11-23",

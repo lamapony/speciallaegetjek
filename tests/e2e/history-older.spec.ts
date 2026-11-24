@@ -32,7 +32,8 @@ test("every treatment and region page holds every committed quarter with a figur
         expect(html, url).not.toContain("history-older");
         continue;
       }
-      const summary = html.match(/<summary[^>]*>([\s\S]*?)<\/summary>/);
+      // The first summary after the history's disclosure: the municipality list's comes earlier (funnel pass 24.11.2026 g).
+      const summary = html.slice(html.indexOf('data-testid="history-older"')).match(/<summary[^>]*>([\s\S]*?)<\/summary>/);
       expect(text(summary![1]), url).toBe(`Ældre kvartaler: ${label(older[older.length - 1])} til ${label(older[0])}`);
       // Each older row prints the committed figure, or "Ikke offentliggjort", never 0.
       for (const q of older) {

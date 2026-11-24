@@ -1692,3 +1692,37 @@ nothing on screen moved. Pins: `tests/unit/dataset-ld.test.ts` (site as creator 
 the agency, page, edition, date, terms and file on `isBasedOn`; the terms' wording, the share and the median named;
 no figures; period, place, fetch date) and `tests/e2e/round1.spec.ts` (one `Dataset` script on the built page, with
 the site as publisher and the committed page and file on `isBasedOn`).
+
+## Funnel pass: treatment and region pages say which towns a region is (24.11.2026 g, base `orch/sl-funnel-20261124f`)
+
+**Finding:** T1 and T3, on the pages a reader is sent or lands on. Home lists the 98 municipalities under the region
+select (funnel pass 23.11.2026), but a search or a shared link opens a treatment or region page, and those named only
+regions. Hanne opening the Region Nordjylland page her daughter sent could not check that Aalborg is in it; a reader in
+Hedensted (Region Midtjylland) sent Region Syddanmark's page had no way to see it was not hers short of going home. And
+none of the 60 result pages held a single municipality's name, so a search with a town ("ventetid kunstig hofte
+Odense") had no page text to match; the near-miss 404 (23.11.2026 e) already shows readers type towns where a region
+belongs. Analytics: no data (none by decision).
+
+**Change:** home's disclosure moves to `src/components/RegionHelp.tsx` (home's markup unchanged) and is printed on
+every treatment and region page right under the result note, closed. There each region name links to the same
+treatment's page for that region (`regionLinks` in `seo.ts`); a region page lists its own region first, bold and
+without a link. Same summary, names and Danmarks Statistik source line as home; `/metode`'s constant label names the
+new places. No figures added or changed.
+
+| Measure | Before | After |
+|---|---|---|
+| Result pages (of 60) whose HTML names the reader's municipality | 0 | 60 |
+| Taps from a region page to check "is my town in this region?" | 2 ("Forside", open the list on home) | 1 (open the list) |
+| Taps from the wrong region page to the same treatment in your own region | 3 ("Forside", open the list, change the region) | 2 (open the list, tap the region) |
+| Figure top on the region page (375 / 768 / 1440) | 389 / 344 / 360 px | 389 / 344 / 360 px |
+| Region page height, list closed (375) | 4,351 px | 4,403 px |
+| Sideways scroll with the list open (375 / 768 / 1440) | - | none |
+
+Task check: T1 and T3 gain the check on the page they land on; T2, T4 to T8 unchanged; nothing above the note moved.
+Pins: `tests/unit/region-help-pages.test.tsx` (home's markup and order unchanged, treatment links, the own region
+first and unlinked, all 98 names, `regionLinks`) and `tests/e2e/region-help-pages.spec.ts` (all 60 pages carry the
+98 names after the note, closed 44 px line at 375 and 1440, the figure does not move, own region first, link to the
+same treatment, no sideways scroll, axe on the open list, treatment page links). `covid-note.spec.ts` and
+`history-older.spec.ts` now look for the `</details>` and `<summary>` after the history's disclosure, not the first
+on the page. Shots: `.orchestra/shots/24g/before-*` and `after-*`, `after-region-help-open-{375,768,1440}.png` (not
+committed).

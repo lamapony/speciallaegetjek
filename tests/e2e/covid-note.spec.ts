@@ -18,7 +18,7 @@ test("every treatment and region page with 'Ældre kvartaler' quotes it once ins
     for (const url of [`/speciale/${g.slug}`, ...REGIONS.map((r) => `/speciale/${g.slug}/${r}`)]) {
       const html = await (await request.get(url)).text();
       const quoted = [...html.matchAll(/data-testid="covid-note"[^>]*>([\s\S]*?)<\/p>/g)].map((m) => text(m[1]));
-      const details = html.includes('data-testid="history-older"') ? html.slice(html.indexOf('data-testid="history-older"'), html.indexOf("</details>")) : "";
+      const details = html.includes('data-testid="history-older"') ? html.slice(html.indexOf('data-testid="history-older"'), html.indexOf("</details>", html.indexOf('data-testid="history-older"'))) : "";
       if (details) {
         expect(quoted, url).toEqual([`Covid-19: Sundhedsdatastyrelsen skriver: »${note}«`]);
         expect(details, url).toContain('data-testid="covid-note"');
