@@ -67,6 +67,12 @@ them. Practising specialists are an explained "kommer senere" block with links t
     quote the sentence under the table; `/metode` quotes both (funnel pass 24.11.2026 c). The national figures for
     those quarters are not marked: the publisher does not mark them. The note on Region Nordjylland's 3. kvartal 2023
     describes an error corrected on 22.03.2024 and is not read.
+    Under "Forbehold ved fortolkning" the same sheet says: "Der gøres desuden opmærksom på, ventetiden i flere af
+    kvartalerne kan være påvirket af sygehusenes prioritering af COVID-19." It names no quarters. The fetcher reads the
+    sentence that mentions COVID (`findCovidNote`) into `covidNote` in `data/manifest.json` (null when the file has
+    none); `data:check` stops a note that no longer names COVID-19 and the quarters. Every history with "Ældre
+    kvartaler" quotes it once inside that disclosure, and `/metode` quotes it; no cell is marked (funnel pass
+    24.11.2026 d).
   - The PDF's Q2 2026 figures match the Excel rows the fetcher reads (e.g. somatik, Hele landet: 154.417 forløb, 29 dage;
     psykiatri børn og unge, Hele landet: 3.823 forløb, 42 dage).
 - Sheets read: `Data - somatik` (`Aar, Kvartal, Region, ANTAL, Gns_ventetid`), `Data - psykiatri`
