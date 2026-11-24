@@ -1456,3 +1456,43 @@ region page, none for kunstig hofte) and `tests/e2e/series-start.spec.ts` (all 6
 where the committed data starts late, with the quarter; `/metode` names the group in both rows). Both e2e tests fail on
 the old build. Shots: `.orchestra/shots/o-{before,after}/speciale_boerne-og-ungdomspsykiatri*-block-{375,768,1440}.png`
 and `metode-block-*.png` (not committed).
+
+## Funnel pass: the next edition's date comes from the publisher's calendar (24.11.2026 a, base `orch/sl-funnel-20261123o`)
+
+**Finding:** T5 and T7, 17 days before the first data refresh. Every source line (home, 10 treatment pages, 50 region
+pages, `/metode`) ends with "Næste udgivelse er planlagt til 11. december 2026." The date was `NEXT_RELEASE`, a
+hand-kept constant. When the weekly refresh brings in the December edition (published 2026-12-11), `releaseState`
+returns "none" because the planned date is not after the edition: the cue disappears from all 63 pages, and `/metode`
+keeps listing "Næste planlagte udgivelse: ... 3. kvartal 2026" as a checked fixed value. The refresh PR says nothing
+about it, so it stays that way until someone remembers to look the date up. The publisher's calendar
+(sundhedsdatabank.dk/udgivelseskalender, read live 24.11.2026) is one HTML table, 38 rows, `data-header` cells; this
+dataset's row is "11-12-2026 | Ventetid til behandling på sygehus | 3. kvartal 2026 | {publication page link}".
+Analytics: no data (none by decision).
+
+**Change:** `npm run data` makes a fourth request, to the calendar (same host, robots.txt allows all), and stores
+`nextRelease` (`date`, `period`, `checkedAt`, `calendarUrl`) in `data/manifest.json`: the first row for this dataset,
+by link or by name, dated after the fetched edition; `null` when none is listed. If the calendar cannot be read, the
+committed date is kept while it is still ahead, and the fetch goes on; a calendar without its table fails the read
+loudly instead of passing as "nothing planned". `data:check` asserts the field; `data-changes.mjs` treats a date that
+is announced, moved or dropped as a change, so the weekly refresh opens a PR for it. `NextRelease` and `/metode` read
+the date from the data; `/metode`'s source table gets a "Næste udgivelse" row with the calendar link and the check
+time, and the constant leaves the list of fixed values. Same words and states in the source lines.
+
+| Measure | Before | After |
+|---|---|---|
+| Pages whose source line keeps a next-edition cue after the December edition is merged | 0 of 63 until a person edits `constants.ts` | 63 of 63 as soon as the calendar lists the next date (the weekly refresh opens a PR for it) |
+| A moved release date reaches the pages | never by itself | next Monday's refresh PR |
+| Live fetch, 24.11.2026 | 3 requests | 4 requests; "next release 2026-12-11 (3. kvartal 2026)", `waits.json` unchanged, `data-changes` exit 3 (no change) |
+| Live calendar read as if the December edition were in (`after: 2026-12-11`) | - | `null` (no March date listed yet): `/metode` says "Ingen planlagt dato fundet", no cue, PR when announced |
+| `/metode` height at 375 / 768 / 1440 | 5286 / 3959 / 3767 | 5317 / 3942 / 3750 (one table row, one fewer list item) |
+| Horizontal overflow at 375 / 768 / 1440 | 0 | 0 |
+| Lighthouse `/` and `/metode` | - | 99 / 100 / 100 / 66 both (SEO 66 is the intended `noindex`) |
+
+Task check: T5's reader finds the next edition's date and where it comes from in `/metode`'s source table, with the
+check time; T7's "the figure is old" cue no longer depends on a person after each edition. T1 to T4, T6, T8 unchanged;
+nothing moves on any result page. Pins: `tests/unit/next-release.test.tsx` (the calendar parser on rows in the
+calendar's own markup: link or name, another dataset on the same day, earlier rows, none, a changed layout; carry-over;
+the refresh diff; the committed manifest and client data agree; the constant is gone) and `tests/e2e/next-release.spec.ts`
+(`/metode`'s row names the date, quarter and calendar; three result pages print the calendar's date a week before it).
+The `/metode` test fails on the old build. Shots: `.orchestra/shots/p-{before,after}/metode-{source,constants}-{375,768,1440}.png`
+(not committed).

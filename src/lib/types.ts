@@ -24,6 +24,11 @@ export type Source = {
   published: string;
   fetchedAt: string;
   period: { first: string; latest: string; latestLabel: string; latestEnd: string };
+  /**
+   * The next planned edition, read from Sundhedsdatabankens udgivelseskalender by the fetcher (funnel pass 24.11.2026 a);
+   * null when the calendar listed none after this edition. `checkedAt` is when the calendar was read.
+   */
+  nextRelease: { date: string; period: string | null; checkedAt: string } | null;
   rows: { total: number; withValue: number; missing: number; perSheet: Record<string, number> };
   licence: string;
   termsUrls: string[];

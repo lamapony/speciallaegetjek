@@ -66,6 +66,14 @@ them. Practising specialists are an explained "kommer senere" block with links t
   stored as `null` and shown as "Ikke offentliggjort". No zero is ever substituted.
 - Update frequency: quarterly. Release calendar (live, <https://sundhedsdatabank.dk/udgivelseskalender>):
   "Ventetid til behandling på sygehus 3. kvartal 2026", 11-12-2026.
+- Next planned edition (funnel pass 24.11.2026 a): the fetcher reads the same calendar (same host, robots.txt allows
+  all) and stores the first row for this dataset dated after the fetched edition in `data/manifest.json` as
+  `nextRelease` (`date`, `period` as "Opdateret til og med", `checkedAt`, `calendarUrl`), or `null` when none is listed.
+  A row is ours when its link is the publication page or its "Opgørelse" is the dataset's name. The calendar lists about
+  a month ahead (checked 24.11.2026: 38 rows, the last on 21-12-2026), so after an edition the date is often `null` for a
+  while; the weekly refresh opens a PR when a date is announced, moved or dropped. If the calendar cannot be read, the
+  committed date is kept while it is still after the edition and the fetch goes on. It used to be a hand-kept constant in
+  `src/lib/constants.ts`, which stopped the "Næste udgivelse" cue on every page as soon as that edition was in.
 
 ### robots.txt and terms (quoted)
 
@@ -89,8 +97,8 @@ them. Practising specialists are an explained "kommer senere" block with links t
 **Decision: allowed.** It is an official, documented download ("kan downloades og bearbejdes videre"), the host allows
 all paths in robots.txt, and the publisher's terms allow reuse with attribution. Obligations we follow: every figure
 block names Sundhedsdatastyrelsen as source; the one derived figure (the median of the five regional means on
-specialty pages) is labelled "egen beregning"; no logos are used. The fetcher makes 3 requests per run (robots.txt, page, file),
-sequentially, with the identifying user agent in `config/sources.json`.
+specialty pages) is labelled "egen beregning"; no logos are used. The fetcher makes 4 requests per run (robots.txt, page, file,
+release calendar), sequentially, with the identifying user agent in `config/sources.json`.
 
 **What the data can and cannot say.** A row is "patients living in Region X who started hospital treatment in the
 quarter waited N days on average". It is not the wait at a hospital in Region X, not an expected wait for a new patient,

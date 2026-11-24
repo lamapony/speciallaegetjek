@@ -69,6 +69,7 @@ function datasetLd(src: Manifest["sources"][number]) {
 
 export default function Method() {
   const src = manifest.sources[0];
+  const next = DATA.source.nextRelease;
   return (
     <article className="pt-2">
       <Breadcrumb items={[{ label: "Forside", href: "/", phoneLabel: "Til forsiden" }, { label: "Metode og kilder" }]} />
@@ -113,6 +114,8 @@ export default function Method() {
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgave</th><td className={td}>»{src.edition}«</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Periode</th><td className={td}><KeepTogether text={`${DATA.quarters[0].label} til ${src.period.latestLabel}`} />{late.map((l) => <span key={l.group.slug}>. {l.group.label} fra <span className="keep">{l.first.label}</span></span>)}</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgivet</th><td className={td}><span className="keep">{formatDate(src.published)}</span></td></tr>
+              {/* From the publisher's release calendar, read with the data (funnel pass 24.11.2026 a); was a hand-kept constant. */}
+              <tr className="block sm:table-row"><th scope="row" className={th}>Næste udgivelse</th><td className={td} data-testid="next-release-row">{next ? <><span className="keep">{formatDate(next.date)}</span>{next.period && <>, tal til og med <span className="keep">{next.period}</span></>}. Efter <a href={LINKS.releaseCalendar} rel="noopener noreferrer">Sundhedsdatabankens udgivelseskalender</a>, kontrolleret <KeepTogether text={formatTimestamp(next.checkedAt)} />.</> : <>Ingen planlagt dato fundet. Se <a href={LINKS.releaseCalendar} rel="noopener noreferrer">Sundhedsdatabankens udgivelseskalender</a>.</>}</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Hentet</th><td className={td} data-testid="fetched-at"><KeepTogether text={formatTimestamp(src.fetchedAt)} /></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Rækker</th><td className={td}>{formatNumber(src.rows.total)} i alt, {formatNumber(src.rows.withValue)} med tal, {formatNumber(src.rows.missing)} ikke offentliggjort{late.length > 0 && <>{lateRows === src.rows.missing ? ", alle for " : `, heraf ${formatNumber(lateRows)} for `}{lateList.flatMap((el, i) => (i ? [" og ", el] : [el]))}</>}</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Fil</th><td className={td}><a href={src.fileUrl} rel="noopener noreferrer">Excel-fil hos Sundhedsdatastyrelsen</a></td></tr>

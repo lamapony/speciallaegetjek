@@ -2,10 +2,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { nextReleaseAhead, releaseState } from "@/components/NextRelease";
+import { PLANNED, nextReleaseAhead, releaseState } from "@/components/NextRelease";
 import { SourceLine } from "@/components/SourceLine";
 import { TickLegend } from "@/components/WaitList";
-import { NEXT_RELEASE } from "@/lib/constants";
 import { DATA, nationalRecord } from "@/lib/data";
 import { groupMeta, regionMeta } from "@/lib/seo";
 import { quarterRange } from "../../scripts/coverage.mjs";
@@ -37,9 +36,9 @@ describe("next release cue", () => {
     expect(releaseState("2026-09-11", new Date("2026-12-01T09:00:00Z"), "2026-12-11")).toBe("ahead");
     expect(releaseState("2026-12-11", new Date("2027-01-01T09:00:00Z"), "2026-12-11")).toBe("none");
   });
-  it("is part of the source line at build time when the constant is ahead of the data", () => {
+  it("is part of the source line at build time when the calendar's date is ahead of the data", () => {
     const html = renderToStaticMarkup(<SourceLine source={DATA.source} />);
-    if (NEXT_RELEASE.value > DATA.source.published) expect(html).toContain("Næste udgivelse er planlagt til");
+    if (PLANNED && PLANNED > DATA.source.published) expect(html).toContain("Næste udgivelse er planlagt til");
     else expect(html).not.toContain("Næste udgivelse");
   });
 });

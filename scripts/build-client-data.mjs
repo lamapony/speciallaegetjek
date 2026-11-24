@@ -48,6 +48,8 @@ export function buildClientData({ manifest, waits, specialties }) {
       published: src.published,
       fetchedAt: src.fetchedAt,
       period: src.period,
+      // The next planned edition as the publisher's calendar listed it at the last fetch, or null (funnel pass 24.11.2026 a).
+      nextRelease: src.nextRelease ? { date: src.nextRelease.date, period: src.nextRelease.period ?? null, checkedAt: src.nextRelease.checkedAt } : null,
       rows: src.rows,
       licence: src.licence,
       termsUrls: src.termsUrls,

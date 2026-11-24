@@ -12,7 +12,7 @@ Status and verification log: [`docs/STATUS.md`](docs/STATUS.md).
 
 | Command | What it does |
 |---|---|
-| `npm run data` | Fetch the approved source (3 sequential requests) into `data/*.json` + `data/manifest.json` |
+| `npm run data` | Fetch the approved source (4 sequential requests, the last is the release calendar) into `data/*.json` + `data/manifest.json` |
 | `npm run data -- --offline` | Re-parse the last download in `data/raw/` without network |
 | `npm run data:check` | Sanity asserts on the committed JSON |
 | `npm run data:build` | Compact client JSON → `public/data/waits.json` (runs before `build` and `test`) |
@@ -30,7 +30,8 @@ Status and verification log: [`docs/STATUS.md`](docs/STATUS.md).
   this is set to a real domain.
 - All external URLs: `config/sources.json` (one place to change when Sundhedsdatastyrelsen moves into Digital Sundhed
   Danmark on 1 December 2026).
-- Constants that are not in the data (stale threshold, next release, referral rule): `src/lib/constants.ts`.
+- Constants that are not in the data (stale threshold, referral rule): `src/lib/constants.ts`. The next planned edition
+  is read from the publisher's release calendar by `npm run data` (`nextRelease` in `data/manifest.json`).
 
 ## Weekly data refresh
 

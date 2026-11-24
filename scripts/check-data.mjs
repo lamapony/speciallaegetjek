@@ -26,6 +26,13 @@ for (const src of manifest.sources) {
   assert.match(src.published, /^\d{4}-\d{2}-\d{2}$/, `${src.id}: published date`);
   assert.ok(typeof src.edition === "string" && src.edition.trim() !== "", `${src.id}: edition label (shown as "Udgave" on /metode)`);
   assert.equal(typeof src.sample, "boolean", `${src.id}: sample flag`);
+  // The next planned edition from the release calendar (funnel pass 24.11.2026 a): null, or a date after this edition.
+  assert.ok("nextRelease" in src, `${src.id}: manifest field nextRelease (null when the calendar lists none)`);
+  if (src.nextRelease !== null) {
+    assert.match(src.nextRelease.date, /^\d{4}-\d{2}-\d{2}$/, `${src.id}: nextRelease.date`);
+    assert.ok(src.nextRelease.date > src.published, `${src.id}: nextRelease ${src.nextRelease.date} is after the edition (${src.published})`);
+    assert.ok(Date.parse(src.nextRelease.checkedAt), `${src.id}: nextRelease.checkedAt parses`);
+  }
   if (src.sample) assert.equal(manifest.sample, true, "a sample source sets manifest.sample");
 
   const data = await read(src.file);

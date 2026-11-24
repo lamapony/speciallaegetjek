@@ -142,7 +142,7 @@ state above is still present. What moved or changed shape (nothing was removed):
 | `/metode` | Section rail "På denne side" from 64rem; manifest table stacks below 40rem; JSON-LD `Dataset` |
 | 404 | Left aligned; links to the front page, `/metode` and all 10 treatment pages |
 | Header "Metode og kilder" | `aria-current` and bold on its own page |
-| Source lines | Add "Næste udgivelse er planlagt til {dato}." while that date is ahead (constant in `constants.ts`) |
+| Source lines | Add "Næste udgivelse er planlagt til {dato}." while that date is ahead (constant in `constants.ts`; since funnel pass 24.11.2026 a read from the release calendar, `nextRelease` in `data/manifest.json`) |
 | No JavaScript | Home shows a list of all treatment pages under the selects (`<noscript>`) |
 | Titles | "Ventetid på {term} i {region}" / "... i alle regioner" |
 
@@ -451,4 +451,15 @@ Nothing dropped or moved out of its block. One muted line under one link on 30 o
 | `/metode` "Faste værdier, der ikke kommer fra datasættet" | One more item: "Søgeord i Mit Sygehusvalg for kunstig hofte, kunstigt knæ, brok, galdesten og menisk", source Mit Sygehusvalg on eSundhed, checked 23 November 2026 (6 items, was 5) |
 | Result pages' side column from 64rem | Nav follows the next step 24 px below (was 32 px), the nav's own section spacing; T6's other-treatment links stay on the 1440 × 900 first screen |
 | borger.dk link, Mit Sygehusvalg link and its words, patient-guidance line, the rules | Unchanged |
+
+### Funnel pass (24.11.2026 a, branch `orch/sl-funnel-20261124a`)
+
+Nothing dropped. The next-release date moves from a constant to the data; one row in `/metode`'s source table.
+
+| Item | Funnel pass 24.11 (a) |
+|---|---|
+| Source lines: "Næste udgivelse er planlagt til {dato}." / overdue "En nyere udgivelse var planlagt til {dato}. Se udgivelseskalenderen." | Same words, same states and place; the date is the release calendar's (`nextRelease.date`, read by `npm run data`), not `NEXT_RELEASE` in `constants.ts`. No date in the calendar: no cue (as when the data is newer than the planned edition) |
+| `/metode` source table "Næste udgivelse" (`next-release-row`) | New row after "Udgivet": "11. december 2026, tal til og med 3. kvartal 2026. Efter Sundhedsdatabankens udgivelseskalender, kontrolleret {tidspunkt}." (calendar linked); with no date "Ingen planlagt dato fundet. Se Sundhedsdatabankens udgivelseskalender." |
+| `/metode` "Faste værdier, der ikke kommer fra datasættet" | "Næste planlagte udgivelse" leaves the list (5 items, was 6): it is no longer a hand-kept value |
+| Weekly data refresh PR | Also opens when only the calendar's date for the next edition is announced, moved or dropped; its table gains "næste udgivelse {dato}" |
 

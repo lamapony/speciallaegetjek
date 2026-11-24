@@ -66,8 +66,9 @@ test("method page prints the manifest in Danish", async ({ page }) => {
   await expect(m).toContainText("Sundhedsdatastyrelsen");
   await expect(m).toContainText("Ventetid til behandling på sygehus");
   await expect(m).toContainText("ikke offentliggjort");
-  // Stale threshold, next release, referral rule, municipalities by region (funnel pass 23.11.2026), the 30-day
-  // deadline for udvidet frit sygehusvalg (funnel pass 23.11.2026 c), the Mit Sygehusvalg search names (funnel pass 23.11.2026 n).
-  await expect(page.getByTestId("constants").locator("li")).toHaveCount(6);
+  // Stale threshold, referral rule, municipalities by region (funnel pass 23.11.2026), the 30-day deadline for udvidet
+  // frit sygehusvalg (funnel pass 23.11.2026 c), the Mit Sygehusvalg search names (funnel pass 23.11.2026 n). The next
+  // release left this list for the source table: it is read from the calendar with the data (funnel pass 24.11.2026 a).
+  await expect(page.getByTestId("constants").locator("li")).toHaveCount(5);
   await expect(page.getByTestId("mapping").locator("li")).toHaveCount(groups.length);
 });
