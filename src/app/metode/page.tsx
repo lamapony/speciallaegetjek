@@ -55,9 +55,20 @@ export default function Method() {
       <Breadcrumb items={[{ label: "Forside", href: "/", phoneLabel: "Til forsiden" }, { label: "Metode og kilder" }]} path="/metode" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(datasetLd(src, DATA.quarters[0].start, SITE_URL)) }} />
       <h1 className="mt-2 text-2xl font-bold">Metode og kilder</h1>
-      <p className="mt-3 max-w-[58ch] text-lg text-muted">
-        Alle tal på siden kommer fra én officiel kilde. Intet er skønnet, afrundet eller udfyldt. Mangler et tal, står
-        der <span className="keep">»Ikke offentliggjort«</span>.
+      {/*
+        Funnel pass 24.11.2026 m: the lead used to say "Alle tal på siden kommer fra én officiel kilde. Intet er
+        skønnet, afrundet eller udfyldt." The same page names two figures of our own (the 30-day share, rounded to whole
+        percent, and the median) and lists fixed values from other sources (30 dage, 200 dage). A reader checking a
+        figure (T5) read the first claim and then its exceptions; the lead now says which figures are reproduced as
+        published and which are ours, with the words their source lines use. Plain text, no links: the contents list
+        stays the first stop after the breadcrumb (round 3) and names both sections.
+      */}
+      <p className="mt-3 max-w-[58ch] text-lg text-muted" data-testid="metode-lead">
+        Ventetiderne og antallet af forløb er gengivet, som Sundhedsdatastyrelsen har offentliggjort dem: intet er
+        skønnet, afrundet eller udfyldt. Mangler et tal, står der <span className="keep">»Ikke offentliggjort«</span>.
+        Andelen med højst <span className="keep">30 dages</span> ventetid og medianen regner vi selv ud fra dem; deres
+        kildelinje begynder med <span className="keep">»Egne beregninger«</span>. Frister og andre faste værdier står med
+        deres egen kilde.
       </p>
       {/* Below 64rem the section list sits under the lead, like GOV.UK's contents list; from 64rem it is the rail (round 2). */}
       <nav aria-label="På denne side" className="mt-8 lg:hidden" data-testid="metode-contents">
