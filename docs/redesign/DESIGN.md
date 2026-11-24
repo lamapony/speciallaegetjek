@@ -149,8 +149,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   A rule that differs by treatment is printed per treatment (funnel pass 24.11.2026 e): børne- og ungdomspsykiatri's
   pages print its own deadlines instead of the 30 days ("Er dit barn henvist til børne- og ungdomspsykiatrien, gælder
   andre frister. ... inden for 1 måned ... inden for 2 måneder efter henvisningen ..."), from `CHILD_PSYCH_DEADLINES`
-  with "Kilde: lov nr. 1762 af 29. december 2025"; home, whose treatment is the reader's choice, prints the 30 days
-  and one line for the child rule right under it, never a rule that is wrong for the chosen group alone.
+  with "Kilde: lov nr. 1762 af 29. december 2025". Home, whose treatment is the reader's choice, prints the rule of
+  the treatment in the picker (`HomeExtendedChoiceRule`, funnel pass 24.11.2026 p): one rule, the chosen group's, as
+  on its result pages. It no longer prints both: the child line for every choice put a rule that is not hers in front
+  of a hernia reader and the 30 days first in front of a parent, and pushed the Mit Sygehusvalg link to the last pixel
+  of a 1440 × 900 screen. A block on home that depends on the treatment follows the picker, never a list of every case.
   On treatment and region pages from 64rem the side column's copy leaves the sentence out (at 1440 × 900 it pushed the
   region page's other-treatment links below the first screen, T6) and the reading column prints it under the result
   note; home's side column keeps it. Before it, the right that needs no deadline (funnel pass 23.11.2026 i): "Når du

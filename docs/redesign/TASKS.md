@@ -63,7 +63,9 @@ path** (what must stay one step away).
   link too (funnel pass 24.11.2026 l). A parent on børne- og ungdomspsykiatri's
   pages reads that group's own rule, not the 30 days: since 1 January 2026 the examinations must begin within 1 month
   and treatment within 2 months of the referral, else the family may choose a private hospital (lov nr. 1762 af 29.
-  december 2025; home prints it in one line under the 30 days, funnel pass 24.11.2026 e).
+  december 2025, funnel pass 24.11.2026 e). On home the rule follows the picker: the parent who chose børne- og
+  ungdomspsykiatri reads that rule in place of the 30 days, and Peter, who chose "Brokoperation", reads only the 30 days,
+  with the Mit Sygehusvalg link well inside a 1440 × 900 screen (funnel pass 24.11.2026 p).
 - **Audit path:** the rules' sources (Sundheds- og Kirkeministeriet, borger.dk) and `/metode` constants, the patient-guidance line,
   the caveat that regions register differently.
 

@@ -2010,3 +2010,34 @@ Task check: T1's mother, opening the home link her daughter pasted with the mess
 Nordjylland's figure, the one her daughter saw. T2 to T8 unchanged. Pins: `tests/e2e/home-hash-near-miss.spec.ts`
 (the nine links open their choice and leave the clean address; a value that names nothing falls back field by field;
 fails on the base build, 10 of 10) and the folding cases in `tests/unit/near-miss.test.ts`.
+
+## Funnel pass: home's deadline rule follows the picker (24.11.2026 p, base `orch/sl-funnel-20261124o`)
+
+**Finding:** home's next step ("Hvis du selv vil vælge sygehus") printed the 30-day rule and then, for every choice,
+the line "I børne- og ungdomspsykiatrien er fristerne andre: ...". The result pages print one rule, the treatment's own
+(funnel pass 24.11.2026 e), but home did not know its treatment outside the tool until funnel pass 24.11.2026 l added
+the choice store. So a reader who chose "Brokoperation" read a deadline for a group that is not hers, and a parent who
+chose børne- og ungdomspsykiatri read "inden for 30 dage", which is not her child's right, before the short correction.
+At 1440 × 900 the extra line pushed the Mit Sygehusvalg link (T2's way out) to end at 899 px of 900. Local build,
+Chromium. Analytics: no data (none by decision).
+
+**Change:** `RightsBox` takes an `extendedRule` slot, as it takes `searchTerm`; home passes `HomeExtendedChoiceRule`,
+which reads the picker's treatment from `home-choice.ts` and renders `ExtendedChoiceRule` for it. `ExtendedChoiceRule`
+without a group (home's static HTML, default somatik) now prints the 30 days only; the separate child line is gone,
+its content is the full child rule when that group is chosen. Not a live region, like the search term.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Home choices (10 treatments × 6 places) whose next step prints the child line though another treatment is chosen | 54 of 54 | 0 of 54 |
+| Home choices with børne- og ungdomspsykiatri that print the child rule in place of the 30 days | 0 of 6 (30 days first, one-line note under it) | 6 of 6 |
+| Home at 1440 × 900, bottom of the Mit Sygehusvalg link: default / brokoperation / child psychiatry | 899 / 899 / 899 px | 747 / 747 / 891 px |
+| Home next-step block at 1440, height and words (default) | 692 px, 161 words | 540 px, 126 words |
+| Home at 375 × 812, Mit Sygehusvalg link bottom (default / brok, Sjælland) | 2,255 / 2,379 px | 2,103 / 2,227 px |
+| Lighthouse `/` (local, preview `noindex`) | 0.99 / 1 / 1 / 0.66 | 0.99 / 1 / 1 / 0.66 |
+
+Task check: T2's Peter, on home with "Brokoperation", reads the free choice, the 30-day rule and the two links, with
+the Mit Sygehusvalg link and its search name on the first screen at 1440. T2's parent on home reads the child rule
+with its law, as on that group's pages. T1, T3 to T8 unchanged. Pins: `tests/e2e/child-psych-rule.spec.ts` (all 60
+home choices print one rule, the chosen group's; the rule follows the picker both ways; the static HTML has the 30 days
+and no child line; the link at 1440 × 900; the block fits 1440 × 768; the three home tests fail on the base build) and
+`tests/unit/child-psych-rule.test.tsx`.
