@@ -52,6 +52,8 @@ export function buildClientData({ manifest, waits, specialties }) {
       nextRelease: src.nextRelease ? { date: src.nextRelease.date, period: src.nextRelease.period ?? null, checkedAt: src.nextRelease.checkedAt } : null,
       // The publisher's sentence for when the wait starts and stops, quoted on /metode (funnel pass 24.11.2026 b).
       measure: src.definition?.measure ?? null,
+      // The publisher's notes that a region's figures for named quarters are wrong after a new EPJ (funnel pass 24.11.2026 c).
+      registrationNotes: (src.registrationNotes ?? []).map(({ region, quarters, text }) => ({ region, quarters, text })),
       rows: src.rows,
       licence: src.licence,
       termsUrls: src.termsUrls,

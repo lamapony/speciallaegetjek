@@ -2,7 +2,9 @@
 // keeps the last eight quarters; every older quarter with a figure is in a closed "Ældre kvartaler" disclosure under it.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { REGIONS, byId, daDays, groups, waits } from "./helpers";
+import { REGIONS, byId, daDays, groups, manifest, waits } from "./helpers";
+
+const notes: { region: string; quarters: string[] }[] = manifest.sources[0].registrationNotes ?? [];
 
 const text = (html: string) => html.replace(/<!-- -->/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 // Every quarter in the committed data, newest first, independent of the app.
@@ -35,7 +37,12 @@ test("every treatment and region page holds every committed quarter with a figur
       // Each older row prints the committed figure, or "Ikke offentliggjort", never 0.
       for (const q of older) {
         const row = html.match(new RegExp(`data-record-id="${`${g.slug}|${r}|${q}`.replace(/\|/g, "\\|")}">([\\s\\S]*?)</tr>`));
-        const want = cols.map((c) => byId.get(`${g.slug}|${c}|${q}`)!.waitDays).map((d) => (d == null ? "Ikke offentliggjort" : daDays(d)));
+        // The region cell carries "Påvirket af fejl" in the quarters the publisher names for it (funnel pass 24.11.2026 c).
+        const flagged = (c: string) => notes.some((n) => n.region === c && n.quarters.includes(q));
+        const want = cols.map((c) => {
+          const d = byId.get(`${g.slug}|${c}|${q}`)!.waitDays;
+          return (d == null ? "Ikke offentliggjort" : daDays(d)) + (flagged(c) ? " Påvirket af fejl" : "");
+        });
         const cells = [...row![1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => text(m[1]));
         expect(cells, `${url} ${q}`).toEqual(want);
       }

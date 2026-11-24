@@ -77,3 +77,13 @@ export function lateSeries(data: ClientData = DATA): { group: Group; first: Clie
     return [{ group, first: data.quarters[first], emptyRows: first * places.length }];
   });
 }
+
+/**
+ * The publisher's note that this record's figure is wrong, when there is one: after a new patient record system (EPJ)
+ * Sundhedsdatastyrelsen names Region Nordjylland's 2.-4. kvartal 2022 and Region Syddanmark's 4. kvartal 2021 and all of
+ * 2022 as "påvirket af fejl og mangler i registrering og indberetning" (funnel pass 24.11.2026 c). Only the region the note
+ * names: the publisher says nothing of the national figure for those quarters, so the site says nothing either.
+ */
+export function registrationNote(record: Pick<WaitRecord, "region" | "quarter">, data: ClientData = DATA) {
+  return data.source.registrationNotes?.find((n) => n.region === record.region && n.quarters.includes(record.quarter)) ?? null;
+}

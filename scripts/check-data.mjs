@@ -48,6 +48,16 @@ for (const src of manifest.sources) {
       for (const w of list) assert.ok(def[key]?.includes(w), `${src.id}: definition.${key} no longer says "${w}" (Excel "Dokumentation"): re-read it and the copy in ResultNote, MeaningBox and /metode`);
     }
   }
+  // The publisher's notes that one region's figures for named quarters are wrong after a new patient record system
+  // (funnel pass 24.11.2026 c). Each must name one region and at least one quarter of the data, or a person re-reads it:
+  // the history tables flag exactly those cells, so a note that cannot be read must not silently flag nothing.
+  for (const n of src.registrationNotes ?? []) {
+    const at = `${src.id}: registration note "${n.text}"`;
+    assert.ok(n.region, `${at} names no single region (Excel "Dokumentation"): re-read it`);
+    assert.ok(n.quarters?.length, `${at} names no quarter (Excel "Dokumentation"): re-read it`);
+    for (const q of n.quarters) assert.ok(/^[1-4]K\d{2}$/.test(q), `${at}: bad quarter ${q}`);
+    assert.ok(/fejl og mangler/.test(n.text), `${at} no longer says "fejl og mangler": re-read it and the copy in History and /metode`);
+  }
   if (src.sample) assert.equal(manifest.sample, true, "a sample source sets manifest.sample");
 
   const data = await read(src.file);

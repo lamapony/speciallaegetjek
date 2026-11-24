@@ -1,14 +1,47 @@
-import { DATA } from "@/lib/data";
+import { DATA, registrationNote } from "@/lib/data";
 import { formatDays } from "@/lib/format";
 import type { WaitRecord } from "@/lib/types";
 import { SourceLine } from "./SourceLine";
 import { StaleFlag } from "./StaleFlag";
 
-function Cell({ record, bold = false }: { record: WaitRecord; bold?: boolean }) {
-  return record.waitDays !== null ? (
-    <span data-figure="wait">{formatDays(record.waitDays)}</span>
-  ) : (
-    <span className={`text-muted ${bold ? "font-normal" : ""}`}>Ikke offentliggjort</span>
+function Cell({ record, bold = false, flagged = false }: { record: WaitRecord; bold?: boolean; flagged?: boolean }) {
+  return (
+    <>
+      {record.waitDays !== null ? (
+        <span data-figure="wait">{formatDays(record.waitDays)}</span>
+      ) : (
+        <span className={`text-muted ${bold ? "font-normal" : ""}`}>Ikke offentliggjort</span>
+      )}
+      {/* Funnel pass 24.11.2026 (c): the publisher's own warning on this cell, in words, on its own line under the
+          figure; the sentence it stands for follows the table ("Påvirket af fejl:"). No symbol or numbered marker. */}
+      {/* The space keeps "45 dage Påvirket af fejl" two words for screen readers and copy, though the flag is a block. */}
+      {flagged && " "}
+      {flagged && (
+        <span className="block text-sm font-normal text-muted" data-testid="registration-flag">
+          Påvirket af fejl
+        </span>
+      )}
+    </>
+  );
+}
+
+/**
+ * The publisher's notes behind the "Påvirket af fejl" cells of one table, each once, quoted as written: Sundhedsdatastyrelsen
+ * names the quarters where a region's figures are "påvirket af fejl og mangler i registrering og indberetning" after a new
+ * patient record system (EPJ), and Region Syddanmark's 2022 (84, 87, 100 and 79 days for a new hip) read like any other year.
+ * Quoted, not retold: the month of the system change and the "særligt" stay the publisher's words.
+ */
+function RegistrationNotes({ rows }: { rows?: WaitRecord[] }) {
+  const notes = [...new Set((rows ?? []).map((r) => registrationNote(r)).filter((n) => n !== null))];
+  if (!notes.length) return null;
+  return (
+    <>
+      {notes.map((n) => (
+        <p key={n.text} className="mt-3 max-w-measure text-sm text-muted" data-testid="registration-note">
+          <strong className="text-ink">Påvirket af fejl:</strong> Sundhedsdatastyrelsen skriver: »{n.text}«
+        </p>
+      ))}
+    </>
   );
 }
 
@@ -118,7 +151,7 @@ function HistoryTable({ national, region, caption, rowTestId, className }: { nat
                 <span className="sr-only sm:not-sr-only">{h.periodLabel}</span>
               </th>
               {region && (
-                <td className="py-2 pr-3 text-right font-bold sm:pr-8"><Cell record={h} bold /></td>
+                <td className="py-2 pr-3 text-right font-bold sm:pr-8" data-flagged={registrationNote(h) ? "" : undefined}><Cell record={h} bold flagged={registrationNote(h) !== null} /></td>
               )}
               {/* Alone on a treatment page, the national column is the table's figure and reads bold like the region's. */}
               <td className={`py-2 text-right ${region ? "" : "font-bold"}`}><Cell record={n} bold={!region} /></td>
@@ -160,6 +193,7 @@ export function HistoryBlock({ national, region, headingId, testId, className = 
             empty (v2 r1 carried item). The caution note keeps the running-text measure. */}
         <div>
           <HistoryTable national={recent.national} region={recent.region} caption={`Gennemsnitlig ventetid i dage for ${places}, pr. kvartal`} rowTestId="history-row" className="mt-2" />
+          <RegistrationNotes rows={recent.region?.rows} />
           {older.national.length > 0 && (
             // Closed, it costs one 44 px line under the table; opening it is the reader's own act, so nothing moves under
             // the finger (the same native disclosure as home's "Hvilken region hører min kommune til?").
@@ -171,6 +205,7 @@ export function HistoryBlock({ national, region, headingId, testId, className = 
                 </span>
               </summary>
               <HistoryTable national={older.national} region={olderRegion} caption={`Gennemsnitlig ventetid i dage for ${places}, ældre kvartaler`} rowTestId="history-row-older" className="mt-1" />
+              <RegistrationNotes rows={olderRegion?.rows} />
             </details>
           )}
           {start && (

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T00:20:16.060Z",
+  "generatedAt": "2026-11-24T00:58:31.035Z",
   "sample": false,
   "sources": [
     {
@@ -17,7 +17,7 @@
         "https://sundhedsdatabank.dk/om-databanken"
       ],
       "robots": "User-agent: *\nAllow: /\n\nSitemap: https://sundhedsdatabank.dk/sitemap.xml",
-      "fetchedAt": "2026-11-24T00:20:14.853Z",
+      "fetchedAt": "2026-11-24T00:58:29.644Z",
       "published": "2026-09-11",
       "lastModified": "Fri, 11 Sep 2026 07:57:18 GMT",
       "bytes": 377693,
@@ -31,7 +31,7 @@
       "nextRelease": {
         "date": "2026-12-11",
         "period": "3. kvartal 2026",
-        "checkedAt": "2026-11-24T00:20:15.984Z",
+        "checkedAt": "2026-11-24T00:58:30.982Z",
         "calendarUrl": "https://sundhedsdatabank.dk/udgivelseskalender"
       },
       "definition": {
@@ -41,6 +41,28 @@
         "scope": "Indikatorerne omfatter antal venteforløb afsluttet i det pågældende kvartal, dog ekskl. forløb over 730 kalenderdage (2 år).",
         "planned": "Desuden skal der være tale om et planlagt (ikke-akut) og offentligt finansieret behandlingsforløb."
       },
+      "registrationNotes": [
+        {
+          "region": "nordjylland",
+          "quarters": [
+            "2K22",
+            "3K22",
+            "4K22"
+          ],
+          "text": "Efter overgang til ny elektronisk patientjournal (EPJ) i Region Nordjylland (ultimo marts 2022), er tallene for Region Nordjylland for særligt 2.-4. kvartal 2022 væsentligt påvirket af fejl og mangler i registrering og indberetning."
+        },
+        {
+          "region": "syddanmark",
+          "quarters": [
+            "4K21",
+            "1K22",
+            "2K22",
+            "3K22",
+            "4K22"
+          ],
+          "text": "Efter overgang til ny elektronisk patientjournal (EPJ) i Region Syddanmark (primo oktober 2021), er Region Syddanmarks tal for 4. kvartal 2021 og hele 2022 påvirket af fejl og mangler i registrering og indberetning."
+        }
+      ],
       "unit": "dage (gennemsnit, hele dage som offentliggjort)",
       "rows": {
         "total": 1560,
