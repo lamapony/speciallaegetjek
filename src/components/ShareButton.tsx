@@ -48,7 +48,7 @@ export function ShareButton({ meta, className = "" }: { meta: PageMeta; classNam
   };
 
   return (
-    <p className={className} data-js-only="">
+    <p className={`${className} print:hidden`.trim()} data-js-only="">
       <button
         type="button"
         onClick={share}

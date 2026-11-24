@@ -81,7 +81,7 @@ export function HistoryJump({ place, yearAgo, where, gap = "mt-1" }: { place: st
   return (
     <>
       {where && <YearAgoLine record={yearAgo} where={where} className={gap} />}
-      <p className="mt-1">
+      <p className="mt-1 print:hidden">
         <a href={`#${HISTORY_ID}`} className="inline-flex min-h-11 items-center" data-testid="history-jump">
           Udvikling over tid i {place}
         </a>

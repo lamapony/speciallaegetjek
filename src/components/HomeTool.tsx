@@ -127,7 +127,7 @@ export function HomeTool() {
   const answer = mine ?? national;
 
   const links = (
-    <ul className="mt-4 text-base">
+    <ul className="mt-4 text-base print:hidden">
       <li>
         <Link prefetch={false} href={`/speciale/${group.slug}`} className="inline-flex min-h-11 items-center">
           Ventetid på {lower}, alle regioner
@@ -190,7 +190,7 @@ export function HomeTool() {
         <Select
           label="Behandling"
           hint={groupHint(group)}
-          aside={<a href={`#${NOT_LISTED_ID}`} className="relative text-sm after:absolute after:inset-x-0 after:-bottom-1 after:-top-5 after:content-['']" data-testid="not-listed-link">Mangler din behandling?</a>}
+          aside={<a href={`#${NOT_LISTED_ID}`} className="relative text-sm print:hidden after:absolute after:inset-x-0 after:-bottom-1 after:-top-5 after:content-['']" data-testid="not-listed-link">Mangler din behandling?</a>}
           reserve
           disabled={!ready}
           value={state.group}

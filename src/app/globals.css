@@ -123,3 +123,34 @@ html:not([data-js]) [data-js-only] {
     background: linear-gradient(to bottom, Highlight 6px, Canvas 6px 18px, Highlight 18px) !important;
   }
 }
+
+/*
+ * Print (funnel pass 24.11.2026 n). A reader prints a result page to bring to her GP or the hospital (TASKS.md T1).
+ * Browsers leave backgrounds out of a print by default, and the bars and the national tick are backgrounds: the paper
+ * kept "Stregen på hver linje er hele landet." over five rows with no bar and no line, and the chosen region lost its
+ * solid bar. `exact` prints those marks only; panels and the page tint stay off. Controls that do nothing on paper
+ * (the share button, in-page jumps, the header and breadcrumb navigation, link-only lists) carry `print:hidden`. A
+ * list row, a table row or an other-treatment figure never splits across two sheets, and a heading stays with what
+ * follows it. The screen is unchanged.
+ */
+@media print {
+  .bar-fill,
+  .tick {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* Closed, the municipality list prints only its question; opened, the reader wanted it on paper. */
+  [data-testid="region-help"]:not([open]) {
+    display: none;
+  }
+  [data-testid="wait-row"],
+  tr,
+  [data-testid="other-treatments"] li {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

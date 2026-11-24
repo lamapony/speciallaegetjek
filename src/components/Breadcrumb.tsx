@@ -13,7 +13,7 @@ export type Crumb = { label: string; href?: string; phoneLabel?: string };
 export function Breadcrumb({ items, path }: { items: Crumb[]; path?: string }) {
   const parent = items.length - 2;
   return (
-    <nav aria-label="Brødkrumme" data-testid="breadcrumb">
+    <nav aria-label="Brødkrumme" data-testid="breadcrumb" className="print:hidden">
       {path && <BreadcrumbLd items={items} path={path} />}
       <ol className="flex flex-wrap items-center gap-x-2 text-base">
         {items.map((c, i) => (

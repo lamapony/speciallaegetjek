@@ -20,8 +20,10 @@ export const OTHER_TREATMENTS_ID = "andre-behandlinger";
  */
 export function Rail({ group, current }: { group: Group; current?: string }) {
   const region = current ? placeRegions().find((r) => r.slug === current) : undefined;
+  // On paper the link-only lists are left out (print:hidden): a link list does nothing there. The region page's
+  // other-treatment figures print, with their source line (funnel pass 24.11.2026 n).
   const regions = (
-    <div>
+    <div className="print:hidden">
       <h2 className="text-base font-bold text-muted">Regioner</h2>
       <ul className="mt-2">
         {placeRegions().map((r) => (
@@ -77,7 +79,7 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
       <SourceLine source={DATA.source} />
     </section>
   ) : (
-    <div>
+    <div className="print:hidden">
       <h2 id={OTHER_TREATMENTS_ID} className="text-base font-bold text-muted">Andre behandlinger</h2>
       <ul className="mt-2">
         {others.map((o) => (

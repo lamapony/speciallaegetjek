@@ -16,7 +16,7 @@ export function SiteHeader() {
   return (
     <header className="mx-auto flex w-full max-w-[72rem] flex-wrap items-center justify-between gap-x-4 px-3 py-3 xs:px-4 sm:px-6">
       <Wordmark />
-      <nav aria-label="Hovedmenu">
+      <nav aria-label="Hovedmenu" className="print:hidden">
         {/* Below 22.5rem the visible label is "Metode", so the header stays one line at 320 px; the name stays whole (v2 r2). */}
         <NavLink href="/metode">
           {/* A no-break space: inside the flex link an ordinary leading space collapses ("Metodeog", v2 r2 critic). */}
