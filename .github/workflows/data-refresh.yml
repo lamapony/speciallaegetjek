@@ -1,0 +1,106 @@
+name: Data refresh
+
+# Weekly check for a new edition of the approved source (docs/DATA.md). If the file, period or publication date
+# changed, the workflow re-runs every check on the new data and opens a PR with a change summary. Nothing is deployed.
+#
+# Repo settings this needs (see README, "Weekly data refresh"):
+# - Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests" must be on, or
+#   `gh pr create` fails. If it fails, the branch is still pushed and the run summary links to a ready compare page.
+# - A PR opened with GITHUB_TOKEN does not trigger `pull_request` workflows. workflow_dispatch is the documented
+#   exception, so the job dispatches CI on the new branch; that run reports the `check` status on the PR's head commit.
+on:
+  schedule:
+    - cron: "23 6 * * 1" # Mondays 06:23 UTC
+  workflow_dispatch:
+    inputs:
+      simulate:
+        description: "Dry run: pretend the source published a new file and run every check, but push nothing and open no PR"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write # dispatch CI on the data-refresh branch
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: cp data/manifest.json "$RUNNER_TEMP/manifest.old.json"
+      - run: npm run data
+      - name: Simulate an update (dry run only)
+        if: ${{ inputs.simulate }}
+        run: |
+          node -e 'const f="data/manifest.json";const m=JSON.parse(require("fs").readFileSync(f));m.sources[0].sha256="dry-run";require("fs").writeFileSync(f,JSON.stringify(m,null,2)+"\n")'
+      - name: Compare with the committed data
+        id: diff
+        run: |
+          set +e
+          node scripts/data-changes.mjs "$RUNNER_TEMP/manifest.old.json" > "$RUNNER_TEMP/summary.md"
+          code=$?
+          set -e
+          if [ "$code" = "3" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          [ "$code" = "0" ] || exit "$code"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      # A PR opened with GITHUB_TOKEN does not trigger CI, so the full gate runs here, on the new data.
+      - name: Full checks on the new data
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm run data:build
+          npm run data:check
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run e2e
+      - name: Write the pull request body
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          {
+            echo "The approved source changed:"
+            echo
+            cat "$RUNNER_TEMP/summary.md"
+            echo
+            echo "All checks passed on the new data in [this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}): data check, lint, typecheck, unit tests, build, e2e incl. the record audit."
+            echo
+            echo "Before merging: read docs/DATA.md again if the source changed its sheets or definitions. No deploy happens from this workflow."
+          } > "$RUNNER_TEMP/body.md"
+      # Dry run: show what the PR would say, and stop. Nothing is pushed, no PR is opened.
+      - name: Dry run result
+        if: steps.diff.outputs.changed == 'true' && inputs.simulate
+        run: |
+          { echo "## Dry run: the PR that would be opened"; echo; cat "$RUNNER_TEMP/body.md"; } >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/body.md"
+      - name: Open a pull request and run CI on it
+        if: steps.diff.outputs.changed == 'true' && !inputs.simulate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="data-refresh/$(date -u +%Y-%m-%d)-${{ github.run_id }}"
+          title="Update waiting-time data ($(date -u +%Y-%m-%d))"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data/manifest.json data/waits.json
+          git commit -m "$title"
+          git push -u origin "$branch"
+          if ! gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body.md"; then
+            compare="${{ github.server_url }}/${{ github.repository }}/compare/main...$branch?expand=1"
+            {
+              echo "## Could not open the PR"
+              echo
+              echo "Turn on Settings > Actions > General > \"Allow GitHub Actions to create and approve pull requests\", or open it by hand: $compare"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          gh workflow run ci.yml --ref "$branch"
