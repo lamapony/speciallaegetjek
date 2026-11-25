@@ -55,7 +55,10 @@ path** (what must stay one step away).
   for hospital-level waits and the rules for choosing a hospital (Mit Sygehusvalg, borger.dk).
 - **Time box:** 45 seconds from the answer to the right outside link, without reading the whole page.
 - **Executive path:** under the answer, the share of his region's courses that waited at most 30 days, next to the
-  country's (funnel pass 23.11.2026 k), then the ranked list on one scale with his region marked, then a visible "where to look next" that
+  country's (funnel pass 23.11.2026 k), then the ranked list on one scale with his region marked, under a line that
+  says a row is where the patients live, not which hospital treated them, so "Region Nordjylland 20 dage" is not read
+  as the wait at Nordjylland's hospitals right before the next step tells him he may choose one (funnel pass
+  25.11.2026 c), then a visible "where to look next" that
   states the 30-day rule for udvidet frit sygehusvalg and that it is about his own course, not the mean (funnel pass
   23.11.2026 c), and before it, that a referred patient may choose the regions' hospitals anywhere in the country,
   in another region too, by asking his doctor for the referral (frit sygehusvalg, funnel pass 23.11.2026 i). Under the

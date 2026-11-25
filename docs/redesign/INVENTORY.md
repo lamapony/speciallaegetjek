@@ -646,3 +646,12 @@ Nothing dropped or moved. Two sentences (one on psychiatry) added at the start o
 | Region page "Andre behandlinger i {region}" (`other-treatments`), 50 pages | Each of the 9 rows prints, under the region's figure (`other-treatment-figure`, unchanged), "hele landet N dage" (`other-treatment-national`) for the same treatment and the latest quarter, muted `text-sm`, right-aligned; under `20em` stacked under the figure at the name's left edge. Left out if the national figure is not published (none in 2. kvartal 2026). Heading, quarter line, flag, links, targets and source line unchanged. Prints |
 | Treatment pages' "Andre behandlinger" | Unchanged: plain links |
 | Home's "Andre behandlinger i {region}" link | Unchanged; lands on the list above |
+
+## Funnel pass 25.11.2026 c: what a row in the ranked list is
+
+| Element | Change |
+|---|---|
+| "Alle regioner, kortest først" on home and all 60 treatment and region pages | New muted line under the heading, before the tick legend: "Efter hvor patienterne bor, ikke hvilket sygehus de blev behandlet på." (`list-basis`, `ListBasis` in `WaitList.tsx`, rendered by `TickLegend short`). The legend's top margin is 12 px (was 16) |
+| List heading, legend, rows, aria-label ("efter bopælsregion") | Unchanged |
+| Result note's "Regionen er patientens bopælsregion, ikke sygehusets" | Unchanged |
+

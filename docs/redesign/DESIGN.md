@@ -122,8 +122,10 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   `aria-live` (polite from the first render); the "Ældre tal" flag sits just outside. When no figure was published the
   slot keeps its height and says "Ikke offentliggjort" in muted 1.375rem, and the sentence says no mean was published.
 - **National line:** "Hele landet: N dage (ud fra N forløb)" right under the answer whenever a region is the answer.
-- **Ranked list ("the queue"):** heading "Alle regioner, kortest først", legend "Stregen på hver linje er hele
-  landet.", one bar per region on one shared scale, the chosen region solid spruce with a 4 px spruce rule on the left,
+- **Ranked list ("the queue"):** heading "Alle regioner, kortest først", then one muted line "Efter hvor patienterne
+  bor, ikke hvilket sygehus de blev behandlet på." (`ListBasis`, funnel pass 25.11.2026 c: the next step after the list
+  says a patient may choose another region's hospital, so a row read as that region's hospitals), legend "Stregen på
+  hver linje er hele landet.", one bar per region on one shared scale, the chosen region solid spruce with a 4 px spruce rule on the left,
   a 2 px national tick through every row. Region names are spruce links; row source links are muted and underlined.
 - **Row meta:** "Oplyst {dato}" only when it differs from the source line's "Udgivet" date (owner decision,
   21.11.2026), or when the row is old: an old row keeps its date next to the flag even when it equals the source line;
