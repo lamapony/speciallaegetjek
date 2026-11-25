@@ -2197,3 +2197,32 @@ empty paragraph.
 T1, T3 and T8 read the note's points one at a time; T2 is 40 to 80 px longer on phones, the cost of the paragraph gaps;
 desktop first screens unchanged. Pins: `tests/e2e/result-note-paragraphs.spec.ts` (60 pages at 375, no empty paragraph,
 lead and mix order) and `tests/unit/result-note-paragraphs.test.tsx` (same words as before, three to five paragraphs).
+
+
+## Funnel pass: the country's figure in "Andre behandlinger i {region}" (25.11.2026 b, base `orch/sl-funnel-20261125a`)
+
+**Finding:** every regional figure on the site has the country's next to it (the answer's "Hele landet: 41 dage", the
+share's "(hele landet 52 %)", the ranked list's tick), except one: the region page's "Andre behandlinger i {region}",
+where home's "Andre behandlinger i {region}" also lands. There each of the 9 other treatments printed only the
+region's figure, so on Region Syddanmark's page "65 dage" for kunstigt knæ and "52 dage" for børne- og
+ungdomspsykiatri gave no hint whether that is long; the country's 52 and 42 days were one page load away each. Counted
+in the static HTML of the base build: 0 of 450 rows (50 pages × 9) carried a national figure. Local build, Chromium.
+Analytics: no data (none by decision). Before the change the base was clean: lint, typecheck, 247 unit tests, 220 e2e
+(axe on the main pages included).
+
+**Change:** `Rail.tsx`: each row's figure is now the first of two lines; the second is "hele landet N dage" (muted
+`text-sm`, right-aligned, `other-treatment-national`) for the same treatment and quarter from `data/`. Under `20em`
+(enlarged text) it stacks under the figure at the name's edge; from `20em` a wrapped figure block keeps to the right
+edge. A 4 px row gap was tried and dropped: it pushed a seventh link off the 1440 × 900 first screen.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Rows in "Andre behandlinger i {region}" with the country's figure, 50 pages | 0 of 450 | 450 of 450 |
+| List height, 375 / 1440 (brok, Region Syddanmark) | 404 / 404 px | 406 / 410 px |
+| Links fully on the 1440 × 900 first screen (kunstig hofte, Region Nordjylland) | 7 of 9 | 7 of 9 |
+| Sideways scroll at 375, 768, 1440 and at 200 % text on a phone | 0 | 0 |
+| Lighthouse (perf, a11y, best practices) | `/` 0.98, 1, 1 (reported in #58) | `/` and a region page 0.99, 1, 1 (SEO 0.66 from the deliberate noindex) |
+
+T6 gains (each second figure is read against the country without a tap); T1 to T5, T7, T8 unchanged. Pins:
+`tests/e2e/other-national.spec.ts` (450 rows' static HTML against `data/waits.json`, layout at 375 and 1440, seven links
+on the 1440 × 900 screen, 200 % text) and the updated 1440 alignment check in `tests/e2e/funnel.spec.ts`.

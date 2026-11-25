@@ -285,7 +285,10 @@ test("region page at 1440: the other treatments' figures sit beside their links 
   await expect(fig).toHaveText(daDays(rec.waitDays!));
   const [l, f] = [(await link.boundingBox())!, (await fig.boundingBox())!];
   expect(f.x).toBeGreaterThan(l.x + l.width);
-  expect(Math.abs(f.y + f.height / 2 - (l.y + l.height / 2))).toBeLessThan(4);
+  // Funnel pass 25.11.2026 b: the figure is the first of two lines (the country's figure under it), so it sits in the
+  // link's 44 px box, from its top, instead of on its centre line.
+  expect(f.y).toBeGreaterThanOrEqual(l.y - 1);
+  expect(f.y + f.height).toBeLessThanOrEqual(l.y + l.height / 2 + 4);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1440);
 });
 

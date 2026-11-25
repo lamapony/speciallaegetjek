@@ -234,6 +234,10 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   name then figure, with a 12 px gap before the next name, and the stacked name's tap target is 44 CSS px, not
   `2.75rem`; from `20em` the row is as before and wraps only if the longest word and the figure cannot share a line
   (funnel pass 24.11.2026 k).
+- A regional figure never stands without the country's: in "Andre behandlinger i {region}" each figure has
+  "hele landet N dage" under it (muted `text-sm`, right-aligned, stacked under the figure below `20em`), the same
+  words as the answer's "(hele landet 52 %)". The two lines fit the row's 44 px; do not add a row gap, which pushed a
+  seventh link off the 1440 × 900 first screen (funnel pass 25.11.2026 b).
 - Every page sets its own title; no page inherits a canonical or `og:url` it does not own (the 404 has none).
 - A page with a visible breadcrumb carries the same trail as schema.org `BreadcrumbList` (`Breadcrumb` with `path`),
   in the crumbs' own words, every step a canonical address: a search result then names the page "Forside › Kunstig
