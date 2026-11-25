@@ -737,3 +737,12 @@ Nothing dropped, moved or reworded. Only the region names inside home's open mun
 |---|---|
 | Home "Hvilken region hører min kommune til?" (`region-help`) | Same summary, 98 municipalities and Danmarks Statistik source line. Once hydrated, each non-selected region name is an inline spruce underlined button (`aria-label="Vælg {region}"`) that picks that region in the tool, closes the disclosure and moves focus to "Din region" (bringing the select and new answer back into view if the reader scrolled down). With a region chosen, that region sits first in bold with `data-current` and no button, matching region pages. In static HTML and without JavaScript all five stay plain bold text (0 buttons). Zero requests, cookies or storage |
 | Treatment and region pages' `region-help` (60 pages), `/metode`, the 404 | Unchanged |
+
+## Funnel pass 25.11.2026 o: treatment pages' "Andre behandlinger" sits before "Regioner"
+
+Nothing dropped, added or reworded. Only the order of the two side-column lists on the 10 treatment pages changes to match all 50 region pages.
+
+| Item | Change |
+|---|---|
+| Treatment pages' side nav (`Rail`), 10 pages | "Andre behandlinger" (with the country's figure per row since 25.11 j) now precedes "Regioner", matching region pages. At 1440 × 900 it lifts by 276 px (709-743 → 433-467 px), putting 8 of 9 rows on the first screen on all 10 pages (was 1 to 2 of 9; 80 of 90 rows vs 18 of 90). At 375 px it lifts by 276 px (3,856 → 3,580 px on kunstig hofte) straight after the history table; at 768 px it sits in the left column beside "Regioner" (both at 3,050 px). All 5 "Regioner" links remain right below it |
+| Region pages (50), home, `/metode`, the 404, print output | Unchanged |

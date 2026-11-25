@@ -42,8 +42,9 @@ Hvad betyder tallet? ...
   explanations. The answer figure opens the panel; the ranked list follows in the same panel.
 - **Side column 20rem from 64rem**, right of the reading column, never empty on the first screen: it opens with the
   next step ("Hvis du selv vil vælge sygehus"). On home it is sticky down the whole reading column (one grid area
-  spanning both rows). On treatment and region pages it continues with the navigation (on region pages the other
-  treatments first, keeping the region) and is not sticky, because it is taller than a laptop screen.
+  spanning both rows). On treatment and region pages it continues with the navigation ("Andre behandlinger" first on
+  both, keeping the region on region pages, then "Regioner"; funnel pass 25.11.2026 o) and is not sticky, because it is
+  taller than a laptop screen.
 - **Below 64rem** the next step comes straight after the result (on region pages before the history), then the
   explanations, then the navigation lists (two columns from 48rem). On region pages one link under the result panel,
   "Andre behandlinger i {region}", jumps to the region-keeping treatment list at the end (T6, v2 r2); on treatment
@@ -222,9 +223,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   own region first, bold, without a link. Help a reader needs to check that a page is hers goes on every page that
   answers, not only on the page with the pickers (funnel pass 24.11.2026 g).
 - **Breadcrumb** on inner pages; phones show only the parent link, worded as a way back.
-- **Side column / navigation lists:** the next-step block first (from 64rem), then "Regioner" and "Andre
-  behandlinger"; on a region page "Andre behandlinger i {region}" comes first and its links keep the region. Both
-  lists of other treatments carry a figure per row for the page's own scope: the region's on a region page, the
+- **Side column / navigation lists:** the next-step block first (from 64rem), then "Andre behandlinger" and "Regioner"
+  on both treatment and region pages (on region pages "Andre behandlinger i {region}", keeping the region; treatment
+  pages moved to the same order in funnel pass 25.11.2026 o once their list carried national figures, lifting 8 of 9
+  rows onto the 1440 × 900 first screen instead of behind five region links that duplicate the ranked list beside them).
+  Both lists of other treatments carry a figure per row for the page's own scope: the region's on a region page, the
   country's on a treatment page (funnel pass 25.11.2026 j). A list of treatments is never names only.
 
 ## Do

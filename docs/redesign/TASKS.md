@@ -167,7 +167,9 @@ path** (what must stay one step away).
   country without opening the second page (funnel pass 25.11.2026 b). If a search landed her on the treatment page
   instead (`/speciale/galdesten`), its "Andre behandlinger" carries each other treatment's figure for the whole
   country, read from the data, so the second treatment's national figure needs no page load before she picks her
-  region (funnel pass 25.11.2026 j). On a phone that list is about 3,900 px down the treatment page; "Andre
+  region (funnel pass 25.11.2026 j), and sits before "Regioner" in the side column (matching region pages) so 8 of 9
+  other treatments, including Brokoperation on `/speciale/galdesten` and Galdestensoperation on `/speciale/brok`, are
+  readable on the 1440 × 900 first screen without scrolling past five duplicate region links (funnel pass 25.11.2026 o). On a phone that list is about 3,900 px down the treatment page; "Andre
   behandlinger i hele landet" under the note jumps to it, as region pages have done since v2 r2, and home's default
   answer ("Hele landet") links it too, so a reader who has not picked a region reaches the second treatment's national
   figure in one tap instead of a select change (funnel pass 25.11.2026 l).

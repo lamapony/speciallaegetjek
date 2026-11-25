@@ -2573,3 +2573,45 @@ pick + viewport + axe + dependent home blocks, reopen with current region first 
 privacy check, keyboard Enter activation + focus, no-JS renders 0 buttons) and two new unit tests in
 `tests/unit/region-help-pages.test.tsx`.
 Shots (not committed): `.orchestra/shots/n/before/` and `.orchestra/shots/n/after/` at 375, 768 and 1440 px.
+
+## Funnel pass 25.11.2026 o: treatment pages' "Andre behandlinger" sits before "Regioner"
+
+**Finding** (local build of #69's head, code and Chromium; analytics: no data, none by decision): on all 50 region
+pages, the side column (`Rail`) puts "Andre behandlinger i {region}" first right after "Hvis du selv vil vælge sygehus"
+so 7 of 9 other treatments with their figures sit on the 1440 × 900 first screen (T6, v2 r1). On the 10 treatment
+pages (`/speciale/{gruppe}`), `Rail` still put "Regioner" first — a leftover from before 25.11 (j), when a treatment
+page's "Andre behandlinger" carried no figures. Right beside the side column, the main panel's "Alle regioner, kortest
+først" already links all five regions with their bars and figures on the same first screen, so "Regioner" (276 px tall)
+duplicated those links and pushed "Andre behandlinger" down to 709–743 px at 1440 × 900, leaving only 1 to 2 of 9
+other treatments on the first screen (18 of 90 rows across the 10 pages; on `/speciale/brok`, T6's peer
+"Galdestensoperation" sat at 1,166 px, 266 px below the fold). On phones at 375 px it also pushed "Andre behandlinger"
+276 px further below the history table. No open or merged PR covers it (#65 added the figures, #67 added the jumps/links
+without reordering the side column).
+
+**Change:** `Rail.tsx` removes the `region ? ... : ...` branch and renders `{treatments}` before `{regions}` on both
+treatment and region pages. Zero copy, figure, link or style changes; net code reduction in `Rail.tsx`.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| "Andre behandlinger" rows fully on the 1440 × 900 first screen (10 treatment pages) | 1 to 2 of 9 (18 of 90 rows) | 8 of 9 on all 10 pages (80 of 90 rows) |
+| "Andre behandlinger" heading top at 1440 × 900 (10 treatment pages) | 709 to 743 px | 433 to 467 px (276 px higher) |
+| T6 pair at 1440 × 900: Galdestensoperation on `/speciale/brok` / Brokoperation on `/speciale/galdesten` | 1,166 / 1,166 px (below fold) | 890 / 890 px (on first screen) |
+| "Andre behandlinger" heading at 375 / 768 on `/speciale/kunstig-hofte` | 3,856 / 3,050 px (right col at 768) | 3,580 / 3,050 px (276 px higher at 375; left col at 768) |
+| "Regioner" links kept in side nav (all 10 treatment pages) | 5 of 5 | 5 of 5 (right below "Andre behandlinger") |
+| Sideways scroll at 375, 768, 1440 (and 200 % text) | 0 | 0 |
+| Axe violations on treatment page side column | 0 | 0 |
+| Lighthouse `/` and `/speciale/brok` (perf, a11y, best practices, SEO) | | 1, 1, 1, 0.66 on both (CLS 0; SEO is the intentional noindex) |
+
+T6 on treatment pages: pass (8 of 9 other treatments' national figures on the 1440 × 900 first screen, matching region
+pages; Mette's Brokoperation ↔ Galdestensoperation pair visible without scrolling). T1 to T5, T7, T8 unchanged. Cost:
+"Regioner" in the side column moves below "Andre behandlinger" (to 1,068–1,098 px at 1440), while all five regions
+remain linked with their bars and figures in "Alle regioner, kortest først" right beside the side column on the first
+screen. Pins: `tests/e2e/treatment-rail-order.spec.ts`, `tests/unit/rail-order.test.tsx`, and updated heading pins in
+`tests/e2e/treatment-others.spec.ts`.
+Shots (not committed): `.orchestra/shots/o/before/` and `.orchestra/shots/o/after/` at 375, 768 and 1440 px.
+
+Base fix in the same PR: on #69's head, `a11y.spec.ts` ("tap targets are at least 44 px") failed on `/` because
+Chromium computes `<button className="inline">` inside `RegionHelp` as `display: inline-block` (`24 px` tall). Adding
+the same pseudo-element hit area used on home's label link (`relative after:absolute after:inset-x-0 after:-bottom-5
+after:-top-1 after:content-['']`) raises each region button's tap target to 48 px without shifting layout or overlapping
+the summary above it.
