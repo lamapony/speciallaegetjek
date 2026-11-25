@@ -385,6 +385,34 @@ export function RightsBox({
   );
 }
 
+/** The heading id of the reading column's rules block on treatment and region pages from 64rem. */
+export const CHOICE_RULES_ID = "frit-sygehusvalg";
+
+/**
+ * From 64rem, treatment and region pages print the hospital-choice rules and the patient guidance in the reading column
+ * under the result note, because the side column's next step leaves them out (T6, funnel passes 23.11.2026 c, i and
+ * 24.11.2026 q). Funnel pass 25.11.2026 d: they had no heading there. The two paragraphs that tell a referred reader
+ * what she may do sat straight under "Hvilken region hører min kommune til?" and read as more of the muted note, and
+ * in the heading outline they fell under "Alle regioner, kortest først". The heading names the two rights the
+ * paragraphs define ("Det hedder frit sygehusvalg", "Det hedder udvidet frit sygehusvalg"), in the words of the
+ * borger.dk link in the side column. It is not the side column's "Hvis du selv vil vælge sygehus", so a heading list
+ * never holds the same words twice. Below 64rem the whole block is the next step (`RightsBox`) and this one is hidden.
+ */
+export function ChoiceRulesSection({ group, region }: { group: string; region?: string }) {
+  return (
+    <section aria-labelledby={CHOICE_RULES_ID} className="mt-12 hidden lg:block" data-testid="choice-rules">
+      <h2 id={CHOICE_RULES_ID} className="text-xl font-bold">
+        Frit og udvidet frit sygehusvalg
+      </h2>
+      <FreeChoiceRule />
+      <ExtendedChoiceRule group={group} />
+      <PatientGuidanceLine>
+        <PatientGuidance region={region} />
+      </PatientGuidanceLine>
+    </section>
+  );
+}
+
 export const NOT_LISTED_ID = "ikke-paa-listen";
 
 /**
