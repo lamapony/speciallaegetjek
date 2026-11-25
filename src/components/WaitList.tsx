@@ -37,16 +37,34 @@ function Tick({ className = "", style, onSolid = false }: { className?: string; 
 }
 
 /**
+ * What a row is, said at the list (funnel pass 25.11.2026 c): the patients who live in the region, not its hospitals.
+ * The next step right after the list says a referred patient may choose a hospital in another region, so "Region
+ * Nordjylland 20 dage" read as the wait at Nordjylland's hospitals. Only the list's aria-label ("efter bopælsregion")
+ * and the note under the block said so; sighted readers met it after the list, or as "bopælsregion" under the H1. The
+ * words are home's "Hvad betyder tallet?" ("Den siger ikke, hvilket sygehus patienten blev behandlet på").
+ */
+export function ListBasis() {
+  return (
+    <p className="mt-1 max-w-measure text-base text-muted" data-testid="list-basis">
+      Efter hvor patienterne bor, ikke hvilket sygehus de blev behandlet på.
+    </p>
+  );
+}
+
+/**
  * Legend for the tick drawn across every bar, with the national figure it stands for. `short` when the big figure
  * right above already is the national one, so the same number is not printed twice in a row.
  */
 export function TickLegend({ national, short = false, plain = false }: { national: WaitRecord; short?: boolean; plain?: boolean }) {
   if (short)
     return (
-      <p className="mt-4 flex items-center gap-2 text-base text-muted" data-testid="national-row" data-record-id={national.id}>
-        <Tick className="h-5 shrink-0" />
-        <span>Stregen på hver linje er hele landet.</span>
-      </p>
+      <>
+        <ListBasis />
+        <p className="mt-3 flex items-center gap-2 text-base text-muted" data-testid="national-row" data-record-id={national.id}>
+          <Tick className="h-5 shrink-0" />
+          <span>Stregen på hver linje er hele landet.</span>
+        </p>
+      </>
     );
   return (
     <p className="mt-4 flex items-center gap-2 text-base text-muted" data-testid="national-row" data-record-id={national.id}>

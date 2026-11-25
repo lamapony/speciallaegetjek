@@ -2226,3 +2226,41 @@ edge. A 4 px row gap was tried and dropped: it pushed a seventh link off the 144
 T6 gains (each second figure is read against the country without a tap); T1 to T5, T7, T8 unchanged. Pins:
 `tests/e2e/other-national.spec.ts` (450 rows' static HTML against `data/waits.json`, layout at 375 and 1440, seven links
 on the 1440 × 900 screen, 200 % text) and the updated 1440 alignment check in `tests/e2e/funnel.spec.ts`.
+
+
+## Funnel pass: what a row in the ranked list is (25.11.2026 c, base `orch/sl-funnel-20261125b`)
+
+**Finding:** T2's walk reads "Alle regioner, kortest først" and then the next step, which opens with "Når du er
+henvist, kan du som udgangspunkt vælge mellem regionernes sygehuse i hele landet, også i en anden region". Nothing at
+the list said that a row is the patients who live in the region: round 2 renamed the heading from "Efter bopælsregion,
+kortest først", and since then only the list's aria-label ("efter bopælsregion", screen readers only), the H1 lead's
+"bopælsregion" (300 to 500 px above) and the note under the block ("ikke sygehusets", after the list and the source
+line) said it. So "Region Nordjylland 20 dage" read as the wait at Nordjylland's hospitals, at the moment the page
+tells Peter he may choose one: a likely wrong reading, T2 fail. Counted in the static HTML of the base build: 0 of 61
+lists (home, 10 treatment pages, 50 region pages) had visible words between the heading and the first row that say
+what a row is. Analytics: no data (none by decision). The base was otherwise clean: lint, typecheck, 247 unit tests,
+226 e2e, 0 broken internal links or anchors on 63 pages, no tap target under 44 px outside running text at 375, and
+no sideways scroll or clipping with WCAG 1.4.12 text spacing at 320, 375 and 1440.
+
+**Change:** `ListBasis` in `WaitList.tsx`, rendered by `TickLegend short` (the legend of exactly these lists): one
+muted 1rem line under the heading, "Efter hvor patienterne bor, ikke hvilket sygehus de blev behandlet på.", in the
+words of home's "Hvad betyder tallet?". No new term, no link (Mit Sygehusvalg is in the next step). The legend's top
+margin went from 16 to 12 px, so heading, line and legend read as one preamble.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Lists that say at the list what a row is, 61 lists | 0 | 61 |
+| Line length, 1440 / 768 / 375 | | 1 / 1 / 2 lines |
+| First list row, 375, kunstig hofte, Region Syddanmark | 806 px | 854 px (+48) |
+| First list row, 1440, same page | 706 px | 730 px (+24) |
+| Answer figure, every page and width | | unchanged |
+| T2's Mit Sygehusvalg link at 375, same page (link top) | 2,188 px | 2,236 px (+48) |
+| Side column at 1440 (next step, other treatments) | | unchanged |
+| Sideways scroll at 320, 375, 768, 1440 | 0 | 0 |
+| Lighthouse `/` and `/speciale/kunstig-hofte/syddanmark` (perf, a11y, best practices, SEO) | 0.99, 1, 1, 0.66 (#59) | 0.99, 1, 1, 0.66 on both |
+
+T2 fail → pass for "is Nordjylland's 20 days the wait at its hospitals?" (the list says no before the next step
+offers the choice); T1 and T3 read the same words a block earlier than the note; T4 to T8 unchanged. Cost: 24 px at
+1440, 48 px on phones before the list. Pins: `tests/e2e/list-basis.spec.ts` (61 lists' static HTML: once, between
+heading, legend and first row, exact words; line count and position at 320, 375, 768 and 1440; home keeps one line
+when the picker changes).
