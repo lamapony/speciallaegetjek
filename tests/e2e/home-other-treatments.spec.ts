@@ -7,11 +7,8 @@ import { REGIONS, byId, daDays, groups, waits } from "./helpers";
 
 const regionName = (slug: string) => byId.get(`somatik|${slug}|${waits.latestQuarter}`)!.regionName;
 
-test("with Hele landet there is no link: the treatment page's list has no figures", async ({ page }) => {
-  await page.goto("/#behandling=kunstig-hofte&region=hele-landet");
-  await expect(page.getByRole("link", { name: "Udvikling over tid i hele landet" })).toBeVisible();
-  await expect(page.getByTestId("home-other-treatments")).toHaveCount(0);
-});
+// Funnel pass 25.11.2026 l: since 25.11 j the treatment page's list carries the country's figures, so "Hele landet"
+// links to it too (was no link). The national cases are pinned in national-other-treatments.spec.ts.
 
 test("with a region the link names it, points at the region page's list, and follows both pickers", async ({ page }) => {
   await page.goto("/#behandling=kunstig-hofte&region=hele-landet");
@@ -27,7 +24,7 @@ test("with a region the link names it, points at the region page's list, and fol
     await expect(page.getByTestId("home-other-treatments")).toHaveAttribute("href", `/speciale/${g.slug}/syddanmark#andre-behandlinger`);
   }
   await page.getByLabel("Din region").selectOption("hele-landet");
-  await expect(page.getByTestId("home-other-treatments")).toHaveCount(0);
+  await expect(page.getByTestId("home-other-treatments")).toHaveAttribute("href", "/speciale/menisk#andre-behandlinger");
 });
 
 test("the link sits in the answer block after the history link and before the share button, with a 44 px target", async ({ page }) => {

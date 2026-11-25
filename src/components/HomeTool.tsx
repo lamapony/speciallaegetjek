@@ -156,14 +156,23 @@ export function HomeTool() {
       </li>
       {/* With a region, comparing treatments there took one select change per figure (nine for all ten). The region page's
           side list holds every other treatment's figure for the region and quarter (funnel pass 22.11.2026 k); this lands
-          on it, in the region page's own words (funnel pass 23.11.2026 h). "Hele landet" has no such list: the treatment
-          page's links are navigation without figures. */}
-      {mine && (
+          on it, in the region page's own words (funnel pass 23.11.2026 h). With "Hele landet" (the default) it lands on the
+          treatment page's list, which carries the country's figure for every other treatment since funnel pass 25.11.2026 j
+          (funnel pass 25.11.2026 l): before, the default answer had no way to a second treatment but the select. */}
+      {mine ? (
         <li>
           <Link prefetch={false} href={`${regionPath(group, { slug: mine.region })}#${OTHER_TREATMENTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="home-other-treatments">
             Andre behandlinger i {mine.regionName}
           </Link>
         </li>
+      ) : (
+        state.region === "hele-landet" && (
+          <li>
+            <Link prefetch={false} href={`${groupPath(group)}#${OTHER_TREATMENTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="home-other-treatments">
+              Andre behandlinger i hele landet
+            </Link>
+          </li>
+        )
       )}
       {/* Sends the result page for this choice, not home's hash: its preview carries the figure (funnel pass 23.11.2026 g). */}
       <li>

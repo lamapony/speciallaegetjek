@@ -7,7 +7,7 @@ import { RightsBox } from "./InfoBlocks";
 import { SourceLine } from "./SourceLine";
 import { StaleFlag } from "./StaleFlag";
 
-/** Anchor of the side column's treatment list: the region page's phone jump and home's link with a region land on it. */
+/** Anchor of the side column's treatment list: the result pages' phone jump and home's "Andre behandlinger" link land on it. */
 export const OTHER_TREATMENTS_ID = "andre-behandlinger";
 
 /**
