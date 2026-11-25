@@ -2457,7 +2457,7 @@ colour or control.
 | Home choices whose answer says the figure is a mix | 0 of 30 mixed (0 of 60) | 30 of 30, 0 of the 30 single-group choices |
 | ... with the five own-figure links, region kept | 0 of 18 somatic mixes | 18 of 18 |
 | Region select's y when the treatment changes | fixed | fixed (same) |
-| "Alle regioner" heading at 375 / 768 / 1440, default home | 796 / 642 / 642 px | 952 / 738 / 738 px |
+| "Alle regioner" heading at 375 / 768 / 1440, default home | 796 / 630 / 630 px | 952 / 738 / 738 px |
 | Sideways scroll at 375, 768, 1440 | 0 | 0 |
 | Lighthouse `/` mobile (perf, a11y, best practices, SEO) | | 1, 1, 1, 0.66 (SEO is the intentional noindex) |
 

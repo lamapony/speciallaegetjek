@@ -1,7 +1,7 @@
 // Pins funnel pass 25.11.2026 k (TASKS.md T1, T8): home's answer says a mixed group's figure is a mean over many kinds
 // of courses, as the result pages' note does since 24.11.2026 t. Home's default answer is the somatic mix, and before
 // this pass home said it only in "Hvis din behandling ikke står på listen", far below the answer. On the base build
-// (orch/sl-funnel-20261125j) no home choice renders `home-group-mix`, so every check here would fail there.
+// (orch/sl-funnel-20261125j) no home choice renders `home-group-mix`: all five checks fail there.
 import { expect, test } from "@playwright/test";
 import { REGIONS } from "./helpers";
 
