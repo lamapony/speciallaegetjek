@@ -9,7 +9,7 @@ import {
   PATIENT_GUIDANCE,
   REFERRAL,
 } from "@/lib/constants";
-import { DATA, findGroup, placeRegions } from "@/lib/data";
+import { DATA, findGroup, findRegion, placeRegions } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { groupPath, regionPath } from "@/lib/seo";
 import type { Group, Source } from "@/lib/types";
@@ -477,7 +477,12 @@ export const NOT_LISTED_EXAMPLES = ["ryg", "skulder", "hånd", "hofte", "knæ", 
  * subchapters are ryg og hals to ankel og fod, `MUSCULOSKELETAL_REGIONS`) is on the list and holds her operation. That
  * group comes first now, "Alle operationer" for other operations, somatik for the rest.
  */
-export function NotListedBox() {
+export function NotListedBox({ region }: { region?: string } = {}) {
+  const place = region ? findRegion(region) : undefined;
+  const href = (slug: string) => {
+    const group = findGroup(slug)!;
+    return place && place.slug !== "hele-landet" ? regionPath(group, place) : groupPath(group);
+  };
   return (
     <section aria-labelledby={NOT_LISTED_ID} className="mt-12" data-testid="not-listed">
       <div className="max-w-measure">
@@ -489,9 +494,9 @@ export function NotListedBox() {
         <p className="mt-3" data-testid="not-listed-closest">
           Skal du opereres i knogler, muskler eller led, for eksempel i {NOT_LISTED_EXAMPLES.slice(0, -1).join(", ")}{" "}
           eller {NOT_LISTED_EXAMPLES[NOT_LISTED_EXAMPLES.length - 1]}, kommer{" "}
-          <Link href={groupPath(findGroup("knogler-muskler-led")!)}>Operationer på knogler, muskler og led</Link> nærmest.
-          Ved andre operationer er det <Link href={groupPath(findGroup("alle-operationer")!)}>Alle operationer</Link>, og
-          ellers <Link href={groupPath(findGroup("somatik")!)}>Alle behandlinger på sygehus (somatik)</Link>. Alle tre er
+          <Link href={href("knogler-muskler-led")}>Operationer på knogler, muskler og led</Link> nærmest.
+          Ved andre operationer er det <Link href={href("alle-operationer")}>Alle operationer</Link>, og
+          ellers <Link href={href("somatik")}>Alle behandlinger på sygehus (somatik)</Link>. Alle tre er
           gennemsnit for mange slags forløb. De viser niveauet i regionerne, ikke ventetiden på netop din behandling.{" "}
           <span className="text-sm text-muted">
             Kilde:{" "}

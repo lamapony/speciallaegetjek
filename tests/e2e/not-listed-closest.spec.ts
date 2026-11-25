@@ -29,8 +29,8 @@ for (const width of [375, 1440]) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBe(0);
     await links.first().click();
-    await expect(page).toHaveURL(/\/speciale\/knogler-muskler-led$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ventetid på operationer på knogler, muskler og led");
+    await expect(page).toHaveURL(/\/speciale\/knogler-muskler-led\/nordjylland$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ventetid på operationer på knogler, muskler og led i Region Nordjylland");
   });
 }
 

@@ -2370,3 +2370,34 @@ unchanged; the cost is 44 px above the list on phones and tablets. Pins: `tests/
 static HTML: one jump, `#rettigheder`, after the history jump and before the list, one target; at 375 and 768 it starts
 on the first screen straight under the history jump, 44 px tall, no sideways scroll, and the tap lands on the heading;
 at 1440 hidden with the side column's next step on screen; hidden on paper).
+
+## Funnel pass 25.11.2026 g: missing-treatment links keep the region
+
+Finding from #63's code/build: `NotListedBox` linked all three closest groups with `groupPath`, even after the reader
+chose a home region. T8's reader got a national answer and had to find her region again. No analytics: no data.
+The current open PR list (#34 to #63) covers other gaps, including which group comes closest, not this lost region.
+
+Change: `HomeNotListedBox` subscribes to the existing region store, as the patient-guidance line does, and passes the
+region to `NotListedBox`. Only the three hrefs change. National/default/invalid-region cases stay national. Same
+text, source, figure data, order, classes and geometry. No new animation, controls or styling; product system retained.
+
+| Task | Before | After |
+|---|---|---|
+| T8: follow a closest group after choosing a region | fail: all 15 regional/group combinations open the country | unit rendering passes for all 15; actual click and timing pending browser access |
+| T1 to T7, executive and audit paths | existing behaviour | unchanged by code inspection; browser regression pending |
+| First screen / layout | no intended visual change | no CSS or copy changes; screenshot verification blocked |
+
+Planned shots: `.orchestra/shots/g/before/home-{375,768,1440}.png` and `after/` at the same sizes. None captured:
+Chromium terminates before navigation with sandbox MachPortRendezvousServer Permission denied (1100). E2e and
+Lighthouse share that blocker. No browser task scores, tap-target, contrast or overflow pass claimed. Existing intentional
+noindex remains. See uncommitted ORCHESTRA_BLOCKED.md for the remaining browser checks.
+
+Review against anti-slop: no new composition, type, colours, decoration, clipping, motion or label treatment. The
+relevant change fixes a live-control destination. Server-rendered text and source links are preserved by unit checks.
+Code-only baseline UI, accessibility and motion/performance passes: native links retained, no focus interception or
+new announcement, no motion or layout code added. Visual checks remain pending, not passed.
+
+Five read-only review passes (consistency, mobile, states, scenario, launch; batched for the runner's concurrency
+limit) found one test expectation error: the destination's prose says "patienter bosat i regionen", not the full region
+name. Fixed the test to assert the data record id for the chosen treatment, region and latest quarter, and added a
+browser-Back assertion. No product-code findings. All review passes were source-only under the browser blocker.

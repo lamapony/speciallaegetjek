@@ -68,3 +68,16 @@ describe("NotListedBox", () => {
     expect(text(html)).not.toContain("Skal du opereres, kommer Alle operationer nærmest");
   });
 });
+
+// These links change treatment, so the reader should not lose the region already chosen on home.
+describe("NotListedBox region links", () => {
+  for (const region of ["hovedstaden", "midtjylland", "nordjylland", "sjaelland", "syddanmark", "hele-landet", undefined, "unknown"]) {
+    it(`keeps the region for each closest group: ${region}`, () => {
+      const html = renderToStaticMarkup(<NotListedBox region={region} />);
+      const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((href) => href.startsWith("/speciale/"));
+      const suffix = region && region !== "hele-landet" && region !== "unknown" ? `/${region}` : "";
+      expect(links).toEqual(["knogler-muskler-led", "alle-operationer", "somatik"].map((g) => `/speciale/${g}${suffix}`));
+      expect(text(html)).toBe(text(renderToStaticMarkup(<NotListedBox />)));
+    });
+  }
+});

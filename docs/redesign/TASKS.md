@@ -207,3 +207,9 @@ For each task and page in the round: **pass**, **slow** (answer found, but over 
 setup or scrolling past unrelated blocks) or **fail** (answer not found, wrong reading likely, or a material qualifier
 missing). Plus the template's seven questions (first viewport, time to answer, audit path, language, composition,
 evidence and restraint, mobile and trust), each 0-2. Notes say what blocked the reader, with a screenshot name.
+
+## T8 regression walk (25.11.2026 g)
+
+After choosing Region Syddanmark, Birgit opens "Mangler din behandling?" and follows any of the three closest-group
+links. The next answer must still name Region Syddanmark, without a second region selection. Repeat with each region,
+a sent hash link and a region change; "Hele landet" and no JavaScript still open national results.

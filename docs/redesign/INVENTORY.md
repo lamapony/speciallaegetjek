@@ -681,3 +681,9 @@ Nothing dropped or moved. Two sentences (one on psychiatry) added at the start o
 | Next step below 64rem (`#rettigheder`), side column's next step (`#rettigheder-rail`) | Unchanged: heading, rules, links, search term, units line, patient guidance |
 | "Udvikling over tid", "Et år før", share, list, note, municipality list, history, side column | Unchanged |
 | Home | Unchanged |
+
+## Funnel pass 25.11.2026 g: closest groups keep the chosen region
+
+Home's three closest-group links in "Hvis din behandling ikke står på listen" now follow the region picker through
+`HomeNotListedBox` and the existing home-region store: `/speciale/{group}/{region}` for a region, `/speciale/{group}`
+for "Hele landet" and static HTML. Same labels, order, sources, classes and content; nothing dropped.

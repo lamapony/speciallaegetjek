@@ -1,8 +1,9 @@
 import { HomeExtendedChoiceRule } from "@/components/HomeExtendedChoiceRule";
 import { HomeMsvSearchTerm } from "@/components/HomeMsvSearchTerm";
 import { HomePatientGuidance } from "@/components/HomePatientGuidance";
+import { HomeNotListedBox } from "@/components/HomeNotListedBox";
 import { HomeTool } from "@/components/HomeTool";
-import { MeaningBox, NotListedBox, RightsBox, ScopeLine, SpecialistsLater } from "@/components/InfoBlocks";
+import { MeaningBox, RightsBox, ScopeLine, SpecialistsLater } from "@/components/InfoBlocks";
 import type { Metadata } from "next";
 import { DATA } from "@/lib/data";
 
@@ -39,7 +40,7 @@ export default function Home() {
         <div className="lg:col-start-1 lg:row-start-2">
           <MeaningBox source={DATA.source} />
           {/* "Mangler din behandling?" on the treatment select's label line lands here (funnel pass 22.11.2026 g). */}
-          <NotListedBox />
+          <HomeNotListedBox />
           <SpecialistsLater />
         </div>
       </div>

@@ -435,3 +435,12 @@ Recurring critic complaints, now rules:
 3. Lighthouse on `/` at 0.9 or higher in every category (SEO is 0.66 on preview hosts because of the deliberate
    `noindex`; measure with `NEXT_PUBLIC_SITE_URL` set).
 4. Lint, typecheck, unit tests, `data:check`, build, e2e.
+
+## Funnel navigation rule (25.11.2026 g)
+
+A closest-group link in home's missing-treatment explanation changes the treatment, not the chosen region. All three
+links follow the existing home-region store and point at that group's regional result. With "Hele landet", before
+hydration and without JavaScript, they remain national links. No new text or visual treatment.
+
+Anti-pattern: **regional choice lost at the fallback**. Help for an unlisted treatment must not silently replace a
+region's answer with the country's. Check all three groups against five regions, a hash change and national reset.
