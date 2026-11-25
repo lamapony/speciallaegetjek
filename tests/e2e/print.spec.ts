@@ -49,10 +49,14 @@ test("region page on paper keeps the other-treatment figures and their source li
   await expect(page.getByTestId("region-history")).toBeVisible();
 });
 
-test("treatment page on paper drops the plain treatment and region link lists", async ({ page }) => {
+// Funnel pass 25.11.2026 j: the treatment page's "Andre behandlinger" now carries the country's figures, so it prints.
+test("treatment page on paper keeps the other-treatment figures and their source line, drops the region link list", async ({ page }) => {
   await page.goto("/speciale/brok");
   await page.emulateMedia({ media: "print" });
-  await expect(page.getByRole("heading", { name: "Andre behandlinger", exact: true })).toBeHidden();
+  const others = page.getByTestId("other-treatments");
+  await expect(others.getByRole("heading", { name: "Andre behandlinger", exact: true })).toBeVisible();
+  await expect(others.getByTestId("other-treatment-figure")).toHaveCount(specialties.groups.length - 1);
+  await expect(others.getByTestId("source")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Regioner", exact: true })).toBeHidden();
 });
 

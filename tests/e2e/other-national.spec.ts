@@ -31,7 +31,8 @@ test("every region page: each other treatment prints the country's figure for th
   expect(rows).toBe(groups.length * REGIONS.length * (groups.length - 1));
 });
 
-test("treatment pages keep plain links: no national line in their 'Andre behandlinger'", async ({ request }) => {
+// Since funnel pass 25.11.2026 j a treatment page's list has figures too, but they are the country's: no second line.
+test("treatment pages: no 'hele landet' line under their 'Andre behandlinger' figures", async ({ request }) => {
   for (const g of groups) {
     const html = await (await request.get(`/speciale/${g.slug}`)).text();
     expect(html, g.slug).not.toContain("other-treatment-national");

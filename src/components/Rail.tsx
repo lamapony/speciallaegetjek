@@ -20,8 +20,8 @@ export const OTHER_TREATMENTS_ID = "andre-behandlinger";
  */
 export function Rail({ group, current }: { group: Group; current?: string }) {
   const region = current ? placeRegions().find((r) => r.slug === current) : undefined;
-  // On paper the link-only lists are left out (print:hidden): a link list does nothing there. The region page's
-  // other-treatment figures print, with their source line (funnel pass 24.11.2026 n).
+  // On paper the link-only list ("Regioner") is left out (print:hidden): a link list does nothing there. The
+  // other-treatment figures print, with their source line (funnel pass 24.11.2026 n; treatment pages since 25.11 j).
   const regions = (
     <div className="print:hidden">
       <h2 className="text-base font-bold text-muted">Regioner</h2>
@@ -42,19 +42,25 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
   // quarter, so comparing two treatments where you live (TASKS.md T6) needs no tap; before, the list was names only and
   // each second figure cost a page load. A figure block needs its source line, so the list is a section with one.
   const others = DATA.groups.filter((o) => o.slug !== group.slug);
-  const treatments = region ? (
+  // Funnel pass 25.11.2026 j: a treatment page's list carries the country's figure for each other treatment, as the
+  // region page's list carries the region's. Before, its 9 rows were names only, so a reader who landed from a search
+  // ("ventetid kunstig hofte") and wanted the knee too paid a page load per figure, and the paper kept no list at all.
+  // The page and every figure on it are national, so a row has one figure and no "hele landet" line under it.
+  const scope = region?.slug ?? "hele-landet";
+  const treatments = (
     <section aria-labelledby={OTHER_TREATMENTS_ID} data-testid="other-treatments">
       <h2 id={OTHER_TREATMENTS_ID} className="text-base font-bold text-muted">
-        Andre behandlinger <span className="keep">i {region.name}</span>
+        Andre behandlinger{region && <> <span className="keep">i {region.name}</span></>}
       </h2>
-      <p className="mt-1 text-sm text-muted">
-        Gennemsnitlig ventetid for patienter bosat i regionen, <span className="keep">{DATA.quarters[latestIndex()].label}</span>
+      <p className="mt-1 text-sm text-muted" data-testid="other-treatments-basis">
+        {region ? "Gennemsnitlig ventetid for patienter bosat i regionen" : "Gennemsnitlig ventetid i hele landet"},{" "}
+        <span className="keep">{DATA.quarters[latestIndex()].label}</span>
       </p>
       <StaleFlag periodEnd={DATA.quarters[latestIndex()].end} className="mt-1 block" />
       <ul className="mt-2">
         {others.map((o) => {
-          const rec = makeRecord(DATA, o.slug, region.slug, latestIndex());
-          const nat = makeRecord(DATA, o.slug, "hele-landet", latestIndex());
+          const rec = makeRecord(DATA, o.slug, scope, latestIndex());
+          const nat = region ? makeRecord(DATA, o.slug, "hele-landet", latestIndex()) : undefined;
           return (
             // Enlarged text (the browser's text size setting): a one-word name like "Galdestensoperation" plus its
             // figure no longer fit one phone line, and the row pushed every region page sideways (funnel pass
@@ -65,7 +71,7 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
             // name may shrink to the line, so a word wider than the line breaks (body's overflow-wrap). Stacked, the
             // name's tap target is 44 CSS px, not 2.75rem, which grows with the text: one-line names sat in 88 px.
             <li key={o.slug} className="flex flex-col items-start pb-3 min-[20em]:flex-row min-[20em]:flex-wrap min-[20em]:items-center min-[20em]:justify-between min-[20em]:gap-x-4 min-[20em]:pb-0">
-              <Link href={regionPath(o, region)} className="inline-flex min-h-[44px] min-w-0 max-w-full items-center min-[20em]:min-h-11 min-[20em]:grow min-[20em]:basis-[min-content]">
+              <Link href={region ? regionPath(o, region) : groupPath(o)} className="inline-flex min-h-[44px] min-w-0 max-w-full items-center min-[20em]:min-h-11 min-[20em]:grow min-[20em]:basis-[min-content]">
                 <span className="min-w-0">{o.label}</span>
               </Link>
               {/* Funnel pass 25.11.2026 b: the country's figure for the same treatment and quarter under the region's,
@@ -78,7 +84,7 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
                 ) : (
                   <span className="tabular keep" data-figure="wait" data-testid="other-treatment-figure">{formatDays(rec.waitDays)}</span>
                 )}
-                {nat.waitDays !== null && (
+                {nat && nat.waitDays !== null && (
                   <span className="tabular keep text-sm text-muted" data-testid="other-treatment-national">
                     hele landet {formatDays(nat.waitDays)}
                   </span>
@@ -90,17 +96,6 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
       </ul>
       <SourceLine source={DATA.source} />
     </section>
-  ) : (
-    <div className="print:hidden">
-      <h2 id={OTHER_TREATMENTS_ID} className="text-base font-bold text-muted">Andre behandlinger</h2>
-      <ul className="mt-2">
-        {others.map((o) => (
-          <li key={o.slug}>
-            <Link href={groupPath(o)} className="inline-flex min-h-11 items-center">{o.label}</Link>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
   return (
     <aside className="mt-12 lg:mt-0">

@@ -218,7 +218,9 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   answers, not only on the page with the pickers (funnel pass 24.11.2026 g).
 - **Breadcrumb** on inner pages; phones show only the parent link, worded as a way back.
 - **Side column / navigation lists:** the next-step block first (from 64rem), then "Regioner" and "Andre
-  behandlinger"; on a region page "Andre behandlinger i {region}" comes first and its links keep the region.
+  behandlinger"; on a region page "Andre behandlinger i {region}" comes first and its links keep the region. Both
+  lists of other treatments carry a figure per row for the page's own scope: the region's on a region page, the
+  country's on a treatment page (funnel pass 25.11.2026 j). A list of treatments is never names only.
 
 ## Do
 
@@ -240,9 +242,9 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   without backgrounds by default, so the bars and the national tick (`.bar-fill`, `.tick`) carry
   `print-color-adjust: exact`; panels and the page tint stay off. The share button, in-page jumps ("Udvikling over tid
   i ...", "Andre behandlinger i ..."), the header and breadcrumb navigation, home's links under the answer, "Mangler din
-  behandling?", link-only lists ("Regioner", a treatment page's "Andre behandlinger") and a closed municipality list
+  behandling?", the link-only "Regioner" list and a closed municipality list
   carry `print:hidden`. Figures, their source lines, notes, the next step and the history always print, and so do the
-  region page's other-treatment figures and an opened disclosure. A list row, a table row or an other-treatment row
+  other-treatment figures (region and treatment pages) and an opened disclosure. A list row, a table row or an other-treatment row
   never splits across two sheets; a heading stays with what follows. A new control that does nothing on paper gets
   `print:hidden`; a new mark drawn as a background gets `print-color-adjust: exact`.
 - Dates, quarters, figures with their unit and short quoted terms never split across lines: class `keep`, which is
@@ -258,7 +260,9 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
 - A regional figure never stands without the country's: in "Andre behandlinger i {region}" each figure has
   "hele landet N dage" under it (muted `text-sm`, right-aligned, stacked under the figure below `20em`), the same
   words as the answer's "(hele landet 52 %)". The two lines fit the row's 44 px; do not add a row gap, which pushed a
-  seventh link off the 1440 × 900 first screen (funnel pass 25.11.2026 b).
+  seventh link off the 1440 × 900 first screen (funnel pass 25.11.2026 b). On a treatment page the list's figures are
+  already the country's, so a row has one figure and no "hele landet" line; the basis line says "i hele landet"
+  (funnel pass 25.11.2026 j).
 - Every page sets its own title; no page inherits a canonical or `og:url` it does not own (the 404 has none).
 - A page with a visible breadcrumb carries the same trail as schema.org `BreadcrumbList` (`Breadcrumb` with `path`),
   in the crumbs' own words, every step a canonical address: a search result then names the page "Forside › Kunstig

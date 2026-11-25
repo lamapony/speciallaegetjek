@@ -158,7 +158,10 @@ path** (what must stay one step away).
 - **Executive path:** the treatment links next to the result, the region kept, each with its figure for the region and
   quarter, so the second figure is read without a tap (funnel pass 22.11.2026 k), and the country's figure for that
   treatment under it ("65 dage", "hele landet 52 dage"), so she can tell which of her parents' waits is long for the
-  country without opening the second page (funnel pass 25.11.2026 b).
+  country without opening the second page (funnel pass 25.11.2026 b). If a search landed her on the treatment page
+  instead (`/speciale/galdesten`), its "Andre behandlinger" carries each other treatment's figure for the whole
+  country, read from the data, so the second treatment's national figure needs no page load before she picks her
+  region (funnel pass 25.11.2026 j).
 - **Audit path:** the group's official name (hint under the select, note on treatment pages, `/metode`).
 - If she keeps both choices open in two tabs of home, or bookmarks them for her parents, each tab and bookmark is
   named after its choice ("Ventetid på galdestensoperation i Region Sjælland | Speciallægetjek"), not twice

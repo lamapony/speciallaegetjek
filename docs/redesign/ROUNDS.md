@@ -2401,3 +2401,38 @@ Five read-only review passes (consistency, mobile, states, scenario, launch; bat
 limit) found one test expectation error: the destination's prose says "patienter bosat i regionen", not the full region
 name. Fixed the test to assert the data record id for the chosen treatment, region and latest quarter, and added a
 browser-Back assertion. No product-code findings. All review passes were source-only under the browser blocker.
+
+## Funnel pass 25.11.2026 j: a treatment page's other treatments carry the country's figure
+
+**Finding** (local build of #64's head, code and Chromium shots; analytics: no data, none by decision): on the 10
+treatment pages (`/speciale/{gruppe}`), the pages a search for "ventetid kunstig hofte" lands on, "Andre behandlinger"
+was nine bare links, while the region pages' list has carried each other treatment's figure since 22.11 (k) and the
+country's under it since 25.11 (b). A reader who wanted a second treatment's figure paid a page load per figure, and the
+list was the one treatment list on the site with no figure (and, `print:hidden`, the paper kept nothing of it). No open
+or merged PR covers it; #59 left treatment pages out on purpose (their figures are national, so a "hele landet" line
+would repeat itself), which this pass keeps.
+
+**Change:** `Rail` renders one figure block for both page kinds: on a treatment page each of the 9 rows prints the
+country's mean for that treatment and the latest quarter (`other-treatment-figure`, `data-figure="wait"`, "Ikke
+offentliggjort" when missing), under "Gennemsnitlig ventetid i hele landet, {kvartal}", with the stale flag and a source
+line; no "hele landet" second line. Link targets, heading text and the region page's output are unchanged.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Treatment pages whose "Andre behandlinger" rows carry a figure | 0 of 10 (0 of 90 rows) | 10 of 10 (90 of 90), each equal to `data/waits.json` |
+| ... with a basis line and a source line | 0 | 10 |
+| ... printed | 0 (list hidden on paper) | 10 |
+| "Andre behandlinger" heading at 375 / 768 / 1440, `/speciale/kunstig-hofte` | 3,804 / 2,998 / 730 px | same |
+| Last row's bottom at 375 / 768 / 1440 | 4,232 / 3,426 / 1,158 px | 4,264 / 3,458 / 1,210 px (+32 basis line, +20 more at 1440 where it wraps) |
+| Sideways scroll at 375, 768, 1440 and at 200 % text | 0 | 0 |
+| Lighthouse `/` and `/speciale/kunstig-hofte` (perf, a11y, best practices, SEO) | | 0.99, 1, 1, 0.66 (SEO is the intentional noindex) |
+
+T6 from a search: the second treatment's national figure is read without a tap, before the reader picks a region. T1
+to T5, T7, T8 unchanged: nothing above the list moved. Pins: `tests/e2e/treatment-others.spec.ts` (90 rows against
+the data, basis and source lines, link targets, heading position, row geometry at 375, 768, 1440 and at 200 % text);
+`print.spec.ts` now expects the list on paper; `other-national.spec.ts` keeps "no 'hele landet' line" on treatment pages.
+
+Base fix in the same PR: #64's e2e had not run (browser blocked there). Two specs failed on its head for test reasons
+only: `funnel.spec.ts` still expected the closest-group links without the region #64 adds, and
+`not-listed-region.spec.ts` used a non-exact `getByLabel("Behandling")` that matches five elements. Both updated; no
+product code touched for them.

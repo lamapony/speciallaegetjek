@@ -349,7 +349,7 @@ Nothing dropped or moved. Region pages only: the side column's treatment list ga
 |---|---|
 | Region page: "Andre behandlinger i {region}" (`other-treatments`) | Now a figure block (`section`): heading unchanged; new muted line "Gennemsnitlig ventetid for patienter bosat i regionen, {kvartal}"; one "Ældre tal" flag when the quarter is old; each of the 9 links keeps its target (`/speciale/{x}/{region}`) and has the figure for that region and quarter on its right (`other-treatment-figure`, `data-figure="wait"`), or "Ikke offentliggjort" in muted text; a source line closes the list |
 | Region page jump "Andre behandlinger i {region}" (`other-treatments-jump`) | Unchanged, still lands on the heading |
-| Treatment page "Andre behandlinger" | Unchanged: plain links to the treatment pages |
+| Treatment page "Andre behandlinger" | Unchanged: plain links to the treatment pages (figures added in funnel pass 25.11.2026 j) |
 
 
 ### Funnel pass (23.11.2026, branch `orch/sl-funnel-20261123b`)
@@ -566,7 +566,7 @@ Nothing dropped, moved or reworded on screen. Print only.
 | Item | Change |
 |---|---|
 | Ranked list bars, the solid own-region bar, the national tick (list and legend) | Print with their colours (`print-color-adjust: exact`); before, a default print showed none of them under "Stregen på hver linje er hele landet." |
-| Share button, "Udvikling over tid i ...", "Andre behandlinger i ..." jump, header nav, breadcrumb, home's links under the answer, "Mangler din behandling?", closed "Hvilken region hører min kommune til?", "Regioner" list, a treatment page's plain "Andre behandlinger" list | Left out on paper (`print:hidden`, or the closed-disclosure rule in `globals.css`); all unchanged on screen |
+| Share button, "Udvikling over tid i ...", "Andre behandlinger i ..." jump, header nav, breadcrumb, home's links under the answer, "Mangler din behandling?", closed "Hvilken region hører min kommune til?", "Regioner" list, a treatment page's plain "Andre behandlinger" list (prints with its figures since funnel pass 25.11.2026 j) | Left out on paper (`print:hidden`, or the closed-disclosure rule in `globals.css`); all unchanged on screen |
 | Region page's "Andre behandlinger i {region}" with figures and source line, an opened municipality list, every figure, note, next step and history | Print as before |
 
 
@@ -687,3 +687,11 @@ Nothing dropped or moved. Two sentences (one on psychiatry) added at the start o
 Home's three closest-group links in "Hvis din behandling ikke står på listen" now follow the region picker through
 `HomeNotListedBox` and the existing home-region store: `/speciale/{group}/{region}` for a region, `/speciale/{group}`
 for "Hele landet" and static HTML. Same labels, order, sources, classes and content; nothing dropped.
+
+## Funnel pass 25.11.2026 j: the country's figures in a treatment page's "Andre behandlinger"
+
+| Item | Change |
+|---|---|
+| Treatment pages' "Andre behandlinger" (`other-treatments`), 10 pages | Now a figure block (`section`), as on region pages: heading "Andre behandlinger" unchanged; new muted line "Gennemsnitlig ventetid i hele landet, {kvartal}" (`other-treatments-basis`); one "Ældre tal" flag when the quarter is old; each of the 9 links keeps its target (`/speciale/{x}`) and has the country's figure for that treatment and quarter on its right (`other-treatment-figure`, `data-figure="wait"`), or "Ikke offentliggjort" in muted text; no "hele landet" line under it; a source line closes the list. Prints (was `print:hidden`) |
+| Region pages' "Andre behandlinger i {region}" | Unchanged (same component, same output; the basis line gains only `data-testid="other-treatments-basis"`) |
+| "Regioner" list, next step, answer, list, note, history | Unchanged; the list's heading starts where it did (3,804 / 2,998 / 730 px at 375 / 768 / 1440) |
