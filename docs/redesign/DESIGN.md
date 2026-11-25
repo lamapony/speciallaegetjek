@@ -46,7 +46,8 @@ Hvad betyder tallet? ...
   treatments first, keeping the region) and is not sticky, because it is taller than a laptop screen.
 - **Below 64rem** the next step comes straight after the result (on region pages before the history), then the
   explanations, then the navigation lists (two columns from 48rem). On region pages one link under the result panel,
-  "Andre behandlinger i {region}", jumps to the region-keeping treatment list at the end (T6, v2 r2).
+  "Andre behandlinger i {region}", jumps to the region-keeping treatment list at the end (T6, v2 r2); on treatment
+  pages "Andre behandlinger i hele landet" jumps to the list with the country's figures (funnel pass 25.11.2026 l).
 - **`/metode`** follows the same grid: 44rem reading column on the left, its contents list as the 20rem side column on
   the right (sticky), first in the DOM; below 64rem the contents list sits under the lead (v2 r2). The lead says
   which figures are reproduced as published (waits, course counts: nothing estimated, rounded or filled in) and which
@@ -342,9 +343,10 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   one sentence. A page without a figure keeps `/og.png`, never a 0 (funnel pass 24.11, h).
 - Home with a region chosen lists "Andre behandlinger i {region}" under "Udvikling over tid i {region}", linking the
   region page's side list (`#andre-behandlinger`), which carries every other treatment's figure for that region and
-  quarter. Same words as the region page's own jump. With "Hele landet" there is no such link: the treatment page's
-  list is navigation without figures. A link, not a second list on home: the figures and their source line stay in
-  one place (funnel pass 23.11, h).
+  quarter. Same words as the region page's own jump. With "Hele landet" it reads "Andre behandlinger i hele landet"
+  and links the treatment page's list (`/speciale/{gruppe}#andre-behandlinger`), which carries the country's figures
+  since funnel pass 25.11 j (funnel pass 25.11, l; until then there was no link, the list being names only). A link,
+  not a second list on home: the figures and their source line stay in one place (funnel pass 23.11, h).
 - Say what the clock measures in the publisher's definition, at the figure: the sentence under every answer figure
   reads "gennemsnitlig ventetid fra endt udredning til behandling for ...", the result note says "tiden fra henvisning
   til endt udredning er ikke med", and home's "Hvad betyder tallet?" and `/metode` give the rest (the start for a

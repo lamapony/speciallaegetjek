@@ -161,7 +161,10 @@ path** (what must stay one step away).
   country without opening the second page (funnel pass 25.11.2026 b). If a search landed her on the treatment page
   instead (`/speciale/galdesten`), its "Andre behandlinger" carries each other treatment's figure for the whole
   country, read from the data, so the second treatment's national figure needs no page load before she picks her
-  region (funnel pass 25.11.2026 j).
+  region (funnel pass 25.11.2026 j). On a phone that list is about 3,900 px down the treatment page; "Andre
+  behandlinger i hele landet" under the note jumps to it, as region pages have done since v2 r2, and home's default
+  answer ("Hele landet") links it too, so a reader who has not picked a region reaches the second treatment's national
+  figure in one tap instead of a select change (funnel pass 25.11.2026 l).
 - **Audit path:** the group's official name (hint under the select, note on treatment pages, `/metode`).
 - If she keeps both choices open in two tabs of home, or bookmarks them for her parents, each tab and bookmark is
   named after its choice ("Ventetid på galdestensoperation i Region Sjælland | Speciallægetjek"), not twice

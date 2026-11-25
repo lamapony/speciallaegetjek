@@ -2466,3 +2466,33 @@ mixed choice as the wait for one treatment. T2 to T7 unchanged: the next step, t
 move relative to the list. The cost is the list 156 px lower at 375 on mixed choices (below the first screen there
 either way). Pins: `tests/e2e/home-group-mix.spec.ts` (all 60 choices, links and hrefs, position between "Et år før"
 and the list, no sideways scroll, select fixed, a link click keeps the region).
+
+## Funnel pass 25.11.2026 l: a way in to the country's other-treatment figures
+
+**Finding** (local build of #66's head, code and Chromium; analytics: no data, none by decision): since 25.11 (j) a
+treatment page's "Andre behandlinger" carries the country's figure for each of the 9 other treatments, but nothing led
+there. Home's default answer is "Hele landet", and with it home had no "Andre behandlinger" link: `HomeTool` left it out
+because "the treatment page's links are navigation without figures", a reason #65 removed. On a phone the list sat 3,804
+to 4,027 px down a treatment page (2,998 to 3,163 at 768) with no jump, while a region page has had "Andre behandlinger
+i {region}" under its note since v2 r2. No open or merged PR covers it (#65 changed only the list; #30 added home's
+link for a region only).
+
+**Change:** home with "Hele landet" prints "Andre behandlinger i hele landet" in the same slot as the region link,
+linking `/speciale/{gruppe}#andre-behandlinger`; treatment pages print the same words below 64rem under the note as a
+jump to the list, the region page's pattern. No new component, colour or copy beyond the link text.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Home "Hele landet" choices with a link to the other treatments' national figures | 0 of 10 | 10 of 10 |
+| Treatment pages with a jump to "Andre behandlinger" at 375 / 768 | 0 of 10 | 10 of 10 (jump at 2,088 to 2,331 px at 375, 1,747 to 1,933 at 768; the list heading at 3,856 to 4,118 / 3,050 to 3,215) |
+| ... at 1440 | 0 (list beside the result, heading 709 to 743 px) | 0 (unchanged) |
+| Home link's y, default home, 375 / 768 / 1440 | none | 1,580 / 1,338 / 1,338 px |
+| Sideways scroll at 375, 768, 1440 | 0 | 0 |
+| Lighthouse `/` and `/speciale/kunstig-hofte` (perf, a11y, best practices, SEO) | | 0.99, 1, 1, 0.66 (SEO is the intentional noindex) |
+
+T6 without a region: one tap from home's default answer or from under a treatment page's note to the 9 national figures,
+was a select change per figure on home and a scroll of about 3,900 px on a phone. T1 to T5, T7, T8 unchanged; the cost
+is home's next step 44 px lower with "Hele landet", and a treatment page's next step 52 px lower below 64rem. Pins:
+`tests/e2e/national-other-treatments.spec.ts` (10 home choices and 10 pages, hrefs, order, 44 px targets, landing in
+view with the data's figures, hidden at 1440 and on paper, region links unchanged); `home-other-treatments.spec.ts`
+now expects the national link; `treatment-others.spec.ts`'s heading pins move 52 px at 375 and 768.

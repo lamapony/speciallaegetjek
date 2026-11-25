@@ -707,3 +707,13 @@ Nothing dropped or moved out of order. One paragraph added inside home's answer 
 | Selects, hints, the figure, national, 30-day and year-ago lines | Unchanged; the region select stays at the same y when the treatment changes |
 | Result pages, `/metode`, the 404 | Unchanged (`GroupMix` gains an optional `noPrefetch`, off there) |
 
+## Funnel pass 25.11.2026 l: a way in to the country's other-treatment figures
+
+Nothing dropped or moved out of order. One link added on home with "Hele landet" and one jump on treatment pages below 64rem.
+
+| Item | Change |
+|---|---|
+| "Andre behandlinger i hele landet" (`home-other-treatments`), home with "Hele landet" | New, all 10 treatments: third line under "Ventetid på ..., alle regioner" and "Udvikling over tid i hele landet", before "Send tallene til en anden"; links `/speciale/{gruppe}#andre-behandlinger`, `prefetch={false}`, 44 px, `print:hidden` (the list's existing class). Everything under it on home moves down 44 px |
+| "Andre behandlinger i {region}" (`home-other-treatments`), home with a region | Unchanged |
+| Treatment page jump "Andre behandlinger i hele landet" (`other-treatments-jump`), 10 pages | New below 64rem, under the note and the municipality list, before the next step: jumps to the side column's "Andre behandlinger" heading. Hidden from 64rem (the list is beside the result) and on paper. 52 px (44 + 8); the next step, history and lists below move down 52 px at 375 and 768 |
+| Region page jump, treatment page heading "Andre behandlinger", its rows, figures, source line | Unchanged |
