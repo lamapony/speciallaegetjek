@@ -16,15 +16,22 @@ type Slug = keyof typeof MUNICIPALITIES.value;
  * Syddanmark's page could not tell it is not hers, and a search with her town found no page with its name. There
  * `links` makes each region name open the same treatment's page for that region, and `current` puts the page's own
  * region first, in bold and without a link.
+ *
+ * On home, `onPick` makes each region name pick that region in the tool directly (funnel pass 25.11.2026 n), closing
+ * the list so the reader does not have to scroll up to the select after finding her town 400 to 612 px down the list.
+ * When a region is already chosen (`current`), it sits first in bold without a button, as on region pages. Before
+ * hydration and without JavaScript (`onPick` omitted), the names stay plain bold text so no dead buttons appear.
  */
 export function RegionHelp({
   ref,
   links,
+  onPick,
   current,
   className = "mt-1",
 }: {
   ref?: React.Ref<HTMLDetailsElement>;
   links?: Partial<Record<string, string>>;
+  onPick?: (region: string) => void;
   current?: string;
   className?: string;
 }) {
@@ -38,9 +45,25 @@ export function RegionHelp({
       <div className="mt-1 max-w-measure space-y-2 text-base">
         {regions.map((r) => {
           const href = r.slug === current ? undefined : links?.[r.slug];
+          const pick = r.slug === current ? undefined : onPick;
           return (
             <p key={r.slug} data-region={r.slug} {...(r.slug === current ? { "data-current": "" } : {})}>
-              {href ? <><a href={href}>{r.name}</a>:</> : <span className="font-bold">{r.name}:</span>}{" "}
+              {href ? (
+                <><a href={href}>{r.name}</a>:</>
+              ) : pick ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => pick(r.slug)}
+                    aria-label={`Vælg ${r.name}`}
+                    className="inline cursor-pointer text-left text-spruce underline decoration-1 underline-offset-[0.18em] hover:decoration-2"
+                  >
+                    {r.name}
+                  </button>:
+                </>
+              ) : (
+                <span className="font-bold">{r.name}:</span>
+              )}{" "}
               {/* A name never splits at its hyphen (Ringkøbing-Skjern), as dates and quarters do not (round 3). */}
               {MUNICIPALITIES.value[r.slug].map((m, i, all) => (
                 <Fragment key={m}>

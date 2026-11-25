@@ -50,4 +50,24 @@ describe("RegionHelp", () => {
     for (const m of all) expect(text(html)).toContain(m);
     expect(text(html)).toContain("Kommunerne efter Danmarks Statistik. Tallene gælder den region, patienten bor i.");
   });
+
+  it("home with onPick (no region chosen): every region is a button in data order, no data-current", () => {
+    const html = renderToStaticMarkup(<RegionHelp onPick={() => {}} />);
+    expect([...html.matchAll(/data-region="([^"]+)"/g)].map((m) => m[1])).toEqual(["hovedstaden", "midtjylland", "nordjylland", "sjaelland", "syddanmark"]);
+    expect(html).not.toContain("data-current");
+    expect([...html.matchAll(/<button /g)]).toHaveLength(5);
+    expect(html).toContain('aria-label="Vælg Region Nordjylland"');
+    expect(html).toContain('aria-label="Vælg Region Syddanmark"');
+    expect(text(html)).toContain("Region Nordjylland: Brønderslev,");
+    for (const m of all) expect(text(html)).toContain(m);
+  });
+
+  it("home with onPick and current region: chosen region first in bold without a button, other four as buttons", () => {
+    const html = renderToStaticMarkup(<RegionHelp current="syddanmark" onPick={() => {}} />);
+    expect([...html.matchAll(/data-region="([^"]+)"/g)].map((m) => m[1])).toEqual(["syddanmark", "hovedstaden", "midtjylland", "nordjylland", "sjaelland"]);
+    expect(html).toContain('data-region="syddanmark" data-current=""><span class="font-bold">Region Syddanmark:</span>');
+    expect(html).not.toContain('aria-label="Vælg Region Syddanmark"');
+    expect([...html.matchAll(/<button /g)]).toHaveLength(4);
+    expect(html).toContain('aria-label="Vælg Region Midtjylland"');
+  });
 });

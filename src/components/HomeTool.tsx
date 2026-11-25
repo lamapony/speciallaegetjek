@@ -33,7 +33,7 @@ const LOOSE = looseSlugs(DATA);
  * `disabled` until the script has started: before that a choice would not change the answer below it.
  * `aside` is a link on the label's line (not a description of the control, so not in aria-describedby).
  */
-function Select({ label, hint, inlineHint, aside, reserve = false, disabled = false, value, onChange, children }: { label: string; hint?: string; inlineHint?: string; aside?: React.ReactNode; reserve?: boolean; disabled?: boolean; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
+function Select({ label, hint, inlineHint, aside, reserve = false, disabled = false, selectRef, value, onChange, children }: { label: string; hint?: string; inlineHint?: string; aside?: React.ReactNode; reserve?: boolean; disabled?: boolean; selectRef?: React.Ref<HTMLSelectElement>; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
   const id = useId();
   const described = hint || inlineHint ? `${id}-hint` : undefined;
   return (
@@ -45,6 +45,7 @@ function Select({ label, hint, inlineHint, aside, reserve = false, disabled = fa
         {aside}
       </div>
       <select
+        ref={selectRef}
         id={id}
         aria-describedby={described}
         value={value}
@@ -73,6 +74,7 @@ export function HomeTool() {
   // after "#speciallaeger" a reload or a shared address showed the defaults).
   const shown = useRef<ToolState | null>(null);
   const regionHelp = useRef<HTMLDetailsElement>(null);
+  const regionSelect = useRef<HTMLSelectElement>(null);
 
   // Before paint: a result page's way home ("Forside", funnel pass 23.11.2026 d) is a client-side navigation, where
   // layout.tsx's pending guard does not run; with a plain effect the default figure showed for one frame first.
@@ -113,6 +115,15 @@ export function HomeTool() {
     setState(next);
     window.history.replaceState(null, "", toHash(next));
     setChosen(true);
+  };
+
+  // Picking a region from the municipality list updates the choice, closes the list and moves focus to "Din region" so
+  // focus is never lost when the activated button disappears inside the closed <details>, and a reader who scrolled
+  // down to Nordjylland or Syddanmark lands back on the select and the new answer (funnel pass 25.11.2026 n).
+  const pickRegionFromHelp = (region: string) => {
+    if (regionHelp.current) regionHelp.current.open = false;
+    update({ ...state, region });
+    regionSelect.current?.focus();
   };
 
   // Blocks outside the tool that follow the treatment (the next step's Mit Sygehusvalg search name, funnel pass
@@ -218,12 +229,12 @@ export function HomeTool() {
           ))}
         </Select>
         <div>
-          <Select label="Din region" inlineHint="hvor du bor, fremhæves i listen" disabled={!ready} value={state.region} onChange={(r) => update({ ...state, region: r })}>
+          <Select label="Din region" inlineHint="hvor du bor, fremhæves i listen" disabled={!ready} selectRef={regionSelect} value={state.region} onChange={(r) => update({ ...state, region: r })}>
             {DATA.regions.map((r) => (
               <option key={r.slug} value={r.slug}>{r.slug === "hele-landet" ? "Hele landet (alle regioner)" : r.name}</option>
             ))}
           </Select>
-          <RegionHelp ref={regionHelp} />
+          <RegionHelp ref={regionHelp} current={mine?.region} onPick={ready ? pickRegionFromHelp : undefined} />
         </div>
       </form>
 
