@@ -55,3 +55,42 @@ export function homeHref({ group, region }: { group: string; region?: string }):
   if (region) p.set("region", region);
   return `/#${p.toString()}`;
 }
+
+// A slug as the site writes it. Anything else in a carried choice is dropped, not passed on.
+const SLUG = /^[a-z0-9-]+$/;
+
+/**
+ * The choice a link to `/metode` carries, as a hash, or "" (funnel pass 25.11.2026 m). On home it is home's own hash
+ * when the address carries a choice; on a treatment or region page it is that page's choice, the same one its
+ * breadcrumb's way home carries. `/metode` hands it back to its own "Forside" link (`carriedHomeHref`), so a reader who
+ * checks the method and taps "Til forsiden" gets her treatment and region back instead of home's defaults. A hash only:
+ * it never reaches the server and is never stored.
+ */
+export function choiceToCarry(pathname: string, hash: string): string {
+  if (pathname === "/") {
+    const c = isToolHash(hash) ? carried(hash) : null;
+    return c ? homeHref(c).slice(1) : "";
+  }
+  const m = /^\/speciale\/([^/]+)(?:\/([^/]+))?\/?$/.exec(pathname);
+  if (!m || !SLUG.test(m[1]) || (m[2] !== undefined && !SLUG.test(m[2]))) return "";
+  return homeHref({ group: m[1], region: m[2] }).slice(1);
+}
+
+/** The treatment and region in a carried hash, slugs only, or null when it names no treatment. */
+function carried(hash: string): { group: string; region?: string } | null {
+  const p = params(hash);
+  const group = p.get("behandling")?.toLowerCase();
+  const region = p.get("region")?.toLowerCase();
+  if (!group || !SLUG.test(group)) return null;
+  return { group, region: region && SLUG.test(region) ? region : undefined };
+}
+
+/**
+ * `/metode`'s way home: the choice its address carries (see `choiceToCarry`), else a bare `/`. A damaged or partial
+ * hash falls back to `/`; home's own reader then does the rest.
+ */
+export function carriedHomeHref(hash: string): string {
+  if (!isToolHash(hash)) return "/";
+  const c = carried(hash);
+  return c ? homeHref(c) : "/";
+}

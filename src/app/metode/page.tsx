@@ -52,7 +52,7 @@ export default function Method() {
   const next = DATA.source.nextRelease;
   return (
     <article className="pt-2">
-      <Breadcrumb items={[{ label: "Forside", href: "/", phoneLabel: "Til forsiden" }, { label: "Metode og kilder" }]} path="/metode" />
+      <Breadcrumb items={[{ label: "Forside", href: "/", phoneLabel: "Til forsiden", carried: true }, { label: "Metode og kilder" }]} path="/metode" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(datasetLd(src, DATA.quarters[0].start, SITE_URL)) }} />
       <h1 className="mt-2 text-2xl font-bold">Metode og kilder</h1>
       {/*

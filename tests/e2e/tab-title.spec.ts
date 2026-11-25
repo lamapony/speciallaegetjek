@@ -73,7 +73,8 @@ test("an in-page anchor keeps the title; leaving home gives the next page its ow
   await expect(page).toHaveURL(/#behandling=kunstig-hofte&region=syddanmark$/);
   await expect(page).toHaveTitle(chosen);
   await page.getByRole("link", { name: "Metode og kilder" }).first().click();
-  await expect(page).toHaveURL(/\/metode$/);
+  // The link carries the choice in /metode's hash (funnel pass 25.11.2026 m); the title is still /metode's own.
+  await expect(page).toHaveURL(/\/metode#behandling=kunstig-hofte&region=syddanmark$/);
   await expect(page).toHaveTitle("Metode og kilder | Speciallægetjek");
   await page.goBack();
   await expect(page).toHaveURL(/#behandling=kunstig-hofte&region=syddanmark$/);

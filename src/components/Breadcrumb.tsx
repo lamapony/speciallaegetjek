@@ -1,9 +1,14 @@
 import Link from "next/link";
+import { CarriedHomeLink } from "@/components/MethodLink";
 import { SITE_URL } from "@/lib/constants";
 import { breadcrumbLd, ldJson } from "@/lib/seo";
 
-/** `phoneLabel`: what the parent link says below 40rem, where it stands alone and must read as a way back. */
-export type Crumb = { label: string; href?: string; phoneLabel?: string };
+/**
+ * `phoneLabel`: what the parent link says below 40rem, where it stands alone and must read as a way back.
+ * `carried`: the way home gives back the choice the page's address arrived with (`/metode`, funnel pass 25.11.2026 m);
+ * `href` stays the bare `/` in the static HTML and in the search markup.
+ */
+export type Crumb = { label: string; href?: string; phoneLabel?: string; carried?: boolean };
 
 /**
  * Where am I, and one level up (REFERENCE.md rule 1, after NHS My Planned Care). The last crumb is the current page:
@@ -20,7 +25,7 @@ export function Breadcrumb({ items, path }: { items: Crumb[]; path?: string }) {
           <li key={c.label} className={`${i === parent ? "flex" : "hidden sm:flex"} items-center gap-x-2`}>
             {i > 0 && <span aria-hidden="true" className="hidden text-muted sm:inline">/</span>}
             {c.href ? (
-              <Link href={c.href} className="inline-flex min-h-11 items-center">
+              <CrumbLink crumb={c}>
                 {c.phoneLabel ? (
                   <>
                     <span className="sm:hidden">{c.phoneLabel}</span>
@@ -29,7 +34,7 @@ export function Breadcrumb({ items, path }: { items: Crumb[]; path?: string }) {
                 ) : (
                   c.label
                 )}
-              </Link>
+              </CrumbLink>
             ) : (
               <span aria-current="page" className="inline-flex min-h-11 items-center text-muted">{c.label}</span>
             )}
@@ -37,6 +42,16 @@ export function Breadcrumb({ items, path }: { items: Crumb[]; path?: string }) {
         ))}
       </ol>
     </nav>
+  );
+}
+
+function CrumbLink({ crumb, children }: { crumb: Crumb; children: React.ReactNode }) {
+  const className = "inline-flex min-h-11 items-center";
+  if (crumb.carried) return <CarriedHomeLink className={className}>{children}</CarriedHomeLink>;
+  return (
+    <Link href={crumb.href!} className={className}>
+      {children}
+    </Link>
   );
 }
 

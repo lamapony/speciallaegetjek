@@ -16,7 +16,8 @@ test("every region page says the figure is not the reader's expected wait, warns
       const text = note![1].replace(/<\/p>/g, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
       expect(text, `${g.slug}/${r}`).toContain(NOT_EXPECTED);
       expect(text, `${g.slug}/${r}`).toContain(COMPARE);
-      expect(note![1], `${g.slug}/${r}`).toContain('href="/metode"');
+      // Funnel pass 25.11.2026 m: the link carries the page's choice in its hash, already in the static HTML.
+      expect(note![1], `${g.slug}/${r}`).toContain(`href="/metode#behandling=${g.slug}&amp;region=${r}"`);
     }
   }
 });
@@ -25,7 +26,7 @@ test("region page: the note follows the result and comes before the next step on
   await page.goto("/speciale/kunstig-hofte/syddanmark");
   const note = page.getByTestId("result-note");
   await expect(note).toContainText(NOT_EXPECTED);
-  await expect(note.getByRole("link", { name: "Sådan er tallene opgjort" })).toHaveAttribute("href", "/metode");
+  await expect(note.getByRole("link", { name: "Sådan er tallene opgjort" })).toHaveAttribute("href", "/metode#behandling=kunstig-hofte&region=syddanmark");
   const panel = (await page.getByTestId("region-latest").boundingBox())!;
   const box = (await note.boundingBox())!;
   const rights = (await page.getByTestId("rights").first().boundingBox())!;

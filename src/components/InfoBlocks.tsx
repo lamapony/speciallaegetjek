@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Fragment } from "react";
+import { MethodLink } from "@/components/MethodLink";
 import {
   CHILD_PSYCH_DEADLINES,
   EXTENDED_CHOICE_DAYS,
@@ -136,7 +137,7 @@ export function ResultNote({ lead, mix }: { lead?: React.ReactNode; mix?: React.
       <p>
         Gennemsnittet omfatter også forløb med <span className="keep">0 dages</span> ventetid, typisk patienter, der
         udredes og begynder behandling samme dag. Regionerne registrerer de forløb forskelligt, så Sundhedsdatastyrelsen
-        opfordrer til ekstra varsomhed ved sammenligning mellem regioner. <Link href="/metode">Sådan er tallene opgjort</Link>.
+        opfordrer til ekstra varsomhed ved sammenligning mellem regioner. <MethodLink>Sådan er tallene opgjort</MethodLink>.
       </p>
     </div>
   );
