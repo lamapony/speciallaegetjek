@@ -2264,3 +2264,41 @@ offers the choice); T1 and T3 read the same words a block earlier than the note;
 1440, 48 px on phones before the list. Pins: `tests/e2e/list-basis.spec.ts` (61 lists' static HTML: once, between
 heading, legend and first row, exact words; line count and position at 320, 375, 768 and 1440; home keeps one line
 when the picker changes).
+
+
+## Funnel pass: the reading column's rules get their heading (25.11.2026 d, base `orch/sl-funnel-20261125c`)
+
+**Finding:** from 64rem, treatment and region pages print the hospital-choice rules (frit sygehusvalg, the 30-day or
+child-psychiatry deadline) and the patient guidance sentence in the reading column under the result note, because the
+side column's next step leaves them out so T6's links stay on the 1440 × 900 screen (23.11.2026 c, i; 24.11.2026 q).
+They had no heading there. At 1440 the two paragraphs that tell a referred reader what she may do followed "Hvilken
+region hører min kommune til?" straight after the muted note, and the side column's "Hvis du selv vil vælge sygehus"
+1,400 px above held only the two links. In the heading outline (and a screen reader's heading list) the rules fell
+under the list heading "Alle regioner, kortest først". Counted on the base build: 0 of 60 result pages had a heading
+over the reading column's rules at 1024 or 1440. Analytics: no data (none by decision). The base was otherwise clean:
+lint, typecheck, 247 unit tests, 232 e2e, all 20 external links answer (`npm run links`). This is a different area
+from #58 to #60 (result note, side-column rows, ranked list).
+
+**Change:** `ChoiceRulesSection` in `InfoBlocks.tsx`, used by both result pages in place of the three loose
+`hidden lg:block` blocks: one `section` with the section heading "Frit og udvidet frit sygehusvalg" (1.375rem bold,
+48 px above, like every section), then the same three blocks in the same order with the same words. The heading names
+the two rights the paragraphs define ("Det hedder frit sygehusvalg", "Det hedder udvidet frit sygehusvalg"), in the
+words of the side column's borger.dk link. It is not "Hvis du selv vil vælge sygehus", so no heading list holds the
+same words twice. Below 64rem the section stays hidden and the next step is unchanged.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Result pages whose reading-column rules have a heading at 1024 and 1440 (60 pages) | 0 | 60 |
+| Heading the rules fall under in the outline | "Alle regioner, kortest først" (h3) | "Frit og udvidet frit sygehusvalg" (h2) |
+| Duplicate heading names on a page, 1024 / 1440 | 0 | 0 |
+| History heading at 1440, kunstig hofte, Region Syddanmark | 2,063 px | 2,134 px (+71) |
+| Side column at 1440 (next step at 307 px, other treatments) | | unchanged |
+| Every position below 64rem (375, 768) | | unchanged (history 2,696 / 2,291 px) |
+| Sideways scroll at 375, 768, 1024, 1440 | 0 | 0 |
+| Lighthouse `/` and `/speciale/kunstig-hofte/syddanmark`, mobile and desktop (perf, a11y, best practices, SEO) | 0.99, 1, 1, 0.66 (#60) | 0.99 to 1, 1, 1, 0.66 |
+
+T2 on a desktop: the rules read as a section a reader acts on, not as more of the grey note, and are one heading jump
+away for a screen reader. T1, T3 to T8 unchanged. Cost: 71 px above the history at 1024 and 1440. Pins:
+`tests/e2e/choice-rules-heading.spec.ts` (60 pages' static HTML: one section, one heading, after the municipality list,
+rules and guidance in order, before the history; at 1024 and 1440 visible, unique heading names, outline order, side
+column's next step still on the first screen; at 375 and 768 hidden, next step holds the rules).

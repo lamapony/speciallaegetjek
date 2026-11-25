@@ -655,3 +655,11 @@ Nothing dropped or moved. Two sentences (one on psychiatry) added at the start o
 | List heading, legend, rows, aria-label ("efter bopælsregion") | Unchanged |
 | Result note's "Regionen er patientens bopælsregion, ikke sygehusets" | Unchanged |
 
+
+## Funnel pass 25.11.2026 d: the reading column's rules get their heading
+
+| Item | Change |
+|---|---|
+| Treatment (10) and region (50) pages from 64rem: frit sygehusvalg, the deadline rule and the patient guidance sentence in the reading column | Same three blocks, same words, same order, same place (after "Hvilken region hører min kommune til?", before the history), now one `section` (`ChoiceRulesSection`, `data-testid="choice-rules"`) under a new section heading "Frit og udvidet frit sygehusvalg" (`h2#frit-sygehusvalg`, 1.375rem bold), 48 px above it (was 16 px to the first paragraph). Hidden below 64rem, as the three blocks were |
+| Side column's next step "Hvis du selv vil vælge sygehus" (`#rettigheder-rail`) | Unchanged: heading, the borger.dk and Mit Sygehusvalg links, the search term line |
+| Next step below 64rem (`#rettigheder`) | Unchanged |
