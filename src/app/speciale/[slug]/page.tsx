@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
-import { ExtendedChoiceRule, FreeChoiceRule, GroupMix, PatientGuidance, PatientGuidanceLine, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
+import { ExtendedChoiceRule, FreeChoiceRule, GroupMix, isMixedGroup, PatientGuidance, PatientGuidanceLine, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { Rail } from "@/components/Rail";
 import { RegionHelp } from "@/components/RegionHelp";
 import { ShareButton } from "@/components/ShareButton";
@@ -89,7 +89,7 @@ export default async function GroupPage({ params }: Params) {
             <SourceLine source={DATA.source} derived />
           </section>
           {/* The plain gloss for "(somatik)" and the other group names, which home shows under the select (v2 r2). */}
-          <ResultNote lead={<>{g.showNote && <>{g.note} </>}Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«. <GroupMix group={g} /></>} />
+          <ResultNote lead={<>{g.showNote && <>{g.note} </>}Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«.</>} mix={isMixedGroup(g) ? <GroupMix group={g} /> : undefined} />
           {/* Which region a town belongs to, each region opening its page for this treatment (funnel pass 24.11.2026 g). */}
           <RegionHelp className="mt-2" links={regionLinks(g, placeRegions())} />
           {/* From 64rem the side column's next step leaves out the hospital-choice rules (they pushed T6's links below the first screen), so
