@@ -156,6 +156,11 @@ publisher's caution about regional comparisons.
   "Ventetid til undersøgelse (udredning) angiver, hvor mange uger det forventes at tage, fra sygehuset har modtaget din
   henvisning og indtil du ses første gang. Enhed: Antal uger [...] Opdateringsfrekvens: Flere gange dagligt [...] Det er
   kun ventetider, som er indberettet inden for de seneste tre måneder, der fremgår."
+  Re-read live on 25.11.2026 (HTTP 200) for funnel pass 25.11.2026 e: "Ventetid til behandling angiver, hvor mange uger
+  det forventes at tage, fra din(e) undersøgelse(r) (udredning) er afsluttet [...]", unit "Antal uger", "Flere gange
+  dagligt", and "Tallene er baseret på sygehusenes/klinikkernes egne indberetninger af forventede ventetider." So its
+  treatment wait starts where ours does, but it is the hospital's expectation in weeks, not a realised mean in days; the
+  next step says so under the link.
 - The older "Forventede ventetider" page (live) says "Forventede ventetider er blevet rykket til Sundhedsdatabank.dk", but
   the Sundhedsdatabanken sitemap (live, 18 Nov 2026) has no expected-wait publication.
 - `https://www.esundhed.dk/robots.txt`: HTTP 404. The terms (quoted above) allow use and citation of content, but do not

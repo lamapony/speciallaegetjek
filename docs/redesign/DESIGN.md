@@ -172,7 +172,14 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   groups that mix many treatments. On home the line follows the treatment picker (`HomeMsvSearchTerm`, which reads the
   tool's choice from `lib/home-choice.ts`): a reader who chose "Galdestensoperation" on home otherwise typed our name
   and found nothing (funnel pass 24.11.2026 l). It is not announced; nothing above it moves, and home's sticky side
-  column still fits 1440 × 768 with the longest name. From 64rem the side column's nav follows the next step at its
+  column still fits 1440 × 768 with the longest name. The Mit Sygehusvalg link reads "Forventet ventetid i uger på det
+  enkelte sygehus: Mit Sygehusvalg" in every copy, and below 64rem (home and result pages) a second muted line follows
+  it: "Tallene på Mit Sygehusvalg er sygehusenes egne forventninger, ikke afsluttet ventetid som her. Ventetid til
+  behandling regnes også der fra endt udredning.", "sygehusenes egne forventninger" linked to the publisher's method
+  page (MSV4). A link that sends the reader to other figures says how they differ from ours (unit, expected against
+  realised, the start of the clock) before she compares them. From 64rem the 320 px side columns have no room for its
+  four lines (T6's links on result pages, home's sticky column at 1440 × 768), so there the link's "i uger" carries it
+  (funnel pass 25.11.2026 e). From 64rem the side column's nav follows the next step at its
   own 24 px rhythm, so T6's links stay on the first screen.
   The block's last line, "Spørg din læge eller regionens patientvejledning, hvis du er i tvivl om dine muligheder."
   (muted text-sm), names whom to ask wherever a region is known (funnel pass 24.11.2026 q): "Spørg din læge eller

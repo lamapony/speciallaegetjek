@@ -2302,3 +2302,35 @@ away for a screen reader. T1, T3 to T8 unchanged. Cost: 71 px above the history 
 `tests/e2e/choice-rules-heading.spec.ts` (60 pages' static HTML: one section, one heading, after the municipality list,
 rules and guidance in order, before the history; at 1024 and 1440 visible, unique heading names, outline order, side
 column's next step still on the first screen; at 375 and 768 hidden, next step holds the rules).
+
+## Funnel pass: what Mit Sygehusvalg's figures are (25.11.2026 e, base `orch/sl-funnel-20261125d`)
+
+**Finding:** T2's executive path ends at "Forventet ventetid på det enkelte sygehus: Mit Sygehusvalg". The reader
+leaves "53 dage", a realised mean in days for patients living in the region, for figures that are the hospitals' own
+expected waits in **weeks**, updated several times a day (MSV4, re-read live 25.11.2026, quoted in `docs/DATA.md`). The
+next step said neither the unit nor that the figures are expectations, so 53 could be set against "8", or weeks read as
+days. Only home's "Hvis din behandling ikke står på listen" and `/metode` said "i uger"; the next step on home and on
+60 result pages did not (0 of 61). Mit Sygehusvalg's "ventetid til behandling" starts, like ours, at the end of the
+examinations, which no page said either. Analytics: no data (none by decision). Base clean: lint, typecheck, 247 unit,
+237 e2e, links.
+
+**Change:** the link reads "Forventet ventetid i uger på det enkelte sygehus: Mit Sygehusvalg" in every copy. Below
+64rem (home and result pages) `MsvUnits` follows it and the search name, in the same list item, muted text-sm:
+"Tallene på Mit Sygehusvalg er sygehusenes egne forventninger, ikke afsluttet ventetid som her. Ventetid til behandling
+regnes også der fra endt udredning.", linked to MSV4. From 64rem it is hidden: four lines in the 320 px side column
+pushed home's sticky column past 1440 × 768 with child psychiatry's rule (809 px with the 24 px margin) and would push
+T6's links on result pages; there the link's "i uger" carries it.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Next steps that say Mit Sygehusvalg's unit (home + 60 result pages) | 0 of 61 | 61 of 61 |
+| ... and that its figures are expectations and when its treatment wait starts, below 64rem | 0 of 61 | 61 of 61 |
+| History heading at 375, kunstig hofte, Region Syddanmark | 2,696 px | 2,756 px (+60) |
+| Side column at 1440 (link 48 px tall, seven of nine other treatments on screen) | | unchanged |
+| Home's sticky column at 1440 × 768, child psychiatry | fits | fits (unchanged) |
+| Lighthouse `/speciale/kunstig-hofte/syddanmark` mobile (perf, a11y, best practices, SEO) | 0.99, 1, 1, 0.66 (#61) | 1, 1, 1, 0.66 |
+
+Pins: `tests/e2e/msv-units.spec.ts` (static HTML of home and 60 pages: one line, in the next step, MSV4 linked, the
+link says "i uger"; at 375 and 768 the line sits under the link or search name with no sideways scroll; at 1440 the
+side column has no line, the link is two lines and T6's seventh link is on screen; home follows every treatment at 375
+and still fits 1440 × 768).

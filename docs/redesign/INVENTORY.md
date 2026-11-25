@@ -663,3 +663,11 @@ Nothing dropped or moved. Two sentences (one on psychiatry) added at the start o
 | Treatment (10) and region (50) pages from 64rem: frit sygehusvalg, the deadline rule and the patient guidance sentence in the reading column | Same three blocks, same words, same order, same place (after "Hvilken region hører min kommune til?", before the history), now one `section` (`ChoiceRulesSection`, `data-testid="choice-rules"`) under a new section heading "Frit og udvidet frit sygehusvalg" (`h2#frit-sygehusvalg`, 1.375rem bold), 48 px above it (was 16 px to the first paragraph). Hidden below 64rem, as the three blocks were |
 | Side column's next step "Hvis du selv vil vælge sygehus" (`#rettigheder-rail`) | Unchanged: heading, the borger.dk and Mit Sygehusvalg links, the search term line |
 | Next step below 64rem (`#rettigheder`) | Unchanged |
+
+## Funnel pass 25.11.2026 e: what Mit Sygehusvalg's figures are
+
+| Item | Change |
+|---|---|
+| Mit Sygehusvalg link in "Hvis du selv vil vælge sygehus" (home, `#rettigheder`, `#rettigheder-rail`) | Same address. Words: "Forventet ventetid i uger på det enkelte sygehus: Mit Sygehusvalg" (was "Forventet ventetid på det enkelte sygehus: Mit Sygehusvalg"). Two lines in the 320 px side column, as before |
+| Mit Sygehusvalg's figures (`msv-units`) | New below 64rem on home and all 60 result pages, under the link and the search name, same list item, muted text-sm: "Tallene på Mit Sygehusvalg er sygehusenes egne forventninger, ikke afsluttet ventetid som her. Ventetid til behandling regnes også der fra endt udredning.", linked to MSV4. Hidden from 64rem; not in the side column's copy |
+| Search name line, rules, patient guidance, side column at 1440 (T6 links), home's sticky column at 1440 × 768 | Unchanged |
