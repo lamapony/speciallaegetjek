@@ -11,9 +11,9 @@ test("every region page says the figure is not the reader's expected wait, warns
   for (const g of groups) {
     for (const r of REGIONS) {
       const html = await (await request.get(`/speciale/${g.slug}/${r}`)).text();
-      const note = html.match(/<p[^>]*data-testid="result-note"[^>]*>([\s\S]*?)<\/p>/);
+      const note = html.match(/<div[^>]*data-testid="result-note"[^>]*>([\s\S]*?)<\/div>/);
       expect(note, `${g.slug}/${r}`).not.toBeNull();
-      const text = note![1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+      const text = note![1].replace(/<\/p>/g, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
       expect(text, `${g.slug}/${r}`).toContain(NOT_EXPECTED);
       expect(text, `${g.slug}/${r}`).toContain(COMPARE);
       expect(note![1], `${g.slug}/${r}`).toContain('href="/metode"');
@@ -44,9 +44,11 @@ test("treatment and region pages carry the same note, the treatment page adds th
   await expect(treatment).toContainText(COMPARE);
   // A group with a plain gloss keeps it first on both pages; a mixed group says it is a mix right after (funnel pass 24.11.2026 t).
   await page.goto("/speciale/psykiatri-voksne/sjaelland");
-  await expect(page.getByTestId("result-note")).toContainText(
-    /^Behandling i psykiatrien for voksne \(19 år og ældre\)\. Tallet er et gennemsnit for mange slags forløb\. Det viser niveauet, ikke ventetiden på netop din behandling\. Regionen er/,
-  );
+  // Since funnel pass 25.11.2026 a each is its own short paragraph: gloss, mix, then "Regionen er ...".
+  const paragraphs = page.getByTestId("result-note").locator("p");
+  await expect(paragraphs.nth(0)).toHaveText("Behandling i psykiatrien for voksne (19 år og ældre).");
+  await expect(paragraphs.nth(1)).toHaveText(/^Tallet er et gennemsnit for mange slags forløb\. Det viser niveauet, ikke ventetiden på netop din behandling\.$/);
+  await expect(paragraphs.nth(2)).toHaveText(/^Regionen er/);
 });
 
 // Funnel pass 22.11.2026: the caution says what varies between regions. Sundhedsdatastyrelsen's table title reads "inkl.
@@ -58,9 +60,9 @@ test("every treatment and region page names the 0-day courses before the caution
   for (const g of groups) {
     for (const path of [`/speciale/${g.slug}`, ...REGIONS.map((r) => `/speciale/${g.slug}/${r}`)]) {
       const html = await (await request.get(path)).text();
-      const note = html.match(/<p[^>]*data-testid="result-note"[^>]*>([\s\S]*?)<\/p>/);
+      const note = html.match(/<div[^>]*data-testid="result-note"[^>]*>([\s\S]*?)<\/div>/);
       expect(note, path).not.toBeNull();
-      const text = note![1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+      const text = note![1].replace(/<\/p>/g, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
       expect(text, path).toContain(ZERO_DAY);
       expect(text, path).toContain(VARIES);
       expect(text.indexOf(VARIES), path).toBeLessThan(text.indexOf(COMPARE));

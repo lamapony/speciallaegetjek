@@ -43,24 +43,25 @@ export const isMixedGroup = (g: Pick<Group, "official">) => g.official.sheet !==
  * "39 dage" with nothing saying it is not the wait for the reader's operation. Somatic mixes then name the groups that
  * have their own figures (read from the data, the publisher's operation-group sheet), linked with the page's region;
  * the psychiatry groups have none narrower, so they get the first two sentences only. No claim of which group holds
- * which, which the publisher's file does not state.
+ * which, which the publisher's file does not state. Since funnel pass 25.11.2026 a it is its own paragraph of the result
+ * note, so it ends without a trailing space.
  */
 export function GroupMix({ group, region }: { group: Group; region?: string }) {
   if (!isMixedGroup(group)) return null;
   const own = group.official.sheet === "Data - psykiatri" ? [] : DATA.groups.filter((g) => !isMixedGroup(g));
   return (
     <span data-testid="group-mix">
-      Tallet er et gennemsnit for mange slags forløb. Det viser niveauet, ikke ventetiden på netop din behandling.{" "}
+      Tallet er et gennemsnit for mange slags forløb. Det viser niveauet, ikke ventetiden på netop din behandling.
       {own.length > 0 && (
         <>
-          Disse behandlinger har deres egne tal:{" "}
+          {" "}Disse behandlinger har deres egne tal:{" "}
           {own.map((g, i) => (
             <Fragment key={g.slug}>
               {i > 0 && (i === own.length - 1 ? " og " : ", ")}
               <Link href={region ? regionPath(g, { slug: region }) : groupPath(g)}>{g.label}</Link>
             </Fragment>
           ))}
-          .{" "}
+          .
         </>
       )}
     </span>
@@ -112,17 +113,31 @@ export function MeaningBox({ source }: { source: Source }) {
  * på sygehus til behandling påbegyndes" (Excel, "Dokumentation"), so the time from the referral to the end of the
  * examinations is not in the figure; no page said so.
  * Funnel pass 24.11.2026 r: it says which courses are counted (`CountedCourses`); only /metode did.
+ * Funnel pass 25.11.2026 a: one point per short paragraph, same words. The passes above each added a sentence to one
+ * muted paragraph, which grew to 15 to 24 lines on a phone (96 to 142 words), a block a reader skims past with the
+ * qualifiers in it. Now: the group (when there is a lead), where and what, which courses and when the clock runs, the
+ * comparison caution with the /metode link; the group's gloss (`lead`) and a mixed group's `GroupMix` (`mix`) each get
+ * their own paragraph first. The longest block is 7 lines at 375 px. Pass `lead` and `mix` only when they have text.
  */
-export function ResultNote({ lead }: { lead?: React.ReactNode }) {
+export function ResultNote({ lead, mix }: { lead?: React.ReactNode; mix?: React.ReactNode }) {
   return (
-    <p className="mt-6 max-w-measure text-base text-muted" data-testid="result-note">
-      {lead}Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en forventning
-      til, hvor længe du skal vente. <CountedCourses /> Ventetiden regnes fra, at patienten er færdigudredt, til
-      behandlingen begynder, så tiden fra henvisning til endt udredning er ikke med. Gennemsnittet omfatter også forløb med{" "}
-      <span className="keep">0 dages</span> ventetid, typisk patienter, der udredes og begynder behandling samme dag.
-      Regionerne registrerer de forløb forskelligt, så Sundhedsdatastyrelsen opfordrer til ekstra varsomhed ved
-      sammenligning mellem regioner. <Link href="/metode">Sådan er tallene opgjort</Link>.
-    </p>
+    <div className="mt-6 max-w-measure space-y-2 text-base text-muted" data-testid="result-note">
+      {lead && <p data-testid="result-note-lead">{lead}</p>}
+      {mix && <p data-testid="result-note-mix">{mix}</p>}
+      <p>
+        Regionen er patientens bopælsregion, ikke sygehusets, og tallet er afsluttet ventetid, ikke en forventning til,
+        hvor længe du skal vente.
+      </p>
+      <p>
+        <CountedCourses /> Ventetiden regnes fra, at patienten er færdigudredt, til behandlingen begynder, så tiden fra
+        henvisning til endt udredning er ikke med.
+      </p>
+      <p>
+        Gennemsnittet omfatter også forløb med <span className="keep">0 dages</span> ventetid, typisk patienter, der
+        udredes og begynder behandling samme dag. Regionerne registrerer de forløb forskelligt, så Sundhedsdatastyrelsen
+        opfordrer til ekstra varsomhed ved sammenligning mellem regioner. <Link href="/metode">Sådan er tallene opgjort</Link>.
+      </p>
+    </div>
   );
 }
 

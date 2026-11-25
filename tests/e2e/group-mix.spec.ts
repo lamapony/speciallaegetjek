@@ -15,7 +15,7 @@ test("the static HTML of all 60 result pages: the 30 mixed pages say it once in 
   for (const g of [...MIXED, ...SINGLE]) {
     for (const path of [`/speciale/${g}`, ...REGIONS.map((r) => `/speciale/${g}/${r}`)]) {
       const html = await (await request.get(path)).text();
-      const note = html.match(/<p[^>]*data-testid="result-note"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? "";
+      const note = html.match(/<div[^>]*data-testid="result-note"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
       const count = text(html).split(MIX).length - 1;
       if (MIXED.includes(g)) {
         expect(count, path).toBe(1);

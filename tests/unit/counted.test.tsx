@@ -25,7 +25,8 @@ describe("which courses the figure counts", () => {
     expect(html).toContain('<span class="keep">2 års</span>');
   });
   it("the result note says it right after 'not your expected wait', before when the clock runs", () => {
-    const t = text(renderToStaticMarkup(<ResultNote />));
+    // The note is short paragraphs since funnel pass 25.11.2026 a; a paragraph break reads as a space.
+    const t = text(renderToStaticMarkup(<ResultNote />).replace(/<\/p>/g, " "));
     expect(t).toContain(`ikke en forventning til, hvor længe du skal vente. ${SCOPE} Ventetiden regnes fra`);
     expect(t.split("planlagte").length - 1).toBe(1);
   });

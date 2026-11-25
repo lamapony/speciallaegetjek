@@ -39,7 +39,8 @@ path** (what must stay one step away).
 - **Executive path:** her region's figure, what it is (mean, patients living in the region, quarter, and that it runs
   "fra endt udredning til behandling", so the examinations after her referral come on top: funnel pass 24.11.2026 b;
   and, in the note under the result, that it counts planned, non-acute courses the public pays for and leaves out
-  waits over two years: funnel pass 24.11.2026 r),
+  waits over two years: funnel pass 24.11.2026 r; on a phone that note reads as short paragraphs, one point each, not
+  one grey block of up to 24 lines: funnel pass 25.11.2026 a),
   the national
   figure next to it, and how many of the region's courses waited at most 30 days, with the country's share in brackets
   ("Højst 30 dages ventetid: 36 % af forløbene (hele landet 52 %)", funnel pass 23.11.2026 k): a mean of 53 days does
