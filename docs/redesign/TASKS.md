@@ -81,6 +81,9 @@ path** (what must stay one step away).
   On a desktop the rules and that line sit in the reading column under the result note (the side column keeps the two
   links), under their own heading "Frit og udvidet frit sygehusvalg", so Peter scanning down finds them as a section,
   not as more of the grey note, and a screen reader's heading list has them (funnel pass 25.11.2026 d).
+  On a phone or tablet, the answer's first screen names the next step: "Hvis du selv vil vælge sygehus" under
+  "Udvikling over tid" jumps to it, so Peter does not scroll 1,700 to 1,950 px past the list, the note and the
+  municipality list hoping something follows (funnel pass 25.11.2026 f).
 - **Audit path:** the rules' sources (Sundheds- og Kirkeministeriet, borger.dk) and `/metode` constants, the patient-guidance line,
   the caveat that regions register differently.
 

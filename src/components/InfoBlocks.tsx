@@ -348,6 +348,9 @@ export function PatientGuidanceLine({ className = "mt-2", children }: { classNam
   return <p className={`${className} max-w-measure text-sm text-muted`}>{children}</p>;
 }
 
+/** The heading id of the reading column's next step ("Hvis du selv vil vælge sygehus") below 64rem. */
+export const RIGHTS_ID = "rettigheder";
+
 /**
  * Patient rights: free choice of public hospital (`FreeChoiceRule`), the deadline rule (`ExtendedChoiceRule`), then links
  * to the official explanations. `rule={false}` in the result pages' side column leaves out the rules and the patient
@@ -361,7 +364,7 @@ export function PatientGuidanceLine({ className = "mt-2", children }: { classNam
  */
 export function RightsBox({
   className = "mt-12",
-  headingId = "rettigheder",
+  headingId = RIGHTS_ID,
   rule = true,
   group,
   searchTerm,
@@ -405,6 +408,25 @@ export function RightsBox({
           region's office and phone and pushed T6's links below the 1440 × 900 screen (funnel pass 24.11.2026 q). */}
       {rule && <PatientGuidanceLine>{guidance ?? <PatientGuidance region={region} />}</PatientGuidanceLine>}
     </section>
+  );
+}
+
+/**
+ * Below 64rem, one link from the answer to the next step on the same page, in the next step's own heading words.
+ * Funnel pass 25.11.2026 f: on a phone the next step sat after the list, the source line, the note and the municipality
+ * list, 1,730 to 1,950 px under the figure on result pages (2,074 px from the top for kunstig hofte in Region
+ * Syddanmark at 375), and nothing on the first screen said it was there; T2's reader who wants to know whether he may go
+ * elsewhere had to scroll past everything. It sits under "Udvikling over tid", the same kind of jump, so the first screen
+ * names both places the answer leads to. From 64rem the next step opens the side column on the first screen, so the
+ * link is hidden there; it does nothing on paper.
+ */
+export function RightsJump() {
+  return (
+    <p className="lg:hidden print:hidden">
+      <a href={`#${RIGHTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="rights-jump">
+        Hvis du selv vil vælge sygehus
+      </a>
+    </p>
   );
 }
 

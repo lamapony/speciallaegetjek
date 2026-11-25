@@ -63,6 +63,12 @@ Hvad betyder tallet? ...
   at every width; home's links with the same words land on the same table (`#udvikling`), never on a page top. The
   table sat 1.5 screens down at 1440 and 2.2 at 375, behind the note and the next step, with nothing in the first
   screen to say it was there (T3).
+- **The next step is named from the answer below 64rem** (funnel pass 25.11.2026 f): under that link, on treatment
+  and region pages, a second jump in the next step's own heading words, "Hvis du selv vil vælge sygehus"
+  (`RightsJump`, `#rettigheder`, 44 px target, `lg:hidden print:hidden`). The passes that added the note's paragraphs
+  and the municipality list had pushed the next step 1,730 to 1,950 px under the figure at 375 (1,480 to 1,640 at 768),
+  and nothing on the first screen said it was there. From 64rem the next step opens the side column on the first
+  screen, so no link. Home keeps its order: its next step is about 1,100 px under the figure.
 - **A year before, next to the answer** (funnel pass 23.11.2026 b): above that link, one muted line with the same
   place's figure for the same quarter a year earlier, "Et år før i regionen: 44 dage (2. kvartal 2025)" ("i hele landet"
   on treatment pages), figure in bold like the national line. The same quarter, never the previous one, so holiday
@@ -414,6 +420,7 @@ Recurring critic complaints, now rules:
 | Ring on the hit box | Padded hit areas draw their focus ring on the words (`group-focus-visible`), not around the box | v2 round 2 |
 | Page-only next step | A line that depends on the treatment follows home's picker too (via `lib/home-choice.ts`), instead of being left off home because "the treatment changes": home is where T1 and T2 start | funnel pass 24.11.2026 l |
 | Lead that the page contradicts | A summary sentence ("Alle tal ... fra én officiel kilde. Intet er ... afrundet") names its exceptions or is scoped to what it is true for; `/metode` said it above a 30-day share "afrundet til hele procent", a median of our own and fixed values from other sources | funnel pass 24.11.2026 m |
+| Next step out of sight | When the reading column puts more than about two phone screens between the answer and the next step, the answer names it with one in-page jump in the heading's words, as it names the history; never a second copy of the block | funnel pass 25.11.2026 f |
 | Unwrappable figure row | A name-and-figure row is `flex-wrap` (or stacks under `20em`); a `shrink-0` figure in a row that cannot wrap pushed all 50 region pages 147 px sideways at 200 % text | funnel pass 24.11.2026 k |
 
 ## How to check a change

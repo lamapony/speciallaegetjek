@@ -2334,3 +2334,39 @@ Pins: `tests/e2e/msv-units.spec.ts` (static HTML of home and 60 pages: one line,
 link says "i uger"; at 375 and 768 the line sits under the link or search name with no sideways scroll; at 1440 the
 side column has no line, the link is two lines and T6's seventh link is on screen; home follows every treatment at 375
 and still fits 1440 × 768).
+
+## Funnel pass: the answer names the next step on phones (25.11.2026 f, base `orch/sl-funnel-20261125e`)
+
+**Finding:** T2's walk goes from the answer to the next step. Below 64rem the next step ("Hvis du selv vil vælge
+sygehus") follows the list, the share button, the source line, the note's paragraphs, the municipality list and, on
+region pages, the "Andre behandlinger" jump. Measured on the base build in Chromium, its heading sat 1,732 to 1,952 px
+under the answer figure at 375 × 812 on the 60 result pages (2,074 px from the top for kunstig hofte in Region
+Syddanmark, 2,349 px for somatik there) and 1,480 to 1,644 px at 768. Nothing on the first screen said it was there:
+the answer panel named the history ("Udvikling over tid") but not the next step, so a reader asking "may I go
+elsewhere?" scrolled two screens of qualifiers hoping something followed. The v2 rule says the next step follows the
+result, never only after the explanations; the funnel passes that grew the note (21.11 to 25.11) and added the
+municipality list (24.11 g) had moved it there. From 64rem the side column opens with it at 307 px, so desktop was
+fine. Analytics: no data (none by decision). Base clean: lint, typecheck, 247 unit, 242 e2e.
+
+**Change:** `RightsJump` in `InfoBlocks.tsx`, used on treatment and region pages straight under `HistoryJump`, inside
+the answer panel: one in-page link, "Hvis du selv vil vælge sygehus", the heading's own words, to `#rettigheder`
+(the reading column's next step, now `RIGHTS_ID`), 44 px target, `lg:hidden print:hidden`. A jump, not a move: the note
+still reads as the result's note, and no block is copied. Home is unchanged (its next step is about 1,100 px under the
+figure, after the list's links).
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Result pages whose answer panel names the next step, below 64rem | 0 of 60 | 60 of 60 |
+| ... with the link fully on the first screen at 375 × 812 / 768 × 1024 | 0 / 0 | 55 / 60 of 60 (the five somatik region pages end it 21 px below 812) |
+| Taps from the answer to the next step's heading at 375 | scroll 1,732 to 1,952 px | one tap, heading lands under 120 px |
+| List heading at 375, kunstig hofte, Region Syddanmark | 730 px | 774 px (+44) |
+| History heading at 375 / 768 | 2,756 / 2,331 px | 2,800 / 2,375 px (+44) |
+| Every position at 1440 (side column next step at 307 px) | | unchanged |
+| Sideways scroll at 375, 768, 1440 | 0 | 0 |
+| Lighthouse `/speciale/kunstig-hofte/syddanmark` and `/` mobile (perf, a11y, best practices, SEO) | 1, 1, 1, 0.66 (#62) | 0.99, 1, 1, 0.66 |
+
+T2 on a phone: the first screen names both places the answer leads to, the history and the next step. T1, T3 to T8
+unchanged; the cost is 44 px above the list on phones and tablets. Pins: `tests/e2e/rights-jump.spec.ts` (60 pages'
+static HTML: one jump, `#rettigheder`, after the history jump and before the list, one target; at 375 and 768 it starts
+on the first screen straight under the history jump, 44 px tall, no sideways scroll, and the tap lands on the heading;
+at 1440 hidden with the side column's next step on screen; hidden on paper).
