@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
-import { ChoiceRulesSection, GroupMix, isMixedGroup, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
+import { ChoiceRulesSection, GroupMix, isMixedGroup, ResultNote, RightsBox, RightsJump, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
 import { OTHER_TREATMENTS_ID, Rail } from "@/components/Rail";
 import { RegionHelp } from "@/components/RegionHelp";
@@ -80,6 +80,8 @@ export default async function RegionPage({ params }: Params) {
         <TickLegend national={national} plain />
         <Within30Line record={mine.record} national={national} />
         <HistoryJump place={r.name} yearAgo={yearBefore(g.slug, r.slug)} where="i regionen" />
+        {/* Below 64rem the next step is about two screens down; this names it on the first screen (funnel pass 25.11.2026 f). */}
+        <RightsJump />
 
         {/* Round 2: how the region compares comes before how it has changed. */}
         <div className="mt-8" data-testid="result">

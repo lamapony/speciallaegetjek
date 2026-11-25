@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
-import { ChoiceRulesSection, GroupMix, isMixedGroup, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
+import { ChoiceRulesSection, GroupMix, isMixedGroup, ResultNote, RightsBox, RightsJump, ScopeLine } from "@/components/InfoBlocks";
 import { Rail } from "@/components/Rail";
 import { RegionHelp } from "@/components/RegionHelp";
 import { ShareButton } from "@/components/ShareButton";
@@ -68,6 +68,8 @@ export default async function GroupPage({ params }: Params) {
               </div>
               <Within30Line record={national} className="mt-4" />
               <HistoryJump place="hele landet" yearAgo={yearBefore(g.slug, "hele-landet")} where="i hele landet" gap={hasWithin30(national) ? "mt-1" : "mt-4"} />
+              {/* Below 64rem the next step is about two screens down; this names it on the first screen (funnel pass 25.11.2026 f). */}
+              <RightsJump />
             </div>
             <div>
               <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>

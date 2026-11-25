@@ -671,3 +671,13 @@ Nothing dropped or moved. Two sentences (one on psychiatry) added at the start o
 | Mit Sygehusvalg link in "Hvis du selv vil vælge sygehus" (home, `#rettigheder`, `#rettigheder-rail`) | Same address. Words: "Forventet ventetid i uger på det enkelte sygehus: Mit Sygehusvalg" (was "Forventet ventetid på det enkelte sygehus: Mit Sygehusvalg"). Two lines in the 320 px side column, as before |
 | Mit Sygehusvalg's figures (`msv-units`) | New below 64rem on home and all 60 result pages, under the link and the search name, same list item, muted text-sm: "Tallene på Mit Sygehusvalg er sygehusenes egne forventninger, ikke afsluttet ventetid som her. Ventetid til behandling regnes også der fra endt udredning.", linked to MSV4. Hidden from 64rem; not in the side column's copy |
 | Search name line, rules, patient guidance, side column at 1440 (T6 links), home's sticky column at 1440 × 768 | Unchanged |
+
+
+## Funnel pass 25.11.2026 f: the answer names the next step on phones
+
+| Item | Change |
+|---|---|
+| Treatment (10) and region (50) pages below 64rem: "Hvis du selv vil vælge sygehus" (`rights-jump`) | New, in the answer panel straight under "Udvikling over tid i {region}" / "... i hele landet": in-page link to the next step (`#rettigheder`), 44 px target. Hidden from 64rem and on paper. The list below moves 48 px down |
+| Next step below 64rem (`#rettigheder`), side column's next step (`#rettigheder-rail`) | Unchanged: heading, rules, links, search term, units line, patient guidance |
+| "Udvikling over tid", "Et år før", share, list, note, municipality list, history, side column | Unchanged |
+| Home | Unchanged |
