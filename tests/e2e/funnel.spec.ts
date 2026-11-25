@@ -234,8 +234,9 @@ test("home: 'Mangler din behandling?' sits on the label line, keeps the choices 
   await expect(page).toHaveURL(/#behandling=kunstig-hofte&region=nordjylland$/);
   await expect(page.getByLabel("Din region")).toHaveValue("nordjylland");
   const box = page.getByTestId("not-listed");
-  await expect(box.getByRole("link", { name: "Alle operationer" })).toHaveAttribute("href", "/speciale/alle-operationer");
-  await expect(box.getByRole("link", { name: "Alle behandlinger på sygehus (somatik)" })).toHaveAttribute("href", "/speciale/somatik");
+  // Since funnel pass 25.11.2026 g the closest groups keep the chosen region.
+  await expect(box.getByRole("link", { name: "Alle operationer" })).toHaveAttribute("href", "/speciale/alle-operationer/nordjylland");
+  await expect(box.getByRole("link", { name: "Alle behandlinger på sygehus (somatik)" })).toHaveAttribute("href", "/speciale/somatik/nordjylland");
   await expect(box).toContainText("ikke ventetiden på netop din behandling");
   await expect(box.getByRole("link", { name: /Mit Sygehusvalg$/ })).toHaveAttribute("href", "https://www.esundhed.dk/Emner/Patienter-og-sygehuse/MitSygehusvalg");
   // Before the practising specialists, so both "not what I came for" blocks sit together.

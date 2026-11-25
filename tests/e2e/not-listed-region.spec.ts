@@ -27,7 +27,7 @@ for (const [i, group] of GROUPS.entries()) {
     await expect(page.getByTestId("my-region")).toHaveAttribute("data-record-id", record.id);
     await page.goBack();
     await expect(page.getByLabel("Din region")).toHaveValue("syddanmark");
-    await expect(page.getByLabel("Behandling")).toHaveValue("somatik");
+    await expect(page.getByLabel("Behandling", { exact: true })).toHaveValue("somatik");
   });
 }
 
