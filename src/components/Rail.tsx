@@ -13,10 +13,12 @@ export const OTHER_TREATMENTS_ID = "andre-behandlinger";
 /**
  * The side column of treatment and region pages (v2 r1). From 64rem it starts with the next step (choosing a
  * hospital), so it is on the first screen; below 64rem that block follows the ranked list in the main column instead
- * (the page renders it there with `lg:hidden`). Then the navigation: on a region page the other treatments come first,
- * keep the region and show their figure there, so comparing two treatments where you live needs no tap (TASKS.md T6,
- * funnel pass k). Not sticky: the column is taller than a laptop screen, and a sticky element taller than the viewport
- * hides its own end.
+ * (the page renders it there with `lg:hidden`). Then the navigation: "Andre behandlinger" comes first on both page
+ * kinds, carrying each other treatment's figure for the page's scope (region on region pages, funnel pass 22.11.2026 k;
+ * country on treatment pages, funnel pass 25.11.2026 j) so T6's second figure sits on the 1440 × 900 first screen
+ * (treatment pages moved here in funnel pass 25.11.2026 o: before, "Regioner" duplicated the five links in WaitList
+ * right beside it and left only 1 to 2 of 9 treatments above the fold). "Regioner" follows. Not sticky: the column is
+ * taller than a laptop screen, and a sticky element taller than the viewport hides its own end.
  */
 export function Rail({ group, current }: { group: Group; current?: string }) {
   const region = current ? placeRegions().find((r) => r.slug === current) : undefined;
@@ -102,19 +104,12 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
       <RightsBox className="hidden lg:block" headingId="rettigheder-rail" rule={false} group={group.slug} />
       {/* Between 48rem and 64rem the two lists sit side by side, so the page does not end in a long single file of links.
           From 64rem the nav follows the next step at the nav's own 24 px rhythm (was 32 px): the Mit Sygehusvalg search
-          name (funnel pass 23.11.2026 n) took one line, and T6's links must stay on the 1440 × 900 first screen. */}
+          name (funnel pass 23.11.2026 n) took one line, and T6's links must stay on the 1440 × 900 first screen.
+          Funnel pass 25.11.2026 o: both page kinds put "Andre behandlinger" before "Regioner" now that treatment pages'
+          list carries the country's figures too (25.11.2026 j), lifting 7 to 8 of 9 rows onto the 1440 × 900 screen. */}
       <nav aria-label="Regioner og andre behandlinger" className="space-y-6 md:grid md:grid-cols-2 md:gap-x-6 md:space-y-0 lg:mt-6 lg:block lg:space-y-6">
-        {region ? (
-          <>
-            {treatments}
-            {regions}
-          </>
-        ) : (
-          <>
-            {regions}
-            {treatments}
-          </>
-        )}
+        {treatments}
+        {regions}
       </nav>
     </aside>
   );

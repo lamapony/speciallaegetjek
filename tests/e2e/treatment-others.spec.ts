@@ -34,12 +34,12 @@ test("all 10 treatment pages: each other treatment shows the country's figure fo
   expect(rows).toBe(groups.length * (groups.length - 1));
 });
 
-// Funnel pass 25.11.2026 l puts the 52 px jump "Andre behandlinger i hele landet" (44 px link + 8 px gap) above the list
-// below 64rem: 3,804 → 3,856 at 375, 2,998 → 3,050 at 768; 1440 has no jump.
+// Funnel pass 25.11.2026 o puts "Andre behandlinger" before "Regioner" on treatment pages too (matching region pages),
+// lifting it by 276 px at 375 and 1440 (3,856 → 3,580 at 375; 730 → 454 at 1440); at 768 both sit side by side at 3,050.
 for (const [width, height, headingTop] of [
-  [375, 812, 3856],
+  [375, 812, 3580],
   [768, 1024, 3050],
-  [1440, 900, 730],
+  [1440, 900, 454],
 ] as const) {
   test(`at ${width}: figures sit right-aligned beside their links, the list starts where it did, no sideways scroll`, async ({ page }) => {
     await page.setViewportSize({ width, height });

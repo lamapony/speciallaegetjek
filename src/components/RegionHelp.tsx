@@ -56,7 +56,7 @@ export function RegionHelp({
                     type="button"
                     onClick={() => pick(r.slug)}
                     aria-label={`Vælg ${r.name}`}
-                    className="inline cursor-pointer text-left text-spruce underline decoration-1 underline-offset-[0.18em] hover:decoration-2"
+                    className="relative inline cursor-pointer text-left text-spruce underline decoration-1 underline-offset-[0.18em] hover:decoration-2 after:absolute after:inset-x-0 after:-bottom-5 after:-top-1 after:content-['']"
                   >
                     {r.name}
                   </button>:
