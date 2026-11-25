@@ -144,7 +144,9 @@ path** (what must stay one step away).
   23.11.2026 h).
 - **Time box:** 30 seconds at 1440 for the second figure.
 - **Executive path:** the treatment links next to the result, the region kept, each with its figure for the region and
-  quarter, so the second figure is read without a tap (funnel pass 22.11.2026 k).
+  quarter, so the second figure is read without a tap (funnel pass 22.11.2026 k), and the country's figure for that
+  treatment under it ("65 dage", "hele landet 52 dage"), so she can tell which of her parents' waits is long for the
+  country without opening the second page (funnel pass 25.11.2026 b).
 - **Audit path:** the group's official name (hint under the select, note on treatment pages, `/metode`).
 - If she keeps both choices open in two tabs of home, or bookmarks them for her parents, each tab and bookmark is
   named after its choice ("Ventetid på galdestensoperation i Region Sjælland | Speciallægetjek"), not twice

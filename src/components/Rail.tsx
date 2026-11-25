@@ -54,6 +54,7 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
       <ul className="mt-2">
         {others.map((o) => {
           const rec = makeRecord(DATA, o.slug, region.slug, latestIndex());
+          const nat = makeRecord(DATA, o.slug, "hele-landet", latestIndex());
           return (
             // Enlarged text (the browser's text size setting): a one-word name like "Galdestensoperation" plus its
             // figure no longer fit one phone line, and the row pushed every region page sideways (funnel pass
@@ -67,11 +68,22 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
               <Link href={regionPath(o, region)} className="inline-flex min-h-[44px] min-w-0 max-w-full items-center min-[20em]:min-h-11 min-[20em]:grow min-[20em]:basis-[min-content]">
                 <span className="min-w-0">{o.label}</span>
               </Link>
-              {rec.waitDays === null ? (
-                <span className="shrink-0 text-sm text-muted" data-testid="other-treatment-figure">Ikke offentliggjort</span>
-              ) : (
-                <span className="tabular keep shrink-0" data-figure="wait" data-testid="other-treatment-figure">{formatDays(rec.waitDays)}</span>
-              )}
+              {/* Funnel pass 25.11.2026 b: the country's figure for the same treatment and quarter under the region's,
+                  as everywhere else a regional figure stands ("Hele landet: 41 dage", "(hele landet 52 %)"). The two
+                  lines (24 + 20 px) fit the row's 44 px, so the list grows only 2 to 6 px. Stacked under the name at large
+                  text, right-aligned beside it from 20em (and at the right edge if a long name pushes it to its own line). */}
+              <span className="flex shrink-0 flex-col items-start min-[20em]:ml-auto min-[20em]:items-end">
+                {rec.waitDays === null ? (
+                  <span className="text-sm text-muted" data-testid="other-treatment-figure">Ikke offentliggjort</span>
+                ) : (
+                  <span className="tabular keep" data-figure="wait" data-testid="other-treatment-figure">{formatDays(rec.waitDays)}</span>
+                )}
+                {nat.waitDays !== null && (
+                  <span className="tabular keep text-sm text-muted" data-testid="other-treatment-national">
+                    hele landet {formatDays(nat.waitDays)}
+                  </span>
+                )}
+              </span>
             </li>
           );
         })}

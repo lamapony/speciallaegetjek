@@ -638,3 +638,11 @@ Nothing dropped or moved. Two sentences (one on psychiatry) added at the start o
 |---|---|
 | Result note (`result-note`) on all 60 treatment and region pages | One `<p>` became a `<div>` of short `<p>`s with the same words in the same order: the group gloss and, on treatment pages, "Tallene gælder Sundhedsdatastyrelsens gruppe »…«" (`result-note-lead`, only when there is text); a mixed group's "Tallet er et gennemsnit ..." with its links (`result-note-mix`, the 30 mixed pages only); "Regionen er patientens bopælsregion ..."; "Tallet gælder planlagte ..." plus "Ventetiden regnes fra ..."; "Gennemsnittet omfatter også ..." plus the comparison caution and "Sådan er tallene opgjort". Longest paragraph at 375: 7 lines (was 15 to 24); at 320: 8 (was 18 to 27). Note height at 375: 400 to 632 px (was 360 to 576) |
 | Everything else | Unchanged; no word, link or figure added or dropped |
+
+## Funnel pass 25.11.2026 b: the country's figure in "Andre behandlinger i {region}"
+
+| Element | Change |
+|---|---|
+| Region page "Andre behandlinger i {region}" (`other-treatments`), 50 pages | Each of the 9 rows prints, under the region's figure (`other-treatment-figure`, unchanged), "hele landet N dage" (`other-treatment-national`) for the same treatment and the latest quarter, muted `text-sm`, right-aligned; under `20em` stacked under the figure at the name's left edge. Left out if the national figure is not published (none in 2. kvartal 2026). Heading, quarter line, flag, links, targets and source line unchanged. Prints |
+| Treatment pages' "Andre behandlinger" | Unchanged: plain links |
+| Home's "Andre behandlinger i {region}" link | Unchanged; lands on the list above |
