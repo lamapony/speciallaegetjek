@@ -728,3 +728,12 @@ Nothing dropped, moved or reworded. Only link targets change; no text, figure, c
 | Result note "Sådan er tallene opgjort", 60 result pages | Same text and place; target carries the page's choice as above |
 | `/metode` breadcrumb "Forside" / phone "Til forsiden" | Same text and place. Target: the choice its address arrived with (`/#behandling=...&region=...`), kept when an in-page anchor replaces the hash; a bare `/` without one, for a damaged hash, and in the static HTML and the JSON-LD trail. Supersedes "`/metode` breadcrumb: `/`, a fresh start" (funnel pass 23.11.2026 d) |
 | Header logo, the 404's "Gå til forsiden" | Unchanged: `/`, a fresh start |
+
+## Funnel pass 25.11.2026 n: home's municipality list picks the region directly
+
+Nothing dropped, moved or reworded. Only the region names inside home's open municipality disclosure become interactive controls once JavaScript starts.
+
+| Item | Change |
+|---|---|
+| Home "Hvilken region hører min kommune til?" (`region-help`) | Same summary, 98 municipalities and Danmarks Statistik source line. Once hydrated, each non-selected region name is an inline spruce underlined button (`aria-label="Vælg {region}"`) that picks that region in the tool, closes the disclosure and moves focus to "Din region" (bringing the select and new answer back into view if the reader scrolled down). With a region chosen, that region sits first in bold with `data-current` and no button, matching region pages. In static HTML and without JavaScript all five stay plain bold text (0 buttons). Zero requests, cookies or storage |
+| Treatment and region pages' `region-help` (60 pages), `/metode`, the 404 | Unchanged |

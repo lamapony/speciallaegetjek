@@ -20,8 +20,11 @@ path** (what must stay one step away).
   talks to the hospital or her GP.
 - **Walk:** open `/`, choose "Kunstig hofte" and "Region Nordjylland", read the figure and the national figure. If
   she knows only "Aalborg", "Hvilken region hører min kommune til?" under the region select names her region
-  without leaving the picker (funnel pass 23.11.2026); when she then picks it, the list closes and the new figure is
-  on the screen, not 1,331 px down under 98 names (funnel pass 23.11.2026 l). If her daughter sent the region page
+  without leaving the picker (funnel pass 23.11.2026); tapping "Region Nordjylland" directly in that list selects it,
+  closes the list and returns focus and view to "Din region" and the new figure (1 tap, instead of scrolling 400 to
+  612 px back up to the select; funnel pass 25.11.2026 n), and picking in the select still closes the list too
+  (funnel pass 23.11.2026 l). If she already has a region chosen and reopens the list, her chosen region sits first in
+  bold and the other four switch in one tap. If her daughter sent the region page
   itself, the same list sits under the result note there, with Region Nordjylland first, so she can check that
   Aalborg is in it; a reader in Hedensted sent Region Syddanmark's page finds her town under Region Midtjylland and
   taps through to the same treatment there (funnel pass 24.11.2026 g). If the link her daughter pasted picked up the message's full

@@ -2533,3 +2533,43 @@ anchor on home and on `/metode`, every treatment page and five region pages, the
 opens `/metode` at its top, bare and damaged hashes, the JSON-LD trail, no request carries the choice) and
 `tests/unit/carried-choice.test.ts`. `funnel.spec.ts` and `tab-title.spec.ts` now expect the carried hash.
 Shots: `.orchestra/shots/m/` (not committed).
+
+## Funnel pass 25.11.2026 n: home's municipality list picks the region directly
+
+**Finding** (local build of #68's head, code and Chromium; analytics: no data, none by decision): in T1 a reader who
+knows her town (Aalborg, Vejle, Hedensted, Odsherred) opens "Hvilken region hører min kommune til?" under "Din region"
+on home. On all 60 treatment and region pages every region name in that list is clickable and opens her region's answer
+in one tap (24.11 g). On home, where the picker lives, all five region names were plain bold text (`0 of 5` selectable).
+Opened on home, the list is 801 px tall at 375 and 1440 px: Region Nordjylland sits 404 px below the select at 375 px,
+and Region Syddanmark sits 612 px below it (below the 812 px fold on a phone and below the 900 px fold on a 1440 px
+desktop). After finding her town, she had to scroll back up to "Din region", open the select and choose the region
+there. When a region was already chosen, home also kept Region Hovedstaden first instead of her chosen region. No open
+or merged PR covers it (#23 added the list, #34 closed it on select change, #44 linked the region names on result pages
+only).
+
+**Change:** `RegionHelp` gains an optional `onPick?: (region: string) => void` prop, and `HomeTool` passes
+`current={mine?.region}` and `onPick={ready ? pickRegionFromHelp : undefined}` plus a ref to the "Din region" select.
+With JavaScript active, each non-current region name renders as an inline spruce underlined button
+(`aria-label="Vælg {region}"`), matching the look and inline wrapping of the 60 result pages' links. Tapping it updates
+the region, keeps the treatment, rewrites the hash, closes the disclosure and moves focus to "Din region" so focus is
+never dropped to `<body>` and a reader who scrolled down to Nordjylland or Syddanmark lands back on the select and the
+new answer. When a region is already chosen, it sits first in bold (`data-current`) with no button, as on region pages.
+In static HTML and without JavaScript (`ready === false`) all five remain plain bold text (no dead buttons).
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Selectable region names in home's municipality list (default "Hele landet") | 0 of 5 | 5 of 5 (4 of 5 when a region is already chosen, chosen first in bold) |
+| Actions to choose Syddanmark after finding Vejle in home's list | scroll up 612 px + open select + pick | 1 tap (scroll returns from 683 to 35 px at 375, 505 to 0 px at 1440) |
+| New answer figure & national line in viewport after picking Syddanmark at 375 × 812 | n/a | yes (figure 539-657 px, national 697 px, select at 382 px) |
+| Focus after list closes on pick | n/a | "Din region" `<select>` (never lost to `<body>`) |
+| Requests carrying the choice / cookies / storage | 0 / 0 / 0 | 0 / 0 / 0 |
+| Sideways scroll at 375, 768, 1440 (and 200 % text at 320-414) | 0 | 0 |
+| Axe violations on open `region-help` | 0 | 0 |
+| Lighthouse `/` (perf, a11y, best practices, SEO) | | 1, 1, 1, 0.66 (CLS 0; SEO is the intentional noindex) |
+
+T1 on home: pass (1 tap from town to regional answer, matching the 60 result pages). T2 to T8 unchanged; no copy,
+figure, closed height or select position changed. Pins: `tests/e2e/home-region-help-pick.spec.ts` (375 and 1440 scroll +
+pick + viewport + axe + dependent home blocks, reopen with current region first and 1-tap switch, all 5 regions with
+privacy check, keyboard Enter activation + focus, no-JS renders 0 buttons) and two new unit tests in
+`tests/unit/region-help-pages.test.tsx`.
+Shots (not committed): `.orchestra/shots/n/before/` and `.orchestra/shots/n/after/` at 375, 768 and 1440 px.
