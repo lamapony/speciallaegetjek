@@ -46,7 +46,7 @@ export const isMixedGroup = (g: Pick<Group, "official">) => g.official.sheet !==
  * which, which the publisher's file does not state. Since funnel pass 25.11.2026 a it is its own paragraph of the result
  * note, so it ends without a trailing space.
  */
-export function GroupMix({ group, region }: { group: Group; region?: string }) {
+export function GroupMix({ group, region, noPrefetch = false }: { group: Group; region?: string; noPrefetch?: boolean }) {
   if (!isMixedGroup(group)) return null;
   const own = group.official.sheet === "Data - psykiatri" ? [] : DATA.groups.filter((g) => !isMixedGroup(g));
   return (
@@ -58,7 +58,8 @@ export function GroupMix({ group, region }: { group: Group; region?: string }) {
           {own.map((g, i) => (
             <Fragment key={g.slug}>
               {i > 0 && (i === own.length - 1 ? " og " : ", ")}
-              <Link href={region ? regionPath(g, { slug: region }) : groupPath(g)}>{g.label}</Link>
+              {/* On home (`noPrefetch`) a prefetch would name the chosen region in a request (tests/e2e/privacy.spec.ts). */}
+              <Link prefetch={noPrefetch ? false : undefined} href={region ? regionPath(g, { slug: region }) : groupPath(g)}>{g.label}</Link>
             </Fragment>
           ))}
           .

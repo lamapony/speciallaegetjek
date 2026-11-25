@@ -695,3 +695,15 @@ for "Hele landet" and static HTML. Same labels, order, sources, classes and cont
 | Treatment pages' "Andre behandlinger" (`other-treatments`), 10 pages | Now a figure block (`section`), as on region pages: heading "Andre behandlinger" unchanged; new muted line "Gennemsnitlig ventetid i hele landet, {kvartal}" (`other-treatments-basis`); one "Ældre tal" flag when the quarter is old; each of the 9 links keeps its target (`/speciale/{x}`) and has the country's figure for that treatment and quarter on its right (`other-treatment-figure`, `data-figure="wait"`), or "Ikke offentliggjort" in muted text; no "hele landet" line under it; a source line closes the list. Prints (was `print:hidden`) |
 | Region pages' "Andre behandlinger i {region}" | Unchanged (same component, same output; the basis line gains only `data-testid="other-treatments-basis"`) |
 | "Regioner" list, next step, answer, list, note, history | Unchanged; the list's heading starts where it did (3,804 / 2,998 / 730 px at 375 / 768 / 1440) |
+
+## Funnel pass 25.11.2026 k: home's answer says a mixed group's figure is a mix
+
+Nothing dropped or moved out of order. One paragraph added inside home's answer card for 30 of 60 choices.
+
+| Item | Change |
+|---|---|
+| Home answer card (`result`), groups somatik, psykiatri voksne, børne- og ungdomspsykiatri, alle operationer, knogler-muskler-led, all 6 region choices | New muted paragraph `home-group-mix` after "Et år før" and before "Alle regioner, kortest først": "Tallet er et gennemsnit for mange slags forløb. Det viser niveauet, ikke ventetiden på netop din behandling."; the three somatic mixes add "Disse behandlinger har deres egne tal:" with Kunstig hofte to Meniskoperation linked to their result pages (region page for a chosen region, treatment page for "Hele landet"), `prefetch={false}`. 144 px at 375 (72 on psychiatry), 96 at 768 and 1440 (48); the list heading moves down by that plus 12 px |
+| Home with one of the five single operation groups | Unchanged |
+| Selects, hints, the figure, national, 30-day and year-ago lines | Unchanged; the region select stays at the same y when the treatment changes |
+| Result pages, `/metode`, the 404 | Unchanged (`GroupMix` gains an optional `noPrefetch`, off there) |
+

@@ -12,7 +12,7 @@ import { isToolHash, parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { AnswerFigure } from "./AnswerFigure";
 import { HISTORY_ID, YearAgoLine } from "./History";
 import { RegionHelp } from "./RegionHelp";
-import { NOT_LISTED_ID } from "./InfoBlocks";
+import { GroupMix, isMixedGroup, NOT_LISTED_ID } from "./InfoBlocks";
 import { OTHER_TREATMENTS_ID } from "./Rail";
 import { ShareButton } from "./ShareButton";
 import { SourceLine } from "./SourceLine";
@@ -245,6 +245,15 @@ export function HomeTool() {
           {/* The same place's figure a year before, in the result pages' words and order (funnel pass 23.11.2026 m). Not
               in the live region: like the share, it is read where it sits, not announced on every change. */}
           <YearAgoLine record={yearBefore(state.group, answer.region)} where={mine ? "i regionen" : "i hele landet"} />
+          {/* A mixed group's figure is not the wait for one treatment (funnel pass 25.11.2026 k). The result pages say so in
+              their note since 24.11.2026 t, but home, whose default answer is the somatic mix, said it only in "Hvis din
+              behandling ikke står på listen", about 2,000 px down at 375. Same words and links as the result pages, the
+              links keeping the chosen region, never prefetched; nothing for the five single operation groups. Not in the live region. */}
+          {isMixedGroup(group) && (
+            <p className="mt-3 max-w-measure text-base text-muted" data-testid="home-group-mix">
+              <GroupMix group={group} region={mine?.region} noPrefetch />
+            </p>
+          )}
         </div>
         <div>
           <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>

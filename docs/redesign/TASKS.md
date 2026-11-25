@@ -200,6 +200,10 @@ path** (what must stay one step away).
   If a search sends her to a mixed group's own page (somatik, alle operationer, knogler, muskler og led, psychiatry),
   the note under the result says the figure is a mean over many kinds of courses, not the wait for her treatment, and
   on the somatic mixes links the five groups that have their own figures, for the same region (funnel pass 24.11.2026 t).
+  On home, where she starts, the same sentence sits in the answer card under the figure's lines whenever the picker
+  holds a mixed group, the default "Alle behandlinger på sygehus (somatik)" included, so "29 dage" is not read as the
+  wait for her operation before she has opened the picker; the somatic mixes link the five own-figure groups with her
+  region kept (funnel pass 25.11.2026 k).
 - **Audit path:** `/metode` "Behandlinger og officielle betegnelser" (every group in the publisher's file is listed).
 
 Added in the funnel pass of 22.11.2026 (g).

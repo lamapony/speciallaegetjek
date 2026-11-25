@@ -2436,3 +2436,33 @@ Base fix in the same PR: #64's e2e had not run (browser blocked there). Two spec
 only: `funnel.spec.ts` still expected the closest-group links without the region #64 adds, and
 `not-listed-region.spec.ts` used a non-exact `getByLabel("Behandling")` that matches five elements. Both updated; no
 product code touched for them.
+
+## Funnel pass 25.11.2026 k: home's answer says a mixed group's figure is a mix
+
+**Finding** (local build of #65's head, code and Chromium; analytics: no data, none by decision): home's default answer
+is "Alle behandlinger på sygehus (somatik)" for the whole country, "29 dage", the first figure every visitor reads. Since
+24.11 (t) the 30 result pages of the five mixed groups say in their note "Tallet er et gennemsnit for mange slags
+forløb. Det viser niveauet, ikke ventetiden på netop din behandling.", but home has no result note: for the same 30
+choices (5 mixed groups × 6 region choices) it said so only in "Hvis din behandling ikke står på listen", about 2,000 px
+below the answer at 375, in a block a reader whose treatment is on the list has no reason to open. No open or merged PR
+covers home (#57 lists home as unchanged).
+
+**Change:** `HomeTool` renders `GroupMix` inside the answer card after "Et år før", for mixed groups only, with the
+chosen region (none for "Hele landet") and `noPrefetch` (a prefetch of `/speciale/kunstig-hofte/nordjylland.txt` named
+the choice in a request; `privacy.spec.ts` caught it). Same words and links as the result pages; no new component,
+colour or control.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Home choices whose answer says the figure is a mix | 0 of 30 mixed (0 of 60) | 30 of 30, 0 of the 30 single-group choices |
+| ... with the five own-figure links, region kept | 0 of 18 somatic mixes | 18 of 18 |
+| Region select's y when the treatment changes | fixed | fixed (same) |
+| "Alle regioner" heading at 375 / 768 / 1440, default home | 796 / 642 / 642 px | 952 / 738 / 738 px |
+| Sideways scroll at 375, 768, 1440 | 0 | 0 |
+| Lighthouse `/` mobile (perf, a11y, best practices, SEO) | | 1, 1, 1, 0.66 (SEO is the intentional noindex) |
+
+T8 and T1 on home: pass (the qualifier sits under the figure's lines); was fail for a reader who read the default or a
+mixed choice as the wait for one treatment. T2 to T7 unchanged: the next step, the history and the sources did not
+move relative to the list. The cost is the list 156 px lower at 375 on mixed choices (below the first screen there
+either way). Pins: `tests/e2e/home-group-mix.spec.ts` (all 60 choices, links and hrefs, position between "Et år før"
+and the list, no sideways scroll, select fixed, a link click keeps the region).

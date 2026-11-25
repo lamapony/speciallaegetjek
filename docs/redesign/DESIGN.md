@@ -371,6 +371,10 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   gennemsnit for mange slags forløb. Det viser niveauet, ikke ventetiden på netop din behandling."; the three somatic
   mixes then link the five groups with their own figures, in picker names and with the page's region. Inline links in
   the muted note, no new block, no claim of which group holds which (funnel pass 24.11, t).
+  Home says it too, inside the answer card under "Et år før", because home's default answer is the somatic mix: same
+  words and links (the chosen region kept, no prefetch), muted text-base, none for the five single operation groups
+  (funnel pass 25.11, k). A qualifier that changes what the figure is belongs where the figure is read, on every page
+  that prints it, not only in a block further down.
 - A figure the publisher itself names as wrong says so at the figure: in the history tables, the region cells of the
   quarters Sundhedsdatastyrelsen names after a new patient record system (Region Syddanmark 4. kvartal 2021 and 2022,
   Region Nordjylland 2.-4. kvartal 2022) carry "Påvirket af fejl" on a muted line under the figure, and the table is
