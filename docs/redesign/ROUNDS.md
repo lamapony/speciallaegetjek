@@ -2166,3 +2166,34 @@ operationer and knogler-muskler-led add "Disse behandlinger har deres egne tal:"
 T8 gains on result pages; T1, T3 to T7 unchanged; T2 is 120 px longer on phones on the 18 somatic-mix pages. Pins:
 `tests/e2e/group-mix.spec.ts` (60 pages' static HTML, 375 and 1440, a link click, psychiatry) and
 `tests/unit/group-mix.test.tsx` (the five mixed groups from the sheets, copy, links, place in the note).
+
+
+## Funnel pass: the result note in short paragraphs (25.11.2026 a, base `orch/sl-funnel-20261124t`)
+
+**Finding:** the funnel passes from 21.11 to 24.11 t each added a qualifier to the note under the result, always to the
+same muted `<p>`. On the base build it was one paragraph of 96 to 142 words on all 60 treatment and region pages: 15 to
+24 lines at 375 px, 18 to 27 at 320. The qualifiers T1, T3 and T8 rely on (bopælsregion, not the reader's expected wait,
+which courses count, when the clock runs, a mixed group's mean, the caution on comparing regions) sat in one grey block.
+Local build, Chromium. Analytics: no data (none by decision). Every other check was already clean before the change:
+axe (WCAG 2.2 AA and best practice) on all 63 pages, internal links, duplicate ids, heading order, Lighthouse on `/`
+(performance 0.98, accessibility 1, best practices 1; SEO 0.66 only from the deliberate noindex until a real domain).
+
+**Change:** `ResultNote` in `InfoBlocks.tsx` renders short paragraphs, same words, same order; new `mix` prop so a mixed
+group's `GroupMix` is its own paragraph after the gloss. The pages pass `lead` and `mix` only when they have text, so no
+empty paragraph.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Longest paragraph of the note at 375 px, 60 pages | 15 to 24 lines | 7 lines |
+| Same at 320 px | 18 to 27 lines | 8 lines |
+| Words in the note | 96 to 142 | 96 to 142 (unchanged) |
+| Note height at 375, kunstig hofte, Region Syddanmark | 360 px | 400 px |
+| Same, somatik and alle operationer, Region Syddanmark | 528 px | 584 px |
+| T2's Mit Sygehusvalg link at 375, kunstig hofte, Region Syddanmark | 2,405 px | 2,445 px (+40) |
+| Same, somatik, Region Syddanmark / psykiatri voksne, Region Nordjylland | 2,665 / 2,535 px | 2,721 / 2,615 px (+56 / +80) |
+| Same at 1440 (side column) | 395 px | 395 px (unchanged) |
+| axe violations, 63 pages | 0 | 0 |
+
+T1, T3 and T8 read the note's points one at a time; T2 is 40 to 80 px longer on phones, the cost of the paragraph gaps;
+desktop first screens unchanged. Pins: `tests/e2e/result-note-paragraphs.spec.ts` (60 pages at 375, no empty paragraph,
+lead and mix order) and `tests/unit/result-note-paragraphs.test.tsx` (same words as before, three to five paragraphs).

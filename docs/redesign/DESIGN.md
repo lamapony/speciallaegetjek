@@ -260,6 +260,13 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   rewritten to the clean slugs. A value that names nothing still falls back for that field only. Any new address a
   reader can copy is read this loosely wherever it is read.
 
+- A muted note is short paragraphs, one point each, never one block that grows with every qualifier: the result note
+  (`ResultNote`) is the group gloss, a mixed group's mix sentence (`mix`), where and what, which courses and when the
+  clock runs, then the comparison caution with the `/metode` link, 8 px apart. No paragraph runs over 8 lines at
+  320 px; a new qualifier joins the paragraph it belongs to or becomes its own, never lengthens the longest. No
+  headings, bullets or bold lead-ins inside it. Each pass had added a sentence to one paragraph, which reached 15 to 24
+  lines at 375 px, a block readers skim past with the qualifiers in it (funnel pass 25.11.2026 a).
+
 ## Do not
 
 - No alarm colours (red, amber, green) for long waits; no ranking sentences that shame a region ("nummer X af Y").

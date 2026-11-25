@@ -631,3 +631,10 @@ Nothing dropped or moved. Two sentences (one on psychiatry) added at the start o
 |---|---|
 | Result note (`result-note`) on the 30 treatment and region pages of somatik, psykiatri voksne, børne- og ungdomspsykiatri, alle operationer, knogler-muskler-led | New span `group-mix` after the group gloss: "Tallet er et gennemsnit for mange slags forløb. Det viser niveauet, ikke ventetiden på netop din behandling." The 18 somatic-mix pages add "Disse behandlinger har deres egne tal: Kunstig hofte, Kunstigt knæ, Brokoperation, Galdestensoperation og Meniskoperation." (5 links, the region page's region kept). Note at 375: 528 px on alle operationer, Region Syddanmark (was 408), 456 on psykiatri voksne (was 408); at 1440: 336 (was 264) |
 | The other 30 result pages, home, `/metode`, the 404 | Unchanged |
+
+### Funnel pass (25.11.2026 a, branch `orch/sl-funnel-20261125a`)
+
+| Item | Change |
+|---|---|
+| Result note (`result-note`) on all 60 treatment and region pages | One `<p>` became a `<div>` of short `<p>`s with the same words in the same order: the group gloss and, on treatment pages, "Tallene gælder Sundhedsdatastyrelsens gruppe »…«" (`result-note-lead`, only when there is text); a mixed group's "Tallet er et gennemsnit ..." with its links (`result-note-mix`, the 30 mixed pages only); "Regionen er patientens bopælsregion ..."; "Tallet gælder planlagte ..." plus "Ventetiden regnes fra ..."; "Gennemsnittet omfatter også ..." plus the comparison caution and "Sådan er tallene opgjort". Longest paragraph at 375: 7 lines (was 15 to 24); at 320: 8 (was 18 to 27). Note height at 375: 400 to 632 px (was 360 to 576) |
+| Everything else | Unchanged; no word, link or figure added or dropped |
