@@ -133,7 +133,10 @@ path** (what must stay one step away).
 - **Must understand:** the quarter, the publication date, the publisher, the dataset link, whether the figure is old,
   and what the number does not mean.
 - **Walk:** from any figure, find its source line; open `/metode` and find the source table and "Hvad tallet betyder".
-- **Time box:** 15 seconds to the source line from any figure; one tap to `/metode`.
+- **Way back:** a patient who checked "Sådan er tallene opgjort" or the header's "Metode og kilder" and taps
+  `/metode`'s "Til forsiden" gets home on the treatment and region she had, not "Alle behandlinger på sygehus
+  (somatik)" and "Hele landet", so she does not pick both again (funnel pass 25.11.2026 m).
+- **Time box:** 15 seconds to the source line from any figure; one tap to `/metode`, one tap back to the same answer.
 - **Executive path:** context line (quarter) above the figure, source line under the block.
 - **Audit path:** `/metode`'s lead, which says before anything else which figures are reproduced as published (the
   waits and course counts) and which are ours (the 30-day share, rounded to whole percent, and the median, both under

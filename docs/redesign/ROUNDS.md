@@ -2496,3 +2496,40 @@ is home's next step 44 px lower with "Hele landet", and a treatment page's next 
 `tests/e2e/national-other-treatments.spec.ts` (10 home choices and 10 pages, hrefs, order, 44 px targets, landing in
 view with the data's figures, hidden at 1440 and on paper, region links unchanged); `home-other-treatments.spec.ts`
 now expects the national link; `treatment-others.spec.ts`'s heading pins move 52 px at 375 and 768.
+
+## Funnel pass 25.11.2026 m: /metode's way home gives the choice back
+
+**Finding** (local build of #67's head, code and Chromium; analytics: no data, none by decision): T5's audit path is
+one tap to `/metode` from any figure ("Sådan er tallene opgjort" in every result note, "Metode og kilder" in the header
+and footer). The way back was not. On home with kunstig hofte and Region Nordjylland, "Metode og kilder" and then
+`/metode`'s "Til forsiden" opened home on "Alle behandlinger på sygehus (somatik)" and "Hele landet": both picks lost.
+From a region page, the note's link and `/metode`'s "Forside" did the same, although that page's own breadcrumb has
+kept its choice since 23.11 (d). Pass d left `/metode` "a fresh start" because nothing told `/metode` where the reader
+came from. No open or merged PR covers it.
+
+**Change:** every link to `/metode` carries the reader's choice in `/metode`'s hash: on home its own hash once it holds a
+choice (following the pickers), on a treatment or region page that page's choice from its path, already in the static
+HTML (`choiceToCarry`, `useMethodHref`, `MethodLink`). `/metode`'s "Forside" / "Til forsiden" reads it on arrival and
+links home with it (`carriedHomeHref`, `CarriedHomeLink`), and keeps it when "På denne side" replaces the hash. A bare
+or damaged hash keeps the bare `/`; the JSON-LD trail stays canonical. A hash only: no request, cookie or storage. With
+a hash that names no element, Next.js scrolled `<main>` to the top and hid the header (44 px at 375); those links pass
+`scroll={false}` and `/metode` starts at its top in a layout effect. No text, figure, control or position changes.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Picks on home after home (choice) → `/metode` → "Til forsiden" | 2 | 0 |
+| ... after region page → "Sådan er tallene opgjort" → "Forside" | 2 | 0 |
+| ... after treatment page → header link → "Til forsiden" | 2 | 1 (the region; as its own breadcrumb) |
+| Pages whose links to `/metode` carry the choice | 0 of 61 | 61 of 61 (home with a choice, 10 treatment, 50 region pages; header, footer, note) |
+| `/metode` scroll on arrival from home's header or footer, with a hash | | 0 px (44 px before the scroll fix) |
+| Requests carrying `behandling=`, `region=`, the treatment or the region | 0 | 0 |
+| Sideways scroll at 375, 768, 1440 | 0 | 0 |
+| Lighthouse `/` and `/metode` (perf, a11y, best practices, SEO) | | 0.99, 1, 1, 0.66 (SEO is the intentional noindex) |
+
+T5: pass, now including the way back. T1, T3, T6 readers who check the method keep their answer. T2, T4, T7, T8
+unchanged. Cost: `/metode`'s address shows the choice after `#` when reached from a page with one. Pins:
+`tests/e2e/metode-keeps-choice.spec.ts` (round trip on a phone and at desktop, the links follow the pickers, an in-page
+anchor on home and on `/metode`, every treatment page and five region pages, the footer link from the page's bottom
+opens `/metode` at its top, bare and damaged hashes, the JSON-LD trail, no request carries the choice) and
+`tests/unit/carried-choice.test.ts`. `funnel.spec.ts` and `tab-title.spec.ts` now expect the carried hash.
+Shots: `.orchestra/shots/m/` (not committed).

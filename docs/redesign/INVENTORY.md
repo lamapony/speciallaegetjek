@@ -717,3 +717,14 @@ Nothing dropped or moved out of order. One link added on home with "Hele landet"
 | "Andre behandlinger i {region}" (`home-other-treatments`), home with a region | Unchanged |
 | Treatment page jump "Andre behandlinger i hele landet" (`other-treatments-jump`), 10 pages | New below 64rem, under the note and the municipality list, before the next step: jumps to the side column's "Andre behandlinger" heading. Hidden from 64rem (the list is beside the result) and on paper. 52 px (44 + 8); the next step, history and lists below move down 52 px at 375 and 768 |
 | Region page jump, treatment page heading "Andre behandlinger", its rows, figures, source line | Unchanged |
+
+## Funnel pass 25.11.2026 m: /metode's way home gives the choice back
+
+Nothing dropped, moved or reworded. Only link targets change; no text, figure, control or position.
+
+| Item | Change |
+|---|---|
+| Header "Metode og kilder" and footer "Metode og kilder", every page | Same text and place. On home with a choice in the address: `/metode#behandling={gruppe}&region={region}` (follows the pickers); on a treatment page `/metode#behandling={gruppe}`; on a region page `/metode#behandling={gruppe}&region={region}`, already in the static HTML. Elsewhere, and on home without a choice, a bare `/metode`. `aria-current` on `/metode` unchanged. With a hash the link does not let Next.js scroll (it hid the header by 44 px); `/metode` starts at its top before paint |
+| Result note "Sådan er tallene opgjort", 60 result pages | Same text and place; target carries the page's choice as above |
+| `/metode` breadcrumb "Forside" / phone "Til forsiden" | Same text and place. Target: the choice its address arrived with (`/#behandling=...&region=...`), kept when an in-page anchor replaces the hash; a bare `/` without one, for a damaged hash, and in the static HTML and the JSON-LD trail. Supersedes "`/metode` breadcrumb: `/`, a fresh start" (funnel pass 23.11.2026 d) |
+| Header logo, the 404's "Gå til forsiden" | Unchanged: `/`, a fresh start |
