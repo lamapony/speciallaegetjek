@@ -183,6 +183,12 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   (treatment pages, home with "Hele landet") the words link that overview. Home follows the region picker
   (`HomePatientGuidance`). From 64rem treatment and region pages print the sentence in the reading column under the
   rules and leave it out of the side column, like the rules, so T6's links stay on the 1440 × 900 screen.
+  From 64rem the reading column's copy of the rules and that sentence is one section with its own section heading,
+  "Frit og udvidet frit sygehusvalg" (`ChoiceRulesSection`, 48 px above it like any section; funnel pass 25.11.2026
+  d). Without it the two paragraphs followed "Hvilken region hører min kommune til?" as more of the note, and the
+  heading outline put them under "Alle regioner, kortest først". The heading names the two rights the paragraphs
+  define, in the words of the side column's borger.dk link, and never repeats the side column's "Hvis du selv vil
+  vælge sygehus": a page's heading list holds no two headings with the same words. Below 64rem the section is hidden.
 - **Selects:** native `<select>`, label above, hint below; a hint whose text changes reserves two lines, so nothing
   under the finger moves. A short fixed hint sits on the label's line, outside the `<label>` (the control's name is
   the label alone). Disabled until the script has started; hover darkens the border to ink. The treatment select's

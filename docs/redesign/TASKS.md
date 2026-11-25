@@ -75,6 +75,9 @@ path** (what must stay one step away).
   If Peter is in doubt about his rights, the last line names Region Sjælland's patientvejledning with its phone,
   "telefon 70 15 50 01", one tap on a phone, and links its page; on Region Midtjylland's pages the contact form and the
   phone for readers without MitID; on home it follows his region picker (funnel pass 24.11.2026 q).
+  On a desktop the rules and that line sit in the reading column under the result note (the side column keeps the two
+  links), under their own heading "Frit og udvidet frit sygehusvalg", so Peter scanning down finds them as a section,
+  not as more of the grey note, and a screen reader's heading list has them (funnel pass 25.11.2026 d).
 - **Audit path:** the rules' sources (Sundheds- og Kirkeministeriet, borger.dk) and `/metode` constants, the patient-guidance line,
   the caveat that regions register differently.
 

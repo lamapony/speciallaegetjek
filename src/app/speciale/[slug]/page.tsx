@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
-import { ExtendedChoiceRule, FreeChoiceRule, GroupMix, isMixedGroup, PatientGuidance, PatientGuidanceLine, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
+import { ChoiceRulesSection, GroupMix, isMixedGroup, ResultNote, RightsBox, ScopeLine } from "@/components/InfoBlocks";
 import { Rail } from "@/components/Rail";
 import { RegionHelp } from "@/components/RegionHelp";
 import { ShareButton } from "@/components/ShareButton";
@@ -93,12 +93,9 @@ export default async function GroupPage({ params }: Params) {
           {/* Which region a town belongs to, each region opening its page for this treatment (funnel pass 24.11.2026 g). */}
           <RegionHelp className="mt-2" links={regionLinks(g, placeRegions())} />
           {/* From 64rem the side column's next step leaves out the hospital-choice rules (they pushed T6's links below the first screen), so
-              they follow the note here; below 64rem they are in the next-step block (funnel pass 23.11.2026 c, i). */}
-          <FreeChoiceRule className="mt-4 hidden lg:block" />
-          <ExtendedChoiceRule className="mt-3 hidden lg:block" group={g.slug} />
-          <PatientGuidanceLine className="mt-2 hidden lg:block">
-            <PatientGuidance />
-          </PatientGuidanceLine>
+              they follow the note here under their own heading (funnel pass 25.11.2026 d); below 64rem they are in the next-step block
+              (funnel pass 23.11.2026 c, i). */}
+          <ChoiceRulesSection group={g.slug} />
           {/* From 64rem the same block opens the side column (Rail), on the first screen. */}
           <RightsBox className="mt-12 lg:hidden" group={g.slug} />
           {/* Funnel pass 22.11.2026 (f): the national history, as the region page has its region's. Below 64rem it follows
