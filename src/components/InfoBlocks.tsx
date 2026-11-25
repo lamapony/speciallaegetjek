@@ -256,6 +256,28 @@ export function MsvSearchTerm({ group }: { group?: string }) {
   );
 }
 
+/**
+ * Under the Mit Sygehusvalg link, below 64rem (phone and tablet, home and result pages): what its figures are, against
+ * ours (funnel pass 25.11.2026 e). The reader leaves "53 dage", a realised mean in days by
+ * home region, for the hospitals' own expected waits in weeks, updated several times a day (MSV4, quoted in
+ * docs/DATA.md "B. Mit Sygehusvalg"). Without a word she compares 53 with "8" or reads weeks as days. Its "ventetid til
+ * behandling" starts where ours does, at the end of the examinations, so that is the figure to put next to ours. From
+ * 64rem every next step is a 320 px side column with no room for four more lines: on result pages they pushed T6's
+ * links down (`rule={false}` leaves the line out), and home's sticky column at 1440 × 768 no longer fit with child
+ * psychiatry's rule. There the link's own words carry "i uger".
+ */
+export function MsvUnits() {
+  return (
+    <span className="block text-sm text-muted lg:hidden" data-testid="msv-units">
+      Tallene på Mit Sygehusvalg er{" "}
+      <a href={LINKS.mitSygehusvalgMethod} rel="noopener noreferrer">
+        sygehusenes egne forventninger
+      </a>
+      , ikke afsluttet ventetid som her. Ventetid til behandling regnes også der fra endt udredning.
+    </span>
+  );
+}
+
 /** "76 63 14 90" as a dialable `tel:` address with the Danish country code. */
 export function telHref(phone: string): string {
   return `tel:+45${phone.replace(/\D/g, "")}`;
@@ -373,9 +395,10 @@ export function RightsBox({
         </li>
         <li>
           <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
-            Forventet ventetid på det enkelte sygehus: Mit Sygehusvalg
+            Forventet ventetid i uger på det enkelte sygehus: Mit Sygehusvalg
           </a>
           {searchTerm ?? <MsvSearchTerm group={group} />}
+          {rule && <MsvUnits />}
         </li>
       </ul>
       {/* The side column (rule={false}) leaves the sentence to the reading column, with the rules: there it named the

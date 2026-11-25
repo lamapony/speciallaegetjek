@@ -66,7 +66,10 @@ path** (what must stay one step away).
   »Lyskebrok« eller »Navlebrok«."): Mit Sygehusvalg has no link per treatment, and our "Brokoperation" or
   "Galdestensoperation" finds nothing there (funnel pass 23.11.2026 n). On home the same line follows the treatment
   picker, so Peter, who chose "Brokoperation" there, reads "Søg der på fx »Lyskebrok« eller »Navlebrok«." under the
-  link too (funnel pass 24.11.2026 l). A parent on børne- og ungdomspsykiatri's
+  link too (funnel pass 24.11.2026 l). Before he taps, the link says Mit Sygehusvalg's waits are in weeks, and on a phone
+  the line under it says they are the hospitals' own expectations, not realised waits like the "53 dage" he just read,
+  and that its "ventetid til behandling" starts, like ours, at the end of the examinations, so he does not set 53
+  against "8" or read weeks as days (funnel pass 25.11.2026 e). A parent on børne- og ungdomspsykiatri's
   pages reads that group's own rule, not the 30 days: since 1 January 2026 the examinations must begin within 1 month
   and treatment within 2 months of the referral, else the family may choose a private hospital (lov nr. 1762 af 29.
   december 2025, funnel pass 24.11.2026 e). On home the rule follows the picker: the parent who chose børne- og
