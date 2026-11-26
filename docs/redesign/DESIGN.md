@@ -290,7 +290,12 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   own hash, or a result page's choice from its path, `choiceToCarry`), and `/metode`'s "Forside" / "Til forsiden"
   links it back (`carriedHomeHref`, `CarriedHomeLink`); an in-page anchor there does not lose it. Without a choice, or
   with a hash that names no treatment, it stays a bare `/`. A hash that names no element must not let Next.js scroll:
-  such links pass `scroll={false}` and the target page starts at its top before paint (funnel pass 25.11.2026 m).
+  such links pass `scroll={false}` and the target page starts at its top before paint (funnel pass 25.11.2026 m). Every
+  treatment in `/metode`'s "Behandlinger og officielle betegnelser" (`MethodGroupList`) also links directly to its
+  result page (`/speciale/{slug}` in static HTML and without a region, `/speciale/{slug}/{region}` when `/metode`
+  arrived with a carried place region via `carriedRegion`, kept after in-page jumps such as `#behandlinger`, with
+  `prefetch={false}` and a 44 px padded hit area whose focus ring draws on the words): a reader who checks which
+  official group covers her treatment never hits a dead end 2,600 to 3,976 px down the page (funnel pass 25.11.2026 p).
 - An almost-right result-page address is read, not thrown away: the 404 names the page a `/speciale/...` path meant
   ("Mente du:" and the page's title as the link, `near-miss.ts`), after folding case, æ/ø/å, punctuation and the word
   "Region", and a municipality in the region slot names its region with the Danmarks Statistik source. Exact matches

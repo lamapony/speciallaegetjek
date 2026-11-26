@@ -746,3 +746,12 @@ Nothing dropped, added or reworded. Only the order of the two side-column lists 
 |---|---|
 | Treatment pages' side nav (`Rail`), 10 pages | "Andre behandlinger" (with the country's figure per row since 25.11 j) now precedes "Regioner", matching region pages. At 1440 × 900 it lifts by 276 px (709-743 → 433-467 px), putting 8 of 9 rows on the first screen on all 10 pages (was 1 to 2 of 9; 80 of 90 rows vs 18 of 90). At 375 px it lifts by 276 px (3,856 → 3,580 px on kunstig hofte) straight after the history table; at 768 px it sits in the left column beside "Regioner" (both at 3,050 px). All 5 "Regioner" links remain right below it |
 | Region pages (50), home, `/metode`, the 404, print output | Unchanged |
+
+## Funnel pass 25.11.2026 p: /metode's treatment list links each group (keeping the carried region)
+
+Nothing dropped, reworded or shifted in height. All 10 treatment names in `/metode`'s "Behandlinger og officielle betegnelser" become links.
+
+| Item | Change |
+|---|---|
+| `/metode` "Behandlinger og officielle betegnelser" (`mapping`), 10 items | Each group label (`MethodGroupList`, `src/components/MethodLink.tsx`) now links to `/speciale/{slug}` in static HTML, without JavaScript and without a carried region (was plain unlinked `<span>`, 0 of 10). When `/metode` arrived with a carried place region in its hash (`carriedRegion` in `url-state.ts`, e.g. `#behandling=brok&region=sjaelland`), all 10 link to `/speciale/{slug}/{region}`, kept after in-page jumps such as `#behandlinger`; `prefetch={false}` prevents leaking the region in background requests. Padded 44 px tap target (`-my-2.5 py-2.5 min-h-11`, focus ring on the words); list height and total page height unchanged (789 / 647 / 647 px; 7,090 / 5,207 / 5,015 px at 375 / 768 / 1440) |
+| Official titles, sheet names, unmapped-labels note, KN classification link, breadcrumb, contents nav, other pages | Unchanged |

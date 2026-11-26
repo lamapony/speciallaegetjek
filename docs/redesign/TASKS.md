@@ -173,7 +173,9 @@ path** (what must stay one step away).
   behandlinger i hele landet" under the note jumps to it, as region pages have done since v2 r2, and home's default
   answer ("Hele landet") links it too, so a reader who has not picked a region reaches the second treatment's national
   figure in one tap instead of a select change (funnel pass 25.11.2026 l).
-- **Audit path:** the group's official name (hint under the select, note on treatment pages, `/metode`).
+- **Audit path:** the group's official name (hint under the select, note on treatment pages, `/metode`, where every
+  treatment in "Behandlinger og officielle betegnelser" links directly to its result page, keeping her region when she
+  arrived with one; funnel pass 25.11.2026 p).
 - If she keeps both choices open in two tabs of home, or bookmarks them for her parents, each tab and bookmark is
   named after its choice ("Ventetid på galdestensoperation i Region Sjælland | Speciallægetjek"), not twice
   "Speciallægetjek: ventetid til behandling i din region" (funnel pass 24.11.2026 i).
@@ -215,7 +217,9 @@ path** (what must stay one step away).
   holds a mixed group, the default "Alle behandlinger på sygehus (somatik)" included, so "29 dage" is not read as the
   wait for her operation before she has opened the picker; the somatic mixes link the five own-figure groups with her
   region kept (funnel pass 25.11.2026 k).
-- **Audit path:** `/metode` "Behandlinger og officielle betegnelser" (every group in the publisher's file is listed).
+- **Audit path:** `/metode` "Behandlinger og officielle betegnelser" (every group in the publisher's file is listed,
+  and each links straight to its figures — keeping her region when she came with one — so she opens the group she
+  identified in one tap; funnel pass 25.11.2026 p).
 
 Added in the funnel pass of 22.11.2026 (g).
 

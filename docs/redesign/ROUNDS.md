@@ -2615,3 +2615,45 @@ Chromium computes `<button className="inline">` inside `RegionHelp` as `display:
 the same pseudo-element hit area used on home's label link (`relative after:absolute after:inset-x-0 after:-bottom-5
 after:-top-1 after:content-['']`) raises each region button's tap target to 48 px without shifting layout or overlapping
 the summary above it.
+
+## Funnel pass 25.11.2026 p: /metode's treatment list links each group (keeping the carried region)
+
+**Finding** (local build of #70's head, code and Chromium; analytics: no data, none by decision): `/metode`'s
+"Behandlinger og officielle betegnelser" (`#behandlinger`, `[data-testid="mapping"]`) is the audit path for T6 and T8,
+and the only place on the site that prints Sundhedsdatastyrelsen's official title and Excel sheet for each of the ten
+groups (such as `Kirurgi, operationskapitel KN (Operationer på bevægeapparatet)`). Every other treatment list on the
+site links each group to its figures (home `<noscript>`, home `GroupMix`, home `HomeNotListedBox`, result pages' `Rail`,
+and the 404). On `/metode`, 0 of 10 group names were links — every label was a plain `<span>`, sitting 3,976 px down
+`/metode` at 375 px (2,609 px at 1440). A reader who checked which official group covers her treatment hit a dead end
+and had to scroll back up to "Til forsiden" (or use Back) and pick the group again, even though `/metode`'s hash already
+carries her region from home or a region page since 25.11 (m). No open or merged PR covers it.
+
+**Change:** `carriedRegion(hash, regions)` in `src/lib/url-state.ts` reads a valid place region from `/metode`'s carried
+hash (ignoring `"hele-landet"`, unknown slugs, anchors and damaged hashes). `MethodGroupList` in
+`src/components/MethodLink.tsx` renders `[data-testid="mapping"]` on `/metode` (receiving the 10 groups and 5 region
+slugs from the server page so `/metode`'s client bundle never pulls `waits.json`): in static HTML, without JavaScript
+and without a carried region, all 10 group names link to `/speciale/{slug}`; when `/metode` arrived with a carried
+region (e.g. `#behandling=brok&region=sjaelland`), all 10 link to `/speciale/{slug}/{region}` and keep that region even
+after jumping via "På denne side" (`#behandlinger`). Links pass `prefetch={false}` so no background request names the
+carried region, and use a padded 44 px hit area (`-my-2.5 py-2.5 min-h-11`, focus ring on the words) so list height,
+page height and visual proximity to each official title stay unchanged.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Linked treatments in `/metode` "Behandlinger og officielle betegnelser" | 0 of 10 | 10 of 10 (10 of 10 in static HTML / no-JS) |
+| Carried region kept on `/metode` treatment links (incl. after `#behandlinger` jump) | 0 of 5 regions | 5 of 5 regions (1 tap from official name to regional page) |
+| Minimum tap target height of the 10 group links | n/a | 44 px |
+| List / page height at 375, 768, 1440 px | 789 / 647 / 647; 7,090 / 5,207 / 5,015 px | 789 / 647 / 647; 7,090 / 5,207 / 5,015 px (0 px shift) |
+| Requests carrying the carried choice before click | 0 | 0 |
+| Sideways scroll at 375, 768, 1440 (and 150 % / 200 % text at 320–414) | 0 | 0 |
+| Axe violations on `[data-testid="mapping"]` and `/metode` | 0 | 0 |
+| Lighthouse `/` and `/metode` (perf, a11y, best practices, SEO) | | 1, 1, 1, 0.66 on both (CLS 0; SEO is the intentional noindex) |
+
+T6 and T8 audit paths on `/metode`: pass (1 tap from any official group definition straight to its figures, keeping the
+reader's region when carried from home or a region page). T1 to T5 and T7 unchanged. Cost: `/metode` First Load JS grows
+from 108 to 109 kB (+1 kB). Pins: `tests/e2e/metode-groups.spec.ts` (bare `/metode` + 44 px targets + axe + click,
+carried region + `#behandlinger` jump + privacy + click, all 5 regions + `hele-landet` / treatment-only / unknown /
+damaged hashes, no-JS static HTML) and unit tests in `tests/unit/carried-choice.test.ts` and
+`tests/unit/metode-groups.test.tsx`.
+Shots (not committed): `.orchestra/shots/p/before/metode{,-behandlinger}-{375,768,1440}{,-fold}.png` and
+`.orchestra/shots/p/after/metode{,-behandlinger}-{375,768,1440}{,-fold}.png`.
