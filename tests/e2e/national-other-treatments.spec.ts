@@ -46,7 +46,7 @@ test("home's link lands on the list in view, with every other treatment's nation
   }
 });
 
-test("a treatment page on a phone or tablet jumps to the list from under the note, before the next step and the history", async ({ page }) => {
+test("a treatment page on a phone or tablet jumps to the list from the answer panel, under the next step's jump", async ({ page }) => {
   for (const w of [375, 768]) {
     await page.setViewportSize({ width: w, height: w === 375 ? 812 : 1024 });
     for (const g of groups) {
@@ -56,12 +56,15 @@ test("a treatment page on a phone or tablet jumps to the list from under the not
       await expect(jump).toHaveAttribute("href", "#andre-behandlinger");
       const box = (await jump.boundingBox())!;
       expect(box.height).toBeGreaterThanOrEqual(44);
+      // Funnel pass 26.11.2026 b: in the answer panel right under "Hvis du selv vil vælge sygehus", before the list.
+      const panel = (await page.getByTestId("result").boundingBox())!;
+      const rightsJump = (await page.getByTestId("rights-jump").boundingBox())!;
+      const list = (await page.getByRole("heading", { name: "Alle regioner, kortest først" }).boundingBox())!;
       const note = (await page.getByTestId("result-note").boundingBox())!;
-      const rights = (await page.getByTestId("rights").first().boundingBox())!;
-      const history = (await page.getByTestId("national-history").boundingBox())!;
-      expect(box.y, g.slug).toBeGreaterThan(note.y + note.height);
-      expect(box.y, g.slug).toBeLessThan(rights.y);
-      expect(box.y, g.slug).toBeLessThan(history.y);
+      expect(box.y, g.slug).toBeGreaterThan(panel.y);
+      expect(box.y, g.slug).toBeGreaterThanOrEqual(rightsJump.y + rightsJump.height - 1);
+      expect(box.y + box.height, g.slug).toBeLessThan(list.y);
+      expect(box.y, g.slug).toBeLessThan(note.y);
     }
     await page.goto("/speciale/kunstig-hofte");
     await page.getByTestId("other-treatments-jump").click();

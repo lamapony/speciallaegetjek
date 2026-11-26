@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
 import { ChoiceRulesSection, GroupMix, isMixedGroup, ResultNote, RightsBox, RightsJump, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
-import { OTHER_TREATMENTS_ID, Rail } from "@/components/Rail";
+import { OtherTreatmentsJump, Rail } from "@/components/Rail";
 import { RegionHelp } from "@/components/RegionHelp";
 import { ShareButton } from "@/components/ShareButton";
 import { StaleFlag } from "@/components/StaleFlag";
@@ -82,6 +82,9 @@ export default async function RegionPage({ params }: Params) {
         <HistoryJump place={r.name} yearAgo={yearBefore(g.slug, r.slug)} where="i regionen" />
         {/* Below 64rem the next step is about two screens down; this names it on the first screen (funnel pass 25.11.2026 f). */}
         <RightsJump />
+        {/* Below 64rem the side column's treatment links, region kept, are about three screens down (TASKS.md T6, v2 r2):
+            the panel names them under the next step, as home's answer does (funnel pass 26.11.2026 b). */}
+        <OtherTreatmentsJump place={r.name} />
 
         {/* Round 2: how the region compares comes before how it has changed. */}
         <div className="mt-8" data-testid="result">
@@ -103,14 +106,6 @@ export default async function RegionPage({ params }: Params) {
           they follow the note here under their own heading (funnel pass 25.11.2026 d); below 64rem they are in the next-step block
           (funnel pass 23.11.2026 c, i). */}
       <ChoiceRulesSection group={g.slug} region={r.slug} />
-      {/* Below 64rem the side column's treatment links come after the history, about three screens down: one link here
-          takes the reader to them, region kept (TASKS.md T6, v2 r2). It follows the qualifier, so the qualifier still
-          reads as the result's note. From 64rem the links are in view beside the result. */}
-      <p className="mt-2 lg:hidden print:hidden">
-        <a href={`#${OTHER_TREATMENTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="other-treatments-jump">
-          Andre behandlinger i {r.name}
-        </a>
-      </p>
       {/* Below 64rem the next step follows the list, before the history (T2); from 64rem it opens the side column. */}
       <RightsBox className="mt-12 lg:hidden" group={g.slug} region={r.slug} />
 

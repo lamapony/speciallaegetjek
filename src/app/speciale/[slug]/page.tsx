@@ -4,7 +4,7 @@ import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
 import { ChoiceRulesSection, GroupMix, isMixedGroup, ResultNote, RightsBox, RightsJump, ScopeLine } from "@/components/InfoBlocks";
-import { OTHER_TREATMENTS_ID, Rail } from "@/components/Rail";
+import { OtherTreatmentsJump, Rail } from "@/components/Rail";
 import { RegionHelp } from "@/components/RegionHelp";
 import { ShareButton } from "@/components/ShareButton";
 import { SourceLine } from "@/components/SourceLine";
@@ -70,6 +70,10 @@ export default async function GroupPage({ params }: Params) {
               <HistoryJump place="hele landet" yearAgo={yearBefore(g.slug, "hele-landet")} where="i hele landet" gap={hasWithin30(national) ? "mt-1" : "mt-4"} />
               {/* Below 64rem the next step is about two screens down; this names it on the first screen (funnel pass 25.11.2026 f). */}
               <RightsJump />
+              {/* Below 64rem the side column's "Andre behandlinger", with the country's figure for each (funnel pass
+                  25.11.2026 j), is about 3,800 px down at 375: the panel names it under the next step, as home's answer
+                  and region pages do (funnel passes 25.11.2026 l, 26.11.2026 b). */}
+              <OtherTreatmentsJump place="hele landet" />
             </div>
             <div>
               <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
@@ -98,14 +102,6 @@ export default async function GroupPage({ params }: Params) {
               they follow the note here under their own heading (funnel pass 25.11.2026 d); below 64rem they are in the next-step block
               (funnel pass 23.11.2026 c, i). */}
           <ChoiceRulesSection group={g.slug} />
-          {/* Below 64rem the side column's "Andre behandlinger", with the country's figure for each (funnel pass 25.11.2026 j),
-              comes after the history, about 3,800 px down at 375. One link here jumps to it, as on region pages (v2 r2);
-              from 64rem the list is beside the result (funnel pass 25.11.2026 l). */}
-          <p className="mt-2 lg:hidden print:hidden">
-            <a href={`#${OTHER_TREATMENTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="other-treatments-jump">
-              Andre behandlinger i hele landet
-            </a>
-          </p>
           {/* From 64rem the same block opens the side column (Rail), on the first screen. */}
           <RightsBox className="mt-12 lg:hidden" group={g.slug} />
           {/* Funnel pass 22.11.2026 (f): the national history, as the region page has its region's. Below 64rem it follows

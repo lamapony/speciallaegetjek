@@ -32,9 +32,10 @@ test("region page: the note follows the result and comes before the next step on
   const rights = (await page.getByTestId("rights").first().boundingBox())!;
   expect(box.y).toBeGreaterThan(panel.y + panel.height);
   expect(box.y + box.height).toBeLessThan(rights.y);
-  // The jump to the region-keeping treatment links still follows the note (v2 r2).
+  // The jump to the region-keeping treatment links sits in the answer panel, above the note (funnel pass 26.11.2026 b).
   const jump = (await page.getByTestId("other-treatments-jump").boundingBox())!;
-  expect(jump.y).toBeGreaterThan(box.y + box.height);
+  expect(jump.y).toBeGreaterThan(panel.y);
+  expect(jump.y + jump.height).toBeLessThan(box.y);
 });
 
 test("treatment and region pages carry the same note, the treatment page adds the group name", async ({ page }) => {

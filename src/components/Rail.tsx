@@ -11,6 +11,26 @@ import { StaleFlag } from "./StaleFlag";
 export const OTHER_TREATMENTS_ID = "andre-behandlinger";
 
 /**
+ * Below 64rem, one link from the answer to "Andre behandlinger" at the end of the page, in home's words: "Andre
+ * behandlinger i {region}" on region pages (the list keeps the region), "... i hele landet" on treatment pages (the
+ * list carries the country's figures). Funnel pass 26.11.2026 b: it sat after the note and the municipality list,
+ * 1,637 to 1,909 px under the figure at 375 (2,026 to 2,331 px from the top), while home prints the same link inside
+ * the answer under "Udvikling over tid". A reader who landed from a search on the wrong group, or wants a second
+ * treatment's figure, had to scroll past the whole note to learn the list was there. It now sits in the answer panel
+ * under "Hvis du selv vil vælge sygehus", so the panel names all three places the answer leads to. A move, not a
+ * second link. From 64rem the list is beside the result, so the link is hidden there; it does nothing on paper.
+ */
+export function OtherTreatmentsJump({ place }: { place: string }) {
+  return (
+    <p className="lg:hidden print:hidden">
+      <a href={`#${OTHER_TREATMENTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="other-treatments-jump">
+        Andre behandlinger i {place}
+      </a>
+    </p>
+  );
+}
+
+/**
  * The side column of treatment and region pages (v2 r1). From 64rem it starts with the next step (choosing a
  * hospital), so it is on the first screen; below 64rem that block follows the ranked list in the main column instead
  * (the page renders it there with `lg:hidden`). Then the navigation: "Andre behandlinger" comes first on both page
