@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { carriedHomeHref, choiceToCarry, homeHref } from "../../src/lib/url-state";
+import { carriedHomeHref, carriedRegion, choiceToCarry, homeHref } from "../../src/lib/url-state";
 import { methodScroll } from "../../src/components/MethodLink";
 
 describe("choiceToCarry (funnel pass 25.11.2026 m)", () => {
@@ -38,5 +38,28 @@ describe("methodScroll", () => {
   it("turns Next.js's scroll off only for a hash, which it would scroll the header away for", () => {
     expect(methodScroll("/metode#behandling=brok")).toBe(false);
     expect(methodScroll("/metode")).toBeUndefined();
+  });
+});
+
+describe("carriedRegion (funnel pass 25.11.2026 p)", () => {
+  const REGIONS = ["hovedstaden", "midtjylland", "nordjylland", "sjaelland", "syddanmark"];
+
+  it("returns a known place region from a carried hash", () => {
+    expect(carriedRegion("#behandling=brok&region=sjaelland", REGIONS)).toBe("sjaelland");
+    expect(carriedRegion("#behandling=kunstig-hofte&region=NORDJYLLAND", REGIONS)).toBe("nordjylland");
+  });
+
+  it("returns null for hele-landet, unknown regions, anchors, missing treatment or damaged hashes", () => {
+    for (const h of [
+      "",
+      "#behandlinger",
+      "#behandling=brok",
+      "#behandling=brok&region=hele-landet",
+      "#behandling=brok&region=ukendt",
+      "#region=sjaelland",
+      "#behandling=%3Cscript%3E&region=sjaelland",
+    ]) {
+      expect(carriedRegion(h, REGIONS), h).toBeNull();
+    }
   });
 });

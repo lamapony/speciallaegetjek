@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import manifestJson from "../../../data/manifest.json";
 import { CONSTANTS, LINKS, SITE_URL } from "@/lib/constants";
-import { DATA, lateSeries } from "@/lib/data";
+import { DATA, lateSeries, placeRegions } from "@/lib/data";
 import { formatDate, formatNumber, formatTimestamp } from "@/lib/format";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { KeepTogether } from "@/components/KeepTogether";
+import { MethodGroupList } from "@/components/MethodLink";
 import { datasetLd, ldJson, OG_BASE } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -198,14 +199,10 @@ export default function Method() {
 
       <section aria-labelledby="behandlinger" className="mt-12">
         <h2 id="behandlinger" className="text-xl font-bold">Behandlinger og officielle betegnelser</h2>
-        <ul className="mt-3 space-y-4" data-testid="mapping">
-          {DATA.groups.map((g) => (
-            <li key={g.slug}>
-              <span className="font-bold">{g.label}</span>
-              <span className="mt-1 block text-sm text-muted">{g.official.title} (ark <KeepTogether text={`»${g.official.sheet}«`} />)</span>
-            </li>
-          ))}
-        </ul>
+        <MethodGroupList
+          groups={DATA.groups.map(({ slug, label, official }) => ({ slug, label, official }))}
+          regions={placeRegions().map((r) => r.slug)}
+        />
         <p className="mt-3 text-sm text-muted">
           {/* The pipeline's mapping check, said plainly: every label in the file belongs to one of the groups above. */}
           {manifest.unmappedLabels.length === 0

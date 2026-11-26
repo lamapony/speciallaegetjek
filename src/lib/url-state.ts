@@ -94,3 +94,14 @@ export function carriedHomeHref(hash: string): string {
   const c = carried(hash);
   return c ? homeHref(c) : "/";
 }
+
+/**
+ * The place region carried in `/metode`'s hash, when it names one of `regions` (never "hele-landet"), else null
+ * (funnel pass 25.11.2026 p). Used by `/metode`'s treatment list so opening a group after checking its official name
+ * keeps the reader's region, as home's mix and closest-group links do.
+ */
+export function carriedRegion(hash: string, regions: readonly string[]): string | null {
+  if (!isToolHash(hash)) return null;
+  const r = carried(hash)?.region;
+  return r && r !== "hele-landet" && regions.includes(r) ? r : null;
+}
