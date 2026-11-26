@@ -46,9 +46,14 @@ Hvad betyder tallet? ...
   both, keeping the region on region pages, then "Regioner"; funnel pass 25.11.2026 o) and is not sticky, because it is
   taller than a laptop screen.
 - **Below 64rem** the next step comes straight after the result (on region pages before the history), then the
-  explanations, then the navigation lists (two columns from 48rem). On region pages one link under the result panel,
-  "Andre behandlinger i {region}", jumps to the region-keeping treatment list at the end (T6, v2 r2); on treatment
-  pages "Andre behandlinger i hele landet" jumps to the list with the country's figures (funnel pass 25.11.2026 l).
+  explanations, then the navigation lists (two columns from 48rem). On region pages one link, "Andre behandlinger i
+  {region}", jumps to the region-keeping treatment list at the end (T6, v2 r2); on treatment pages "Andre behandlinger
+  i hele landet" jumps to the list with the country's figures (funnel pass 25.11.2026 l). Both sit inside the answer
+  panel, under "Hvis du selv vil vælge sygehus" and before "Alle regioner, kortest først", as home's answer lists its
+  links under the figure (funnel pass 26.11.2026 b; before, they followed the note, 1,637 to 1,909 px under the figure).
+- **Rule: the answer panel names every place the answer leads to.** A jump to another block on the same page goes in
+  the panel's link group under the figure, never after the note, where a phone reader meets it only after the whole
+  qualifier. Move a jump there; do not print a second copy.
 - **`/metode`** follows the same grid: 44rem reading column on the left, its contents list as the 20rem side column on
   the right (sticky), first in the DOM; below 64rem the contents list sits under the lead (v2 r2). The lead says
   which figures are reproduced as published (waits, course counts: nothing estimated, rounded or filled in) and which

@@ -170,7 +170,9 @@ path** (what must stay one step away).
   region (funnel pass 25.11.2026 j), and sits before "Regioner" in the side column (matching region pages) so 8 of 9
   other treatments, including Brokoperation on `/speciale/galdesten` and Galdestensoperation on `/speciale/brok`, are
   readable on the 1440 × 900 first screen without scrolling past five duplicate region links (funnel pass 25.11.2026 o). On a phone that list is about 3,900 px down the treatment page; "Andre
-  behandlinger i hele landet" under the note jumps to it, as region pages have done since v2 r2, and home's default
+  behandlinger i hele landet" in the answer panel, under "Hvis du selv vil vælge sygehus", jumps to it (on region pages
+  "Andre behandlinger i {region}"; both moved there from under the note in funnel pass 26.11.2026 b, 301 to 377 px
+  under the figure instead of 1,637 to 1,909 px), and home's default
   answer ("Hele landet") links it too, so a reader who has not picked a region reaches the second treatment's national
   figure in one tap instead of a select change (funnel pass 25.11.2026 l).
 - **Audit path:** the group's official name (hint under the select, note on treatment pages, `/metode`, where every

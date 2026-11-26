@@ -755,3 +755,13 @@ Nothing dropped, reworded or shifted in height. All 10 treatment names in `/meto
 |---|---|
 | `/metode` "Behandlinger og officielle betegnelser" (`mapping`), 10 items | Each group label (`MethodGroupList`, `src/components/MethodLink.tsx`) now links to `/speciale/{slug}` in static HTML, without JavaScript and without a carried region (was plain unlinked `<span>`, 0 of 10). When `/metode` arrived with a carried place region in its hash (`carriedRegion` in `url-state.ts`, e.g. `#behandling=brok&region=sjaelland`), all 10 link to `/speciale/{slug}/{region}`, kept after in-page jumps such as `#behandlinger`; `prefetch={false}` prevents leaking the region in background requests. Padded 44 px tap target (`-my-2.5 py-2.5 min-h-11`, focus ring on the words); list height and total page height unchanged (789 / 647 / 647 px; 7,090 / 5,207 / 5,015 px at 375 / 768 / 1440) |
 | Official titles, sheet names, unmapped-labels note, KN classification link, breadcrumb, contents nav, other pages | Unchanged |
+
+## Funnel pass 26.11.2026 b: the other-treatments jump moves into the answer panel
+
+| Item | Change |
+|---|---|
+| Region page jump "Andre behandlinger i {region}" (`other-treatments-jump`), 50 pages | Moved below 64rem from after the note and the municipality list into the answer panel (`region-latest`), under "Hvis du selv vil vælge sygehus" (`rights-jump`), before "Alle regioner, kortest først". Same words, same target (`#andre-behandlinger`), 44 px, hidden from 64rem and on paper. One copy per page |
+| Treatment page jump "Andre behandlinger i hele landet" (`other-treatments-jump`), 10 pages | Same move, into the `result` panel under `rights-jump` |
+| Component | New `OtherTreatmentsJump` in `src/components/Rail.tsx` (both page kinds), replacing the two inline copies |
+| Note, municipality list, next step, history, side column, home | Unchanged; below 64rem everything after the panel sits 8 px higher (the jump's old `mt-2` gap is gone) |
+

@@ -2657,3 +2657,36 @@ damaged hashes, no-JS static HTML) and unit tests in `tests/unit/carried-choice.
 `tests/unit/metode-groups.test.tsx`.
 Shots (not committed): `.orchestra/shots/p/before/metode{,-behandlinger}-{375,768,1440}{,-fold}.png` and
 `.orchestra/shots/p/after/metode{,-behandlinger}-{375,768,1440}{,-fold}.png`.
+
+## Funnel pass 26.11.2026 b: the other-treatments jump sits in the answer panel
+
+**Finding** (local build of #71's head, code and Chromium; analytics: no data, none by decision): home's answer lists
+its three links under the figure ("Ventetid på ..., alle regioner", "Udvikling over tid i ...", "Andre behandlinger i
+..."). Below 64rem the result pages' panel named only two ("Udvikling over tid", "Hvis du selv vil vælge sygehus"):
+the jump to "Andre behandlinger" followed the note's five paragraphs and the municipality list, 2,026 to 2,331 px from
+the top and 1,637 to 1,909 px under the figure at 375 (1,700 to 1,933 and 1,389 to 1,589 at 768), on all 60 pages. A
+reader who landed from a search on a group that is not hers (T3, T8), or wants a second treatment's figure for her region
+(T6), had to read past the whole qualifier to learn the list existed. No open or merged PR covers it (#67 added the
+treatment page's jump under the note; #70 moved the list itself in the side column; #63 added the rights jump).
+
+**Change:** `OtherTreatmentsJump` in `src/components/Rail.tsx`, rendered in the answer panel of region and treatment
+pages right after `RightsJump`; the two inline copies after the note are removed. Same words, target, test id, 44 px
+target, `lg:hidden print:hidden`.
+
+| Measure (local build, Chromium, 60 result pages) | Before | After |
+|---|---|---|
+| Jump inside the answer panel | 0 of 60 | 60 of 60 |
+| Jump distance under the figure, 375 | 1,637 to 1,909 px | 301 to 377 px |
+| Jump from the top, 375 / 768 | 2,026 to 2,331 / 1,700 to 1,933 px | 656 to 833 / 564 to 626 px |
+| Jump on the first screen, 375 × 812 / 768 × 1024 | 0 / 0 of 60 | 26 / 60 of 60 |
+| Copies of the jump per page | 1 | 1 |
+| Side list heading on `/speciale/kunstig-hofte`, 375 / 768 / 1440 | 3,580 / 3,050 / 454 px | 3,572 / 3,042 / 454 px |
+| Sideways scroll at 375 and 768 | 0 | 0 |
+| Lighthouse `/` and `/speciale/kunstig-hofte/syddanmark` | | 0.99, 1, 1, 0.66 (CLS 0; SEO is the intentional noindex) |
+
+T6 on a phone: the second treatment is one tap from the panel, without passing the note. T3 and T8 readers who landed on
+the wrong group see the way to the others under the figure. T1, T2, T4, T5, T7 unchanged; desktop unchanged.
+Pins: `tests/e2e/answer-other-treatments-jump.spec.ts` (50 region pages at 375 and 768, click lands on the list, hidden
+at 1440), updated `national-other-treatments.spec.ts`, `funnel.spec.ts` and `treatment-others.spec.ts` (8 px).
+Shots (not committed): `.orchestra/shots/q/before/` and `.orchestra/shots/q/after/`.
+
