@@ -2,8 +2,9 @@ import { expect, test } from "@playwright/test";
 import { REGIONS, byId, daDays, groups, waits } from "./helpers";
 
 // Funnel pass 23.11.2026 h (TASKS.md T6 from home): with a region chosen, home showed one treatment's figure, and
-// comparing treatments where you live took one select change per figure. One link under the list lands on the region
+// comparing treatments where you live took one select change per figure. One link in the answer lands on the region
 // page's list, which holds every other treatment's figure for the same region and quarter (funnel pass 22.11.2026 k).
+// Since funnel pass 27.11.2026 b the link sits in the answer before the list (home-answer-links.spec.ts).
 
 const regionName = (slug: string) => byId.get(`somatik|${slug}|${waits.latestQuarter}`)!.regionName;
 

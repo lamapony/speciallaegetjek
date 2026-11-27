@@ -145,6 +145,47 @@ export function HomeTool() {
 
   const answer = mine ?? national;
 
+  // The answer's link group (funnel pass 27.11.2026 b): the next step (phones), history, other treatments. "Udvikling over tid" and "Andre behandlinger" sat under the list with the share button, 802 to
+  // 1,139 px under the figure at 375 and 686 to 899 px at 1440, below the first screen at every width for all 60 choices,
+  // while the result pages print both under the figure (22.11.2026 h, 26.11.2026 b). DESIGN.md: the answer panel names
+  // every place the answer leads to. A move, not a second copy; same words, targets and test ids. Not on paper.
+  const historyLink = (
+    <p className="print:hidden" data-testid="home-history">
+      {/* With "Hele landet" (the default) the history is the treatment page's national table (funnel pass 22.11.2026 f).
+          Both links land on the table itself; the region link opened the page top, 2.2 screens above it at 375 (h). */}
+      {state.region !== "hele-landet" ? (
+        <Link prefetch={false} href={`/speciale/${group.slug}/${state.region}#${HISTORY_ID}`} className="inline-flex min-h-11 items-center">
+          Udvikling over tid i {mine?.regionName}
+        </Link>
+      ) : (
+        <Link prefetch={false} href={`/speciale/${group.slug}#${HISTORY_ID}`} className="inline-flex min-h-11 items-center">
+          Udvikling over tid i hele landet
+        </Link>
+      )}
+    </p>
+  );
+
+  // With a region, comparing treatments there took one select change per figure (nine for all ten). The region page's
+  // side list holds every other treatment's figure for the region and quarter (funnel pass 22.11.2026 k); this lands
+  // on it, in the region page's own words (funnel pass 23.11.2026 h). With "Hele landet" (the default) it lands on the
+  // treatment page's list, which carries the country's figure for every other treatment since funnel pass 25.11.2026 j
+  // (funnel pass 25.11.2026 l): before, the default answer had no way to a second treatment but the select.
+  const otherTreatmentsLink = mine ? (
+    <p className="print:hidden">
+      <Link prefetch={false} href={`${regionPath(group, { slug: mine.region })}#${OTHER_TREATMENTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="home-other-treatments">
+        Andre behandlinger i {mine.regionName}
+      </Link>
+    </p>
+  ) : (
+    state.region === "hele-landet" && (
+      <p className="print:hidden">
+        <Link prefetch={false} href={`${groupPath(group)}#${OTHER_TREATMENTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="home-other-treatments">
+          Andre behandlinger i hele landet
+        </Link>
+      </p>
+    )
+  );
+
   const links = (
     <ul className="mt-4 text-base print:hidden">
       <li>
@@ -152,39 +193,6 @@ export function HomeTool() {
           Ventetid på {lower}, alle regioner
         </Link>
       </li>
-      {/* With "Hele landet" (the default) the history is the treatment page's national table (funnel pass 22.11.2026 f).
-          Both links land on the table itself; the region link opened the page top, 2.2 screens above it at 375 (h). */}
-      <li>
-        {state.region !== "hele-landet" ? (
-          <Link prefetch={false} href={`/speciale/${group.slug}/${state.region}#${HISTORY_ID}`} className="inline-flex min-h-11 items-center">
-            Udvikling over tid i {mine?.regionName}
-          </Link>
-        ) : (
-          <Link prefetch={false} href={`/speciale/${group.slug}#${HISTORY_ID}`} className="inline-flex min-h-11 items-center">
-            Udvikling over tid i hele landet
-          </Link>
-        )}
-      </li>
-      {/* With a region, comparing treatments there took one select change per figure (nine for all ten). The region page's
-          side list holds every other treatment's figure for the region and quarter (funnel pass 22.11.2026 k); this lands
-          on it, in the region page's own words (funnel pass 23.11.2026 h). With "Hele landet" (the default) it lands on the
-          treatment page's list, which carries the country's figure for every other treatment since funnel pass 25.11.2026 j
-          (funnel pass 25.11.2026 l): before, the default answer had no way to a second treatment but the select. */}
-      {mine ? (
-        <li>
-          <Link prefetch={false} href={`${regionPath(group, { slug: mine.region })}#${OTHER_TREATMENTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="home-other-treatments">
-            Andre behandlinger i {mine.regionName}
-          </Link>
-        </li>
-      ) : (
-        state.region === "hele-landet" && (
-          <li>
-            <Link prefetch={false} href={`${groupPath(group)}#${OTHER_TREATMENTS_ID}`} className="inline-flex min-h-11 items-center" data-testid="home-other-treatments">
-              Andre behandlinger i hele landet
-            </Link>
-          </li>
-        )
-      )}
       {/* Sends the result page for this choice, not home's hash: its preview carries the figure (funnel pass 23.11.2026 g). */}
       <li>
         <ShareButton meta={pageMeta(state.group, state.region)!} />
@@ -277,8 +285,12 @@ export function HomeTool() {
           {/* Below 64rem the next step follows the list, 1,152 to 1,444 px under the figure at 375, and nothing in the answer
               named it; the result pages' answer names it in the same place (funnel pass 25.11.2026 f), now home's too
               (funnel pass 27.11.2026 a). From 64rem it opens the side column on the first screen, so the link is hidden
-              there. An in-page anchor: the reader's choice stays in the address (v2 r2). */}
+              there. An in-page anchor: the reader's choice stays in the address (v2 r2). Then history and other treatments
+              (funnel pass 27.11.2026 b). The next step stays first: with history above it, it left the 390 x 844 first
+              screen on 25 of the 30 choices where it was on it. From 64rem (no jump) the order is the result pages'. */}
           <RightsJump />
+          {historyLink}
+          {otherTreatmentsLink}
         </div>
         <div>
           <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>

@@ -1,5 +1,5 @@
 // Pins the funnel pass of 27.11.2026 (a): below 64rem home's next step "Hvis du selv vil vælge sygehus" follows the
-// list, 1,152 to 1,444 px under the figure at 375, and home's answer named history and other treatments (under the list)
+// list, 1,152 to 1,444 px under the figure at 375, and home.s answer named history and other treatments (then under the list)
 // but not it. The result pages' answer has named it under the answer's lines since 25.11.2026 f; home's now does too,
 // before the list. From 64rem the next step opens the side column on the first screen, so the link is hidden there.
 import { expect, test } from "@playwright/test";
