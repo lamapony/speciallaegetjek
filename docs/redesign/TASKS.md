@@ -86,7 +86,10 @@ path** (what must stay one step away).
   not as more of the grey note, and a screen reader's heading list has them (funnel pass 25.11.2026 d).
   On a phone or tablet, the answer's first screen names the next step: "Hvis du selv vil vælge sygehus" under
   "Udvikling over tid" jumps to it, so Peter does not scroll 1,700 to 1,950 px past the list, the note and the
-  municipality list hoping something follows (funnel pass 25.11.2026 f).
+  municipality list hoping something follows (funnel pass 25.11.2026 f). On home, where he chose "Brokoperation" and
+  Region Sjælland, the same link sits under the answer's lines, before the list (200 to 468 px under the figure at
+  375, on the first screen at 768 for all 60 choices), instead of the next step 1,152 to 1,444 px down with nothing in
+  the answer naming it; the tap keeps both choices (funnel pass 27.11.2026 a).
 - **Audit path:** the rules' sources (Sundheds- og Kirkeministeriet, borger.dk) and `/metode` constants, the patient-guidance line,
   the caveat that regions register differently.
 

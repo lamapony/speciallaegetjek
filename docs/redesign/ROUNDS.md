@@ -2690,3 +2690,34 @@ Pins: `tests/e2e/answer-other-treatments-jump.spec.ts` (50 region pages at 375 a
 at 1440), updated `national-other-treatments.spec.ts`, `funnel.spec.ts` and `treatment-others.spec.ts` (8 px).
 Shots (not committed): `.orchestra/shots/q/before/` and `.orchestra/shots/q/after/`.
 
+
+## Funnel pass 27.11.2026 a: home's answer names the next step on phones
+
+**Finding** (local build of #72's head, code and Chromium; analytics: no data, none by decision): since 25.11.2026 f
+every result page's answer names the next step ("Hvis du selv vil vælge sygehus", `RightsJump`) under its lines. Home's
+answer did not: DESIGN.md kept home's order because its next step was "about 1,100 px under the figure". Since then
+home's answer gained the mixed-group sentence (25.11.2026 k), and on all 60 home choices the next step's heading now
+sits **1,152 to 1,444 px under the figure** at 375 (1,724 to 2,016 px from the top) and 1,048 to 1,216 px at 768, with
+nothing in the answer naming it: home's own links (history, other treatments) sit under the list. Home is where most
+readers start (T1, T2, T8). No open or merged PR covers it (#63 is result pages only).
+
+**Change:** `<RightsJump />` in `HomeTool.tsx`, at the end of the answer's lines, before the list. Same component, words,
+target, test id, 44 px, `lg:hidden print:hidden` as on the result pages. Nothing moved; desktop unchanged.
+
+| Measure (local build, Chromium, 60 home choices) | Before | After |
+|---|---|---|
+| Jump in home's answer | 0 of 60 | 60 of 60 |
+| From the figure to the way to the next step, 375 | 1,152 to 1,444 px (the heading) | 200 to 468 px (the jump) |
+| From the figure to the way to the next step, 768 | 1,048 to 1,216 px | 152 to 300 px |
+| Way to the next step on the first screen, 768 × 1024 / 390 × 844 / 375 × 812 | 0 / 0 / 0 | 60 / 30 / 0 (starts on it for 5; top 772 to 1,040 px) |
+| Next step heading from the top, 375 | 1,724 to 2,016 px | 1,768 to 2,060 px (+44) |
+| Tap keeps the choice (`#behandling=brok&region=sjaelland`) | | yes, address and both pickers |
+| Sideways scroll at 375, 768, 1440 | 0 | 0 |
+| Lighthouse `/` | | 0.99, 1, 1, 0.66 (CLS 0; SEO is the intentional noindex) |
+
+T2 on home on a phone: the answer names where to go next without scrolling past the list. T1, T3 to T8 unchanged;
+desktop unchanged. Pins: `tests/e2e/home-rights-jump.spec.ts` (60 choices: in the answer, before the list, under 500 px
+from the figure, 44 px; tap at 375 and 768 lands on the heading and keeps the choice; hidden at 1440 and on paper).
+Shots (not committed): `.orchestra/shots/r/before/` and `.orchestra/shots/r/after/` (home default and
+`#behandling=kunstig-hofte&region=nordjylland` at 375 and 1440, full page and `-fold`, plus
+`after/hofte-nordjylland-375-jump.png`).

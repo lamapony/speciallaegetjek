@@ -765,3 +765,10 @@ Nothing dropped, reworded or shifted in height. All 10 treatment names in `/meto
 | Component | New `OtherTreatmentsJump` in `src/components/Rail.tsx` (both page kinds), replacing the two inline copies |
 | Note, municipality list, next step, history, side column, home | Unchanged; below 64rem everything after the panel sits 8 px higher (the jump's old `mt-2` gap is gone) |
 
+
+## Funnel pass 27.11.2026 a: home's answer names the next step on phones
+
+| Item | Change |
+|---|---|
+| Home's answer (`result`), all 60 choices below 64rem: "Hvis du selv vil vælge sygehus" (`rights-jump`) | New, the result pages' `RightsJump` (`InfoBlocks.tsx`), under the answer's lines (after the year-ago line and, on mixed groups, the mixed-group sentence), before "Alle regioner, kortest først". In-page link to home's next step (`#rettigheder`), 44 px target, hidden from 64rem and on paper. The tap keeps the choice in the address (home's in-page anchor handling, v2 r2) |
+| Home's links under the list (alle regioner, history, other treatments, share), next step, note, desktop | Unchanged; below 64rem everything after the answer's lines sits 44 px lower |

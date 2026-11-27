@@ -76,6 +76,10 @@ Hvad betyder tallet? ...
   and the municipality list had pushed the next step 1,730 to 1,950 px under the figure at 375 (1,480 to 1,640 at 768),
   and nothing on the first screen said it was there. From 64rem the next step opens the side column on the first
   screen, so no link. Home keeps its order: its next step is about 1,100 px under the figure.
+  Superseded in funnel pass 27.11.2026 a: home's answer has since gained the mixed-group sentence (25.11.2026 k), and
+  its next step sits 1,152 to 1,444 px under the figure at 375 (1,724 to 2,016 px from the top, over two phone
+  screens), with its other links under the list. Home's answer now prints the same `RightsJump` under its lines and
+  before "Alle regioner, kortest først" (no moved block, same order), so every answer names the next step in one place.
 - **A year before, next to the answer** (funnel pass 23.11.2026 b): above that link, one muted line with the same
   place's figure for the same quarter a year earlier, "Et år før i regionen: 44 dage (2. kvartal 2025)" ("i hele landet"
   on treatment pages), figure in bold like the national line. The same quarter, never the previous one, so holiday
