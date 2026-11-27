@@ -12,7 +12,7 @@ import { isToolHash, parseHash, toHash, type ToolState } from "@/lib/url-state";
 import { AnswerFigure } from "./AnswerFigure";
 import { HISTORY_ID, YearAgoLine } from "./History";
 import { RegionHelp } from "./RegionHelp";
-import { GroupMix, isMixedGroup, NOT_LISTED_ID } from "./InfoBlocks";
+import { GroupMix, isMixedGroup, NOT_LISTED_ID, RightsJump } from "./InfoBlocks";
 import { OTHER_TREATMENTS_ID } from "./Rail";
 import { ShareButton } from "./ShareButton";
 import { SourceLine } from "./SourceLine";
@@ -274,6 +274,11 @@ export function HomeTool() {
               <GroupMix group={group} region={mine?.region} noPrefetch />
             </p>
           )}
+          {/* Below 64rem the next step follows the list, 1,152 to 1,444 px under the figure at 375, and nothing in the answer
+              named it; the result pages' answer names it in the same place (funnel pass 25.11.2026 f), now home's too
+              (funnel pass 27.11.2026 a). From 64rem it opens the side column on the first screen, so the link is hidden
+              there. An in-page anchor: the reader's choice stays in the address (v2 r2). */}
+          <RightsJump />
         </div>
         <div>
           <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>

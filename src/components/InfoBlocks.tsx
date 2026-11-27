@@ -420,7 +420,9 @@ export function RightsBox({
  * Syddanmark at 375), and nothing on the first screen said it was there; T2's reader who wants to know whether he may go
  * elsewhere had to scroll past everything. It sits under "Udvikling over tid", the same kind of jump, so the first screen
  * names both places the answer leads to. From 64rem the next step opens the side column on the first screen, so the
- * link is hidden there; it does nothing on paper.
+ * link is hidden there; it does nothing on paper. Home's answer prints it in the same place, under the answer's lines and
+ * before the list (funnel pass 27.11.2026 a): there the next step follows the list, 1,152 to 1,444 px under the figure
+ * at 375, and the answer's links to history and other treatments sit under the list too.
  */
 export function RightsJump() {
   return (
