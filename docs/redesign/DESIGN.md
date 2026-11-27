@@ -80,6 +80,12 @@ Hvad betyder tallet? ...
   its next step sits 1,152 to 1,444 px under the figure at 375 (1,724 to 2,016 px from the top, over two phone
   screens), with its other links under the list. Home's answer now prints the same `RightsJump` under its lines and
   before "Alle regioner, kortest først" (no moved block, same order), so every answer names the next step in one place.
+  Funnel pass 27.11.2026 b: home's "Udvikling over tid i ..." and "Andre behandlinger i ..." follow that jump in the
+  answer instead of the list (they sat 802 to 1,139 px under the figure at 375 and 686 to 899 px at 1440, off the first
+  screen at every width). Order on home below 64rem: next step, history, other treatments (the result pages put
+  history first; on home that pushed the jump off the 390 × 844 screen for 25 of 30 choices); from 64rem, where the
+  jump is hidden, the same order as the result pages. Under the list stay only "Ventetid på ..., alle regioner" and the
+  share button.
 - **A year before, next to the answer** (funnel pass 23.11.2026 b): above that link, one muted line with the same
   place's figure for the same quarter a year earlier, "Et år før i regionen: 44 dage (2. kvartal 2025)" ("i hele landet"
   on treatment pages), figure in bold like the national line. The same quarter, never the previous one, so holiday
@@ -367,7 +373,8 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   so the figure the description carried never reached the person it was sent to. Dated by its quarter like the
   description, so a cached preview stays true. Ink only, no bars, no colour for long waits; the alt text is the card as
   one sentence. A page without a figure keeps `/og.png`, never a 0 (funnel pass 24.11, h).
-- Home with a region chosen lists "Andre behandlinger i {region}" under "Udvikling over tid i {region}", linking the
+- Home with a region chosen lists "Andre behandlinger i {region}" under "Udvikling over tid i {region}" (in the
+  answer before the list since funnel pass 27.11.2026 b), linking the
   region page's side list (`#andre-behandlinger`), which carries every other treatment's figure for that region and
   quarter. Same words as the region page's own jump. With "Hele landet" it reads "Andre behandlinger i hele landet"
   and links the treatment page's list (`/speciale/{gruppe}#andre-behandlinger`), which carries the country's figures

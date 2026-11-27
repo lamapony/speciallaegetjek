@@ -2721,3 +2721,41 @@ from the figure, 44 px; tap at 375 and 768 lands on the heading and keeps the ch
 Shots (not committed): `.orchestra/shots/r/before/` and `.orchestra/shots/r/after/` (home default and
 `#behandling=kunstig-hofte&region=nordjylland` at 375 and 1440, full page and `-fold`, plus
 `after/hofte-nordjylland-375-jump.png`).
+
+## Funnel pass 27.11.2026 b: home's answer holds its links
+
+**Finding** (local build of #73's head, code and Chromium; analytics: no data, none by decision): DESIGN.md's rule "the
+answer panel names every place the answer leads to" held on the 60 result pages (history, next step and other
+treatments under the figure since 22.11.2026 h, 25.11.2026 f and 26.11.2026 b) but not on home, where most readers
+start. Home's "Udvikling over tid i ..." and "Andre behandlinger i ..." sat under the five-row list with the share
+button: **802 to 1,139 px under the figure at 375, 730 to 943 px at 768 and 686 to 899 px at 1440**, off the first
+screen at every width for all 60 choices. T3 from home (is it getting longer?) and T6 from home (a second treatment's
+figure) had to scroll past the whole list to learn the links were there, even on a desktop. No open or merged PR
+covers it (#72 is result pages only; #73 added only the next-step jump on home).
+
+**Change:** `HomeTool.tsx` moves the two links out of the list's link group into the answer, after `RightsJump`, before
+"Alle regioner, kortest først". Same words, targets, test id (`home-other-treatments`), 44 px, `print:hidden`; the
+history link's paragraph gets `home-history`. "Ventetid på ..., alle regioner" and the share button stay under the list.
+The next step stays first on phones: with history above it, the jump left the 390 × 844 first screen on 25 of the 30
+choices #73 had put it on.
+
+| Measure (local build, Chromium, 60 home choices) | Before | After |
+|---|---|---|
+| "Udvikling over tid" under the figure, 375 / 768 / 1440 | 802 to 1,095 / 730 to 899 / 686 to 855 px | 198 to 466 / 150 to 298 / 106 to 254 px |
+| "Andre behandlinger" under the figure, 375 / 768 / 1440 | 846 to 1,139 / 774 to 943 / 730 to 899 px | 242 to 510 / 194 to 342 / 150 to 298 px |
+| Both whole on the first screen, 768 × 1024 / 1440 × 900 | 0 / 0 of 60 | 60 / 60 of 60 |
+| Both on the first screen, 375 × 812 | 0 | 0 (history top 816 to 1,084 px) |
+| "Hvis du selv vil vælge sygehus" (#73), 375 / 390 × 844 / 768 | top 772 to 1,040 px, 30 of 60 on the 390 × 844 screen, 60 of 60 at 768 | the same |
+| Next step heading from the top, 375 | 1,768 to 2,060 px | the same (answer +88 px, list group -88 px) |
+| Sideways scroll at 375, 768, 1440 | 0 | 0 |
+| Cost: list rows whole on the first screen, 1440 × 900 (0 / 1 / 2 rows) | 20 / 35 / 5 choices | 55 / 5 / 0 |
+| Cost: the same at 768 × 1024 (0 / 1 / 2 / 3 rows) | 0 / 22 / 33 / 5 | 28 / 27 / 5 / 0 |
+
+The list was never readable on a first screen (at most 2 of 5 rows at 1440, 3 at 768); its heading stays on it at
+1440 and 768. The two links the reader acts on take the rows' place.
+
+T3 and T6 from home: the history and the other treatments are named under the figure, on the first screen from 768.
+T1, T2, T4, T5, T7, T8 unchanged; result pages and `/metode` unchanged. Pins: `tests/e2e/home-answer-links.spec.ts`
+(60 choices at 768 and 1440: both in the answer, before the list, whole on the first screen, 44 px; phone order next
+step, history, other treatments, list, alle regioner, share; one copy each; history target and hidden on paper).
+Shots (not committed): `.orchestra/shots/s/before/` and `.orchestra/shots/s/after/`.

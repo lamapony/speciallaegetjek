@@ -772,3 +772,12 @@ Nothing dropped, reworded or shifted in height. All 10 treatment names in `/meto
 |---|---|
 | Home's answer (`result`), all 60 choices below 64rem: "Hvis du selv vil vælge sygehus" (`rights-jump`) | New, the result pages' `RightsJump` (`InfoBlocks.tsx`), under the answer's lines (after the year-ago line and, on mixed groups, the mixed-group sentence), before "Alle regioner, kortest først". In-page link to home's next step (`#rettigheder`), 44 px target, hidden from 64rem and on paper. The tap keeps the choice in the address (home's in-page anchor handling, v2 r2) |
 | Home's links under the list (alle regioner, history, other treatments, share), next step, note, desktop | Unchanged; below 64rem everything after the answer's lines sits 44 px lower |
+
+## Funnel pass 27.11.2026 b: home's answer holds its links
+
+| Item | Change |
+|---|---|
+| Home's "Udvikling over tid i {region}" / "... i hele landet" (now in `home-history`) | Moved from the list under "Alle regioner, kortest først" into the answer, under "Hvis du selv vil vælge sygehus" (phones) and before the list. Same words, target (`#udvikling` on the region or treatment page), 44 px, not on paper |
+| Home's "Andre behandlinger i {region}" / "... i hele landet" (`home-other-treatments`) | Moved the same way, right after the history link. Same words, target, test id, 44 px, not on paper |
+| "Ventetid på ..., alle regioner", "Send tallene til en anden" | Unchanged, still under the list |
+| Everything else on home, result pages, `/metode` | Unchanged. The answer grows 88 px and the list under it shrinks 88 px, so the next step and all below keep their place |
