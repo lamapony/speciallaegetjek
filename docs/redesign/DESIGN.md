@@ -236,7 +236,11 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   pages carry the same disclosure right under the result note, closed, because a search or a shared link lands there,
   not on home: there each region name links to the same treatment's page for that region, and a region page lists its
   own region first, bold, without a link. Help a reader needs to check that a page is hers goes on every page that
-  answers, not only on the page with the pickers (funnel pass 24.11.2026 g).
+  answers, not only on the page with the pickers (funnel pass 24.11.2026 g). On a treatment page no region is chosen
+  yet and the ranked list's region names are the picker, so the disclosure sits with them: in the answer panel under
+  "Efter hvor patienterne bor", before the tick legend and the rows. Under the note it was 1,341 to 1,901 px under the
+  figure, read only after all five rows (funnel pass 27.11.2026 c). Region pages, where a region is already chosen,
+  keep it under the note.
 - **Breadcrumb** on inner pages; phones show only the parent link, worded as a way back.
 - **Side column / navigation lists:** the next-step block first (from 64rem), then "Andre behandlinger" and "Regioner"
   on both treatment and region pages (on region pages "Andre behandlinger i {region}", keeping the region; treatment

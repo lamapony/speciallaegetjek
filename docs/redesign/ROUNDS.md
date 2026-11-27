@@ -2759,3 +2759,38 @@ T1, T2, T4, T5, T7, T8 unchanged; result pages and `/metode` unchanged. Pins: `t
 (60 choices at 768 and 1440: both in the answer, before the list, whole on the first screen, 44 px; phone order next
 step, history, other treatments, list, alle regioner, share; one copy each; history target and hidden on paper).
 Shots (not committed): `.orchestra/shots/s/before/` and `.orchestra/shots/s/after/`.
+
+## Funnel pass 27.11.2026 c: a treatment page's municipality list sits with the region names
+
+**Finding** (local build of #74's head, code and Chromium; analytics: no data, none by decision): a treatment page
+(`/speciale/{gruppe}`) is where a search without a region lands ("ventetid kunstig hofte"), and it has no region
+chosen. Its ranked list's region names are the way to one. "Hvilken region hører min kommune til?", the help for a
+reader who knows her town but not her region, sat under the result note: **1,725 to 1,901 px under the figure at 375,
+1,429 to 1,581 px at 768 and 1,341 to 1,493 px at 1440**, off the first screen at every width on all 10 pages, read only
+after the five rows, the spread, the share button, the source line and the note. Home puts the same list right under
+its region select (DESIGN.md: "help that answers the picker's own question sits at the picker"). No open or merged PR
+covers it (#44 and the 24.11.2026 g pass put it under the note; #69 made home's names pick the region).
+
+**Change:** `src/app/speciale/[slug]/page.tsx` moves `RegionHelp` into the answer panel, through a new optional `help`
+slot in `TickLegend` (short form): after "Efter hvor patienterne bor, ikke hvilket sygehus de blev behandlet på.",
+before "Stregen på hver linje er hele landet." and the rows. Same component, summary, 98 names, region links, source
+line, closed, 44 px, left out on paper. A move, one copy per page. Region pages keep it under the note: there a region
+is already chosen, and the list checks it.
+
+| Measure (local build, Chromium, 10 treatment pages) | Before | After |
+|---|---|---|
+| List under the figure, 375 / 768 / 1440 | 1,725 to 1,901 / 1,429 to 1,581 / 1,341 to 1,493 px | 449 / 377 / 289 px |
+| List whole on the first screen, 768 × 1024 / 1440 × 900 | 0 / 0 of 10 | 10 / 10 of 10 |
+| List whole on the first screen, 375 × 812 / 390 × 844 | 0 / 0 | 0 / 0 (top 804 to 872 px, before the first row) |
+| Sideways scroll at 375, 390, 768, 1440 | 0 | 0 |
+| **Cost:** list rows whole on the 1440 × 900 screen (2 / 3 rows) | 2 / 8 pages | 10 / 0 |
+| **Cost:** the same at 768 × 1024 (2 / 3 rows) | 0 / 10 | 2 / 8 |
+| **Cost:** first row from the top, all widths | | +48 px |
+
+T3 landed on a treatment page: Lise's father lives in Odense; the list that names Odense under Region Syddanmark, and
+links its page for the treatment, sits above the rows she picks from. T1 via a search on the treatment page: the same.
+T2, T4 to T8, region pages, home and `/metode` unchanged. Pins: `tests/e2e/treatment-region-help.spec.ts` (10 pages: one
+copy, after the basis line, before the legend and the rows, in the panel; whole on the 768 × 1024 and 1440 × 900 first
+screens, 44 px; at 375 under 500 px from the figure, opening it does not move the figure, a Hedensted reader lands on
+Region Midtjylland; region pages still under the note), and `region-help-pages.spec.ts` updated for treatment pages.
+Shots (not committed): `.orchestra/shots/t/before/` and `.orchestra/shots/t/after/`.

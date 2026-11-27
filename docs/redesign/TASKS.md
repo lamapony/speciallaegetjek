@@ -103,7 +103,10 @@ path** (what must stay one step away).
   something else, the breadcrumb's way home keeps kunstig hofte (and, from the full trail, Region Syddanmark) chosen,
   so she changes one picker, not two (funnel pass 23.11.2026 d). Had she searched with her father's town
   ("ventetid kunstig hofte Odense"), the page now holds that word: the municipality list under the result note names
-  all 98 municipalities, Odense under Region Syddanmark first (funnel pass 24.11.2026 g).
+  all 98 municipalities, Odense under Region Syddanmark first (funnel pass 24.11.2026 g). Had the search landed her on
+  the treatment page (`/speciale/kunstig-hofte`, no region yet), the same list sits in the answer panel under "Efter hvor
+  patienterne bor", before the five rows she picks her father's region from: on the 1440 × 900 screen, 289 px under the
+  figure, instead of under the note 1,341 px down, after the rows (funnel pass 27.11.2026 c).
   In a search result that shows a trail, the page reads "Forside › Kunstig hofte › Region Syddanmark" before she taps,
   from the page's own breadcrumb, not the address's "speciale › kunstig-hofte" (funnel pass 24.11.2026 j).
   If her father reads the page himself on his phone with the browser's text set large, it reads top to bottom

@@ -62,7 +62,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Ranked list (region names link to region pages) | figure | Same row content as home |
 | Source line "Egne beregninger baseret på tal fra ..." | source | Derived because of the median |
 | Note: official group name, bopælsregion, not a forecast, link to `/metode` | copy | |
-| Disclosure "Hvilken region hører min kommune til?" under the note | control + copy | Funnel pass 24.11 g; home's list (`RegionHelp`), closed, 44 px; open: the 98 municipalities, each region name a link to this treatment's region page, source link |
+| Disclosure "Hvilken region hører min kommune til?" in the answer panel, under "Efter hvor patienterne bor" and before the ranked rows (under the note until funnel pass 27.11 c) | control + copy | Funnel pass 24.11 g; home's list (`RegionHelp`), closed, 44 px; open: the 98 municipalities, each region name a link to this treatment's region page, source link |
 | "Udvikling i hele landet, seneste 8 kvartaler" table | figure | Funnel pass 22.11 f; stale flag keyed on newest row; caution note; source line |
 | "Ældre kvartaler: {first} til {last}" closed disclosure under the history table, older quarters as a second table | figure | Funnel pass 23.11 f; same columns; left out when the series has no older figure (børne- og ungdomspsykiatri); funnel pass 24.11 d: the publisher's COVID-19 sentence quoted inside, after the table |
 | "Ingen ældre tal: Sundhedsdatastyrelsen har ikke offentliggjort tal for denne behandling før {kvartal}." under the history table | copy | Funnel pass 23.11 o; only where the oldest quarters have no figure in any column (børne- og ungdomspsykiatri, from 3. kvartal 2024); `seriesStart` in `History.tsx` |
@@ -781,3 +781,11 @@ Nothing dropped, reworded or shifted in height. All 10 treatment names in `/meto
 | Home's "Andre behandlinger i {region}" / "... i hele landet" (`home-other-treatments`) | Moved the same way, right after the history link. Same words, target, test id, 44 px, not on paper |
 | "Ventetid på ..., alle regioner", "Send tallene til en anden" | Unchanged, still under the list |
 | Everything else on home, result pages, `/metode` | Unchanged. The answer grows 88 px and the list under it shrinks 88 px, so the next step and all below keep their place |
+
+## Funnel pass 27.11.2026 c: a treatment page's municipality list sits with the region names
+
+| Item | Change |
+|---|---|
+| Treatment pages (10): "Hvilken region hører min kommune til?" (`region-help`) | Moved from under the result note into the answer panel (`result`), after "Efter hvor patienterne bor, ikke hvilket sygehus de blev behandlet på." (`list-basis`) and before "Stregen på hver linje er hele landet." and the rows. Same component, summary, 98 names, region links to `/speciale/{gruppe}/{region}`, source line, closed, 44 px, left out on paper. One copy per page. `TickLegend` gets an optional `help` slot (short form only) |
+| Region pages (50), home, `/metode`, the 404 | Unchanged |
+| Treatment pages' note, rules section, next step, history, side column | Same order; below the panel everything sits about 4 px higher (the disclosure and its gap left, the panel grew 48 px) |
