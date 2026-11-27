@@ -53,13 +53,16 @@ export function ListBasis() {
 
 /**
  * Legend for the tick drawn across every bar, with the national figure it stands for. `short` when the big figure
- * right above already is the national one, so the same number is not printed twice in a row.
+ * right above already is the national one, so the same number is not printed twice in a row. `help` (short only) sits
+ * between the line that says a row is where the patients live and the tick legend: treatment pages put the
+ * municipality list there, before the rows a reader picks her region from (funnel pass 27.11.2026 c).
  */
-export function TickLegend({ national, short = false, plain = false }: { national: WaitRecord; short?: boolean; plain?: boolean }) {
+export function TickLegend({ national, short = false, plain = false, help }: { national: WaitRecord; short?: boolean; plain?: boolean; help?: React.ReactNode }) {
   if (short)
     return (
       <>
         <ListBasis />
+        {help}
         <p className="mt-3 flex items-center gap-2 text-base text-muted" data-testid="national-row" data-record-id={national.id}>
           <Tick className="h-5 shrink-0" />
           <span>Stregen på hver linje er hele landet.</span>

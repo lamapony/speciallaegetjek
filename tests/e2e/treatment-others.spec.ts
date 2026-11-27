@@ -38,9 +38,11 @@ test("all 10 treatment pages: each other treatment shows the country's figure fo
 // lifting it by 276 px at 375 and 1440 (3,856 → 3,580 at 375; 730 → 454 at 1440); at 768 both sit side by side at 3,050.
 // Funnel pass 26.11.2026 b moves the phone jump from under the note (44 px plus an 8 px gap) into the answer panel
 // (44 px, no gap), so below 64rem the list starts 8 px higher: 3,572 at 375 and 3,042 at 768.
+// Funnel pass 27.11.2026 c moves the municipality list from under the note (44 px plus an 8 px gap) into the answer
+// panel (44 px plus a 4 px gap), so below 64rem the list starts 4 px higher: 3,568 at 375 and 3,038 at 768.
 for (const [width, height, headingTop] of [
-  [375, 812, 3572],
-  [768, 1024, 3042],
+  [375, 812, 3568],
+  [768, 1024, 3038],
   [1440, 900, 454],
 ] as const) {
   test(`at ${width}: figures sit right-aligned beside their links, the list starts where it did, no sideways scroll`, async ({ page }) => {

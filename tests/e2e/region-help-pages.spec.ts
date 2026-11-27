@@ -10,14 +10,17 @@ const REGIONS = Object.keys(MUNICIPALITIES.value);
 const ALL = Object.values(MUNICIPALITIES.value).flat();
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ");
 
-test("all 60 treatment and region pages carry every municipality's name in the HTML, under the result note", async ({ request }) => {
+// Funnel pass 27.11.2026 c: on the 10 treatment pages the list moved up into the answer panel, under "Efter hvor
+// patienterne bor" and before the ranked rows (pinned in treatment-region-help.spec.ts). Region pages keep it under the note.
+test("all 60 treatment and region pages carry every municipality's name in the HTML; region pages under the result note, treatment pages before the rows", async ({ request }) => {
   let pages = 0;
   for (const g of specialties.groups) {
     for (const r of [null, ...REGIONS]) {
       const url = r ? `/speciale/${g.slug}/${r}` : `/speciale/${g.slug}`;
       const html = await (await request.get(url)).text();
       expect(html.match(/data-testid="region-help"/g), url).toHaveLength(1);
-      expect(html.indexOf('data-testid="region-help"'), url).toBeGreaterThan(html.indexOf('data-testid="result-note"'));
+      if (r) expect(html.indexOf('data-testid="region-help"'), url).toBeGreaterThan(html.indexOf('data-testid="result-note"'));
+      else expect(html.indexOf('data-testid="region-help"'), url).toBeLessThan(html.indexOf('data-testid="wait-row"'));
       const block = text(html.slice(html.indexOf('data-testid="region-help"'), html.indexOf("</details>", html.indexOf('data-testid="region-help"'))));
       for (const m of ALL) expect(block, `${url} ${m}`).toContain(m);
       pages++;

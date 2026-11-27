@@ -77,7 +77,11 @@ export default async function GroupPage({ params }: Params) {
             </div>
             <div>
               <h3 className="mt-6 text-base font-bold">Alle regioner, kortest først</h3>
-              <TickLegend national={national} short />
+              {/* Funnel pass 27.11.2026 c: no region is chosen on a treatment page, and the list's region names are the way
+                  to one, so the municipality list sits with them, under "Efter hvor patienterne bor", as home's sits under
+                  its region select. It was under the note, 1,725 to 1,901 px under the figure at 375 and 1,341 to 1,493 px at 1440: a
+                  reader from a search who knows only her town read all five rows before learning it was there. */}
+              <TickLegend national={national} short help={<RegionHelp className="mt-1" links={regionLinks(g, placeRegions())} />} />
               <WaitList ranked={ranked} national={national} sourcePublished={DATA.source.published} regionHref={(r) => regionPath(g, { slug: r.region })} label={`Ventetid på ${lower}, efter bopælsregion, kortest først`} />
               {/* The spread summarises the list it follows, in plain text: the big figure above stays the one number to read (round 2). */}
               {s.shortest && s.longest ? (
@@ -96,8 +100,6 @@ export default async function GroupPage({ params }: Params) {
           </section>
           {/* The plain gloss for "(somatik)" and the other group names, which home shows under the select (v2 r2). */}
           <ResultNote lead={<>{g.showNote && <>{g.note} </>}Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«.</>} mix={isMixedGroup(g) ? <GroupMix group={g} /> : undefined} />
-          {/* Which region a town belongs to, each region opening its page for this treatment (funnel pass 24.11.2026 g). */}
-          <RegionHelp className="mt-2" links={regionLinks(g, placeRegions())} />
           {/* From 64rem the side column's next step leaves out the hospital-choice rules (they pushed T6's links below the first screen), so
               they follow the note here under their own heading (funnel pass 25.11.2026 d); below 64rem they are in the next-step block
               (funnel pass 23.11.2026 c, i). */}
