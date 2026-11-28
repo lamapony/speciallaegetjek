@@ -789,3 +789,12 @@ Nothing dropped, reworded or shifted in height. All 10 treatment names in `/meto
 | Treatment pages (10): "Hvilken region hører min kommune til?" (`region-help`) | Moved from under the result note into the answer panel (`result`), after "Efter hvor patienterne bor, ikke hvilket sygehus de blev behandlet på." (`list-basis`) and before "Stregen på hver linje er hele landet." and the rows. Same component, summary, 98 names, region links to `/speciale/{gruppe}/{region}`, source line, closed, 44 px, left out on paper. One copy per page. `TickLegend` gets an optional `help` slot (short form only) |
 | Region pages (50), home, `/metode`, the 404 | Unchanged |
 | Treatment pages' note, rules section, next step, history, side column | Same order; below the panel everything sits about 4 px higher (the disclosure and its gap left, the panel grew 48 px) |
+
+## Funnel pass 28.11.2026 a: "Mangler din behandling?" under "Andre behandlinger" on all 60 result pages
+
+Nothing dropped, moved or reworded. One closed native disclosure added under "Andre behandlinger" on every treatment and region page.
+
+| Item | Change |
+|---|---|
+| Treatment (10) and region (50) pages: "Mangler din behandling?" (`not-listed-help`) | New closed `<details>` (`NotListedHelp` in `InfoBlocks.tsx`), rendered in `Rail.tsx` directly after "Andre behandlinger" (`other-treatments`, inside the same wrapper column so the 768 px two-column grid stays balanced and 0 rows move off the 1440 × 900 first screen) and before "Regioner". Summary 44 px, link style matching `RegionHelp` and "Ældre kvartaler". Shares `NotListedBody` with home's `NotListedBox`: explains that Sundhedsdatastyrelsen publishes ten groups only, names the narrowest closest group (`Operationer på knogler, muskler og led` with KN source, `Alle operationer`, `Alle behandlinger på sygehus (somatik)`), keeps the page's region on all 50 region pages, renders the current page's group as bold text with `aria-current="page"` instead of a self-link, and links Mit Sygehusvalg (44 px target). Works without JavaScript; hidden on paper when closed, prints when opened |
+| Home `NotListedBox` (`not-listed`), `other-treatments` 9 rows and source line, "Regioner", `/metode`, the 404 | Unchanged (home shares `NotListedBody`, identical rendered HTML; "Regioner" sits 52 px lower at 375 and 1440, unchanged at 768) |

@@ -226,7 +226,10 @@ path** (what must stay one step away).
   On home, where she starts, the same sentence sits in the answer card under the figure's lines whenever the picker
   holds a mixed group, the default "Alle behandlinger på sygehus (somatik)" included, so "29 dage" is not read as the
   wait for her operation before she has opened the picker; the somatic mixes link the five own-figure groups with her
-  region kept (funnel pass 25.11.2026 k).
+  region kept (funnel pass 25.11.2026 k). If a search or shared link lands her on any of the 60 treatment or region
+  pages instead, "Mangler din behandling?" sits right under "Andre behandlinger" as a closed native disclosure with the
+  same explanation, closest-group links (keeping her region on all 50 region pages, and bold text with
+  `aria-current="page"` when she is already on one of them) and the Mit Sygehusvalg link (funnel pass 28.11.2026 a).
 - **Audit path:** `/metode` "Behandlinger og officielle betegnelser" (every group in the publisher's file is listed,
   and each links straight to its figures — keeping her region when she came with one — so she opens the group she
   identified in one tap; funnel pass 25.11.2026 p).

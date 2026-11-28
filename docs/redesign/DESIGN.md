@@ -247,7 +247,13 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   pages moved to the same order in funnel pass 25.11.2026 o once their list carried national figures, lifting 8 of 9
   rows onto the 1440 × 900 first screen instead of behind five region links that duplicate the ranked list beside them).
   Both lists of other treatments carry a figure per row for the page's own scope: the region's on a region page, the
-  country's on a treatment page (funnel pass 25.11.2026 j). A list of treatments is never names only.
+  country's on a treatment page (funnel pass 25.11.2026 j). A list of treatments is never names only. Directly below
+  "Andre behandlinger" (after its source line, before "Regioner", inside the same column so the tablet 2-column grid
+  stays balanced and 0 rows move off the 1440 × 900 screen) sits a closed native disclosure, "Mangler din behandling?"
+  (`NotListedHelp`, one 44 px line, styled like `RegionHelp` and "Ældre kvartaler"): it shares home's `NotListedBox`
+  explanation, keeps the page's region on the three closest-group links, renders the current page's own group as bold
+  text with `aria-current="page"` instead of a self-link, works without JavaScript, and hides on paper while closed
+  (funnel pass 28.11.2026 a). Help for an unlisted treatment goes on every page that lists treatments, not only home.
 
 ## Do
 
@@ -269,8 +275,8 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   without backgrounds by default, so the bars and the national tick (`.bar-fill`, `.tick`) carry
   `print-color-adjust: exact`; panels and the page tint stay off. The share button, in-page jumps ("Udvikling over tid
   i ...", "Andre behandlinger i ..."), the header and breadcrumb navigation, home's links under the answer, "Mangler din
-  behandling?", the link-only "Regioner" list and a closed municipality list
-  carry `print:hidden`. Figures, their source lines, notes, the next step and the history always print, and so do the
+  behandling?", the link-only "Regioner" list and closed help disclosures (the municipality list and "Mangler din
+  behandling?") carry `print:hidden` or hide while closed (`:not([open])`). Figures, their source lines, notes, the next step and the history always print, and so do the
   other-treatment figures (region and treatment pages) and an opened disclosure. A list row, a table row or an other-treatment row
   never splits across two sheets; a heading stays with what follows. A new control that does nothing on paper gets
   `print:hidden`; a new mark drawn as a background gets `print-color-adjust: exact`.

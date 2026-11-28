@@ -2794,3 +2794,46 @@ copy, after the basis line, before the legend and the rows, in the panel; whole 
 screens, 44 px; at 375 under 500 px from the figure, opening it does not move the figure, a Hedensted reader lands on
 Region Midtjylland; region pages still under the note), and `region-help-pages.spec.ts` updated for treatment pages.
 Shots (not committed): `.orchestra/shots/t/before/` and `.orchestra/shots/t/after/`.
+
+## Funnel pass 28.11.2026 a: "Mangler din behandling?" under "Andre behandlinger" on all 60 result pages
+
+**Finding** (local build of #75's head, code and Chromium; analytics: no data, none by decision): home's treatment picker
+has carried "Mangler din behandling?" since 22.11.2026 g, explaining why Sundhedsdatastyrelsen publishes only ten groups,
+naming the narrowest closest group (with `Operationer på knogler, muskler og led` first for shoulder, back or foot
+operations since 24.11 s, keeping the chosen region since 25.11 g), and linking Mit Sygehusvalg for individual treatments
+such as grå stær (T8). On all 60 treatment and region pages — where search engines and shared links land — "Andre
+behandlinger" listed the nine other groups and stopped at its source line, with **0 of 60 pages** carrying "Mangler din
+behandling?" or explaining where an unlisted treatment goes. A reader like Birgit (T8, cataract / grå stær) or a
+shoulder-surgery patient who landed from search on `/speciale/alle-operationer/syddanmark` or
+`/speciale/kunstig-hofte/syddanmark` scanned the nine groups and hit a dead end. No open or merged PR covers it.
+
+**Change:** shared `NotListedBody` extracted from `NotListedBox` in `src/components/InfoBlocks.tsx` plus a new closed
+native disclosure `NotListedHelp` (`data-testid="not-listed-help"`), rendered in `src/components/Rail.tsx` directly
+after "Andre behandlinger" (`other-treatments`, inside the same wrapper column so the 768 px two-column grid stays
+balanced and 0 rows move off the 1440 × 900 first screen) and before "Regioner". Summary "Mangler din behandling?" (44 px
+target, same link look as `RegionHelp` and "Ældre kvartaler"), closed by default, works without JavaScript, keeps the
+page's region on all 50 region pages (national on all 10 treatment pages), renders the current page's group as bold text
+with `aria-current="page"` instead of a self-link on the 18 pages of `knogler-muskler-led`, `alle-operationer` and
+`somatik`, and hides on paper while closed (`globals.css`, `[data-testid="not-listed-help"]:not([open])`) while printing
+when opened.
+
+| Measure (local build, Chromium, 60 result pages) | Before | After |
+|---|---|---|
+| Result pages carrying "Mangler din behandling?" (T8) | 0 of 60 | 60 of 60 (static HTML, works without JS) |
+| Closest-group links keeping the region on region pages | 0 of 50 | 50 of 50 |
+| Self-links on `knogler-muskler-led`, `alle-operationer`, `somatik` (18 pages) | n/a | 0 (`aria-current="page"` in bold instead) |
+| "Andre behandlinger" rows whole on 1440 × 900 first screen (treatment / region) | 8 of 9 / 7–8 of 9 | 8 of 9 / 7–8 of 9 (0 rows moved) |
+| Summary & Mit Sygehusvalg tap target height | n/a | 44 px / 44+ px |
+| Layout shift to figure or "Andre behandlinger" when opened (375 / 768 / 1440) | n/a | 0 px |
+| Sideways scroll at 320, 375, 414, 768, 1440 (incl. 150 % / 200 % text, disclosures open) | 0 | 0 |
+| Axe violations with disclosure opened (375 & 1440) | n/a | 0 |
+| First Load JS on `/speciale/[slug]` and `/speciale/[slug]/[region]` | 126 kB | 126 kB (+0 kB) |
+| Lighthouse `/`, `/speciale/kunstig-hofte/syddanmark`, `/speciale/brok` | | 0.98–0.99, 1, 1, 0.66 (CLS 0; SEO is intentional noindex) |
+| **Cost:** "Regioner" heading below "Andre behandlinger" (375 / 1440; 768 unchanged) | | +52 px (44 px summary + 8 px gap) |
+
+T8 on result pages: pass (Birgit or a shoulder/back surgery reader landing from search on any treatment or region page
+finds "Mangler din behandling?" directly under the 9 other treatments, opens it in one tap with no page load and no
+region lost, and reaches the narrowest closest group in her region or Mit Sygehusvalg). T1 to T7, home, `/metode` and
+the 404 unchanged. Pins: `tests/e2e/result-not-listed.spec.ts` (all 60 static pages, interactive 375/768/1440, 0 shift,
+region kept, no self-link, print closed/opened, no-JS, axe) and 5 new unit tests in `tests/unit/not-listed-closest.test.tsx`.
+Shots (not committed): `.orchestra/shots/u/before/` and `.orchestra/shots/u/after/`.
