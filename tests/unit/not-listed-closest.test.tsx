@@ -3,7 +3,7 @@
 // (operationskapitel KN), which is on the list. The block names that group first, with the classification as source.
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { NOT_LISTED_EXAMPLES, NotListedBox } from "@/components/InfoBlocks";
+import { NOT_LISTED_EXAMPLES, NotListedBox, NotListedHelp } from "@/components/InfoBlocks";
 import { CONSTANTS, LINKS, MUSCULOSKELETAL_REGIONS } from "@/lib/constants";
 import specialties from "../../data/specialties.json";
 
@@ -78,6 +78,43 @@ describe("NotListedBox region links", () => {
       const suffix = region && region !== "hele-landet" && region !== "unknown" ? `/${region}` : "";
       expect(links).toEqual(["knogler-muskler-led", "alle-operationer", "somatik"].map((g) => `/speciale/${g}${suffix}`));
       expect(text(html)).toBe(text(renderToStaticMarkup(<NotListedBox />)));
+    });
+  }
+});
+
+// Funnel pass 28.11.2026 (a): result pages carry the same explanation in a closed disclosure under "Andre behandlinger",
+// keeping the page's region and never linking the current page to itself (DESIGN.md "Self link").
+describe("NotListedHelp", () => {
+  const CLOSEST = [
+    ["knogler-muskler-led", "Operationer på knogler, muskler og led"],
+    ["alle-operationer", "Alle operationer"],
+    ["somatik", "Alle behandlinger på sygehus (somatik)"],
+  ] as const;
+
+  it("renders a closed disclosure with summary 'Mangler din behandling?' and the shared body", () => {
+    const html = renderToStaticMarkup(<NotListedHelp group="kunstig-hofte" region="syddanmark" />);
+    expect(html).toContain('<details class="mt-2" data-testid="not-listed-help">');
+    expect(html).not.toMatch(/<details[^>]*\sopen\b/);
+    expect(html).toContain(">Mangler din behandling?</summary>");
+    expect(html).toContain(LINKS.sksOperationClassification);
+    expect(html).toContain(LINKS.mitSygehusvalg);
+    const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((h) => h.startsWith("/speciale/"));
+    expect(links).toEqual(CLOSEST.map(([slug]) => `/speciale/${slug}/syddanmark`));
+  });
+
+  it("uses national links when no region is given (treatment pages)", () => {
+    const html = renderToStaticMarkup(<NotListedHelp group="brok" />);
+    const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((h) => h.startsWith("/speciale/"));
+    expect(links).toEqual(CLOSEST.map(([slug]) => `/speciale/${slug}`));
+  });
+
+  for (const [currentSlug, currentLabel] of CLOSEST) {
+    it(`never links ${currentSlug} to itself: renders aria-current="page" instead`, () => {
+      const html = renderToStaticMarkup(<NotListedHelp group={currentSlug} region="nordjylland" />);
+      expect(html).not.toContain(`href="/speciale/${currentSlug}`);
+      expect(html).toContain(`<span aria-current="page" class="font-bold">${currentLabel}</span>`);
+      const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((h) => h.startsWith("/speciale/"));
+      expect(links).toEqual(CLOSEST.filter(([slug]) => slug !== currentSlug).map(([slug]) => `/speciale/${slug}/nordjylland`));
     });
   }
 });

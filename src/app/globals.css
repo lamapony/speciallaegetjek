@@ -139,8 +139,9 @@ html:not([data-js]) [data-js-only] {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  /* Closed, the municipality list prints only its question; opened, the reader wanted it on paper. */
-  [data-testid="region-help"]:not([open]) {
+  /* Closed, a help disclosure prints only its question; opened, the reader wanted it on paper. */
+  [data-testid="region-help"]:not([open]),
+  [data-testid="not-listed-help"]:not([open]) {
     display: none;
   }
   [data-testid="wait-row"],

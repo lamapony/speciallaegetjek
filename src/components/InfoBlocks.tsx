@@ -481,48 +481,87 @@ export const NOT_LISTED_EXAMPLES = ["ryg", "skulder", "hånd", "hofte", "knæ", 
  * subchapters are ryg og hals to ankel og fod, `MUSCULOSKELETAL_REGIONS`) is on the list and holds her operation. That
  * group comes first now, "Alle operationer" for other operations, somatik for the rest.
  */
-export function NotListedBox({ region }: { region?: string } = {}) {
+function NotListedBody({ region, currentGroup, firstGap = "mt-3" }: { region?: string; currentGroup?: string; firstGap?: string }) {
   const place = region ? findRegion(region) : undefined;
   const href = (slug: string) => {
     const group = findGroup(slug)!;
     return place && place.slug !== "hele-landet" ? regionPath(group, place) : groupPath(group);
   };
+  const groupRef = (slug: string, label: string) =>
+    slug === currentGroup ? (
+      <span aria-current="page" className="font-bold">
+        {label}
+      </span>
+    ) : (
+      <Link href={href(slug)}>{label}</Link>
+    );
+  return (
+    <>
+      <p className={firstGap}>
+        Sundhedsdatastyrelsen offentliggør ventetiden efter bopælsregion for de ti grupper på listen, ikke for hver
+        enkelt behandling.
+      </p>
+      <p className="mt-3" data-testid="not-listed-closest">
+        Skal du opereres i knogler, muskler eller led, for eksempel i {NOT_LISTED_EXAMPLES.slice(0, -1).join(", ")}{" "}
+        eller {NOT_LISTED_EXAMPLES[NOT_LISTED_EXAMPLES.length - 1]}, kommer{" "}
+        {groupRef("knogler-muskler-led", "Operationer på knogler, muskler og led")} nærmest.
+        Ved andre operationer er det {groupRef("alle-operationer", "Alle operationer")}, og
+        ellers {groupRef("somatik", "Alle behandlinger på sygehus (somatik)")}. Alle tre er
+        gennemsnit for mange slags forløb. De viser niveauet i regionerne, ikke ventetiden på netop din behandling.{" "}
+        <span className="text-sm text-muted">
+          Kilde:{" "}
+          <a href={MUSCULOSKELETAL_REGIONS.sourceUrl} rel="noopener noreferrer">
+            Sundhedsdatastyrelsens klassifikation af operationer
+          </a>
+          .
+        </span>
+      </p>
+      <p className="mt-3">
+        Mit Sygehusvalg viser sygehusenes egne forventede ventetider i uger for den enkelte undersøgelse eller
+        behandling, for eksempel grå stær.
+      </p>
+      <ul className="mt-2">
+        <li>
+          <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
+            Ventetid på din behandling på det enkelte sygehus: Mit Sygehusvalg
+          </a>
+        </li>
+      </ul>
+    </>
+  );
+}
+
+export function NotListedBox({ region }: { region?: string } = {}) {
   return (
     <section aria-labelledby={NOT_LISTED_ID} className="mt-12" data-testid="not-listed">
       <div className="max-w-measure">
         <h2 id={NOT_LISTED_ID} className="text-xl font-bold">Hvis din behandling ikke står på listen</h2>
-        <p className="mt-3">
-          Sundhedsdatastyrelsen offentliggør ventetiden efter bopælsregion for de ti grupper på listen, ikke for hver
-          enkelt behandling.
-        </p>
-        <p className="mt-3" data-testid="not-listed-closest">
-          Skal du opereres i knogler, muskler eller led, for eksempel i {NOT_LISTED_EXAMPLES.slice(0, -1).join(", ")}{" "}
-          eller {NOT_LISTED_EXAMPLES[NOT_LISTED_EXAMPLES.length - 1]}, kommer{" "}
-          <Link href={href("knogler-muskler-led")}>Operationer på knogler, muskler og led</Link> nærmest.
-          Ved andre operationer er det <Link href={href("alle-operationer")}>Alle operationer</Link>, og
-          ellers <Link href={href("somatik")}>Alle behandlinger på sygehus (somatik)</Link>. Alle tre er
-          gennemsnit for mange slags forløb. De viser niveauet i regionerne, ikke ventetiden på netop din behandling.{" "}
-          <span className="text-sm text-muted">
-            Kilde:{" "}
-            <a href={MUSCULOSKELETAL_REGIONS.sourceUrl} rel="noopener noreferrer">
-              Sundhedsdatastyrelsens klassifikation af operationer
-            </a>
-            .
-          </span>
-        </p>
-        <p className="mt-3">
-          Mit Sygehusvalg viser sygehusenes egne forventede ventetider i uger for den enkelte undersøgelse eller
-          behandling, for eksempel grå stær.
-        </p>
-        <ul className="mt-2">
-          <li>
-            <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
-              Ventetid på din behandling på det enkelte sygehus: Mit Sygehusvalg
-            </a>
-          </li>
-        </ul>
+        <NotListedBody region={region} />
       </div>
     </section>
+  );
+}
+
+/**
+ * Closed native disclosure under "Andre behandlinger" on treatment and region pages (TASKS.md T8, funnel pass
+ * 28.11.2026 a). Home's treatment picker has carried "Mangler din behandling?" since 22.11.2026 g, but the 60 result
+ * pages where search engines and shared links land listed only the 9 other groups with no explanation of why only ten
+ * groups exist, which group comes closest for a shoulder, back or foot operation, or where individual treatments such
+ * as grå stær live. Uses the same body and sources as `NotListedBox`, keeps the page's region on the three
+ * closest-group links, and renders the current page's group as bold text with `aria-current="page"` (no self-link).
+ * Closed by default (one 44 px line below the list, so zero rows move off the 1440 × 900 first screen) and hidden on
+ * paper unless opened.
+ */
+export function NotListedHelp({ group, region, className = "mt-2" }: { group: string; region?: string; className?: string }) {
+  return (
+    <details className={className} data-testid="not-listed-help">
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden text-sm text-spruce underline underline-offset-[0.18em] hover:decoration-2">
+        Mangler din behandling?
+      </summary>
+      <div className="max-w-measure text-base">
+        <NotListedBody region={region} currentGroup={group} firstGap="mt-1" />
+      </div>
+    </details>
   );
 }
 

@@ -3,7 +3,7 @@ import { DATA, latestIndex, makeRecord, placeRegions } from "@/lib/data";
 import { formatDays } from "@/lib/format";
 import { groupPath, regionPath } from "@/lib/seo";
 import type { Group } from "@/lib/types";
-import { RightsBox } from "./InfoBlocks";
+import { NotListedHelp, RightsBox } from "./InfoBlocks";
 import { SourceLine } from "./SourceLine";
 import { StaleFlag } from "./StaleFlag";
 
@@ -128,7 +128,11 @@ export function Rail({ group, current }: { group: Group; current?: string }) {
           Funnel pass 25.11.2026 o: both page kinds put "Andre behandlinger" before "Regioner" now that treatment pages'
           list carries the country's figures too (25.11.2026 j), lifting 7 to 8 of 9 rows onto the 1440 × 900 screen. */}
       <nav aria-label="Regioner og andre behandlinger" className="space-y-6 md:grid md:grid-cols-2 md:gap-x-6 md:space-y-0 lg:mt-6 lg:block lg:space-y-6">
-        {treatments}
+        <div>
+          {treatments}
+          {/* Funnel pass 28.11.2026 a: right after the 9 other treatments, closed by default (0 rows moved on 1440 × 900). */}
+          <NotListedHelp group={group.slug} region={region?.slug} className="mt-2" />
+        </div>
         {regions}
       </nav>
     </aside>
