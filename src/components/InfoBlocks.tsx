@@ -481,7 +481,7 @@ export const NOT_LISTED_EXAMPLES = ["ryg", "skulder", "hånd", "hofte", "knæ", 
  * subchapters are ryg og hals to ankel og fod, `MUSCULOSKELETAL_REGIONS`) is on the list and holds her operation. That
  * group comes first now, "Alle operationer" for other operations, somatik for the rest.
  */
-function NotListedBody({ region, currentGroup, firstGap = "mt-3" }: { region?: string; currentGroup?: string; firstGap?: string }) {
+function NotListedBody({ region, currentGroup, firstGap = "mt-3", noPrefetch = false }: { region?: string; currentGroup?: string; firstGap?: string; noPrefetch?: boolean }) {
   const place = region ? findRegion(region) : undefined;
   const href = (slug: string) => {
     const group = findGroup(slug)!;
@@ -493,7 +493,8 @@ function NotListedBody({ region, currentGroup, firstGap = "mt-3" }: { region?: s
         {label}
       </span>
     ) : (
-      <Link href={href(slug)}>{label}</Link>
+      // On home (`noPrefetch`) a prefetch when scrolled into view would name the chosen region in a server request (tests/e2e/privacy.spec.ts).
+      <Link prefetch={noPrefetch ? false : undefined} href={href(slug)}>{label}</Link>
     );
   return (
     <>
@@ -531,12 +532,12 @@ function NotListedBody({ region, currentGroup, firstGap = "mt-3" }: { region?: s
   );
 }
 
-export function NotListedBox({ region }: { region?: string } = {}) {
+export function NotListedBox({ region, noPrefetch = false }: { region?: string; noPrefetch?: boolean } = {}) {
   return (
     <section aria-labelledby={NOT_LISTED_ID} className="mt-12" data-testid="not-listed">
       <div className="max-w-measure">
         <h2 id={NOT_LISTED_ID} className="text-xl font-bold">Hvis din behandling ikke står på listen</h2>
-        <NotListedBody region={region} />
+        <NotListedBody region={region} noPrefetch={noPrefetch} />
       </div>
     </section>
   );
