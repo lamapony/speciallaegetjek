@@ -2,7 +2,7 @@
 // Sanity checks for the committed JSON in data/. Run with: npm run data:check
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
-import { missingSlots } from "./coverage.mjs";
+import { assertFullCoverage } from "./coverage.mjs";
 
 const read = async (f) => JSON.parse(await readFile(new URL(`../data/${f}`, import.meta.url), "utf8"));
 const manifest = await read("manifest.json");
@@ -94,14 +94,13 @@ for (const src of manifest.sources) {
 
   // Every group x region x quarter from the first to the latest quarter has a record. A blank cell is a record with
   // waitDays null; an absent record means a row was lost and must not turn into "Ikke offentliggjort".
-  const absent = missingSlots({
+  assertFullCoverage({
     records: recs,
     groups: groups.map((g) => g.slug),
     regions: REGION_SLUGS,
     first: src.period.first,
     latest: src.period.latest,
-  });
-  assert.deepEqual(absent, [], `${src.id}: ${absent.length} records absent from the grid: ${absent.slice(0, 10).join(", ")}`);
+  }, src.id);
   console.log(
     `ok ${src.id}: ${src.edition}, ${src.period.first}-${src.period.latest}, published ${src.published}, ` +
       `${recs.length} records, ${recs.length - missing} with a value, ${missing} ikke offentliggjort, sample=${src.sample}`,
