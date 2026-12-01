@@ -334,10 +334,13 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
 
 - A muted note is short paragraphs, one point each, never one block that grows with every qualifier: the result note
   (`ResultNote`) is the group gloss, a mixed group's mix sentence (`mix`), where and what, which courses and when the
-  clock runs, then the comparison caution with the `/metode` link, 8 px apart. No paragraph runs over 8 lines at
-  320 px; a new qualifier joins the paragraph it belongs to or becomes its own, never lengthens the longest. No
-  headings, bullets or bold lead-ins inside it. Each pass had added a sentence to one paragraph, which reached 15 to 24
-  lines at 375 px, a block readers skim past with the qualifiers in it (funnel pass 25.11.2026 a).
+  clock runs, which figures are our own calculations (`derived`, when the block prints the 30-day share and/or median,
+  saying the waits are reproduced as published and that the 30-day share does not measure compliance with udvidet frit
+  sygehusvalg; polish pass 30.11.2026 c), then the comparison caution with the `/metode` link, 8 px apart. Home's "Hvad
+  betyder tallet?" carries the same derived-figure paragraph and ends with `<MethodLink>Sådan er tallene opgjort</MethodLink>`.
+  No paragraph runs over 8 lines at 320 px; a new qualifier joins the paragraph it belongs to or becomes its own, never
+  lengthens the longest. No headings, bullets or bold lead-ins inside it. Each pass had added a sentence to one paragraph,
+  which reached 15 to 24 lines at 375 px, a block readers skim past with the qualifiers in it (funnel pass 25.11.2026 a).
 
 ## Do not
 
