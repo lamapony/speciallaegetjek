@@ -2871,3 +2871,43 @@ Privacy contract on `/` restored across full-page scroll and T8 ("Mangler din be
 `NotListedBox noPrefetch` across all 5 regions + default, and default prefetch kept on `NotListedHelp`) and new E2E
 regression test in `tests/e2e/privacy.spec.ts` (pick + jump to `#ikke-paa-listen` + full scroll + all 5 regions +
 direct shared hash load + click navigation).
+
+## Polish pass 30.11.2026 c: answer pages explain "Egne beregninger" and the 30-day share on the page
+
+**Finding** (local build of `orch/sl-funnel-20261128a` + #77/#79, code and Chromium; analytics: no data, none by decision):
+every one of the 61 answer pages (`/`, 10 `/speciale/[slug]`, 50 `/speciale/[slug]/[region]`) prints
+"Højst 30 dages ventetid: N % af forløbene", closes its answer block with "Kilde: Egne beregninger baseret på tal fra
+Sundhedsdatastyrelsen..." (as required by Sundhedsdatastyrelsen's terms for processed figures), and prints the statutory
+30-day rule of udvidet frit sygehusvalg directly beside or below it. Yet **0 of 61 pages** explained in their own note
+(`MeaningBox` on `/`, `ResultNote` on the 60 result pages) which figures are our own calculations vs published directly
+by Sundhedsdatastyrelsen, or that the 30-day share does not measure whether the statutory deadline of udvidet frit
+sygehusvalg was met — only `/metode` said so. A reader or journalist (T1, T2, T5) seeing "Egne beregninger" right under
+"53 dage" could read the mean itself as our calculation, or misread "Højst 30 dages ventetid: 36 %" next to "inden for
+30 dage" as legal-deadline compliance. In addition, home's "Hvad betyder tallet?" lacked a "Sådan er tallene opgjort"
+link to `/metode`, and treatment pages hardcoded `SourceLine derived` unconditionally instead of gating on
+`hasWithin30(national) || s.median !== null`. No open or merged PR covers this gap.
+
+**Change:** added `derivedKind` and `DerivedFiguresNote` (`"share"`, `"share-and-median"`, `"median"`) in
+`src/components/InfoBlocks.tsx`, rendered as its own short paragraph (`data-testid="derived-note"`) in `MeaningBox` on
+`/` (when the edition has 0-30 dage counts) and in `ResultNote` on all 60 result pages (naming the 30-day share on home
+and the 50 region pages, and both the 30-day share and median on the 10 treatment pages). Added
+`<MethodLink>Sådan er tallene opgjort</MethodLink>` to `MeaningBox` on `/` (carrying the chosen treatment and region in
+the hash without leaking to the server), and gated treatment pages' `SourceLine derived` on `Boolean(derived)`.
+
+| Measure (local build, Chromium, 61 answer pages) | Before | After |
+|---|---|---|
+| Answer pages explaining "Egne beregninger" and separating the 30-day share from udvidet frit sygehusvalg | 0 of 61 | 61 of 61 (static HTML, works without JS) |
+| Home "Hvad betyder tallet?" linking `/metode` ("Sådan er tallene opgjort", keeping choice in hash) | no | yes (0 leaking requests) |
+| `derived-note` paragraph height at 320 px / 375 px | n/a | ≤ 7 lines / ≤ 6 lines (limit 8) |
+| First-screen layout shift (375 / 768 / 1440) | - | 0 px |
+| Sideways scroll at 320, 375, 768, 1440 (incl. 200 % browser text) | 0 | 0 |
+| Axe violations across all tested pages and states | 0 | 0 |
+| First Load JS on `/` / `/speciale/[slug]` / `/speciale/[slug]/[region]` | 133 / 126 / 126 kB | 133 / 126 / 126 kB (+0 kB) |
+| Page height: home / treatment / region at 375 px | 4,847 / 4,969 / 4,961 | 4,979 / 5,121 / 5,089 |
+| Page height: home / treatment / region at 1440 px | 3,303 / 3,185 / 3,125 | 3,435 / 3,289 / 3,229 |
+
+T1, T2 and T5 improved: readers and checkers on every answer page see immediately which figures are derived vs published
+and do not confuse the 30-day interval share with the statutory deadline. Pins: `tests/unit/derived-note.test.tsx`
+(9 unit tests) and `tests/e2e/derived-note.spec.ts` (3 E2E tests covering all 61 static pages, home hash-carrying
+`/metode` link with privacy check, and ≤ 8 lines + 0 overflow at 320 and 375 px). Shots (not committed):
+`.orchestra/shots/sl-polish-20261130c/{before,after}/`.
