@@ -61,3 +61,56 @@ test("CSP is self-only and there are no forms that submit anywhere", async ({ pa
   expect(await page.locator("form[action]").count()).toBe(0);
   expect(await page.locator("input:not([type=hidden]), textarea").count()).toBe(0);
 });
+
+// Polish pass 30.11.2026 a: scrolling to "Hvis din behandling ikke står på listen" (or clicking "Mangler din
+// behandling?") after picking a region on home used to trigger Next.js viewport prefetching of the three
+// closest-group region links, sending /speciale/{group}/{region}.txt to the server without the reader clicking them.
+test("scrolling home or jumping to 'Mangler din behandling?' never prefetches the chosen region", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (r) => requests.push(r.url()));
+
+  await page.goto("/");
+  const before = requests.length;
+  await page.getByLabel("Behandling", { exact: true }).selectOption("menisk");
+  await page.getByLabel("Din region", { exact: true }).selectOption("nordjylland");
+  await page.getByTestId("not-listed-link").click();
+
+  // Scroll the full page so every link enters the viewport (including #ikke-paa-listen and the footer).
+  await page.evaluate(async () => {
+    for (let y = 0; y <= document.body.scrollHeight; y += 400) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 50));
+    }
+  });
+  await page.waitForTimeout(300);
+
+  // Switch through the remaining regions while the closest-group links remain in the viewport.
+  for (const region of ["hovedstaden", "midtjylland", "sjaelland", "syddanmark"]) {
+    await page.evaluate((r) => {
+      window.location.hash = `#behandling=somatik&region=${r}`;
+    }, region);
+    await expect(page.getByTestId("not-listed-closest").getByRole("link").first()).toHaveAttribute("href", `/speciale/knogler-muskler-led/${region}`);
+    await page.waitForTimeout(150);
+  }
+
+  const afterPick = requests.slice(before);
+  for (const u of afterPick) {
+    expect(u, u).not.toMatch(/\/speciale\//);
+    expect(u, u).not.toMatch(/hovedstaden|midtjylland|nordjylland|sjaelland|syddanmark|menisk/);
+  }
+
+  // Direct load of a shared hash link scrolled down to #ikke-paa-listen must not leak either.
+  const beforeHash = requests.length;
+  await page.goto("/#behandling=kunstig-hofte&region=syddanmark");
+  await expect(page.getByTestId("not-listed-closest").getByRole("link").first()).toHaveAttribute("href", "/speciale/knogler-muskler-led/syddanmark");
+  await page.getByTestId("not-listed").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  for (const u of requests.slice(beforeHash)) {
+    expect(u, u).not.toMatch(/\/speciale\//);
+    expect(u, u).not.toMatch(/kunstig-hofte|syddanmark/);
+  }
+
+  // Clicking a closest-group link still navigates normally to the chosen region's page.
+  await page.getByTestId("not-listed-closest").getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/speciale\/knogler-muskler-led\/syddanmark$/);
+});

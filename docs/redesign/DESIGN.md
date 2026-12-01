@@ -493,7 +493,12 @@ Recurring critic complaints, now rules:
 
 A closest-group link in home's missing-treatment explanation changes the treatment, not the chosen region. All three
 links follow the existing home-region store and point at that group's regional result. With "Hele landet", before
-hydration and without JavaScript, they remain national links. No new text or visual treatment.
+hydration and without JavaScript, they remain national links. No new text or visual treatment. Like `GroupMix` and
+every other choice-dependent `<Link>` on home, they pass `noPrefetch` (`prefetch={false}`): scrolling down to
+`#ikke-paa-listen` or tapping "Mangler din behandling?" must never send the chosen region to the server in a background
+prefetch request (polish pass 30.11.2026 a).
 
-Anti-pattern: **regional choice lost at the fallback**. Help for an unlisted treatment must not silently replace a
-region's answer with the country's. Check all three groups against five regions, a hash change and national reset.
+Anti-pattern: **regional choice lost at the fallback** (and **prefetched home choice**). Help for an unlisted treatment
+must not silently replace a region's answer with the country's, and no link on `/` built from the reader's choice may
+prefetch to the server. Check all three groups against five regions, a hash change, national reset, and full-page scroll
+network requests.

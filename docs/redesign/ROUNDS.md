@@ -2837,3 +2837,37 @@ region lost, and reaches the narrowest closest group in her region or Mit Sygehu
 the 404 unchanged. Pins: `tests/e2e/result-not-listed.spec.ts` (all 60 static pages, interactive 375/768/1440, 0 shift,
 region kept, no self-link, print closed/opened, no-JS, axe) and 5 new unit tests in `tests/unit/not-listed-closest.test.tsx`.
 Shots (not committed): `.orchestra/shots/u/before/` and `.orchestra/shots/u/after/`.
+
+## Polish pass 30.11.2026 a: home's closest-group links never prefetch the chosen region
+
+**Finding** (local build of #76's head, code and Chromium; analytics: no data, none by decision): every page footer
+states "Valgene på forsiden bliver i din browser.", `/metode#privatliv` states "På forsiden står valgene i adressen
+efter #, som browseren ikke sender til serveren. Åbner du siden for en bestemt behandling eller region, henter
+browseren den side fra serveren som alle andre sider", and every other choice-dependent `<Link>` on home
+(`HomeTool.tsx` × 5, `WaitList.tsx`, `GroupMix` with `noPrefetch`) disables Next.js prefetching. When `HomeNotListedBox`
+(PR #64, `orch/sl-funnel-20261125g`) made the three closest-group links in `NotListedBody` (`src/components/InfoBlocks.tsx`)
+point to `/speciale/{knogler-muskler-led,alle-operationer,somatik}/{region}`, it omitted `prefetch={false}`. As a
+result, picking a region on `/` and scrolling down or tapping "Mangler din behandling?" (`#ikke-paa-listen`) immediately
+triggered 3 background RSC prefetch requests naming the reader's chosen region (`GET /speciale/.../{region}.txt`)
+without the reader ever clicking a link to leave `/`, and switching regions while scrolled sent 3 more requests per
+region. `tests/e2e/privacy.spec.ts` did not catch it because it asserted requests at the top of `/` before
+`#ikke-paa-listen` entered the viewport. No open or merged PR covers it.
+
+**Change:** add optional `noPrefetch = false` to `NotListedBody` and `NotListedBox` in `src/components/InfoBlocks.tsx`
+(matching `GroupMix`), passing `prefetch={noPrefetch ? false : undefined}` to `<Link>`. `HomeNotListedBox` passes
+`noPrefetch`; `NotListedHelp` on result pages keeps default prefetching. Zero copy, layout or visual change.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Background `/speciale/.../{region}.txt` requests on `/` when picking a region + tapping "Mangler din behandling?" | 3 per region (15 across 5 regions) | 0 |
+| Background region-naming requests while scrolling `/` top to bottom or switching all 5 regions | 3 per region | 0 |
+| Background region-naming requests on direct `/#behandling=...&region=...` load scrolled to `#ikke-paa-listen` | 3 | 0 |
+| Closest-group click navigation to `/speciale/{group}/{region}` | works | works |
+| First Load JS on `/` | 133 kB | 133 kB (+0 kB) |
+| Visual / layout change | - | 0 px |
+
+Privacy contract on `/` restored across full-page scroll and T8 ("Mangler din behandling?"). Pins:
+`tests/unit/home-not-listed-prefetch.test.tsx` (3 tests verifying `prefetch={false}` on `HomeNotListedBox` and
+`NotListedBox noPrefetch` across all 5 regions + default, and default prefetch kept on `NotListedHelp`) and new E2E
+regression test in `tests/e2e/privacy.spec.ts` (pick + jump to `#ikke-paa-listen` + full scroll + all 5 regions +
+direct shared hash load + click navigation).
