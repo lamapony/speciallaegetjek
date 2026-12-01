@@ -70,8 +70,46 @@ export function GroupMix({ group, region, noPrefetch = false }: { group: Group; 
   );
 }
 
+/**
+ * Which own calculations the answer block above this note prints (polish pass 30.11.2026 c). Every answer block with
+ * the 30-day share (and treatment pages, which also print the median) carries "Kilde: Egne beregninger baseret på tal
+ * fra Sundhedsdatastyrelsen" in its source line, yet neither home's "Hvad betyder tallet?" nor the 60 result pages'
+ * note said which figures are ours and which are published directly by Sundhedsdatastyrelsen, or that the 30-day share
+ * does not measure whether the statutory deadline of udvidet frit sygehusvalg was met. Only `/metode` said so.
+ */
+export type DerivedKind = "share" | "share-and-median" | "median";
+
+export function derivedKind(hasShare: boolean, hasMedian = false): DerivedKind | undefined {
+  if (hasShare && hasMedian) return "share-and-median";
+  if (hasShare) return "share";
+  if (hasMedian) return "median";
+  return undefined;
+}
+
+export function DerivedFiguresNote({ kind }: { kind: DerivedKind }) {
+  if (kind === "median") {
+    return <>Medianen er vores egen beregning ud fra regionernes gennemsnit; ventetiderne er gengivet, som de er offentliggjort.</>;
+  }
+  if (kind === "share-and-median") {
+    return (
+      <>
+        Andelen med højst <span className="keep">30 dages</span> ventetid og medianen er vores egne beregninger ud fra
+        Sundhedsdatastyrelsens tal; ventetiderne er gengivet, som de er offentliggjort. Andelen viser ikke, om fristen i
+        udvidet frit sygehusvalg blev overholdt.
+      </>
+    );
+  }
+  return (
+    <>
+      Andelen med højst <span className="keep">30 dages</span> ventetid er vores egen beregning ud fra
+      Sundhedsdatastyrelsens tal for <span className="keep">»0-30 dage«</span>; ventetiderne er gengivet, som de er
+      offentliggjort. Andelen viser ikke, om fristen i udvidet frit sygehusvalg blev overholdt.
+    </>
+  );
+}
+
 /** What the number means, as defined by the publisher. */
-export function MeaningBox({ source }: { source: Source }) {
+export function MeaningBox({ source, showDerived = true }: { source: Source; showDerived?: boolean }) {
   return (
     <section aria-labelledby="betydning" className="mt-12">
       <h2 id="betydning" className="text-xl font-bold">Hvad betyder tallet?</h2>
@@ -88,6 +126,11 @@ export function MeaningBox({ source }: { source: Source }) {
           henvisning til endt udredning er altså ikke med. Er patienten udredt et andet sted end på sygehus, regnes den
           fra, at sygehuset har modtaget henvisningen.
         </p>
+        {showDerived && (
+          <p data-testid="derived-note">
+            <DerivedFiguresNote kind="share" />
+          </p>
+        )}
         <p>
           Regionen er den region, patienten boede i, da behandlingen begyndte. Den siger ikke, hvilket sygehus
           patienten blev behandlet på.
@@ -96,7 +139,8 @@ export function MeaningBox({ source }: { source: Source }) {
           Gennemsnittet omfatter også forløb med <span className="keep">0 dages</span> ventetid, typisk patienter, der
           udredes og begynder behandling samme dag. Sundhedsdatastyrelsen skriver, at regionerne registrerer de forløb
           forskelligt, og at regionale sammenligninger derfor skal foretages med ekstra varsomhed.{" "}
-          <a href={source.pageUrl} rel="noopener noreferrer">Læs publikationen hos Sundhedsdatabanken</a>.
+          <a href={source.pageUrl} rel="noopener noreferrer">Læs publikationen hos Sundhedsdatabanken</a>.{" "}
+          <MethodLink>Sådan er tallene opgjort</MethodLink>.
         </p>
       </div>
     </section>
@@ -120,8 +164,11 @@ export function MeaningBox({ source }: { source: Source }) {
  * qualifiers in it. Now: the group (when there is a lead), where and what, which courses and when the clock runs, the
  * comparison caution with the /metode link; the group's gloss (`lead`) and a mixed group's `GroupMix` (`mix`) each get
  * their own paragraph first. The longest block is 7 lines at 375 px. Pass `lead` and `mix` only when they have text.
+ * Polish pass 30.11.2026 c: when `derived` is set, its own short paragraph names which figures are our calculations
+ * (the 30-day share, and on treatment pages the median) vs Sundhedsdatastyrelsen's published waits, and says the share
+ * does not show whether the statutory deadline of udvidet frit sygehusvalg was met.
  */
-export function ResultNote({ lead, mix }: { lead?: React.ReactNode; mix?: React.ReactNode }) {
+export function ResultNote({ lead, mix, derived }: { lead?: React.ReactNode; mix?: React.ReactNode; derived?: DerivedKind }) {
   return (
     <div className="mt-6 max-w-measure space-y-2 text-base text-muted" data-testid="result-note">
       {lead && <p data-testid="result-note-lead">{lead}</p>}
@@ -134,6 +181,11 @@ export function ResultNote({ lead, mix }: { lead?: React.ReactNode; mix?: React.
         <CountedCourses /> Ventetiden regnes fra, at patienten er færdigudredt, til behandlingen begynder, så tiden fra
         henvisning til endt udredning er ikke med.
       </p>
+      {derived && (
+        <p data-testid="derived-note">
+          <DerivedFiguresNote kind={derived} />
+        </p>
+      )}
       <p>
         Gennemsnittet omfatter også forløb med <span className="keep">0 dages</span> ventetid, typisk patienter, der
         udredes og begynder behandling samme dag. Regionerne registrerer de forløb forskelligt, så Sundhedsdatastyrelsen
