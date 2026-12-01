@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* Tokens: see DESIGN.md. Six type sizes only. */
+@theme {
+  --color-paper: #f2f5f4;
+  --color-surface: #ffffff;
+  --color-ink: #16211e;
+  --color-muted: #4e5c58;
+  --color-line: #cfd8d5;
+  --color-spruce: #1e5b4f;
+  --color-spruce-tint: #cfe2dc;
+  --color-spruce-bar: #9cc3b7;
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 1.15;
+  --radius-panel: 6px;
+  /* Below 22.5rem (320 px phones, 400 % zoom) gutters and panel padding drop from 16 to 12 px, so each list row's date
+     and source link still share one line (round 3). */
+  --breakpoint-xs: 22.5rem;
+  /* Running text measure (round 3): 50ch is about 74 characters in Atkinson, whose zero is wide; 58ch ran to 86. */
+  --container-measure: 50ch;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    /* Tabbing down never leaves the focus ring cut off at the screen edge (v2 r2). */
+    scroll-padding-block: 1.5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    /* Long Danish compounds ("Sundhedsdatastyrelsen") break only when they would otherwise overflow, as with
+       enlarged text at 320 px (v2 r2). */
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    scroll-margin-top: 1.5rem;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: var(--color-spruce);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-spruce);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+/* A shared link to a choice hides the answer until the tool has read it (inline script in layout.tsx, v2 r2). */
+html[data-pending] [data-pending-hide] {
+  visibility: hidden;
+}
+
+/* Controls that need the script are hidden without it (the inline script in layout.tsx sets data-js before paint). */
+html:not([data-js]) [data-js-only] {
+  display: none;
+}
+
+/*
+ * Dates, quarters, figures with their unit and short quoted terms stay on one line (taste rule, round 3) while the
+ * screen has room for them in ems. Enlarged text (the browser's text size setting, which em media queries follow)
+ * lets them wrap instead of pushing the page sideways (WCAG 1.4.4, v2 r2). At default text size this holds from 320 px.
+ */
+@media (min-width: 20em) {
+  .keep {
+    white-space: nowrap;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+/* No bar transition (v2 r2, baseline-ui and fixing-motion-performance): it animated `width`, a layout property, on
+   every row at once; the figure above changes instantly, and the bars now do too. */
+
+/*
+ * Forced colours (Windows contrast themes, round 3). The browser replaces every background with Canvas, so the bars
+ * and the national tick would vanish and the list would lose its one picture. Here the bars keep their length as
+ * outlines in the theme's text colour, the chosen region stays solid, and the tick takes the theme's Highlight colour
+ * so it still reads as a different mark from the bars it crosses.
+ */
+@media (forced-colors: active) {
+  .bar-fill {
+    forced-color-adjust: none;
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  .bar-fill.bar-mine {
+    background: CanvasText;
+  }
+  .tick {
+    forced-color-adjust: none;
+    background: Highlight !important;
+  }
+  /* Across the solid bar the tick turns to the page colour, with Highlight stubs above and below, as in the normal design. */
+  .tick.tick-solid {
+    background: linear-gradient(to bottom, Highlight 6px, Canvas 6px 18px, Highlight 18px) !important;
+  }
+}
+
+/*
+ * Print (funnel pass 24.11.2026 n). A reader prints a result page to bring to her GP or the hospital (TASKS.md T1).
+ * Browsers leave backgrounds out of a print by default, and the bars and the national tick are backgrounds: the paper
+ * kept "Stregen på hver linje er hele landet." over five rows with no bar and no line, and the chosen region lost its
+ * solid bar. `exact` prints those marks only; panels and the page tint stay off. Controls that do nothing on paper
+ * (the share button, in-page jumps, the header and breadcrumb navigation, link-only lists) carry `print:hidden`. A
+ * list row, a table row or an other-treatment figure never splits across two sheets, and a heading stays with what
+ * follows it. The screen is unchanged.
+ */
+@media print {
+  .bar-fill,
+  .tick {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* Closed, a help disclosure prints only its question; opened, the reader wanted it on paper. */
+  [data-testid="region-help"]:not([open]),
+  [data-testid="not-listed-help"]:not([open]) {
+    display: none;
+  }
+  [data-testid="wait-row"],
+  tr,
+  [data-testid="other-treatments"] li {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$comment": "Every external URL the project uses lives here. Sundhedsdatastyrelsen moves into Digital Sundhed Danmark on 1 December 2026 (new website) and ceases as an independent body on 31 December 2026, so URLs may change: update them here only. Only entries under `fetch` are ever requested by scripts; everything else is a link shown to users.",
+  "userAgent": "speciallaegetjek-data/0.1 (public-interest open-data tool; github.com/lamapony/speciallaegetjek)",
+  "fetch": {
+    "realisedWaits": {
+      "id": "sdb-ventetid-behandling",
+      "publisher": "Sundhedsdatastyrelsen",
+      "site": "Sundhedsdatabanken",
+      "dataset": "Ventetid til behandling på sygehus",
+      "pageUrl": "https://sundhedsdatabank.dk/behandling-og-pleje/ventetid-menu/ventetid-til-behandling",
+      "robotsUrl": "https://sundhedsdatabank.dk/robots.txt",
+      "calendarUrl": "https://sundhedsdatabank.dk/udgivelseskalender",
+      "fileHostAllow": "https://cdn1.gopublic.dk/sundhedsdatastyrelsen/"
+    }
+  },
+  "terms": {
+    "esundhedTerms": "https://www.esundhed.dk/Anvendelsesvilkaar",
+    "sundhedsdatabankAbout": "https://sundhedsdatabank.dk/om-databanken"
+  },
+  "links": {
+    "mitSygehusvalg": "https://www.esundhed.dk/Emner/Patienter-og-sygehuse/MitSygehusvalg",
+    "mitSygehusvalgMethod": "https://www.esundhed.dk/Emner/Patienter-og-sygehuse/MitSygehusvalg/MSV4",
+    "findBehandler": "https://www.sundhed.dk/findbehandler/",
+    "minLaegeApp": "https://minlaegeapp.dk/",
+    "fritSygehusvalg": "https://www.borger.dk/sundhed-og-sygdom/dine-rettigheder-som-patient/Frit-og-udvidet-frit-valg-af-sygehus",
+    "extendedHospitalChoice": "https://www.skim.dk/sundhed/patientrettigheder/ret-til-hurtig-udredning-frit-sygehusvalg-og-udvidet-frit-sygehusvalg-",
+    "referralOrder": "https://www.retsinformation.dk/eli/lta/2024/605",
+    "childPsychRight": "https://www.retsinformation.dk/eli/lta/2025/1762",
+    "sksOperationClassification": "https://cdn.sundhedsdatastyrelsen.dk/sundhedsdatastyrelsen/media/15851/Bogudgave%20Klassifikaiton%20operation.pdf",
+    "releaseCalendar": "https://sundhedsdatabank.dk/udgivelseskalender",
+    "dstNuts": "https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/nuts",
+    "patientGuidanceOverview": "https://stps.dk/borger-og-patient/rettigheder-som-patient/oversigt-over-patientvejledere",
+    "patientGuidanceNordjylland": "https://rn.dk/Sundhed/Dine-rettigheder-som-patient",
+    "patientGuidanceMidtjylland": "https://www.sundhed.rm.dk/rettigheder/kontakt-patientkontoret/",
+    "patientGuidanceSjaelland": "https://www.regionsjaelland.dk/sundhed/patientrettigheder-og-vejledning/patientvejledningen",
+    "patientGuidanceSyddanmark": "https://regionsyddanmark.dk/patienter-og-parorende/patientrettigheder/patientkontoret-hjaelp-til-patienter"
+  }
+}
