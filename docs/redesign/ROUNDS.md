@@ -2837,3 +2837,31 @@ region lost, and reaches the narrowest closest group in her region or Mit Sygehu
 the 404 unchanged. Pins: `tests/e2e/result-not-listed.spec.ts` (all 60 static pages, interactive 375/768/1440, 0 shift,
 region kept, no self-link, print closed/opened, no-JS, axe) and 5 new unit tests in `tests/unit/not-listed-closest.test.tsx`.
 Shots (not committed): `.orchestra/shots/u/before/` and `.orchestra/shots/u/after/`.
+
+## Polish pass 01.12.2026 a: site `WebSite` JSON-LD on `/` and `WebPage` JSON-LD on all 60 result pages
+
+**Finding** (local build of #76's head `orch/sl-funnel-20261128a`, checked against the Lønspænd showcase bar): `/`
+carried **0 JSON-LD blocks** (no `WebSite` markup for the site), and all **60 treatment and region pages** carried
+**only `BreadcrumbList`** with no entity/page structured data, while `/metode` carried `Dataset` + `BreadcrumbList`.
+No open or merged PR covers it.
+
+**Change:** added `websiteLd` and `resultPageLd` (sharing `siteOrg` and `sourceDataset` with `datasetLd`) in
+`src/lib/seo.ts`, and `publishedPeriod` in `src/lib/data.ts`. Wired `websiteLd` into `src/app/page.tsx` (`website-ld`)
+and `resultPageLd` into `src/app/speciale/[slug]/page.tsx` and `src/app/speciale/[slug]/[region]/page.tsx`
+(`webpage-ld`). Speciallægetjek stays `publisher` of the site and its pages, while Sundhedsdatastyrelsen is credited as
+`creator` and `publisher` of the source `Dataset` in `isBasedOn` (matching the terms rule on `/metode`). Each result
+page's `temporalCoverage` comes from `publishedPeriod`, so `boerne-og-ungdomspsykiatri` states `2024-07-01/2026-06-30`
+rather than claiming 2020.
+
+| Measure (local static build, `out/`) | Before | After |
+|---|---|---|
+| Home `/` `WebSite` JSON-LD | 0 | 1 (`@id` `/#website`, `publishingPrinciples` `/metode`) |
+| Result pages with `WebPage` JSON-LD (alongside `BreadcrumbList`) | 0 of 60 | 60 of 60 |
+| `boerne-og-ungdomspsykiatri` pages stating accurate `2024-07-01` start | n/a | 6 of 6 (other 54 start `2020-01-01`) |
+| 404 JSON-LD scripts | 0 | 0 |
+| `/metode` JSON-LD scripts (`BreadcrumbList` + `Dataset`) | 2 | 2 |
+| First Load JS (`/` / `/speciale/[slug]` / `/speciale/[slug]/[region]`) | 133 / 126 / 126 kB | 133 / 126 / 126 kB (+0 kB) |
+| Visual / layout shift | 0 | 0 px |
+
+Pins: `tests/unit/page-ld.test.ts` (8 unit tests) and `tests/e2e/page-ld.spec.ts` (3 Playwright tests checking `/`, all
+60 result pages, 404 and live rendered DOM).
