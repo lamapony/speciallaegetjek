@@ -7,6 +7,11 @@ is recorded here and differences are listed in `docs/STATUS.md`.
 
 All source URLs used by the code are in one file: [`config/sources.json`](../config/sources.json).
 
+Each treatment group × home region × quarter must have exactly one record. The fetcher, committed-data check and
+client-data build reject duplicate slots, even when both rows have identical values or one is blank. They report the
+slot instead of letting the later row replace the earlier figure. Published blank cells remain `null`; missing rows
+also stop the pipeline. This guard changes no published figures.
+
 ## Summary
 
 | # | Candidate | What a row is | Machine-readable? | Terms allow reuse? | Decision |

@@ -4,15 +4,17 @@ import { HomePatientGuidance } from "@/components/HomePatientGuidance";
 import { HomeNotListedBox } from "@/components/HomeNotListedBox";
 import { HomeTool } from "@/components/HomeTool";
 import { MeaningBox, RightsBox, ScopeLine, SpecialistsLater } from "@/components/InfoBlocks";
+import { hasWithin30 } from "@/components/Within30";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/constants";
-import { DATA } from "@/lib/data";
+import { DATA, latestRecords, nationalRecord } from "@/lib/data";
 
 import { HOME_OG, ldJson, websiteLd } from "@/lib/seo";
 
 export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { ...HOME_OG, url: "/" } };
 
 export default function Home() {
+  const showDerived = DATA.groups.some((g) => hasWithin30(nationalRecord(g.slug)) || latestRecords(g.slug).some(hasWithin30));
   return (
     <>
       <script type="application/ld+json" data-testid="website-ld" dangerouslySetInnerHTML={{ __html: ldJson(websiteLd(DATA.source, SITE_URL)) }} />
@@ -40,7 +42,7 @@ export default function Home() {
           <RightsBox className="mt-12 lg:sticky lg:top-6 lg:mt-0" searchTerm={<HomeMsvSearchTerm />} extendedRule={<HomeExtendedChoiceRule />} guidance={<HomePatientGuidance />} />
         </aside>
         <div className="lg:col-start-1 lg:row-start-2">
-          <MeaningBox source={DATA.source} />
+          <MeaningBox source={DATA.source} showDerived={showDerived} />
           {/* "Mangler din behandling?" on the treatment select's label line lands here (funnel pass 22.11.2026 g). */}
           <HomeNotListedBox />
           <SpecialistsLater />

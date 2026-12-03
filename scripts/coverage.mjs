@@ -25,8 +25,14 @@ export function missingSlots({ records, groups, regions, first, latest }) {
   return missing;
 }
 
-/** Throws with a short list when any slot is absent. */
+/** Throws when a slot is repeated or absent. Never choose between conflicting source rows. */
 export function assertFullCoverage(args, where = "data") {
+  const seen = new Set();
+  for (const r of args.records) {
+    const slot = `${r.group}|${r.region}|${r.quarter}`;
+    if (seen.has(slot)) throw new Error(`${where}: duplicate record for grid slot ${slot}`);
+    seen.add(slot);
+  }
   const missing = missingSlots(args);
   if (missing.length)
     throw new Error(

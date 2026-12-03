@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
-import { ChoiceRulesSection, GroupMix, isMixedGroup, ResultNote, RightsBox, RightsJump, ScopeLine } from "@/components/InfoBlocks";
+import { ChoiceRulesSection, derivedKind, GroupMix, isMixedGroup, ResultNote, RightsBox, RightsJump, ScopeLine } from "@/components/InfoBlocks";
 import { SourceLine } from "@/components/SourceLine";
 import { OtherTreatmentsJump, Rail } from "@/components/Rail";
 import { RegionHelp } from "@/components/RegionHelp";
@@ -48,6 +48,7 @@ export default async function RegionPage({ params }: Params) {
   const ranked = rankRecords(latestRecords(g.slug));
   const national = nationalRecord(g.slug);
   const mine = ranked.find((x) => x.record.region === r.slug)!;
+  const derived = derivedKind(hasWithin30(mine.record));
   const hist = history(g.slug, r.slug, DATA.quarters.length);
   const natHist = history(g.slug, "hele-landet", DATA.quarters.length);
   const lower = g.label.charAt(0).toLowerCase() + g.label.slice(1);
@@ -107,10 +108,10 @@ export default async function RegionPage({ params }: Params) {
           <ShareButton meta={meta} className="mt-4" />
         </div>
         {/* The share of courses within 30 days is our calculation from the publisher's counts (funnel pass 23.11.2026 k). */}
-        <SourceLine source={DATA.source} derived={hasWithin30(mine.record)} />
+        <SourceLine source={DATA.source} derived={Boolean(derived)} />
       </section>
 
-      <ResultNote lead={g.showNote ? g.note : undefined} mix={isMixedGroup(g) ? <GroupMix group={g} region={r.slug} /> : undefined} />
+      <ResultNote lead={g.showNote ? g.note : undefined} mix={isMixedGroup(g) ? <GroupMix group={g} region={r.slug} /> : undefined} derived={derived} />
       {/* The note says the region is where the patient lives; the list says which towns that is, with this region first
           and the others opening the same treatment's page for theirs (funnel pass 24.11.2026 g). */}
       <RegionHelp className="mt-2" current={r.slug} links={regionLinks(g, placeRegions())} />

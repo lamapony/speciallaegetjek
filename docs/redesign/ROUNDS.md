@@ -2838,6 +2838,80 @@ the 404 unchanged. Pins: `tests/e2e/result-not-listed.spec.ts` (all 60 static pa
 region kept, no self-link, print closed/opened, no-JS, axe) and 5 new unit tests in `tests/unit/not-listed-closest.test.tsx`.
 Shots (not committed): `.orchestra/shots/u/before/` and `.orchestra/shots/u/after/`.
 
+## Polish pass 30.11.2026 a: home's closest-group links never prefetch the chosen region
+
+**Finding** (local build of #76's head, code and Chromium; analytics: no data, none by decision): every page footer
+states "Valgene på forsiden bliver i din browser.", `/metode#privatliv` states "På forsiden står valgene i adressen
+efter #, som browseren ikke sender til serveren. Åbner du siden for en bestemt behandling eller region, henter
+browseren den side fra serveren som alle andre sider", and every other choice-dependent `<Link>` on home
+(`HomeTool.tsx` × 5, `WaitList.tsx`, `GroupMix` with `noPrefetch`) disables Next.js prefetching. When `HomeNotListedBox`
+(PR #64, `orch/sl-funnel-20261125g`) made the three closest-group links in `NotListedBody` (`src/components/InfoBlocks.tsx`)
+point to `/speciale/{knogler-muskler-led,alle-operationer,somatik}/{region}`, it omitted `prefetch={false}`. As a
+result, picking a region on `/` and scrolling down or tapping "Mangler din behandling?" (`#ikke-paa-listen`) immediately
+triggered 3 background RSC prefetch requests naming the reader's chosen region (`GET /speciale/.../{region}.txt`)
+without the reader ever clicking a link to leave `/`, and switching regions while scrolled sent 3 more requests per
+region. `tests/e2e/privacy.spec.ts` did not catch it because it asserted requests at the top of `/` before
+`#ikke-paa-listen` entered the viewport. No open or merged PR covers it.
+
+**Change:** add optional `noPrefetch = false` to `NotListedBody` and `NotListedBox` in `src/components/InfoBlocks.tsx`
+(matching `GroupMix`), passing `prefetch={noPrefetch ? false : undefined}` to `<Link>`. `HomeNotListedBox` passes
+`noPrefetch`; `NotListedHelp` on result pages keeps default prefetching. Zero copy, layout or visual change.
+
+| Measure (local build, Chromium) | Before | After |
+|---|---|---|
+| Background `/speciale/.../{region}.txt` requests on `/` when picking a region + tapping "Mangler din behandling?" | 3 per region (15 across 5 regions) | 0 |
+| Background region-naming requests while scrolling `/` top to bottom or switching all 5 regions | 3 per region | 0 |
+| Background region-naming requests on direct `/#behandling=...&region=...` load scrolled to `#ikke-paa-listen` | 3 | 0 |
+| Closest-group click navigation to `/speciale/{group}/{region}` | works | works |
+| First Load JS on `/` | 133 kB | 133 kB (+0 kB) |
+| Visual / layout change | - | 0 px |
+
+Privacy contract on `/` restored across full-page scroll and T8 ("Mangler din behandling?"). Pins:
+`tests/unit/home-not-listed-prefetch.test.tsx` (3 tests verifying `prefetch={false}` on `HomeNotListedBox` and
+`NotListedBox noPrefetch` across all 5 regions + default, and default prefetch kept on `NotListedHelp`) and new E2E
+regression test in `tests/e2e/privacy.spec.ts` (pick + jump to `#ikke-paa-listen` + full scroll + all 5 regions +
+direct shared hash load + click navigation).
+
+## Polish pass 30.11.2026 c: answer pages explain "Egne beregninger" and the 30-day share on the page
+
+**Finding** (local build of `orch/sl-funnel-20261128a` + #77/#79, code and Chromium; analytics: no data, none by decision):
+every one of the 61 answer pages (`/`, 10 `/speciale/[slug]`, 50 `/speciale/[slug]/[region]`) prints
+"Højst 30 dages ventetid: N % af forløbene", closes its answer block with "Kilde: Egne beregninger baseret på tal fra
+Sundhedsdatastyrelsen..." (as required by Sundhedsdatastyrelsen's terms for processed figures), and prints the statutory
+30-day rule of udvidet frit sygehusvalg directly beside or below it. Yet **0 of 61 pages** explained in their own note
+(`MeaningBox` on `/`, `ResultNote` on the 60 result pages) which figures are our own calculations vs published directly
+by Sundhedsdatastyrelsen, or that the 30-day share does not measure whether the statutory deadline of udvidet frit
+sygehusvalg was met — only `/metode` said so. A reader or journalist (T1, T2, T5) seeing "Egne beregninger" right under
+"53 dage" could read the mean itself as our calculation, or misread "Højst 30 dages ventetid: 36 %" next to "inden for
+30 dage" as legal-deadline compliance. In addition, home's "Hvad betyder tallet?" lacked a "Sådan er tallene opgjort"
+link to `/metode`, and treatment pages hardcoded `SourceLine derived` unconditionally instead of gating on
+`hasWithin30(national) || s.median !== null`. No open or merged PR covers this gap.
+
+**Change:** added `derivedKind` and `DerivedFiguresNote` (`"share"`, `"share-and-median"`, `"median"`) in
+`src/components/InfoBlocks.tsx`, rendered as its own short paragraph (`data-testid="derived-note"`) in `MeaningBox` on
+`/` (when the edition has 0-30 dage counts) and in `ResultNote` on all 60 result pages (naming the 30-day share on home
+and the 50 region pages, and both the 30-day share and median on the 10 treatment pages). Added
+`<MethodLink>Sådan er tallene opgjort</MethodLink>` to `MeaningBox` on `/` (carrying the chosen treatment and region in
+the hash without leaking to the server), and gated treatment pages' `SourceLine derived` on `Boolean(derived)`.
+
+| Measure (local build, Chromium, 61 answer pages) | Before | After |
+|---|---|---|
+| Answer pages explaining "Egne beregninger" and separating the 30-day share from udvidet frit sygehusvalg | 0 of 61 | 61 of 61 (static HTML, works without JS) |
+| Home "Hvad betyder tallet?" linking `/metode` ("Sådan er tallene opgjort", keeping choice in hash) | no | yes (0 leaking requests) |
+| `derived-note` paragraph height at 320 px / 375 px | n/a | ≤ 7 lines / ≤ 6 lines (limit 8) |
+| First-screen layout shift (375 / 768 / 1440) | - | 0 px |
+| Sideways scroll at 320, 375, 768, 1440 (incl. 200 % browser text) | 0 | 0 |
+| Axe violations across all tested pages and states | 0 | 0 |
+| First Load JS on `/` / `/speciale/[slug]` / `/speciale/[slug]/[region]` | 133 / 126 / 126 kB | 133 / 126 / 126 kB (+0 kB) |
+| Page height: home / treatment / region at 375 px | 4,847 / 4,969 / 4,961 | 4,979 / 5,121 / 5,089 |
+| Page height: home / treatment / region at 1440 px | 3,303 / 3,185 / 3,125 | 3,435 / 3,289 / 3,229 |
+
+T1, T2 and T5 improved: readers and checkers on every answer page see immediately which figures are derived vs published
+and do not confuse the 30-day interval share with the statutory deadline. Pins: `tests/unit/derived-note.test.tsx`
+(9 unit tests) and `tests/e2e/derived-note.spec.ts` (3 E2E tests covering all 61 static pages, home hash-carrying
+`/metode` link with privacy check, and ≤ 8 lines + 0 overflow at 320 and 375 px). Shots (not committed):
+`.orchestra/shots/sl-polish-20261130c/{before,after}/`.
+
 ## Polish pass 01.12.2026 a: site `WebSite` JSON-LD on `/` and `WebPage` JSON-LD on all 60 result pages
 
 **Finding** (local build of #76's head `orch/sl-funnel-20261128a`, checked against the Lønspænd showcase bar): `/`

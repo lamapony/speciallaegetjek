@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AnswerFigure } from "@/components/AnswerFigure";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { HISTORY_ID, HistoryBlock, HistoryJump } from "@/components/History";
-import { ChoiceRulesSection, GroupMix, isMixedGroup, ResultNote, RightsBox, RightsJump, ScopeLine } from "@/components/InfoBlocks";
+import { ChoiceRulesSection, derivedKind, GroupMix, isMixedGroup, ResultNote, RightsBox, RightsJump, ScopeLine } from "@/components/InfoBlocks";
 import { OtherTreatmentsJump, Rail } from "@/components/Rail";
 import { RegionHelp } from "@/components/RegionHelp";
 import { ShareButton } from "@/components/ShareButton";
@@ -41,6 +41,7 @@ export default async function GroupPage({ params }: Params) {
   const ranked = rankRecords(records);
   const national = nationalRecord(g.slug);
   const s = spread(records);
+  const derived = derivedKind(hasWithin30(national), s.median !== null);
   const period = DATA.source.period.latestLabel;
   const lower = g.label.charAt(0).toLowerCase() + g.label.slice(1);
   const meta = pageMeta(g.slug)!;
@@ -107,10 +108,10 @@ export default async function GroupPage({ params }: Params) {
               {/* Funnel pass 23.11.2026 g: after the answer, the list and its summary, before the source line. */}
               <ShareButton meta={meta} className="mt-4" />
             </div>
-            <SourceLine source={DATA.source} derived />
+            <SourceLine source={DATA.source} derived={Boolean(derived)} />
           </section>
           {/* The plain gloss for "(somatik)" and the other group names, which home shows under the select (v2 r2). */}
-          <ResultNote lead={<>{g.showNote && <>{g.note} </>}Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«.</>} mix={isMixedGroup(g) ? <GroupMix group={g} /> : undefined} />
+          <ResultNote lead={<>{g.showNote && <>{g.note} </>}Tallene gælder Sundhedsdatastyrelsens gruppe »{g.official.label ?? g.official.title}«.</>} mix={isMixedGroup(g) ? <GroupMix group={g} /> : undefined} derived={derived} />
           {/* From 64rem the side column's next step leaves out the hospital-choice rules (they pushed T6's links below the first screen), so
               they follow the note here under their own heading (funnel pass 25.11.2026 d); below 64rem they are in the next-step block
               (funnel pass 23.11.2026 c, i). */}

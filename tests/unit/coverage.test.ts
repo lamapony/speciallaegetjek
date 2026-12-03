@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildClientData } from "../../scripts/build-client-data.mjs";
-import { missingSlots, quarterRange } from "../../scripts/coverage.mjs";
+import { assertFullCoverage, missingSlots, quarterRange } from "../../scripts/coverage.mjs";
 
 type R = { group: string; region: string; quarter: string; periodLabel: string; periodStart: string; periodEnd: string; waitDays: number | null; courses: number | null; within30?: number | null; published: string };
 const Q = {
@@ -21,6 +21,14 @@ const fixture = (records: R[]) => ({
 const full = () => (Object.keys(Q) as (keyof typeof Q)[]).flatMap((q) => [r("hele-landet", q, 30), r("a", q, 20)]);
 
 describe("record grid coverage", () => {
+  it.each([20, 99, null])("rejects a duplicate slot with waitDays %s instead of overwriting its figure", (waitDays) => {
+    const records = [...full(), r("a", "2K26", waitDays)];
+    expect(() => buildClientData(fixture(records))).toThrow(/duplicate.*g\|a\|2K26/);
+    // The fetcher calls this same gate before writing either normalised file.
+    expect(() => assertFullCoverage({ records, groups: ["g"], regions: ["hele-landet", "a"], first: "4K25", latest: "2K26" }, "fetch-waits"))
+      .toThrow(/fetch-waits:.*duplicate.*g\|a\|2K26/);
+  });
+
   it("quarter range crosses years", () => {
     expect(quarterRange("3K25", "2K26")).toEqual(["3K25", "4K25", "1K26", "2K26"]);
     expect(quarterRange("2K26", "2K26")).toEqual(["2K26"]);

@@ -147,7 +147,11 @@ path** (what must stay one step away).
   (somatik)" and "Hele landet", so she does not pick both again (funnel pass 25.11.2026 m).
 - **Time box:** 15 seconds to the source line from any figure; one tap to `/metode`, one tap back to the same answer.
 - **Executive path:** context line (quarter) above the figure, source line under the block.
-- **Audit path:** `/metode`'s lead, which says before anything else which figures are reproduced as published (the
+- **Audit path:** the result note on all 60 result pages and home's "Hvad betyder tallet?" say which figures behind
+  "Egne beregninger" are our own calculations (the 30-day share, and on treatment pages the median) while the waiting
+  times are reproduced as published, and that the 30-day share does not show whether udvidet frit sygehusvalg was met,
+  each linking "Sådan er tallene opgjort" to `/metode` with the reader's choice carried (polish pass 30.11.2026 c);
+  `/metode`'s lead, which says before anything else which figures are reproduced as published (the
   waits and course counts) and which are ours (the 30-day share, rounded to whole percent, and the median, both under
   a source line that begins "Egne beregninger"), so the journalist does not read "intet er afrundet" above a rounded
   share (funnel pass 24.11.2026 m); then the source table, the mapping to official group names, constants with their sources, and in
