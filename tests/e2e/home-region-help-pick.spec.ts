@@ -25,8 +25,22 @@ for (const [width, height] of [[375, 812], [1440, 900]] as const) {
     await expect(help).toHaveAttribute("open", "");
     await expect(help.getByRole("button")).toHaveCount(REGIONS.length);
 
-    // Zero sideways scroll and zero axe violations while open with interactive region buttons.
+    // Zero sideways scroll, >= 44 px tap targets on every region button (without overlapping summary), and zero axe violations.
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    const targets = await help.evaluate((el) => {
+      const summaryBottom = el.querySelector("summary")!.getBoundingClientRect().bottom;
+      return [...el.querySelectorAll("button")].map((btn) => {
+        const rect = btn.getBoundingClientRect();
+        const after = getComputedStyle(btn, "::after");
+        const topGrow = after.position === "absolute" ? -Math.min(0, parseFloat(after.top) || 0) : 0;
+        const bottomGrow = after.position === "absolute" ? -Math.min(0, parseFloat(after.bottom) || 0) : 0;
+        return { name: btn.textContent?.trim(), h: rect.height + topGrow + bottomGrow, top: rect.top - topGrow, summaryBottom };
+      });
+    });
+    for (const t of targets) {
+      expect(t.h, t.name).toBeGreaterThanOrEqual(44);
+      expect(t.top, t.name).toBeGreaterThanOrEqual(t.summaryBottom - 1);
+    }
     const axe = await new AxeBuilder({ page })
       .include('[data-testid="region-help"]')
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"])
