@@ -17,7 +17,7 @@ from the built pages in `out/` at 375, 768 and 1440 px.
 | Footer: independence + not-a-forecast disclaimer | `Site.tsx` | |
 | Footer: privacy line + link to `/metode` | `Site.tsx` | "Valgene på forsiden bliver i din browser." |
 | `lang="da"`, title template "%s \| Speciallægetjek" | `layout.tsx`, `seo.ts` (`withSiteName`) | Home with a choice in its address carries that result page's full title (funnel 24.11, i) |
-| Meta description, canonical, OG + Twitter card, `og.png` | `layout.tsx`, `seo.ts`, `og.png/route.tsx`, `og/[slug]/route.tsx`, `og/[slug]/[region]/route.tsx`, `og-card.ts` | Generic OG image (no figures) on home, `/metode` and the 404; treatment and region descriptions carry the page's figure and quarter (funnel 22.11, d); treatment and region pages preview with their own card: figure, comparison, quarter, source (funnel 24.11, h); treatment and region pages and `/metode` carry their breadcrumb as JSON-LD `BreadcrumbList` (funnel 24.11, j) |
+| Meta description, canonical, OG + Twitter card, `og.png`, JSON-LD | `layout.tsx`, `seo.ts`, `page.tsx`, `speciale/[slug]/page.tsx`, `speciale/[slug]/[region]/page.tsx`, `metode/page.tsx`, `og.png/route.tsx`, `og/[slug]/route.tsx`, `og/[slug]/[region]/route.tsx`, `og-card.ts` | Generic OG image (no figures) on home, `/metode` and the 404; treatment and region descriptions carry the page's figure and quarter (funnel 22.11, d); treatment and region pages preview with their own card: figure, comparison, quarter, source (funnel 24.11, h); treatment and region pages and `/metode` carry their breadcrumb as JSON-LD `BreadcrumbList` (funnel 24.11, j); home carries `WebSite` JSON-LD and all 60 result pages carry `WebPage` JSON-LD linked via `isPartOf` (polish 01.12, a) |
 | Favicons: `icon.svg`, 32, 64, apple-touch | `layout.tsx` | Approved files |
 | `noindex` unless `NEXT_PUBLIC_SITE_URL` is a real domain | `constants.ts`, `robots.ts`, `_headers` | |
 | CSP `'self'` only, no cookies, storage or third-party requests | `public/_headers` | Pinned by `privacy.spec.ts` |
@@ -809,3 +809,13 @@ Nothing dropped or moved out of order. One short paragraph (`derived-note`) adde
 | Treatment pages' `ResultNote` (10 pages) | New paragraph `derived-note` (`DerivedFiguresNote kind="share-and-median"`) between the clock-definition paragraph and the 0-day caution: names both the 30-day share and the median as our own calculations, waits as published, and separates the share from udvidet frit sygehusvalg. `SourceLine` now derives `derived` dynamically from `hasWithin30(national) || s.median !== null` |
 | Region pages' `ResultNote` (50 pages) | Same slot, `DerivedFiguresNote kind="share"` when `hasWithin30(mine.record)` is true (50 of 50 pages): names the 30-day share from »0-30 dage« as our calculation, waits as published, and separates the share from udvidet frit sygehusvalg |
 | First screen (375 / 768 / 1440), `/metode`, 404, figures, First Load JS | Unchanged (+0 kB JS, 0 px shift on first screen) |
+
+## Polish pass 01.12.2026 a: site `WebSite` JSON-LD on `/` and `WebPage` JSON-LD on all 60 result pages
+
+Nothing dropped, moved, or visually changed (0 px layout change, 0 kB client JS change).
+
+| Item | Change |
+|---|---|
+| `/` (`src/app/page.tsx`, `website-ld`) | New schema.org `WebSite` JSON-LD (`websiteLd` in `src/lib/seo.ts`): `@id` `/#website`, Danish name/description/language, `publisher` Speciallægetjek, `publishingPrinciples` `/metode`, `dateModified` from fetch date, and `isBasedOn` crediting Sundhedsdatastyrelsen on its official dataset. No `SearchAction` (choices stay in URL hash) |
+| Treatment (10) and region (50) pages (`webpage-ld`) | New schema.org `WebPage` JSON-LD (`resultPageLd` in `src/lib/seo.ts`) alongside `BreadcrumbList`: `@id`, canonical `url` (no hash), `name` and dated `description` from `pageMeta`, `isPartOf` pointing to `/#website`, `publisher` Speciallægetjek, `primaryImageOfPage` matching the page's OG card, `about` (group label + official title), `spatialCoverage` (`Country` Danmark or `AdministrativeArea` region inside Danmark), `temporalCoverage` from `publishedPeriod` in `src/lib/data.ts` (`2024-07-01/...` for børne- og ungdomspsykiatri, `2020-01-01/...` for the other 9 groups), and `isBasedOn` crediting Sundhedsdatastyrelsen |
+| `/metode` (`BreadcrumbList` + `Dataset`), 404 (0 JSON-LD scripts), visible UI | Unchanged |

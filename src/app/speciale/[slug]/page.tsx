@@ -11,10 +11,11 @@ import { SourceLine } from "@/components/SourceLine";
 import { StaleFlag } from "@/components/StaleFlag";
 import { Within30Line, hasWithin30 } from "@/components/Within30";
 import { TickLegend, WaitList } from "@/components/WaitList";
-import { DATA, findGroup, history, latestRecords, nationalRecord, placeRegions, yearBefore } from "@/lib/data";
+import { SITE_URL } from "@/lib/constants";
+import { DATA, findGroup, history, latestRecords, nationalRecord, placeRegions, publishedPeriod, yearBefore } from "@/lib/data";
 import { formatDays } from "@/lib/format";
 import { rankRecords, spread } from "@/lib/rank";
-import { OG_BASE, groupPath, regionLinks, regionPath } from "@/lib/seo";
+import { OG_BASE, groupPath, ldJson, regionLinks, regionPath, resultPageLd } from "@/lib/seo";
 import { pageMeta, resultOgImages } from "@/lib/share";
 import { homeHref } from "@/lib/url-state";
 
@@ -43,9 +44,19 @@ export default async function GroupPage({ params }: Params) {
   const derived = derivedKind(hasWithin30(national), s.median !== null);
   const period = DATA.source.period.latestLabel;
   const lower = g.label.charAt(0).toLowerCase() + g.label.slice(1);
+  const meta = pageMeta(g.slug)!;
+  const pageLd = resultPageLd({
+    ...meta,
+    group: g,
+    image: resultOgImages(g.slug)[0],
+    temporalCoverage: publishedPeriod(g.slug),
+    src: DATA.source,
+    siteUrl: SITE_URL,
+  });
 
   return (
     <>
+      <script type="application/ld+json" data-testid="webpage-ld" dangerouslySetInnerHTML={{ __html: ldJson(pageLd) }} />
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
         <Breadcrumb items={[{ label: "Forside", href: homeHref({ group: g.slug }), phoneLabel: "Til forsiden" }, { label: g.label }]} path={groupPath(g)} />
         <h1 className="mt-2 text-2xl font-bold">Ventetid på {lower}</h1>
@@ -95,7 +106,7 @@ export default async function GroupPage({ params }: Params) {
                 <p className="mt-6 max-w-measure text-base" data-testid="spread">Ingen regioner har offentliggjorte tal for {period}.</p>
               )}
               {/* Funnel pass 23.11.2026 g: after the answer, the list and its summary, before the source line. */}
-              <ShareButton meta={pageMeta(g.slug)!} className="mt-4" />
+              <ShareButton meta={meta} className="mt-4" />
             </div>
             <SourceLine source={DATA.source} derived={Boolean(derived)} />
           </section>

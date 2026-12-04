@@ -81,7 +81,7 @@ export const HOME_DESCRIPTION =
   "Se den gennemsnitlige ventetid til behandling på sygehus i din region, sammenlignet med resten af landet. Officielle tal fra Sundhedsdatastyrelsen, med dato og kilde.";
 export const HOME_OG = { ...OG_BASE, title: "Hvor længe venter man på behandling?", description: HOME_DESCRIPTION };
 
-/** The source fields the Dataset description needs, as `data/manifest.json` stores them. */
+/** The source fields structured data needs, as `data/manifest.json` stores them. */
 export type DatasetSource = {
   publisher: string;
   dataset: string;
@@ -94,6 +94,34 @@ export type DatasetSource = {
   period: { latestLabel: string; latestEnd: string };
 };
 
+/** Like `DatasetSource`, allowing an optional `fileUrl` as in `DATA.source`. */
+export type SourceDataset = Omit<DatasetSource, "fileUrl"> & { fileUrl?: string };
+
+const siteOrg = (siteUrl: string) => ({ "@type": "Organization" as const, name: "Speciallægetjek", url: `${siteUrl}/` });
+const websiteId = (siteUrl: string) => `${siteUrl}/#website`;
+
+const downloadOf = (fileUrl: string) => ({
+  "@type": "DataDownload" as const,
+  encodingFormat: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  contentUrl: fileUrl,
+});
+
+/** The official source dataset inside `isBasedOn`: credits Sundhedsdatastyrelsen as creator and publisher of its own dataset. */
+function sourceDataset(src: SourceDataset) {
+  const agency = { "@type": "GovernmentOrganization" as const, name: src.publisher };
+  return {
+    "@type": "Dataset" as const,
+    name: src.dataset,
+    version: src.edition,
+    url: src.pageUrl,
+    creator: agency,
+    publisher: agency,
+    datePublished: src.published,
+    ...(src.termsUrls[0] ? { license: src.termsUrls[0] } : {}),
+    ...(src.fileUrl ? { distribution: downloadOf(src.fileUrl) } : {}),
+  };
+}
+
 /**
  * schema.org Dataset for `/metode`: facts from the manifest, no figures. The page is this site's reproduction, so the
  * site is its creator and publisher, and Sundhedsdatastyrelsen is credited where it belongs: as creator and publisher of
@@ -104,8 +132,7 @@ export type DatasetSource = {
  * result built from this markup would have shown the agency as the source of an independent site's page.
  */
 export function datasetLd(src: DatasetSource, firstQuarterStart: string, siteUrl: string) {
-  const agency = { "@type": "GovernmentOrganization", name: src.publisher };
-  const site = { "@type": "Organization", name: "Speciallægetjek", url: `${siteUrl}/` };
+  const site = siteOrg(siteUrl);
   return {
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -125,17 +152,74 @@ export function datasetLd(src: DatasetSource, firstQuarterStart: string, siteUrl
       "Antal forløb",
       "Andel af forløbene med højst 30 dages ventetid (egen beregning)",
     ],
-    isBasedOn: {
-      "@type": "Dataset",
-      name: src.dataset,
-      version: src.edition,
-      url: src.pageUrl,
-      creator: agency,
-      publisher: agency,
-      datePublished: src.published,
-      license: src.termsUrls[0],
-      distribution: { "@type": "DataDownload", encodingFormat: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", contentUrl: src.fileUrl },
+    isBasedOn: { ...sourceDataset(src), distribution: downloadOf(src.fileUrl) },
+  };
+}
+
+/**
+ * schema.org WebSite for `/` (polish pass 01.12.2026): names Speciallægetjek as the independent publisher, links
+ * `/metode` as `publishingPrinciples` and credits Sundhedsdatastyrelsen on `isBasedOn`. No `SearchAction` (choices on
+ * `/` stay in the URL hash and are never sent to a server).
+ */
+export function websiteLd(src: SourceDataset, siteUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": websiteId(siteUrl),
+    name: "Speciallægetjek",
+    url: `${siteUrl}/`,
+    description: HOME_DESCRIPTION,
+    inLanguage: "da",
+    dateModified: src.fetchedAt.slice(0, 10),
+    publisher: siteOrg(siteUrl),
+    publishingPrinciples: `${siteUrl}/metode`,
+    isBasedOn: sourceDataset(src),
+  };
+}
+
+export type ResultPageLdInput = {
+  path: string;
+  title: string;
+  description: string;
+  group: Pick<Group, "label" | "official">;
+  region?: Pick<Region, "name">;
+  image: { url: string; width: number; height: number; alt: string };
+  temporalCoverage: string | null;
+  src: SourceDataset;
+  siteUrl: string;
+};
+
+/**
+ * schema.org WebPage for treatment and region pages (polish pass 01.12.2026): complements `BreadcrumbList` with the
+ * page's own entity metadata (`about` = treatment group + official title, `spatialCoverage` = region or Denmark,
+ * `temporalCoverage` = published quarter span for that page, `primaryImageOfPage` = the page's OG card) and links the
+ * site via `isPartOf` (`/#website`). Speciallægetjek stays `publisher`; Sundhedsdatastyrelsen stays on `isBasedOn`.
+ */
+export function resultPageLd({ path, title, description, group, region, image, temporalCoverage, src, siteUrl }: ResultPageLdInput) {
+  const url = `${siteUrl}${path}`;
+  const denmark = { "@type": "Country" as const, name: "Danmark" };
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    name: title,
+    description,
+    url,
+    inLanguage: "da",
+    dateModified: src.fetchedAt.slice(0, 10),
+    isPartOf: { "@type": "WebSite", "@id": websiteId(siteUrl), name: "Speciallægetjek", url: `${siteUrl}/` },
+    publisher: siteOrg(siteUrl),
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${siteUrl}${image.url}`,
+      width: image.width,
+      height: image.height,
+      caption: image.alt,
     },
+    about: { "@type": "Thing", name: group.label, description: group.official.title },
+    spatialCoverage: region ? { "@type": "AdministrativeArea", name: region.name, containedInPlace: denmark } : denmark,
+    ...(temporalCoverage ? { temporalCoverage } : {}),
+    isBasedOn: sourceDataset(src),
   };
 }
 

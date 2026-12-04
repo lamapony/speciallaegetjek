@@ -87,3 +87,21 @@ export function lateSeries(data: ClientData = DATA): { group: Group; first: Clie
 export function registrationNote(record: Pick<WaitRecord, "region" | "quarter">, data: ClientData = DATA) {
   return data.source.registrationNotes?.find((n) => n.region === record.region && n.quarters.includes(record.quarter)) ?? null;
 }
+
+/**
+ * ISO date interval (`start/end`) from the first to the last quarter with a published figure for `group` (and `region`
+ * when given), or null when no quarter has a figure. Used for schema.org `temporalCoverage` on treatment and region
+ * pages so a late-starting series such as børne- og ungdomspsykiatri states `2024-07-01/...`, never `2020-01-01/...`.
+ */
+export function publishedPeriod(group: string, region?: string, data: ClientData = DATA): string | null {
+  const byRegion = data.values[group];
+  if (!byRegion) return null;
+  const series = region ? (byRegion[region] ? [byRegion[region]] : []) : Object.values(byRegion);
+  if (!series.length) return null;
+  const hasValue = (qi: number) => series.some((cells) => (cells[qi]?.[0] ?? null) !== null);
+  const first = data.quarters.findIndex((_, qi) => hasValue(qi));
+  if (first < 0) return null;
+  let last = data.quarters.length - 1;
+  while (last > first && !hasValue(last)) last--;
+  return `${data.quarters[first].start}/${data.quarters[last].end}`;
+}

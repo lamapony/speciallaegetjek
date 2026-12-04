@@ -6,9 +6,10 @@ import { HomeTool } from "@/components/HomeTool";
 import { MeaningBox, RightsBox, ScopeLine, SpecialistsLater } from "@/components/InfoBlocks";
 import { hasWithin30 } from "@/components/Within30";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/constants";
 import { DATA, latestRecords, nationalRecord } from "@/lib/data";
 
-import { HOME_OG } from "@/lib/seo";
+import { HOME_OG, ldJson, websiteLd } from "@/lib/seo";
 
 export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { ...HOME_OG, url: "/" } };
 
@@ -16,6 +17,7 @@ export default function Home() {
   const showDerived = DATA.groups.some((g) => hasWithin30(nationalRecord(g.slug)) || latestRecords(g.slug).some(hasWithin30));
   return (
     <>
+      <script type="application/ld+json" data-testid="website-ld" dangerouslySetInnerHTML={{ __html: ldJson(websiteLd(DATA.source, SITE_URL)) }} />
       {/* The quarter is printed once, in the answer's context line, as on the inner pages (round 3). The scope line says
           what the figures cover before anything else, because the name invites the eye-specialist question (v2 r1, T4). */}
       <div className="max-w-[58ch] pb-4 pt-4 sm:pb-8 sm:pt-6">

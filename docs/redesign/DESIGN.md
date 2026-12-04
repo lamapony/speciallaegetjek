@@ -302,6 +302,13 @@ is 1rem normal muted, and the 404's lead-in to its list is a plain 1rem sentence
   hofte › Region Syddanmark" where the engine shows a trail, not "speciale › kunstig-hofte". The way home's
   `#behandling=` hash stays on the page and never goes into markup; home and the 404 have no trail (funnel pass
   24.11.2026 j).
+- Home carries schema.org `WebSite` (`websiteLd`, `@id` `/#website`, `publishingPrinciples` `/metode`, no `SearchAction`)
+  and every treatment and region page carries schema.org `WebPage` (`resultPageLd`, linked via `isPartOf`) with its
+  canonical URL, title, dated description, OG card (`primaryImageOfPage`), treatment group (`about`), region or country
+  (`spatialCoverage`) and actual published quarter span (`publishedPeriod`, so børne- og ungdomspsykiatri states
+  `2024-07-01/...`, never `2020-01-01/...`). Every page keeps Speciallægetjek as `publisher` and credits
+  Sundhedsdatastyrelsen on `isBasedOn`, matching `/metode`'s `Dataset`. The 404 carries no JSON-LD (polish pass
+  01.12.2026 a).
 - Home with a choice in its address (a sent link, the breadcrumb's way home, a picker changed) carries the result
   page's own full title for that choice ("Ventetid på kunstig hofte i Region Nordjylland | Speciallægetjek",
   `choiceTitle` in `share.ts`), so the tab, a bookmark and the history entry say what is on the screen. A bare `/`

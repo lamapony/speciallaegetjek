@@ -11,9 +11,10 @@ import { ShareButton } from "@/components/ShareButton";
 import { StaleFlag } from "@/components/StaleFlag";
 import { Within30Line, hasWithin30 } from "@/components/Within30";
 import { TickLegend, WaitList } from "@/components/WaitList";
-import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions, yearBefore } from "@/lib/data";
+import { SITE_URL } from "@/lib/constants";
+import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions, publishedPeriod, yearBefore } from "@/lib/data";
 import { rankRecords } from "@/lib/rank";
-import { OG_BASE, groupPath, regionLinks, regionPath } from "@/lib/seo";
+import { OG_BASE, groupPath, ldJson, regionLinks, regionPath, resultPageLd } from "@/lib/seo";
 import { pageMeta, resultOgImages } from "@/lib/share";
 import { homeHref } from "@/lib/url-state";
 
@@ -51,9 +52,20 @@ export default async function RegionPage({ params }: Params) {
   const hist = history(g.slug, r.slug, DATA.quarters.length);
   const natHist = history(g.slug, "hele-landet", DATA.quarters.length);
   const lower = g.label.charAt(0).toLowerCase() + g.label.slice(1);
+  const meta = pageMeta(g.slug, r.slug)!;
+  const pageLd = resultPageLd({
+    ...meta,
+    group: g,
+    region: r,
+    image: resultOgImages(g.slug, r.slug)[0],
+    temporalCoverage: publishedPeriod(g.slug, r.slug),
+    src: DATA.source,
+    siteUrl: SITE_URL,
+  });
 
   return (
     <>
+      <script type="application/ld+json" data-testid="webpage-ld" dangerouslySetInnerHTML={{ __html: ldJson(pageLd) }} />
       <div className="max-w-[58ch] pb-8 pt-2 lg:pb-12">
         <Breadcrumb items={[{ label: "Forside", href: homeHref({ group: g.slug, region: r.slug }) }, { label: g.label, href: groupPath(g), phoneLabel: "Alle regioner for denne behandling" }, { label: r.name }]} path={regionPath(g, r)} />
         {/* "i" never ends a line (a no-break space ties it to "Region"), but the region name may wrap: a nowrap span here
@@ -93,7 +105,7 @@ export default async function RegionPage({ params }: Params) {
           <TickLegend national={national} short />
           <WaitList ranked={ranked} national={national} sourcePublished={DATA.source.published} highlight={r.slug} markLabel="valgt region" current={r.slug} regionHref={(x) => regionPath(g, { slug: x.region })} label={`Ventetid på ${lower}, efter bopælsregion`} />
           {/* Funnel pass 23.11.2026 g: after the answer and the list, before the source line that closes the block. */}
-          <ShareButton meta={pageMeta(g.slug, r.slug)!} className="mt-4" />
+          <ShareButton meta={meta} className="mt-4" />
         </div>
         {/* The share of courses within 30 days is our calculation from the publisher's counts (funnel pass 23.11.2026 k). */}
         <SourceLine source={DATA.source} derived={Boolean(derived)} />
