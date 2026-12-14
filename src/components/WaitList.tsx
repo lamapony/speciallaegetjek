@@ -22,7 +22,7 @@ type Props = {
 function Tick({ className = "", style, onSolid = false }: { className?: string; style?: React.CSSProperties; onSolid?: boolean }) {
   // On the solid fill: the same 6 px ink stubs above and below as every other row, white where it crosses the fill.
   const solid = onSolid ? { background: "linear-gradient(to bottom, var(--color-ink) 6px, var(--color-surface) 6px 18px, var(--color-ink) 18px)" } : undefined;
-  return <span aria-hidden="true" className={`block w-0.5 ${onSolid ? "" : "bg-ink"} ${className}`} style={{ ...solid, ...style }} />;
+  return <span aria-hidden="true" className={`tick block w-0.5 ${onSolid ? "tick-solid" : "bg-ink"} ${className}`} style={{ ...solid, ...style }} />;
 }
 
 /**
@@ -83,13 +83,13 @@ export function WaitList({ ranked, national, highlight, regionHref, label, markL
             data-testid="wait-row"
             data-record-id={r.id}
             data-rank={rank ?? ""}
-            className={mine ? "-ml-4 border-l-4 border-spruce pl-3" : ""}
+            className={mine ? "-ml-3 border-l-4 border-spruce pl-2 xs:-ml-4 xs:pl-3" : ""}
           >
             <div className="flex items-baseline justify-between gap-x-3">
               <p className="min-w-0 text-base">
                 {/* The link's hit area grows to 44 px with padding pulled back by a negative margin, so rows keep their rhythm. */}
                 {regionHref ? (
-                  <Link prefetch={false} href={regionHref(r)} className="-my-2.5 inline-block py-2.5">{r.regionName}</Link>
+                  <Link prefetch={false} href={regionHref(r)} className="relative z-10 -my-2.5 inline-block py-2.5">{r.regionName}</Link>
                 ) : (
                   <span className="font-bold">{r.regionName}</span>
                 )}
@@ -105,7 +105,7 @@ export function WaitList({ ranked, national, highlight, regionHref, label, markL
             </div>
             <div className="relative mt-1 h-3 border-b border-line" aria-hidden="true">
               {r.waitDays !== null && (
-                <div className={`bar-fill h-3 rounded-[2px] ${mine ? "bg-spruce" : "bg-spruce-bar"}`} style={{ width: `${width}%` }} />
+                <div className={`bar-fill h-3 rounded-[2px] ${mine ? "bar-mine bg-spruce" : "bg-spruce-bar"}`} style={{ width: `${width}%` }} />
               )}
               {tick !== null &&
                 (mine && tick < width ? (
@@ -115,13 +115,13 @@ export function WaitList({ ranked, national, highlight, regionHref, label, markL
                   <Tick className="absolute -top-1.5 h-6" style={{ left: `calc(${tick}% - 1px)` }} />
                 ))}
             </div>
-            <p className="mt-1 flex flex-wrap items-center justify-between gap-x-3 text-sm text-muted">
+            <p className="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-sm text-muted xs:gap-x-3">
               <span className="flex flex-wrap items-center gap-x-2">
                 <span data-testid="row-date">Oplyst {formatDateShort(r.published)}</span>
                 <StaleFlag periodEnd={r.periodEnd} />
               </span>
               {/* Muted ink, still underlined: spruce in the list means "region link" only (round 2). */}
-              <a href={r.url} target="_blank" rel="noopener noreferrer" data-testid="row-link" className="-my-3 inline-block py-3 text-muted">
+              <a href={r.url} rel="noopener noreferrer" data-testid="row-link" className="relative z-10 -my-3 inline-block py-3 text-muted">
                 <span className="sr-only">Kilde: </span>Sundhedsdatabanken
               </a>
             </p>

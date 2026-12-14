@@ -67,6 +67,15 @@ _Last updated: 2026-11-21_
   tighter phone head, quarter printed once, tablet rail side by side, `/metode` phone contents, calmer 404.
 - E2E 43 (was 38), unit 61; Lighthouse 0.98-0.99 / 1 / 1; inventory unchanged (`INVENTORY.md`, "Round 2").
 
+## Redesign round 3 (PR #8 on `orch/sl-redesign-r3`, 21.11.2026)
+
+- Secondary pages, mobile and accessibility: critic scores home 8.5 → 8.7 (8.8 with a region), treatment 8.5 → 8.6,
+  region 8.6 → 8.8, `/metode` 8.2 → 8.6, 404 8.1 → 8.4; accessibility 7.9 → 9.2. All rounds: mean 7.27 → 8.65
+  (`docs/redesign/ROUNDS.md`).
+- Fixes: forced colours, focus ring above the bars, same-tab links, 50ch measure, plain Danish on `/metode`, rail tab
+  order, 320 px row meta on one line, header and footer links never split, quarter once on home, calmer 404.
+- E2E 50 (was 43), unit 61; Lighthouse 1 / 1 / 1 (SEO 1 with a real site URL); inventory unchanged.
+
 ## Live verification log (18 Nov 2026)
 
 | URL | Status | What was confirmed |

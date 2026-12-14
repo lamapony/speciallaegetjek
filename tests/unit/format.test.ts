@@ -25,7 +25,10 @@ describe("format", () => {
     expect(formatDateShort("2026-05-03")).toBe("3. maj 2026");
     expect(() => formatDate("11-09-2026")).toThrow();
     expect(() => formatDate("2026-13-01")).toThrow();
-    expect(formatTimestamp("2026-11-18T14:03:33.931Z")).toBe("18. november 2026 kl. 14.03 UTC");
+    expect(formatTimestamp("2026-11-18T14:03:33.931Z")).toBe("18. november 2026 kl. 15.03");
+    // Summer time, and a UTC evening that is already the next day in Denmark.
+    expect(formatTimestamp("2026-07-01T09:30:00Z")).toBe("1. juli 2026 kl. 11.30");
+    expect(formatTimestamp("2026-12-31T23:15:00Z")).toBe("1. januar 2027 kl. 00.15");
   });
   it("numbers", () => {
     expect(formatNumber(154417)).toBe("154.417");

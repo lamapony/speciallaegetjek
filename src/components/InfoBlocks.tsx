@@ -6,7 +6,7 @@ export function MeaningBox({ source }: { source: Source }) {
   return (
     <section aria-labelledby="betydning" className="mt-12">
       <h2 id="betydning" className="text-xl font-bold">Hvad betyder tallet?</h2>
-      <div className="mt-3 max-w-[58ch] space-y-3">
+      <div className="mt-3 max-w-measure space-y-3">
         <p>
           Tallet er den gennemsnitlige ventetid i dage for de patienter, der begyndte en behandling på sygehus i
           kvartalet. Det er afsluttet ventetid, ikke en forventning til, hvor længe du skal vente.
@@ -18,7 +18,7 @@ export function MeaningBox({ source }: { source: Source }) {
         <p>
           Sundhedsdatastyrelsen skriver, at registreringspraksis varierer mellem regionerne, og at regionale
           sammenligninger derfor skal foretages med ekstra varsomhed.{" "}
-          <a href={source.pageUrl} target="_blank" rel="noopener noreferrer">Læs publikationen hos Sundhedsdatabanken</a>.
+          <a href={source.pageUrl} rel="noopener noreferrer">Læs publikationen hos Sundhedsdatabanken</a>.
         </p>
       </div>
     </section>
@@ -30,19 +30,19 @@ export function RightsBox() {
   return (
     <section aria-labelledby="rettigheder" className="mt-12">
       <h2 id="rettigheder" className="text-xl font-bold">Hvis du selv vil vælge sygehus</h2>
-      <ul className="mt-3 max-w-[58ch] space-y-1">
+      <ul className="mt-3 max-w-measure space-y-1">
         <li>
-          <a href={LINKS.fritSygehusvalg} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
+          <a href={LINKS.fritSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
             Frit og udvidet frit sygehusvalg på borger.dk
           </a>
         </li>
         <li>
-          <a href={LINKS.mitSygehusvalg} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
+          <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
             Forventet ventetid på det enkelte sygehus: Mit Sygehusvalg
           </a>
         </li>
       </ul>
-      <p className="mt-2 max-w-[58ch] text-sm text-muted">
+      <p className="mt-2 max-w-measure text-sm text-muted">
         Spørg din læge eller regionens patientvejledning, hvis du er i tvivl om dine muligheder.
       </p>
     </section>
@@ -53,7 +53,7 @@ export function RightsBox() {
 export function SpecialistsLater() {
   return (
     <section aria-labelledby="speciallaeger" className="mt-12 border-t border-line pt-8" data-testid="specialists-later">
-      <div className="max-w-[58ch]">
+      <div className="max-w-measure">
       <h2 id="speciallaeger" className="text-xl font-bold">Ventetid hos praktiserende speciallæger</h2>
       <p className="mt-3">
         Øjenlæger, ørelæger, hudlæger, psykiatere og andre praktiserende speciallæger oplyser deres ventetid på
@@ -62,12 +62,12 @@ export function SpecialistsLater() {
       </p>
       <ul className="mt-3 space-y-1">
         <li>
-          <a href={LINKS.findBehandler} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
+          <a href={LINKS.findBehandler} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
             Find speciallæge og ventetid på sundhed.dk
           </a>
         </li>
         <li>
-          <a href={LINKS.minLaegeApp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
+          <a href={LINKS.minLaegeApp} rel="noopener noreferrer" className="inline-flex min-h-11 items-center">
             Min Læge-appen (Find speciallæge)
           </a>
         </li>
@@ -84,7 +84,7 @@ export function SpecialistsLater() {
       </ul>
       <p className="mt-2 text-sm text-muted">
         Gælder sygesikringsgruppe 1. Kilde:{" "}
-        <a href={REFERRAL.sourceUrl} target="_blank" rel="noopener noreferrer">Bekendtgørelse nr. 605 af 4. juni 2024, <span className="whitespace-nowrap">§ 7</span></a>.
+        <a href={REFERRAL.sourceUrl} rel="noopener noreferrer">Bekendtgørelse nr. 605 af 4. juni 2024, <span className="whitespace-nowrap">§ 7</span></a>.
       </p>
       </div>
     </section>

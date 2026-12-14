@@ -168,3 +168,110 @@ Final sub-scores (hierarchy / type / spacing / colour / mobile / trust):
 3. A short think-aloud test with five readers aged 40+ on their own phones: is the tick understood, is "gennemsnitlig"
    read as "my expected wait", does anyone tap the row source links.
 4. Still open from round 1: the 58ch measure on `/metode` against the 80-character guideline; dark mode (deferred).
+
+## Round 3 (21.11.2026, base `orch/sl-redesign-r2`)
+
+Focus: secondary pages (`/metode`, 404), mobile polish at 320 and 375, accessibility (contrast, focus, forced colours,
+reduced motion, reflow), a performance re-check and a final consistency pass. Same reference (NHS My Planned Care), one
+critic subagent through the whole round. Screenshots: `.orchestra/shots/r3/{before,it1,it2,it3,after}/`, plus
+`a11y/` in each: focus stops, 320 px, forced colours (`node scripts/a11y-shots.mjs <round> <tag> <port>`; real
+forced-colours renders need full Chromium, `channel: "chromium"`, because the headless shell does not repaint them).
+
+### Overall score per page
+
+| Page | before | it. 1 | it. 2 | it. 3 (final) |
+|---|---|---|---|---|
+| Home (default) | 8.5 | 8.6 | 8.6 | **8.7** |
+| Home (region chosen) | 8.6 | 8.7 | 8.8 | **8.8** |
+| Treatment page (`/speciale/somatik`) | 8.5 | 8.6 | 8.6 | **8.6** |
+| Region page (`/speciale/somatik/nordjylland`) | 8.6 | 8.7 | 8.8 | **8.8** |
+| `/metode` | 8.2 | 8.4 | 8.6 | **8.6** |
+| 404 | 8.1 | 8.4 | 8.4 | **8.4** |
+| **Mean** | **8.42** | **8.57** | **8.63** | **8.65** |
+| Accessibility (site) | 7.9 | 8.8 | 9.0 | **9.2** |
+
+The "before" column is the critic's fresh baseline at the start of round 3 (it re-read the round 2 build at 320 px and
+with the a11y crops, which round 2 did not look at; that is why home and `/metode` start 0.1 to 0.2 below round 2's
+final). The round stopped after three iterations: the critic called the remaining issues nitpicking and the 404 "a
+correct, quiet page; 8.4 is its honest ceiling, ship it" (no figures, so trust and colour have little to show).
+
+Final sub-scores (hierarchy / type / spacing / colour / mobile / trust):
+
+| Page | Hierarchy | Type | Spacing | Colour | Mobile | Trust |
+|---|---|---|---|---|---|---|
+| Home | 9 | 8.5 | 8.5 | 8.5 | 9 | 8.5 |
+| Home (region) | 9 | 8.5 | 8.5 | 8.5 | 9 | 9 |
+| Treatment | 8.5 | 8.5 | 8.5 | 8.5 | 8.5 | 8.5 |
+| Region | 9 | 8.5 | 8.5 | 8.5 | 9 | 9 |
+| Metode | 8.5 | 8.5 | 8.5 | 8.5 | 8.5 | 9 |
+| 404 | 8.5 | 8 | 8.5 | 8 | 8.5 | 8.5 |
+
+### Top issues found and what happened
+
+| # | Issue | Fix | Iteration |
+|---|---|---|---|
+| 1 | Forced colours (Windows contrast themes): every background becomes Canvas, so the bars and the national tick vanished and "Stregen på hver linje" pointed at nothing (own audit) | Bars become outlines in CanvasText, the chosen region's bar is solid CanvasText, the tick is Highlight; across the solid bar it is Canvas between Highlight stubs, as in the normal design. Checked in a real render (dark and light) and pinned by e2e | 1, 3 |
+| 2 | The bar painted over the bottom of the region link's focus ring; the source link's ring touched the next row | Both links `relative z-10` | 1 |
+| 3 | Header wrapped inside "Metode og kilder" at 320 | Wordmark and link never break; the header wraps the whole link under the wordmark, flush left | 1, 3 |
+| 4 | `/metode` spoke in source codes: "1K20 til 2K26", "kl. 14.03 UTC", "Ikke-tilknyttede betegnelser", straight quotes | "1. kvartal 2020 til 2. kvartal 2026", Danish time (summer time handled), "Alle behandlingsgrupper i Excel-filen er med på listen ovenfor.", Danish »…« quotes (also on the treatment page note) | 1 |
+| 5 | `/metode` at desktop: the contents rail came last in the DOM, so keyboard users tabbed through the whole article first (WCAG 2.4.3) | Rail first in the DOM, same place on screen | 1 |
+| 6 | About 20 external links opened a new tab silently, which breaks Back for older readers | Same tab everywhere (GOV.UK and NHS practice); no icon, no arrow | 1 |
+| 7 | Running text at 58ch ran to about 86 characters (impeccable note carried since round 1) | 50ch measure for running text (about 74 characters); heads keep 58ch; footer small print keeps 58ch (it widowed at 50ch, an it. 1 regression) | 1, 2 |
+| 8 | It. 1 regression: the 50ch measure narrowed the whole `/metode` column, so the source card ended 170 px short of the panels on other pages | Column is the 44rem track again; only `p` and `li` take the measure | 2 |
+| 9 | Dates and quoted terms split across lines ("11. / december 2026", "»Ikke / offentliggjort«") | Kept whole in source lines, the next-release cue and the `/metode` lead | 2 |
+| 10 | At 320 every row's date and source link wrapped to two lines (four-line rows) | Below 22.5rem gutters and panel padding are 12 px; the marked row's rule still reaches the panel edge; e2e checks one line at 320 | 2 |
+| 11 | Home printed the quarter in the lead and again in the context line (from 40rem) | Lead says "Tal fra Sundhedsdatastyrelsen, efter patientens bopælsregion." as on inner pages, on its own line from 40rem | 1, 3 |
+| 12 | Home panel links at 320 touched once they wrapped | 8 px gap | 1 |
+| 13 | 404 had "Metode og kilder" three times (header, body, footer) | Body keeps one way out, "Gå til forsiden", then the treatment list | 1 |
+| 14 | Region H1 left "i" alone at a line end on phones (carried item 2) | "i {region}" never splits. The long somatik title stays: a shorter pattern for all inner pages would drop words from the publisher's group name | 2 |
+
+### Checks at the end of the round
+
+- Lint, typecheck, `data:check`: clean. Unit tests: 61 passed (2 new Danish-time cases in an existing test). E2E: 50
+  passed (was 43; new `round3.spec.ts`: forced colours, reduced motion, focus ring above the bar, no new tabs, header
+  at 320, `/metode` tab order and Danish time, row meta on one line at 320). Build: 63 static HTML pages (unchanged).
+- Lighthouse (default build, local `serve-out`): performance 1, accessibility 1, best practices 1 on `/`,
+  `/speciale/kunstig-hofte`, `/speciale/kunstig-hofte/syddanmark` and `/metode`; SEO 0.66 only because of the deliberate
+  preview `noindex`. With `NEXT_PUBLIC_SITE_URL=https://example.dk` all four score 1 in every category.
+- `npx impeccable detect` against `/`, the treatment page, the region page and `/metode`: no findings (the line-length
+  note from rounds 1 and 2 is gone).
+- No horizontal overflow at 320, 375, 768 or 1440 on any page. Reduced motion: the only transition (bar width) is off.
+- Inventory: nothing dropped, figure counts unchanged (see `INVENTORY.md`, "Round 3").
+
+### Still open after round 3
+
+1. Row date only when it differs from the source line date (carried from round 2). It changes an inventory item, so it
+   waits for Dima's decision.
+2. A short think-aloud test with five readers aged 40+ on their own phones (tick, "gennemsnitlig", row source links).
+   Only people can do this.
+3. A check on a real Windows contrast theme and with NVDA or VoiceOver on a phone. The forced-colours renders here are
+   Chromium's emulation.
+4. Dark mode: still deferred (one light palette keeps the spruce/paper contrast decisions simple; no reader asked).
+
+## All rounds: summary
+
+One critic per round, the same within a round. Each round's "before" is that round's critic scoring the previous
+round's final build, so the scale is consistent within a round and close between rounds.
+
+| Page | Round 1 before | Round 1 after | Round 2 after | Round 3 after | Change |
+|---|---|---|---|---|---|
+| Home (default) | 7.4 | 8.1 | 8.6 | **8.7** | +1.3 |
+| Home (region chosen) | 7.4 | 8.1 | 8.7 | **8.8** | +1.4 |
+| Treatment page | 7.2 | 8.0 | 8.5 | **8.6** | +1.4 |
+| Region page | 7.3 | 8.0 | 8.6 | **8.8** | +1.5 |
+| `/metode` | 7.5 | 8.0 | 8.4 | **8.6** | +1.1 |
+| 404 | 6.8 | 7.8 | 8.1 | **8.4** | +1.6 |
+| **Mean** | **7.27** | **8.00** | **8.48** | **8.65** | **+1.38** |
+
+(Round 1 scored home once for both states; the same score is shown in both rows.)
+
+What the three rounds did, in one line each:
+- **Round 1, answer first:** every page leads with one big figure and one sentence; breadcrumbs, a freshness cue
+  (next release), a no-JavaScript fallback, the inventory and the reference (NHS My Planned Care).
+- **Round 2, one way to read the answer:** one list name, one national sentence, spruce means "region link" only, the
+  spread after the list, the region page as one block with one source line, the quarter printed once.
+- **Round 3, for every reader:** forced colours, focus, same-tab links, a 74-character measure, plain Danish on
+  `/metode`, 320 px without four-line rows, and the last consistency fixes.
+
+Kept through all rounds: every route, control, figure, date and source line (`INVENTORY.md`), the approved logo, the
+one spruce tint for all bars, Lighthouse at 0.94 or higher in performance and 1 in accessibility and best practices.

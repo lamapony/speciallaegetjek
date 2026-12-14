@@ -54,7 +54,7 @@ export default function Method() {
       <h1 className="text-2xl font-bold">Metode og kilder</h1>
       <p className="mt-3 max-w-[58ch] text-lg text-muted">
         Alle tal på siden kommer fra én officiel kilde. Intet er skønnet, afrundet eller udfyldt. Mangler et tal, står
-        der &quot;Ikke offentliggjort&quot;.
+        der <span className="whitespace-nowrap">»Ikke offentliggjort«</span>.
       </p>
       {/* Below 64rem the section list sits under the lead, like GOV.UK's contents list; from 64rem it is the rail (round 2). */}
       <nav aria-label="På denne side" className="mt-8 lg:hidden" data-testid="metode-contents">
@@ -67,7 +67,19 @@ export default function Method() {
       </nav>
 
       <div className="mt-10 lg:mt-12 lg:grid lg:grid-cols-[22rem_minmax(0,44rem)] lg:gap-12">
-      <div className="max-w-[58ch] lg:order-2">
+      {/* Static rail at desktop, like the treatment pages: the page is long, and the rail would otherwise be empty. It comes
+          first in the DOM, so keyboard users reach the contents before the article, as they see it (round 3). */}
+      <nav aria-label="På denne side" className="hidden lg:order-1 lg:sticky lg:top-6 lg:block lg:self-start">
+        <h2 className="text-base font-bold text-muted">På denne side</h2>
+        <ul className="mt-2">
+          {SECTIONS.map(([id, label]) => (
+            <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center">{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      {/* The column is the 44rem reading track, so the source card lines up with the panels on other pages; only running
+          text keeps the 50ch measure (round 3). */}
+      <div className="max-w-[44rem] lg:order-2 [&_li]:max-w-measure [&_p]:max-w-measure">
       <section aria-labelledby="kilde">
         <h2 id="kilde" className="text-xl font-bold">Kilde</h2>
         <div className="mt-3 overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface p-4" data-testid="manifest">
@@ -75,14 +87,14 @@ export default function Method() {
             <caption className="sr-only">Datakilde og hentning</caption>
             <tbody className="block sm:table-row-group">
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgiver</th><td className={td}>{src.publisher} ({src.site})</td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Datasæt</th><td className={td}><a href={src.pageUrl} target="_blank" rel="noopener noreferrer">{src.dataset}</a></td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Datasæt</th><td className={td}><a href={src.pageUrl} rel="noopener noreferrer">{src.dataset}</a></td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgave</th><td className={td}>{src.edition}</td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Periode</th><td className={td}>{src.period.first} til {src.period.latest} (seneste: {src.period.latestLabel})</td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Periode</th><td className={td}>{DATA.quarters[0].label} til {src.period.latestLabel}</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Udgivet</th><td className={td}>{formatDate(src.published)}</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Hentet</th><td className={td} data-testid="fetched-at">{formatTimestamp(src.fetchedAt)}</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Rækker</th><td className={td}>{formatNumber(src.rows.total)} i alt, {formatNumber(src.rows.withValue)} med tal, {formatNumber(src.rows.missing)} ikke offentliggjort</td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Fil</th><td className={td}><a href={src.fileUrl} target="_blank" rel="noopener noreferrer">Excel-fil hos Sundhedsdatastyrelsen</a></td></tr>
-              <tr className="block sm:table-row"><th scope="row" className={th}>Vilkår</th><td className={td}>{src.licence} <a href={src.termsUrls[0]} target="_blank" rel="noopener noreferrer">Anvendelsesvilkår</a>, <a href={src.termsUrls[1]} target="_blank" rel="noopener noreferrer">Om Sundhedsdatabanken</a>.</td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Fil</th><td className={td}><a href={src.fileUrl} rel="noopener noreferrer">Excel-fil hos Sundhedsdatastyrelsen</a></td></tr>
+              <tr className="block sm:table-row"><th scope="row" className={th}>Vilkår</th><td className={td}>{src.licence} <a href={src.termsUrls[0]} rel="noopener noreferrer">Anvendelsesvilkår</a>, <a href={src.termsUrls[1]} rel="noopener noreferrer">Om Sundhedsdatabanken</a>.</td></tr>
               <tr className="block sm:table-row"><th scope="row" className={th}>Eksempeldata</th><td className={td} data-testid="sample-flag">{manifest.sample ? "Ja: tallene er eksempler, ikke rigtige tal" : "Nej: alle tal er hentet fra kilden"}</td></tr>
             </tbody>
           </table>
@@ -115,14 +127,17 @@ export default function Method() {
           {DATA.groups.map((g) => (
             <li key={g.slug}>
               <span className="font-bold">{g.label}</span>
-              <span className="mt-0.5 block text-sm text-muted">{g.official.title} <span className="whitespace-nowrap">(ark &quot;{g.official.sheet}&quot;)</span></span>
+              <span className="mt-0.5 block text-sm text-muted">{g.official.title} <span className="whitespace-nowrap">(ark »{g.official.sheet}«)</span></span>
             </li>
           ))}
         </ul>
         <p className="mt-3 text-sm text-muted">
-          Ikke-tilknyttede betegnelser i kilden: {manifest.unmappedLabels.length === 0 ? "ingen" : manifest.unmappedLabels.map((u) => `${u.sheet}: ${u.label}`).join(", ")}.
-          Operationskapitel KN er &quot;Operationer på bevægeapparatet&quot; i{" "}
-          <a href={LINKS.sksOperationClassification} target="_blank" rel="noopener noreferrer">Sundhedsdatastyrelsens klassifikation af operationer</a>.
+          {/* The pipeline's mapping check, said plainly: every label in the file belongs to one of the groups above. */}
+          {manifest.unmappedLabels.length === 0
+            ? "Alle behandlingsgrupper i Excel-filen er med på listen ovenfor."
+            : `Grupper i Excel-filen, som ikke er med på listen: ${manifest.unmappedLabels.map((u) => `${u.sheet}: ${u.label}`).join(", ")}.`}{" "}
+          Operationskapitel KN er »Operationer på bevægeapparatet« i{" "}
+          <a href={LINKS.sksOperationClassification} rel="noopener noreferrer">Sundhedsdatastyrelsens klassifikation af operationer</a>.
         </p>
       </section>
 
@@ -130,12 +145,12 @@ export default function Method() {
         <h2 id="mangler" className="text-xl font-bold">Hvad værktøjet ikke viser endnu</h2>
         <p>
           <strong>Ventetid på det enkelte sygehus.</strong> Sundhedsdatastyrelsen viser forventede ventetider i uger på{" "}
-          <a href={LINKS.mitSygehusvalg} target="_blank" rel="noopener noreferrer">Mit Sygehusvalg</a>, men der findes ingen
+          <a href={LINKS.mitSygehusvalg} rel="noopener noreferrer">Mit Sygehusvalg</a>, men der findes ingen
           dokumenteret datafil eller API. Vi henter ikke tal gennem sidens interne funktioner.
         </p>
         <p>
           <strong>Praktiserende speciallæger.</strong> Klinikkerne oplyser ventetid på{" "}
-          <a href={LINKS.findBehandler} target="_blank" rel="noopener noreferrer">sundhed.dk</a>. Der findes ingen åben
+          <a href={LINKS.findBehandler} rel="noopener noreferrer">sundhed.dk</a>. Der findes ingen åben
           datafil, og sundhed.dk&apos;s robots.txt udelukker automatisk adgang til de data. Tallene vises først her, hvis der
           kommer en åben datafil eller en skriftlig tilladelse.
         </p>
@@ -148,7 +163,7 @@ export default function Method() {
             <li key={c.label}>
               <span className="font-bold">{c.label}</span>
               <span className="block text-sm text-muted">
-                Kilde: <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer">{c.source}</a>. Kontrolleret {formatDate(c.verifiedOn)}.
+                Kilde: <a href={c.sourceUrl} rel="noopener noreferrer">{c.source}</a>. Kontrolleret {formatDate(c.verifiedOn)}.
               </span>
             </li>
           ))}
@@ -165,15 +180,6 @@ export default function Method() {
         </p>
       </section>
       </div>
-      {/* Static rail at desktop, like the treatment pages: the page is long, and the rail would otherwise be empty. */}
-      <nav aria-label="På denne side" className="hidden lg:sticky lg:top-6 lg:block lg:self-start">
-        <h2 className="text-base font-bold text-muted">På denne side</h2>
-        <ul className="mt-2">
-          {SECTIONS.map(([id, label]) => (
-            <li key={id}><a href={`#${id}`} className="inline-flex min-h-11 items-center">{label}</a></li>
-          ))}
-        </ul>
-      </nav>
       </div>
     </article>
   );

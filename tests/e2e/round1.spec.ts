@@ -19,7 +19,9 @@ test.describe("without JavaScript", () => {
 test("404 is not a dead end: front page, method page and every treatment page", async ({ page }) => {
   await page.goto("/findes-ikke");
   await expect(page.getByRole("link", { name: "Gå til forsiden" })).toBeVisible();
-  await expect(page.getByRole("main").getByRole("link", { name: "Metode og kilder" })).toBeVisible();
+  // Round 3: the method page is reached from the header (and the footer), not a third link in the body.
+  await expect(page.getByRole("navigation", { name: "Hovedmenu" }).getByRole("link", { name: "Metode og kilder" })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "Metode og kilder" })).toHaveCount(0);
   await expect(page.getByTestId("notfound-groups").getByRole("link")).toHaveCount(groups.length);
   // The footer sits at the bottom of a short page.
   const footerBottom = await page.locator("footer").evaluate((f) => f.getBoundingClientRect().bottom);

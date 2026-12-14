@@ -24,6 +24,11 @@
   --text-3xl: 2.25rem;
   --text-3xl--line-height: 1.15;
   --radius-panel: 6px;
+  /* Below 22.5rem (320 px phones, 400 % zoom) gutters and panel padding drop from 16 to 12 px, so each list row's date
+     and source link still share one line (round 3). */
+  --breakpoint-xs: 22.5rem;
+  /* Running text measure (round 3): 50ch is about 74 characters in Atkinson, whose zero is wide; 58ch ran to 86. */
+  --container-measure: 50ch;
 }
 
 @layer base {
@@ -68,5 +73,30 @@
 @media (prefers-reduced-motion: no-preference) {
   .bar-fill {
     transition: width 180ms ease-out;
+  }
+}
+
+/*
+ * Forced colours (Windows contrast themes, round 3). The browser replaces every background with Canvas, so the bars
+ * and the national tick would vanish and the list would lose its one picture. Here the bars keep their length as
+ * outlines in the theme's text colour, the chosen region stays solid, and the tick takes the theme's Highlight colour
+ * so it still reads as a different mark from the bars it crosses.
+ */
+@media (forced-colors: active) {
+  .bar-fill {
+    forced-color-adjust: none;
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  .bar-fill.bar-mine {
+    background: CanvasText;
+  }
+  .tick {
+    forced-color-adjust: none;
+    background: Highlight !important;
+  }
+  /* Across the solid bar the tick turns to the page colour, with Highlight stubs above and below, as in the normal design. */
+  .tick.tick-solid {
+    background: linear-gradient(to bottom, Highlight 6px, Canvas 6px 18px, Highlight 18px) !important;
   }
 }
