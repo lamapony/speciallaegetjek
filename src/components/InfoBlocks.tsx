@@ -8,8 +8,8 @@ export function MeaningBox({ source }: { source: Source }) {
       <h2 id="betydning" className="text-xl font-bold">Hvad betyder tallet?</h2>
       <div className="mt-3 max-w-[58ch] space-y-3">
         <p>
-          Tallet er den gennemsnitlige ventetid i dage for de patienter, der begyndte en behandling på et offentligt
-          sygehus i kvartalet. Det er afsluttet ventetid, ikke en forventning til, hvor længe du skal vente.
+          Tallet er den gennemsnitlige ventetid i dage for de patienter, der begyndte en behandling på sygehus i
+          kvartalet. Det er afsluttet ventetid, ikke en forventning til, hvor længe du skal vente.
         </p>
         <p>
           Regionen er den region, patienten boede i, da behandlingen begyndte. Den siger ikke, hvilket sygehus

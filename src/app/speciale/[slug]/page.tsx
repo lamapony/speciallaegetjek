@@ -38,7 +38,7 @@ export default async function GroupPage({ params }: Params) {
       <div className="max-w-[58ch] pb-8 pt-6">
         <p className="text-sm"><Link href="/" className="inline-flex min-h-11 items-center">Alle behandlinger</Link></p>
         <h1 className="text-2xl font-bold sm:text-3xl">Ventetid på {lower}</h1>
-        <p className="mt-3 text-lg text-muted">Gennemsnitlig ventetid til behandling på offentlige sygehuse, {period}, efter bopælsregion.</p>
+        <p className="mt-3 text-lg text-muted">Gennemsnitlig ventetid til behandling på sygehus, {period}, efter bopælsregion.</p>
       </div>
       <div className="lg:grid lg:grid-cols-[18rem_minmax(0,44rem)] lg:gap-12">
         <div className="lg:order-2">

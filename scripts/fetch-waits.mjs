@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Fetches the approved official source (see docs/DATA.md) and writes normalised JSON to data/.
-// Run with: npm run data            (live: 2 requests, sequential, identifying user agent)
+// Run with: npm run data            (live: 3 requests: robots.txt, page, file; sequential, identifying user agent)
 //           npm run data -- --offline (re-parse the last download in data/raw/, no network)
 //
 // Source: Sundhedsdatastyrelsen, Sundhedsdatabanken, "Ventetid til behandling på sygehus" (Excel).
@@ -149,9 +149,13 @@ function findXlsxLink(html, base) {
   return allowed[0];
 }
 
-function findEdition(html) {
+/** The edition label as the publication page prints it, e.g. "Ventetid til behandling 2 kvartal 2026". Throws if absent. */
+export function findEdition(html) {
   const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  return /Ventetid til behandling \d\.? kvartal \d{4}/.exec(text)?.[0] ?? null;
+  const edition = /Ventetid til behandling \d\.? kvartal \d{4}/.exec(text)?.[0];
+  // Fail loudly like a changed sheet header: /metode would otherwise show an empty "Udgave" cell.
+  if (!edition) throw new Error("Edition label not found on the publication page: check the page layout.");
+  return edition;
 }
 
 async function main() {
@@ -190,6 +194,7 @@ async function main() {
     await writeFile(path.join(RAW, "download.json"), JSON.stringify(meta, null, 2) + "\n");
   }
   if (!meta.lastModified) throw new Error("No Last-Modified header: cannot date the edition.");
+  if (!meta.edition) throw new Error("No edition label in the download metadata: run npm run data online again.");
   const published = new Date(meta.lastModified).toISOString().slice(0, 10);
 
   const { groups } = JSON.parse(await readFile(path.join(DATA, "specialties.json"), "utf8"));
@@ -256,7 +261,7 @@ async function main() {
   await writeFile(path.join(DATA, "waits.json"), body);
   await writeFile(path.join(DATA, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
   console.log(
-    `ok ${SRC.id}: ${meta.edition ?? "(edition label not found)"}, published ${published}, ${quarters[0].code}-${latest.code}, ` +
+    `ok ${SRC.id}: ${meta.edition}, published ${published}, ${quarters[0].code}-${latest.code}, ` +
       `${records.length} records (${withValue} with a value, ${records.length - withValue} ikke offentliggjort), ` +
       `${unmappedLabels.length} unmapped labels.`,
   );

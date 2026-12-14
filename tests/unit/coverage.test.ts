@@ -16,7 +16,7 @@ const regions = [{ slug: "hele-landet", name: "Hele landet" }, { slug: "a", name
 const fixture = (records: R[]) => ({
   manifest: { sample: false, sources: [{ id: "x", period: { first: "4K25", latest: "2K26" } }] },
   waits: { regions, records },
-  specialties: { groups: [{ slug: "g", label: "G", short: "G", seoTerm: "g", note: "", official: { sheet: "s", title: "t" } }] },
+  specialties: { groups: [{ slug: "g", label: "G", short: "G", seoTerm: "g", note: "", showNote: false, official: { sheet: "s", title: "t" } }] },
 });
 const full = () => (Object.keys(Q) as (keyof typeof Q)[]).flatMap((q) => [r("hele-landet", q, 30), r("a", q, 20)]);
 

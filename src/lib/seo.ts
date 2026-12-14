@@ -8,7 +8,7 @@ export const regionPath = (g: Pick<Group, "slug">, r: Pick<Region, "slug">) => `
 export function groupMeta(g: Group, periodLabel: string) {
   return {
     title: `Ventetid ${g.seoTerm}: alle regioner`,
-    description: `Gennemsnitlig ventetid til ${g.seoTerm} på offentlige sygehuse i ${periodLabel}, for hver region og hele landet. Officielle tal fra Sundhedsdatastyrelsen med dato og kilde.`,
+    description: `Gennemsnitlig ventetid til ${g.seoTerm}${g.seoTerm.includes("sygehus") ? "" : " på sygehus"} i ${periodLabel}, for hver region og hele landet. Officielle tal fra Sundhedsdatastyrelsen med dato og kilde.`,
   };
 }
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SourceLine } from "@/components/SourceLine";
 import { Rail } from "@/components/Rail";
+import { StaleFlag } from "@/components/StaleFlag";
 import { TickLegend, WaitList } from "@/components/WaitList";
 import { DATA, findGroup, findRegion, history, latestRecords, nationalRecord, placeRegions } from "@/lib/data";
 import { formatDays, formatNumber } from "@/lib/format";
@@ -42,7 +43,6 @@ export default async function RegionPage({ params }: Params) {
   const hist = history(g.slug, r.slug, 8);
   const natHist = history(g.slug, "hele-landet", 8);
   const lower = g.label.charAt(0).toLowerCase() + g.label.slice(1);
-  const withData = ranked.filter((x) => x.rank !== null).length;
 
   return (
     <>
@@ -64,8 +64,8 @@ export default async function RegionPage({ params }: Params) {
           <p className="mt-1 text-base">
             gennemsnitlig ventetid for patienter bosat i {r.name}
             {mine.record.courses !== null && <>, <span data-figure="courses">{formatNumber(mine.record.courses)}</span> forløb</>}.
-            {mine.rank !== null && <> Nummer {mine.rank} af {withData} regioner, regnet fra kortest.</>}
           </p>
+          <StaleFlag periodEnd={mine.record.periodEnd} className="mt-2 inline-block" />
         </div>
         <TickLegend national={national} />
         <SourceLine source={DATA.source} />
@@ -73,6 +73,8 @@ export default async function RegionPage({ params }: Params) {
 
       <section aria-labelledby="udvikling" className="mt-8 rounded-[var(--radius-panel)] border border-line bg-surface p-4 sm:p-6" data-testid="history">
         <h2 id="udvikling" className="text-xl font-bold">Udvikling, seneste {hist.length} kvartaler</h2>
+        {/* The newest row decides: older rows are history by design, but the whole table is old once the newest is. */}
+        <StaleFlag periodEnd={hist[0].periodEnd} className="mt-2 inline-block" />
         <table className="tabular mt-4 w-full text-left text-base">
           <caption className="sr-only">Gennemsnitlig ventetid i dage for {r.name} og hele landet, pr. kvartal</caption>
           <thead>

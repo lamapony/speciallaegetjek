@@ -30,6 +30,22 @@ Status and verification log: [`docs/STATUS.md`](docs/STATUS.md).
   Danmark on 1 December 2026).
 - Constants that are not in the data (stale threshold, next release, referral rule): `src/lib/constants.ts`.
 
+## Weekly data refresh
+
+`.github/workflows/data-refresh.yml` runs on Mondays (and by hand). When the source changed, it runs every check on the
+new data, pushes a `data-refresh/...` branch, opens a PR against `main` and dispatches CI on that branch. Two repo
+settings matter:
+
+- **Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests"** must be on. It is off
+  today, so `gh pr create` fails; the run then fails with a ready compare link in its summary, and the branch is there.
+- A PR opened with `GITHUB_TOKEN` does not trigger `pull_request` workflows. The job therefore starts `ci.yml` with
+  `workflow_dispatch` on the branch (the documented exception), and that run reports the `check` status on the PR's
+  head commit. If `main` gets a required status check later, confirm on the first real refresh PR that this run
+  satisfies it; otherwise switch the job to a GitHub App or fine-grained token.
+
+The manual "simulate" option is a dry run: it fakes a changed file hash, runs every check and prints the PR body in the
+run summary. It pushes nothing and opens no PR.
+
 ## Rules for contributors
 
 Only sources marked "used" in `docs/DATA.md` may be fetched. Never show a number that is not in `data/`; a missing

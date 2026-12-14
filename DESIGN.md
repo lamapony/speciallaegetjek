@@ -36,7 +36,7 @@ The wordmark echoes it: three bars of different length.
 The approved logo is Recraft direction A, "three-bar queue" (approved 18.11.2026): one solid spruce bar over two
 lighter bars (`#5a9082`), falling in length. Approved files are kept unchanged in `docs/brand/` and `public/`
 (`icon.svg`, `icon-32.png`, `icon-64.png`, `apple-touch-icon.png`). The header and the OG card draw the same paths
-from `src/components/Mark.tsx`, next to live "Speciallægetjek" text in Atkinson Hyperlegible, never the outlined
+from `src/components/Mark.tsx`, next to live "Speciallægetjek" text in Atkinson Hyperlegible Next, never the outlined
 wordmark. Header mark 36 × 18 px inside the 44 px home link. The light bars are 3.3:1 on paper (graphic minimum 3:1);
 the solid bar is 7.2:1. No medical cross. The OG card dropped its decorative bars: the mark now carries that motif.
 
@@ -55,7 +55,7 @@ the solid bar is 7.2:1. No medical cross. The OG card dropped its decorative bar
 
 ## Type
 
-One family: **Atkinson Hyperlegible** (Braille Institute), self-hosted at build via `next/font` (no runtime request).
+One family: **Atkinson Hyperlegible Next** (Braille Institute, 2024 successor of Atkinson Hyperlegible; `Atkinson_Hyperlegible_Next` in `next/font/google`), self-hosted at build via `next/font` (no runtime request).
 Chosen for legibility of digits and similar letterforms for older or low-vision readers; it is not a default UI face.
 Tabular figures for numbers in lists.
 

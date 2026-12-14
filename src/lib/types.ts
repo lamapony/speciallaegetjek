@@ -8,6 +8,8 @@ export type Group = {
   short: string;
   seoTerm: string;
   note: string;
+  /** Show `note` under the pickers on the home tool (false where it only repeats the label). */
+  showNote: boolean;
   official: { sheet: string; column: string | null; label: string | null; title: string };
 };
 export type Source = {
@@ -16,7 +18,7 @@ export type Source = {
   publisher: string;
   site: string;
   dataset: string;
-  edition: string | null;
+  edition: string;
   pageUrl: string;
   fileUrl?: string;
   published: string;

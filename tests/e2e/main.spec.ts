@@ -78,7 +78,40 @@ test("stale flag stays off up to the threshold", async ({ page }) => {
 test("stale flag appears when today is more than the threshold after the latest quarter", async ({ page }) => {
   await page.clock.setFixedTime(daysAfterLatest(STALE_AFTER_DAYS.value + 1));
   await page.goto("/");
-  await expect(page.getByTestId("stale-flag")).toHaveCount(5);
+  // Five list rows plus the big answer figure.
+  await expect(page.getByTestId("wait-row").getByTestId("stale-flag")).toHaveCount(5);
+  await expect(page.getByTestId("my-region").getByTestId("stale-flag")).toHaveCount(1);
+});
+
+test("region page: the big figure and the history table carry the stale cue too", async ({ page }) => {
+  await page.clock.setFixedTime(daysAfterLatest(STALE_AFTER_DAYS.value + 1));
+  await page.goto("/speciale/brok/syddanmark");
+  await expect(page.getByTestId("region-latest").getByTestId("stale-flag")).toHaveCount(1);
+  await expect(page.getByTestId("history").getByTestId("stale-flag")).toHaveCount(1);
+  await expect(page.getByTestId("result").getByTestId("stale-flag")).toHaveCount(5);
+});
+
+test("region page: no stale cue on fresh figures, and no self-computed rank sentence", async ({ page }) => {
+  await page.clock.setFixedTime(daysAfterLatest(STALE_AFTER_DAYS.value - 1));
+  await page.goto("/speciale/brok/syddanmark");
+  await expect(page.getByTestId("history-row").first()).toBeVisible();
+  await expect(page.getByTestId("stale-flag")).toHaveCount(0);
+  await expect(page.getByTestId("region-latest")).not.toContainText(/Nummer \d+ af/);
+});
+
+test("home tool: the live region is the answer figure only, and the note follows showNote", async ({ page }) => {
+  await page.goto("/");
+  // Next.js adds its own route announcer outside main; inside the tool only the answer is live.
+  await expect(page.getByRole("main").locator("[aria-live]")).toHaveCount(1);
+  await expect(page.getByTestId("my-region")).toHaveAttribute("aria-live", "polite");
+  await expect(page.getByText("Alle somatiske behandlingsforløb på sygehus, ikke psykiatri.")).toBeVisible();
+  await page.getByLabel("Behandling", { exact: true }).selectOption("kunstig-hofte");
+  await expect(page.getByText("Operationsgruppen Kunstig hofte.")).toHaveCount(0);
+});
+
+test("static server answers a malformed path with 400 and keeps serving", async ({ request }) => {
+  expect((await request.get("/%E0%A4%A")).status()).toBe(400);
+  expect((await request.get("/")).status()).toBe(200);
 });
 
 test("method page states only what docs/STATUS.md can substantiate about data requests", async ({ page }) => {

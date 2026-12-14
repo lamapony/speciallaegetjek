@@ -12,7 +12,7 @@
 - Calm public-information tone, closer to borger.dk than to a consumer app. Plain Danish, sentence case, no exclamation marks.
 - No alarm colours for long waits: all bars share one spruce tint; only the user's own region is solid.
 - Accent spruce `#1e5b4f` on cool mineral paper `#f2f5f4` (deliberately not Lønspænd's blue, not cream + terracotta).
-- One typeface, Atkinson Hyperlegible: legibility over fashion for a health audience.
+- One typeface, Atkinson Hyperlegible Next: legibility over fashion for a health audience.
 - Wordmark: "Speciallægetjek" in bold plus the approved Recraft mark (direction A, three-bar queue, 18.11.2026) from `src/components/Mark.tsx`; never redraw it or use the outlined wordmark in the live header.
 - Native `<select>` over custom dropdowns: phone pickers, accessibility, 48 px targets.
 - Lead with the answer: a treatment and "hele landet" are preselected so the page is never empty.
@@ -24,3 +24,8 @@
 - Treatment pages get a static rail (regions, other treatments) instead of an empty right half at 1440 px.
 - Running text max 58ch; headings use text-wrap: balance.
 - The user's region is not remembered across pages: that would need storage, and the tool stores nothing.
+- Describe the data in the publisher's words: "behandling på sygehus", never narrowed to "offentlige sygehuse".
+- No "nummer X af Y" rank sentences: the list order says enough, and PRODUCT.md rules out rankings that shame a region.
+- Region names in lists are ordinary spruce, underlined links, so they read as links without relying on weight.
+- Old figures carry the "Ældre tal" flag wherever they appear: list rows, the big answer figure and the history table.
+- Screen readers hear only the answer figure when a picker changes, not the whole list.

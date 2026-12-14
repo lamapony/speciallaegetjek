@@ -53,7 +53,7 @@ export function buildClientData({ manifest, waits, specialties }) {
       termsUrls: src.termsUrls,
     },
     regions: waits.regions,
-    groups: specialties.groups.map(({ slug, label, short, seoTerm, note, official }) => ({ slug, label, short, seoTerm, note, official })),
+    groups: specialties.groups.map(({ slug, label, short, seoTerm, note, showNote, official }) => ({ slug, label, short, seoTerm, note, showNote, official })),
     quarters,
     values,
   };
